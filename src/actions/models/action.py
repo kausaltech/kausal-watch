@@ -40,6 +40,7 @@ from wagtail.models import (
     TaskState,
     Workflow,
     WorkflowMixin,
+    WorkflowTask,
 )
 from wagtail.search.queryset import SearchableQuerySetMixin
 
@@ -2774,13 +2775,21 @@ class ActionModeratorApprovalTask(Task):
         return not user.can_approve_action(obj)
 
     def get_actions(self, obj: Action, user: User):
-        if user.can_approve_action(obj):
-            return [
-                ('approve', _('Approve'), False),
-                # ("approve", _("Approve with comment"), True),
-                ('reject', _('Request changes'), True),
-            ]
-        return []
+        if not user.can_approve_action(obj):
+            return []
+        actions = [('approve', _('Approve'), False)]
+        # The submitter hears only how the moderation ends, so a comment goes with the last step's approval
+        if settings.ENABLE_ACTION_MODERATION_UI and self._is_last_step(obj):
+            actions.append(('approve', _('Approve with comment'), True))
+        actions.append(('reject', _('Request changes'), True))
+        return actions
+
+    def _is_last_step(self, obj: Action) -> bool:
+        workflow_state = obj.current_workflow_state
+        if workflow_state is None:
+            return True
+        tasks = WorkflowTask._default_manager.filter(workflow=workflow_state.workflow, task__active=True)
+        return tasks.order_by('sort_order').values_list('task', flat=True).last() in (None, self.pk)
 
     def get_task_states_user_can_moderate(self, user: User, **kwargs) -> TaskStateQuerySet[TaskState]:
         """
