@@ -137,10 +137,30 @@ class TestButtons:
 
         assert set(menu(client, other_editor, action)) == {'action-locked'}
 
+    @pytest.mark.usefixtures('moderation_ui')
     def test_moderator_can_approve_or_request_changes_while_in_moderation(self, client, action, editor, moderator):
         submit(client, editor, action)
 
+        # 'approve' twice: Approve, and Approve with comment
+        assert menu(client, moderator, action) == ['action-save', 'action-cancel-workflow', 'approve', 'approve', 'reject']
+
+    def test_approving_with_a_comment_needs_the_moderation_ui(self, client, settings, action, editor, moderator):
+        settings.ENABLE_ACTION_MODERATION_UI = False
+        submit(client, editor, action)
+
         assert menu(client, moderator, action) == ['action-save', 'action-cancel-workflow', 'approve', 'reject']
+
+    @pytest.mark.usefixtures('moderation_ui')
+    def test_only_the_last_step_offers_approving_with_a_comment(self, client, two_step_plan):
+        action = ActionFactory.create(plan=two_step_plan)
+        editor = h.make_contact_person(action)
+        moderator = h.make_moderator(action)
+        submit(client, editor, action)
+
+        assert menu(client, moderator, action) == ['action-save', 'action-cancel-workflow', 'approve', 'reject']
+        h.post_workflow_action(client, moderator, action, 'approve')
+        # 'approve' twice: Approve, and Approve with comment
+        assert menu(client, moderator, action) == ['action-save', 'action-cancel-workflow', 'approve', 'approve', 'reject']
 
     def test_approve_button_is_disabled_while_the_approval_is_saved(self, client, action, editor, moderator):
         # Approving can take seconds; a second click would post the approval again.
@@ -238,6 +258,26 @@ class TestApproving:
         assert action.name == 'Draft name'
         assert not action.has_unpublished_changes
         assert action.live_revision == action.latest_revision
+
+    def test_approval_with_a_comment_emails_the_comment_to_the_submitter(self, client, mailoutbox, action, editor, moderator):
+        submit(client, editor, action)
+
+        h.post_workflow_action(client, moderator, action, 'approve', {'comment': 'Please check the figures next time'})
+
+        assert workflow_statuses(action) == ['approved']
+        emails = [email for email in mailoutbox if editor.email in email.to]
+        assert len(emails) == 1
+        assert 'with a comment' in emails[0].subject
+        assert 'Please check the figures next time' in emails[0].body
+
+    def test_approval_without_a_comment_sends_the_plain_approval_email(self, client, mailoutbox, action, editor, moderator):
+        submit(client, editor, action)
+
+        h.post_workflow_action(client, moderator, action, 'approve')
+
+        emails = [email for email in mailoutbox if editor.email in email.to]
+        assert len(emails) == 1
+        assert 'with a comment' not in emails[0].subject
 
     def test_editor_cannot_approve(self, client, action, editor):
         submit(client, editor, action)
