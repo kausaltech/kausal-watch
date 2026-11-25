@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 
+from django.conf import settings
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 from django.utils.translation import override
@@ -40,6 +41,8 @@ class BaseActionModeratorApprovalTaskStateEmailNotifier(EmailNotificationMixin, 
         # Without a user, the finder skips the permission check; the recipients are not logged in
         context['admin_url_finder'] = AdminURLFinder(None)
         context['model_name'] = content_object._meta.verbose_name
+        if settings.ENABLE_ACTION_MODERATION_UI:
+            context['submitter'] = task_state.revision.user if task_state.revision else task_state.workflow_state.requested_by
         return context
 
     def get_valid_recipients(self, instance, **kwargs):
@@ -105,6 +108,8 @@ class ActionModeratorApprovalTaskStateSubmissionEmailNotifier(BaseActionModerato
     """A notifier to send updates for ActionModeratorApprovalTask submission events."""
 
     notification = 'submitted'
+    # Our templates extend Wagtail's to name the submitter
+    template_directory = 'actions/notifications/'
 
 
 class ActionModeratorCancelTaskStateSubmissionEmailNotifier(BaseActionModeratorApprovalTaskStateEmailNotifier):
