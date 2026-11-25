@@ -823,6 +823,12 @@ def _get_normalization_warning_panels(instance: Indicator, user: User, plan: Pla
     return panels
 
 
+def _get_general_admin_settings_panels(is_general_admin: bool) -> list[Panel]:
+    if not is_general_admin:
+        return []
+    return [FieldPanel('hide_from_indicator_list')]
+
+
 def _get_basic_information_tab(instance: Indicator, request) -> ObjectList:
     """Get basic information tab for edit view."""
     panels: list[Panel] = []
@@ -859,6 +865,7 @@ def _get_basic_information_tab(instance: Indicator, request) -> ObjectList:
         indicator_settings_panels.insert(2, unit_panel)
         if is_general_admin:
             indicator_settings_panels.insert(4, CustomizableBuiltInFieldPanel('visibility'))
+    indicator_settings_panels.extend(_get_general_admin_settings_panels(is_general_admin))
     panels.append(
         MultiFieldPanel(
             indicator_settings_panels,

@@ -516,3 +516,47 @@ class TestDeletingIndicatorShownOnPages:
         response = admin_client.post(self._delete_path(indicator))
         assert response.status_code == 302
         assert not Indicator.objects.filter(pk=indicator.pk).exists()
+
+
+class TestHideFromIndicatorListField:
+    """General admins decide in the edit form whether an indicator appears in the public UI lists."""
+
+    def test_general_admin_is_offered_the_field(self, admin_client, plan_with_pages):
+        form = admin_client.get(_edit_path(_indicator(plan_with_pages))).context['form']
+        assert 'hide_from_indicator_list' in form.fields
+
+    def test_general_admin_is_offered_the_field_for_common_indicator_instance(self, admin_client, plan_with_pages):
+        indicator = IndicatorFactory.create(plans=[plan_with_pages], organization=plan_with_pages.organization)
+        form = admin_client.get(_edit_path(indicator)).context['form']
+        assert 'hide_from_indicator_list' in form.fields
+
+    def test_indicator_contact_person_is_not_offered_the_field(self, indicator_contact_client):
+        form = indicator_contact_client.get(_edit_path(indicator_contact_client.indicator)).context['form']
+        assert 'hide_from_indicator_list' not in form.fields
+
+    def test_general_admin_can_hide_indicator(self, admin_client, plan_with_pages):
+        indicator = _indicator(plan_with_pages)
+        path = _edit_path(indicator)
+        data = _post_data(admin_client.get(path).context['form'])
+        data['hide_from_indicator_list'] = 'on'
+        assert admin_client.post(path, data).status_code == 302
+        indicator.refresh_from_db()
+        assert indicator.hide_from_indicator_list is True
+
+    def test_general_admin_can_show_hidden_indicator_again(self, admin_client, plan_with_pages):
+        indicator = _indicator(plan_with_pages, hide_from_indicator_list=True)
+        path = _edit_path(indicator)
+        data = _post_data(admin_client.get(path).context['form'])
+        data.pop('hide_from_indicator_list', None)
+        assert admin_client.post(path, data).status_code == 302
+        indicator.refresh_from_db()
+        assert indicator.hide_from_indicator_list is False
+
+    def test_indicator_contact_person_cannot_change_the_flag(self, indicator_contact_client):
+        indicator = indicator_contact_client.indicator
+        path = _edit_path(indicator)
+        data = _post_data(indicator_contact_client.get(path).context['form'])
+        data['hide_from_indicator_list'] = 'on'
+        assert indicator_contact_client.post(path, data).status_code == 302
+        indicator.refresh_from_db()
+        assert indicator.hide_from_indicator_list is False
