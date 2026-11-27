@@ -367,6 +367,7 @@ RELATIONS_OUTSIDE_CLONE_STRUCTURES: dict[str, str] = {
     'indicators.IndicatorGoalDataPoint.metric': (
         "Goal values of datasets, which are not copied (see `DATASET_SCHEMA_CLONE_STRUCTURE['datasets']`)"
     ),
+    'notifications.InboxNotification.plan': "Users' inbox notifications are personal, not plan content",
     'pages.PageChangeLogMessage.page': (
         "Change log messages are not copied (see `PLAN_CLONE_STRUCTURE['pagechangelogmessage_set']`)"
     ),
@@ -420,6 +421,7 @@ GENERIC_REFERENCE_MODELS: dict[str, str] = {
     'datasets.DimensionScope': (
         'Scopes of the plan and its category types are copied by `_copy_dimension_scopes()`; the dimensions are shared'
     ),
+    'notifications.InboxNotification': "Users' inbox notifications are personal, not plan content",
     'notifications.SentNotification': 'The record of sent notifications is not copied',
     'reversion.Version': 'The version history is not copied',
     'taggit.TaggedItem': 'Tags of images and documents are copied by `copy_collection_with_contents()`',
