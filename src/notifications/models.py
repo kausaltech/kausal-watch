@@ -691,3 +691,26 @@ class InboxNotification(models.Model):
 
     def __str__(self) -> str:
         return f'{self.get_type_display()}: {self.object_title} -> {self.recipient}'
+
+
+class NotificationPreference(models.Model):
+    """A user's channels for one notification type; without a row, both channels are on."""
+
+    user: FK[User] = models.ForeignKey(
+        'users.User', on_delete=models.CASCADE, related_name='notification_preferences', verbose_name=_('user')
+    )
+    kind = models.CharField(max_length=50, choices=InboxNotification.Type.choices, verbose_name=_('notification'))
+    email = models.BooleanField(default=True, verbose_name=_('email'))
+    in_app = models.BooleanField(default=True, verbose_name=_('in app'))
+
+    objects: ClassVar[models.Manager[Self]]
+
+    class Meta:
+        verbose_name = _('notification preference')
+        verbose_name_plural = _('notification preferences')
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'kind'], name='unique_notification_preference_per_user_and_kind'),
+        ]
+
+    def __str__(self) -> str:
+        return f'{self.user}: {self.kind}'
