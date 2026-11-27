@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from django.conf import settings
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.http import Http404, JsonResponse
@@ -17,6 +16,7 @@ from wagtail.admin.views.generic.base import WagtailAdminTemplateMixin
 
 from kausal_common.users import user_or_bust
 
+from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification
 
 if TYPE_CHECKING:
@@ -26,10 +26,6 @@ if TYPE_CHECKING:
 
 UNREAD_COUNT_CAP = 99
 PAGE_SIZE = 20
-
-
-def inbox_enabled() -> bool:
-    return settings.ENABLE_ACTION_MODERATION_UI
 
 
 def unread_count(user: User) -> int:
