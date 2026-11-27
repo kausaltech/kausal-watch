@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
 
 from notifications.models import InboxNotification
@@ -13,6 +14,10 @@ if TYPE_CHECKING:
 
     from actions.models import Plan
     from users.models import User
+
+
+def inbox_enabled() -> bool:
+    return settings.ENABLE_ACTION_MODERATION_UI
 
 
 def notify(

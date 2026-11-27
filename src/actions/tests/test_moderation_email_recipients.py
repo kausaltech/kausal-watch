@@ -21,6 +21,11 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture(autouse=True, params=[False, True], ids=['without_inbox', 'with_inbox'])
+def moderation_ui(request, settings):
+    settings.ENABLE_ACTION_MODERATION_UI = request.param
+
+
 @pytest.fixture
 def plan() -> Plan:
     plan = PlanFactory.create()
