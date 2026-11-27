@@ -14,9 +14,10 @@ from kausal_common.users import user_or_bust
 from kausal_common.views.types import Component
 
 from . import wagtail_admin as wagtail_admin  # noqa: PLC0414
+from .channel_settings import NotificationChannelsPanel
+from .inbox import inbox_enabled
 from .inbox_views import (
     InboxView,
-    inbox_enabled,
     mark_all_read_view,
     open_view,
     unread_count,
@@ -97,3 +98,8 @@ def add_unread_notifications_panel(request: HttpRequest, panels: list[Component]
     count = unread_count(user_or_bust(request.user))
     if count:
         panels.append(UnreadNotificationsPanel(count))
+
+
+@hooks.register('register_account_settings_panel')
+def register_notification_channels_panel(request, user, profile):
+    return NotificationChannelsPanel(request, user, profile)

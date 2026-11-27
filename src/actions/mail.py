@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
@@ -11,21 +12,79 @@ from wagtail.admin.mail import (
     GroupApprovalTaskStateSubmissionEmailNotifier,
     Notifier,
     WorkflowStateApprovalEmailNotifier,
+    WorkflowStateRejectionEmailNotifier,
 )
-from wagtail.models import TaskState
+from wagtail.models import TaskState, WorkflowState
+from wagtail.users.models import UserProfile
 
 from aplans.email_sender import EmailSender
+
+from notifications.dispatch import dispatch
+from notifications.models import InboxNotification
 
 from .models import Action
 from .moderation_recipients import get_step_reviewers
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
+
+    from users.models import User
+
 logger = logging.getLogger(__name__)
 
 
-class BaseActionModeratorApprovalTaskStateEmailNotifier(EmailNotificationMixin, Notifier):
-    """A base notifier to send updates for UserApprovalTask events."""
+def _comment(workflow_state: WorkflowState) -> str:
+    task_state = workflow_state.current_task_state
+    if task_state is None:
+        return ''
+    return task_state.specific.get_comment() or ''
+
+
+class DispatchingNotifierMixin(EmailNotificationMixin):
+    """Send an action's moderation notification by email, in the inbox, or both, through the dispatch."""
+
+    kind: ClassVar[InboxNotification.Type]
+    # The switch on Wagtail's `UserProfile` that also governs this email
+    profile_switch: ClassVar[str]
+
+    def filter_email_recipients(self, users: Iterable[User | None]) -> set[User]:
+        """Filter like Wagtail's `get_valid_recipients()`, by the given switch."""
+        return {
+            user
+            for user in users
+            if user
+            and user.is_active
+            and user.email
+            and getattr(UserProfile.get_for_user(user), f'{self.profile_switch}_notifications')
+        }
+
+    def get_valid_recipients(self, instance, **kwargs):
+        return self.filter_email_recipients(self.get_recipient_users(instance, **kwargs))
+
+    def dispatch_for_action(
+        self, instance, action: Action, recipients: Iterable[User], actor: User | None, comment: str, **kwargs: Any
+    ) -> bool:
+        sent = True
+
+        def send_email(users: Sequence[User]) -> None:
+            nonlocal sent
+            valid = self.filter_email_recipients(users)
+            if not valid:
+                return
+            template_set = self.get_template_set(instance, **kwargs)
+            context = self.get_context(instance, **kwargs)  # type: ignore[attr-defined]
+            sent = self.send_notifications(template_set, context, valid, **kwargs)  # type: ignore[attr-defined]
+
+        dispatch(self.kind, recipients, send_email=send_email, obj=action, plan=action.plan, actor=actor, comment=comment)
+        return sent
+
+
+class BaseActionModeratorApprovalTaskStateEmailNotifier(DispatchingNotifierMixin, Notifier):
+    """A base notifier to send updates on an action's moderation steps to the step's reviewers."""
 
     notification: str
+    # Cancellation uses the switch for submissions, as Wagtail has none for it
+    profile_switch = 'submitted'
 
     def __init__(self):
         # Allow TaskState to send notifications
@@ -43,18 +102,15 @@ class BaseActionModeratorApprovalTaskStateEmailNotifier(EmailNotificationMixin, 
         context['submitter'] = task_state.revision.user if task_state.revision else task_state.workflow_state.requested_by
         return context
 
-    def get_valid_recipients(self, instance, **kwargs):
-        # The stock implementation has a limited selection of notification types based on what's available in Wagtail's
-        # model. We will assume that cancellation of a submitted item can reuse the same settings as the original submit.
-        actual_notification = self.notification
-        if self.notification == 'cancelled':
-            self.notification = 'submitted'
-        result = super().get_valid_recipients(instance, **kwargs)
-        self.notification = actual_notification
-        return result
-
     def can_handle(self, instance, **kwargs):
         return super().can_handle(instance, **kwargs) and isinstance(instance.workflow_state.content_object, Action)
+
+    def __call__(self, instance=None, **kwargs):
+        if not self.can_handle(instance, **kwargs):
+            return False
+        action = instance.workflow_state.content_object
+        recipients = self.get_recipient_users(instance, **kwargs)
+        return self.dispatch_for_action(instance, action, recipients, kwargs.get('user'), '', **kwargs)
 
     def get_recipient_users(self, task_state, **kwargs):
         return get_step_reviewers(task_state, exclude=kwargs.get('user'))
@@ -108,6 +164,7 @@ class ActionModeratorApprovalTaskStateSubmissionEmailNotifier(BaseActionModerato
     notification = 'submitted'
     # Our templates extend Wagtail's to name the submitter
     template_directory = 'actions/notifications/'
+    kind = InboxNotification.Type.ACTION_SUBMITTED
 
 
 class ActionSubmissionReceivedEmailNotifier(BaseActionModeratorApprovalTaskStateEmailNotifier):
@@ -119,6 +176,10 @@ class ActionSubmissionReceivedEmailNotifier(BaseActionModeratorApprovalTaskState
     def get_template_set(self, instance, **kwargs):
         base = 'actions/notifications/task_state_submission_received'
         return {'subject': f'{base}_subject.txt', 'text': f'{base}.txt', 'html': f'{base}.txt'}
+
+    def __call__(self, instance=None, **kwargs):
+        # Email only, not through the dispatch
+        return Notifier.__call__(self, instance, **kwargs)
 
     def get_recipient_users(self, task_state, **kwargs):
         user = kwargs.get('user')
@@ -137,17 +198,28 @@ class ActionModeratorCancelTaskStateSubmissionEmailNotifier(BaseActionModeratorA
     """A notifier to send updates for ActionModeratorApprovalTask submission events."""
 
     notification = 'cancelled'
+    kind = InboxNotification.Type.ACTION_WITHDRAWN
 
 
-class WorkflowStateApprovalWithCommentEmailNotifier(WorkflowStateApprovalEmailNotifier):
+class WorkflowStateApprovalWithCommentEmailNotifier(DispatchingNotifierMixin, WorkflowStateApprovalEmailNotifier):
     """A notifier to send email updates for WorkflowState approval events."""
 
     notification = 'approved'
+    kind = InboxNotification.Type.ACTION_APPROVED
+    # Approval with a comment uses the switch for approvals
+    profile_switch = 'approved'
 
     def __call__(self, instance, user, **kwargs):
 
         if not self.can_handle(instance, **kwargs):
             return False
+
+        action = instance.content_object
+        if isinstance(action, Action):
+            comment = _comment(instance)
+            self.notification = 'approved_comment' if comment else 'approved'
+            recipients = self.get_recipient_users(instance, **kwargs)
+            return self.dispatch_for_action(instance, action, recipients, user, comment, **kwargs)
 
         recipients = self.get_valid_recipients(instance, **kwargs)
 
@@ -169,16 +241,22 @@ class WorkflowStateApprovalWithCommentEmailNotifier(WorkflowStateApprovalEmailNo
             context['comment'] = task_state.get_comment()
         return context
 
-    def get_valid_recipients(self, instance, **kwargs):
-        # The stock implementation has a limited selection of notification types based on what's available
-        # in Wagtail's UserProfile model. We will assume that approval with comment can reuse the same settings
-        # as the original submit.
-        actual_notification = self.notification
-        if self.notification == 'approved_comment':
-            self.notification = 'approved'
-        result = super().get_valid_recipients(instance, **kwargs)
-        self.notification = actual_notification
-        return result
+
+class WorkflowStateRejectionDispatchingEmailNotifier(DispatchingNotifierMixin, WorkflowStateRejectionEmailNotifier):
+    """Wagtail's email on changes requested, which for actions also reaches the inbox."""
+
+    notification = 'rejected'
+    kind = InboxNotification.Type.ACTION_CHANGES_REQUESTED
+    profile_switch = 'rejected'
+
+    def __call__(self, instance=None, **kwargs):
+        if not self.can_handle(instance, **kwargs):
+            return False
+        action = instance.content_object
+        if not isinstance(action, Action):
+            return super().__call__(instance, **kwargs)
+        recipients = self.get_recipient_users(instance, **kwargs)
+        return self.dispatch_for_action(instance, action, recipients, kwargs.get('user'), _comment(instance), **kwargs)
 
 
 class NonActionGroupApprovalTaskStateSubmissionEmailNotifier(GroupApprovalTaskStateSubmissionEmailNotifier):
