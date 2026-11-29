@@ -13,6 +13,8 @@ def post_reorder_categories(sender, **kwargs):
 
 
 class PagesConfig(AppConfig):
+    """Public website pages, navigation, and content linked to plan actions and categories."""
+
     name = 'pages'
 
     def ready(self):

@@ -3,6 +3,8 @@ from django.utils.translation import gettext_lazy as _
 
 
 class PeopleConfig(AppConfig):
+    """People and their contact details, organizations, and linked user accounts."""
+
     name = 'people'
     verbose_name = _('People')
 

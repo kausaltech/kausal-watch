@@ -3,6 +3,8 @@ from django.utils.translation import gettext_lazy as _
 
 
 class NotificationsConfig(AppConfig):
+    """Email notification templates, schedules, delivery history, and recipient preferences."""
+
     name = 'notifications'
     verbose_name = _('Notifications')
 

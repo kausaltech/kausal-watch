@@ -79,7 +79,7 @@ dependencies = [
   "elasticsearch",
   "elasticsearch-dsl",
   "factory-boy",
-  "fastmcp>=3.1",
+  "fastmcp>=4.1.4",
   "graphene-django",
   "graphene-django-optimizer",
   "graphene-pydantic",

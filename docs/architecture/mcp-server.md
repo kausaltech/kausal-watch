@@ -21,7 +21,7 @@ src/mcp_server/
 ├── generated_base.py        # Base models for generated code (QueryModel, MutationModel, ObjectBaseModel)
 ├── mcp_client_tool.py       # CLI tool for testing
 ├── tools/                   # Tool implementations by domain
-│   ├── __init__.py          # Exports register functions
+│   ├── __init__.py          # Tool package
 │   ├── helpers.py           # Shared utilities (execute_operation, check_operation_result)
 │   ├── plan.py              # Plan tools (list/get/create/delete plans, category types, etc.)
 │   ├── action.py            # Action tools (list/get/query/create/update actions)
@@ -137,7 +137,10 @@ regenerate). The key differences are in the GraphQL operation and the tool imple
 ### Common Conventions
 
 Tools are organized by domain (e.g., `plan.py`, `action.py`, `organization.py`).
-Each module exports a `register_*_tools(mcp)` function called from `server.py`.
+Watch tools use `@watch_tools.tool(...)` from `tools/helpers.py`, which registers
+them on a FastMCP `LocalProvider`. `server.py` imports the tool modules and adds
+the provider with `mcp.add_provider(watch_tools)`. FastMCP merges this provider
+with its resources and the shared Django model discovery provider.
 The tool schema is introspected through the function type annotations,
 so the types need to be available in runtime (not imported in a TYPE_CHECKING block).
 
@@ -362,6 +365,45 @@ query_actions(
 
 This returns actions with their status and choice attributes (like "Handlungsschwerpunkt
 des Senats"), allowing the AI to filter and prioritize in context.
+
+## Django Model Discovery
+
+Three read-only tools describe registered Django models without accessing the
+database. Their shared implementation lives in
+`kausal_common/mcp/django_models.py` and requires an active superuser on each call.
+
+| Tool | Arguments | Output |
+|------|-----------|--------|
+| `list_django_apps` | `include_third_party=False` | Apps with models: labels, descriptions, names, ownership classification and model counts |
+| `list_django_models` | `app_labels=None`, `search=None` | Model labels, SQL tables, docstring descriptions and relationships grouped by type |
+| `describe_django_models` | `model_labels` | Field types, columns, owning tables, nullability, choices, help text and join metadata |
+
+All three declare Pydantic-generated JSON output schemas and return both text
+content and structured JSON. Lists default to Watch's `WATCH_APPS`, shared
+`kausal_common` apps and the Watch extension. Explicit app/model selections can
+include third-party models. App and model descriptions use the first line of the
+class's own docstring. Missing descriptions are omitted from text and JSON;
+Django-generated model signatures are excluded. Apps with no
+registered models are omitted from `list_django_apps`.
+Model summaries group foreign keys, one-to-one, many-to-many, and other relations,
+including field names and marking reverse relations explicitly.
+Automatic intermediary models are included; reverse
+and virtual fields have no SQL column, and inherited fields identify their owning
+table. This describes model metadata, not live database permissions or migration
+state. It does not expose a SQL execution tool.
+
+Other projects can compose the same provider:
+
+```python
+from kausal_common.mcp.django_models import create_django_models_provider
+
+mcp.add_provider(create_django_models_provider(first_party_apps=project_app_names))
+```
+
+GraphQL tools obtain the HTTP request through FastMCP's `get_http_request()`;
+they do not depend on the MCP SDK's former `request_ctx` export. MCP annotation
+fields use the v2 SDK's snake_case Python names; GraphQL input aliases remain
+camelCase as described above.
 
 ## Resources
 

@@ -1,14 +1,15 @@
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
 from datetime import timedelta
-from typing import TYPE_CHECKING, Any, cast, overload
+from typing import TYPE_CHECKING, Any, cast
 
 from django.utils import timezone
 
 from asgiref.sync import sync_to_async
 from fastmcp.exceptions import ToolError
+from fastmcp.server.dependencies import get_http_request
 from fastmcp.server.elicitation import CancelledElicitation, DeclinedElicitation
+from fastmcp.server.providers import LocalProvider
 from mcp.types import ToolAnnotations
 
 from kausal_common.strawberry.views import get_base_context
@@ -26,16 +27,14 @@ if TYPE_CHECKING:
     from strawberry.types import ExecutionResult
 
     from fastmcp.server.context import Context
-    from starlette.requests import Request as StarletteRequest
 
     from users.models import User
 
 
-type ToolFunc = Callable[..., Awaitable[Any]]
+watch_tools = LocalProvider()
 
-READONLY_ANNOTATIONS = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
+READONLY_ANNOTATIONS = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 
-tool_registry: list[tuple[ToolFunc, ToolAnnotations | None]] = []
 WRITE_AUTH_DURATION_CHOICES = ['15m', '1h', '8h', '24h']
 WRITE_AUTH_DURATION_MAP: dict[str, timedelta] = {
     '15m': timedelta(minutes=15),
@@ -45,35 +44,9 @@ WRITE_AUTH_DURATION_MAP: dict[str, timedelta] = {
 }
 
 
-@overload
-def register_tool[F: ToolFunc](func: F) -> F: ...
-
-
-@overload
-def register_tool[F: ToolFunc](*, annotations: ToolAnnotations | None = None) -> Callable[[F], F]: ...
-
-
-def register_tool[F: ToolFunc](func: F | None = None, *, annotations: ToolAnnotations | None = None) -> F | Callable[[F], F]:
-    def decorator(f: F) -> F:
-        for existing_func, _ in tool_registry:
-            if existing_func is f:
-                raise ValueError(f'Tool {f.__name__} already registered')
-        tool_registry.append((f, annotations))
-        return f
-
-    if func is not None:
-        return decorator(func)
-    return decorator
-
-
 def get_schema_execution_context():
-    from mcp.server.lowlevel.server import request_ctx
-
-    context = request_ctx.get()
-    req = cast('StarletteRequest', context.request)
-    base_ctx = get_base_context(req, None)
-    schema_ctx = WatchGraphQLContext(**base_ctx)
-    return schema_ctx
+    base_ctx = get_base_context(get_http_request(), None)
+    return WatchGraphQLContext(**base_ctx)
 
 
 def resolve_current_user() -> User:

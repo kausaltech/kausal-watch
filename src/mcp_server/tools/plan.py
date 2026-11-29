@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated, Literal
+from typing import Annotated, Literal
 
-from fastmcp import Context
+from fastmcp import Context  # noqa: TC002 - FastMCP evaluates tool annotations at runtime
 from fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
@@ -40,15 +40,11 @@ from .helpers import (
     require_mcp_plan_write_authorization,
     resolve_plan_by_id_or_identifier,
     resolve_plan_ref_from_category_type,
+    watch_tools,
 )
 
-if TYPE_CHECKING:
-    from fastmcp import FastMCP
 
-from .helpers import register_tool
-
-
-@register_tool(annotations=ToolAnnotations(title='List plans', readOnlyHint=True, openWorldHint=False))
+@watch_tools.tool(annotations=ToolAnnotations(title='List plans', read_only_hint=True, open_world_hint=False))
 async def list_plans() -> str:
     """
     List accessible plans.
@@ -73,7 +69,9 @@ async def list_plans() -> str:
     return '\n'.join(lines)
 
 
-@register_tool(annotations=ToolAnnotations(title='Get detailed information about a plan', readOnlyHint=True, openWorldHint=False))
+@watch_tools.tool(
+    annotations=ToolAnnotations(title='Get detailed information about a plan', read_only_hint=True, open_world_hint=False)
+)
 async def get_plan(
     identifier: Annotated[str, "The unique identifier of the plan (e.g., 'sunnydale', 'tampere-ilmasto')"],
 ) -> PlanDetails:
@@ -87,7 +85,7 @@ async def get_plan(
     return result.plan
 
 
-@register_tool(annotations=ToolAnnotations(title='Create a new action plan'))
+@watch_tools.tool(annotations=ToolAnnotations(title='Create a new action plan'))
 async def create_plan(  # noqa: PLR0913
     identifier: Annotated[str, 'Unique identifier for the plan (lowercase, dashes). Becomes part of the URL.'],
     name: Annotated[str, 'The official plan name in full form'],
@@ -135,7 +133,7 @@ async def create_plan(  # noqa: PLR0913
     return check_operation_result(result.plan.create_plan)
 
 
-@register_tool(annotations=ToolAnnotations(title='Create a new category type for a plan'))
+@watch_tools.tool(annotations=ToolAnnotations(title='Create a new category type for a plan'))
 async def create_category_type(
     plan_id: Annotated[str, 'The ID (pk) of the plan'],
     identifier: Annotated[str, 'Unique identifier for the category type'],
@@ -182,7 +180,7 @@ async def create_category_type(
     return check_operation_result(result.plan.create_category_type)
 
 
-@register_tool(annotations=ToolAnnotations(title='Create a new category within a category type'))
+@watch_tools.tool(annotations=ToolAnnotations(title='Create a new category within a category type'))
 async def create_category(
     type_id: Annotated[str, 'The ID (pk) of the category type this category belongs to'],
     identifier: Annotated[str, 'Unique identifier for the category within its type'],
@@ -217,7 +215,7 @@ async def create_category(
     return check_operation_result(result.plan.create_category)
 
 
-@register_tool(annotations=ToolAnnotations(title='Create a new attribute type for actions in a plan'))
+@watch_tools.tool(annotations=ToolAnnotations(title='Create a new attribute type for actions in a plan'))
 async def create_attribute_type(
     plan_id: Annotated[str, 'The ID (pk) of the plan'],
     identifier: Annotated[str, 'Unique identifier for the attribute type'],
@@ -271,7 +269,7 @@ async def create_attribute_type(
     return check_operation_result(result.plan.create_attribute_type)
 
 
-@register_tool(annotations=ToolAnnotations(destructiveHint=True, title='Delete an action plan'))
+@watch_tools.tool(annotations=ToolAnnotations(destructive_hint=True, title='Delete an action plan'))
 async def delete_plan(
     id: Annotated[str, 'The ID (pk) or identifier of the plan to delete'],
     ctx: Context | None = None,
@@ -295,7 +293,7 @@ async def delete_plan(
     return f"Plan '{id}' deleted successfully."
 
 
-@register_tool(annotations=ToolAnnotations(title='Add a related organization to a plan'))
+@watch_tools.tool(annotations=ToolAnnotations(title='Add a related organization to a plan'))
 async def add_related_organization(
     plan_id: Annotated[str, 'The ID (pk) or identifier of the plan to add the organization to'],
     organization_id: Annotated[str, 'The ID of the organization to add as a related organization'],
@@ -319,7 +317,7 @@ async def add_related_organization(
     return check_operation_result(result.plan.add_related_organization)
 
 
-@register_tool(annotations=ToolAnnotations(title='Authorize plan edits for AI tools', idempotentHint=True))
+@watch_tools.tool(annotations=ToolAnnotations(title='Authorize plan edits for AI tools', idempotent_hint=True))
 async def authorize_plan_edits(
     plan_id: Annotated[str, 'The ID (pk) or identifier of the plan to authorize'],
     duration: Annotated[
@@ -351,8 +349,3 @@ async def authorize_plan_edits(
         duration_key=duration,
         granted_by_tool='authorize_plan_edits',
     )
-
-
-def register_plan_tools(_mcp: FastMCP) -> None:
-    """Register all plan-related MCP tools."""
-    pass
