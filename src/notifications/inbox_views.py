@@ -17,7 +17,7 @@ from wagtail.admin.views.generic.base import WagtailAdminTemplateMixin
 from kausal_common.users import user_or_bust
 
 from notifications.inbox import inbox_enabled
-from notifications.models import InboxNotification
+from notifications.models import InboxNotification, InboxNotificationQuerySet
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse, HttpResponseBase
@@ -69,7 +69,7 @@ def unread_count_view(request: HttpRequest) -> JsonResponse:
 class InboxView(WagtailAdminTemplateMixin, TemplateView):
     template_name = 'notifications/inbox.html'
     page_title = _('Inbox')
-    header_icon = 'fontawesome-bell'
+    header_icon = 'fontawesome-bell-regular'
 
     def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseBase:
         _require_inbox()
@@ -86,6 +86,7 @@ class InboxView(WagtailAdminTemplateMixin, TemplateView):
         ctx['page_obj'] = page_obj
         ctx['rows'] = [(n, notification_message(n)) for n in page_obj]
         ctx['has_unread'] = notifications.unread().exists()
+        ctx['has_read'] = notifications.filter(read_at__isnull=False).exists()
         return ctx
 
 
@@ -104,9 +105,36 @@ def open_view(request: HttpRequest, pk: int) -> HttpResponse:
     return redirect(url)
 
 
+def _back_to_inbox(request: HttpRequest) -> HttpResponse:
+    page = request.POST.get('p', '')
+    url = reverse('notifications_inbox')
+    return redirect(f'{url}?p={page}' if page.isdigit() else url)
+
+
+def _own_notifications(request: HttpRequest) -> InboxNotificationQuerySet:
+    _require_inbox()
+    return InboxNotification.objects.filter(recipient=user_or_bust(request.user))
+
+
 @require_POST
 def mark_all_read_view(request: HttpRequest) -> HttpResponse:
-    _require_inbox()
-    user = user_or_bust(request.user)
-    InboxNotification.objects.filter(recipient=user).unread().update(read_at=timezone.now())
-    return redirect(reverse('notifications_inbox'))
+    _own_notifications(request).unread().update(read_at=timezone.now())
+    return _back_to_inbox(request)
+
+
+@require_POST
+def mark_read_view(request: HttpRequest, pk: int) -> HttpResponse:
+    _own_notifications(request).filter(pk=pk, read_at__isnull=True).update(read_at=timezone.now())
+    return _back_to_inbox(request)
+
+
+@require_POST
+def delete_view(request: HttpRequest, pk: int) -> HttpResponse:
+    _own_notifications(request).filter(pk=pk).delete()
+    return _back_to_inbox(request)
+
+
+@require_POST
+def delete_all_read_view(request: HttpRequest) -> HttpResponse:
+    _own_notifications(request).filter(read_at__isnull=False).delete()
+    return _back_to_inbox(request)
