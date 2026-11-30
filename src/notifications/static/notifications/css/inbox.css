@@ -9,9 +9,45 @@
     border-radius: 50%;
     background: var(--w-color-critical-200, #cd4444);
 }
-.inbox__toolbar { margin-bottom: 1rem; }
-.inbox__list { list-style: none; margin: 0; padding: 0; }
-.inbox__item { border-bottom: 1px solid var(--w-color-border-furniture); padding: 0.75rem 0 0.75rem 1rem; }
-.inbox__item--unread { border-left: 3px solid var(--w-color-critical-200, #cd4444); font-weight: 600; }
-.inbox__comment { font-weight: normal; margin: 0.5rem 0; padding-left: 0.75rem; border-left: 2px solid var(--w-color-border-furniture); }
-.inbox__meta { font-weight: normal; font-size: 0.85em; color: var(--w-color-text-meta); }
+.inbox__toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.inbox__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--w-color-border-furniture); }
+.inbox__item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--w-color-border-furniture);
+    border-left: 3px solid transparent;
+    padding: 0.75rem 1rem;
+}
+.inbox__item--unread { background: var(--w-color-surface-page); border-left-color: var(--w-color-critical-200, #cd4444); }
+.inbox__item--unread .inbox__link { font-weight: 700; }
+.inbox__item--read { background: var(--w-color-surface-header); }
+.inbox__item--read .inbox__link { font-weight: normal; color: var(--w-color-text-label); }
+/* The button's text lacks contrast against the read row's grey */
+.inbox__item--read .button-secondary:not(:hover) { background-color: var(--w-color-surface-page); }
+.inbox__body { min-width: 0; }
+.inbox__actions { display: flex; flex-shrink: 0; gap: 0.5rem; align-items: center; }
+.inbox__delete .icon { margin: 0; }
+.inbox__comment { margin: 0.5rem 0; padding-left: 0.75rem; border-left: 2px solid var(--w-color-border-furniture); }
+.inbox__meta { font-size: 0.85em; color: var(--w-color-grey-600); }
+.inbox .pagination { margin-top: 1rem; }
+.inbox-summary__bell { position: relative; display: inline-flex; }
+.inbox-summary__count {
+    position: absolute;
+    top: -0.55em;
+    right: -0.7em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35em;
+    height: 1.35em;
+    padding: 0 0.3em;
+    border-radius: 999px;
+    background: var(--w-color-critical-200, #cd4444);
+    color: #fff;
+    font-size: 0.7em;
+    font-weight: 700;
+    line-height: 1;
+}
+.inbox-summary a { margin-left: 0.35em; }
