@@ -130,7 +130,8 @@ def test_front_page_and_sidebar_show_unread(client, action, moderator, editor):
 
     content = client.get(reverse('wagtailadmin_home')).content.decode()
 
-    assert '<span>1</span> unread notification' in content
+    assert 'Unread notifications' in content
+    assert '<span class="inbox-summary__count" aria-hidden="true">1</span>' in content
     assert 'data-inbox-unread' in content
 
 
@@ -139,7 +140,7 @@ def test_nothing_shown_without_unread(client, action, moderator):
 
     content = client.get(reverse('wagtailadmin_home')).content.decode()
 
-    assert 'unread notification' not in content
+    assert 'Unread notifications' not in content
     assert 'data-inbox-unread' not in content
     assert 'data-inbox-link' in content
 
@@ -151,3 +152,61 @@ def test_inbox_is_off_without_the_moderation_ui(client, settings, moderator):
     assert client.get(reverse('notifications_inbox')).status_code == 404
     assert client.get(reverse('notifications_inbox_unread_count')).status_code == 404
     assert 'data-inbox-link' not in client.get(reverse('wagtailadmin_home')).content.decode()
+
+
+def test_mark_one_read(client, action, moderator, editor):
+    first = notify_moderator(action, moderator, editor)
+    second = notify_moderator(action, moderator, editor)
+    client.force_login(moderator)
+
+    response = client.post(reverse('notifications_inbox_mark_read', args=[first.pk]), {'p': '1'})
+
+    assert response.url == reverse('notifications_inbox') + '?p=1'
+    assert list(InboxNotification.objects.filter(recipient=moderator).unread()) == [second]
+
+
+def test_delete_one(client, action, moderator, editor):
+    deleted = notify_moderator(action, moderator, editor)
+    kept = notify_moderator(action, moderator, editor)
+    client.force_login(moderator)
+
+    client.post(reverse('notifications_inbox_delete', args=[deleted.pk]))
+
+    rows = client.get(reverse('notifications_inbox')).context['rows']
+    assert [n for n, _ in rows] == [kept]
+
+
+def test_delete_all_read_keeps_unread(client, action, moderator, editor):
+    read = notify_moderator(action, moderator, editor)
+    unread = notify_moderator(action, moderator, editor)
+    client.force_login(moderator)
+    client.post(reverse('notifications_inbox_mark_read', args=[read.pk]))
+
+    client.post(reverse('notifications_inbox_delete_read'))
+
+    assert list(InboxNotification.objects.filter(recipient=moderator)) == [unread]
+
+
+def test_cannot_change_someone_elses_notification(client, action, moderator, editor):
+    notification = notify_moderator(action, moderator, editor)
+    client.force_login(editor)
+
+    client.post(reverse('notifications_inbox_mark_read', args=[notification.pk]))
+    client.post(reverse('notifications_inbox_delete', args=[notification.pk]))
+    client.post(reverse('notifications_inbox_delete_read'))
+
+    notification.refresh_from_db()
+    assert notification.read_at is None
+
+
+def test_read_and_unread_look_different(client, action, moderator, editor):
+    read = notify_moderator(action, moderator, editor)
+    notify_moderator(action, moderator, editor)
+    client.force_login(moderator)
+    client.post(reverse('notifications_inbox_mark_read', args=[read.pk]))
+
+    content = client.get(reverse('notifications_inbox')).content.decode()
+
+    assert content.count('inbox__item--unread') == 1
+    assert content.count('inbox__item--read') == 1
+    assert content.count('aria-label="Delete"') == 2
