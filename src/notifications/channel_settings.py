@@ -73,10 +73,12 @@ class NotificationChannelsForm(forms.Form):
         for kind, label in rows:
             preference = preferences.get(kind)
             for channel, channel_label in (('email', _('Email')), ('in_app', _('In app'))):
+                field_label = f'{label}: {channel_label}'
                 self.fields[f'{kind}-{channel}'] = forms.BooleanField(
                     required=False,
                     initial=getattr(preference, channel) if preference else True,
-                    label=f'{label}: {channel_label}',
+                    label=field_label,
+                    widget=forms.CheckboxInput(attrs={'aria-label': field_label}),
                 )
             self.rows.append((label, self[f'{kind}-email'], self[f'{kind}-in_app']))
 
