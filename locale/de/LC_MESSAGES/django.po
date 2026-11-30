@@ -337,6 +337,11 @@ msgstr "Ansprechpersonen"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' befand sich nicht mehr in der Moderation, daher wurden Ihre Änderungen als Entwurf gespeichert."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' genehmigt und veröffentlicht."
 

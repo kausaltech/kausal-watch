@@ -943,6 +943,20 @@ class ActionEditView(
         self.run_after_hook()
         return redirect(url)
 
+    def workflow_action_action(self):
+        # The workflow was open when the request came in, but a concurrent request (often the
+        # same user clicking twice) may have finished or cancelled it while this one saved.
+        # The changes are saved as a draft by now, so keep them instead of crashing.
+        if self.object.current_workflow_task is None:
+            messages.warning(
+                self.request,
+                _("%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft.")
+                % {'model_name': capfirst(Action._meta.verbose_name), 'object': get_latest_str(self.object)},
+            )
+            self.run_after_hook()
+            return redirect(self.get_edit_url())
+        return super().workflow_action_action()
+
     def get_success_message(self, instance=None):
         if (
             self.action == 'workflow-action'

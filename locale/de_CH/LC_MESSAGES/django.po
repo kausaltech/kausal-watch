@@ -344,6 +344,11 @@ msgstr ""
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr ""
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr ""
 

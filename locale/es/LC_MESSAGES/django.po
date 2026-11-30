@@ -370,6 +370,11 @@ msgstr "Personas de contacto"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' ya no estaba en moderación, por lo que sus cambios se guardaron como borrador."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' aprobado y publicado."
 

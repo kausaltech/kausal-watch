@@ -372,6 +372,11 @@ msgid "Contact persons"
 msgstr "Kontaktpersonas"
 
 #: src/actions/action_admin.py
+#, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' vairs nebija moderēšanā, tāpēc jūsu izmaiņas tika saglabātas kā melnraksts."
+
+#: src/actions/action_admin.py
 #, fuzzy, python-format
 #| msgid "%(model_name)s '%(object)s' updated and published."
 msgid "%(model_name)s '%(object)s' approved and published."

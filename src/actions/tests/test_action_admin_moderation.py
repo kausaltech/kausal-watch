@@ -14,6 +14,7 @@ from wagtail.models import Workflow, WorkflowState
 
 import pytest
 
+from actions.action_admin import ActionEditView
 from actions.attributes import (
     AttributeComparison,
     AttributeFieldPanel,
@@ -246,6 +247,32 @@ class TestApproving:
         action.refresh_from_db()
         assert action.name == 'Published name'
         assert action.current_workflow_task != first_task
+
+    def test_approval_after_the_workflow_ended_mid_request_keeps_the_draft(self, client, action, editor, moderator):
+        # A concurrent approval (e.g. a double-click) finishes the workflow after this request
+        # has accepted the approve button but before it records the approval.
+        submit(client, editor, action)
+        other_moderator = h.make_moderator(action)
+        save_instance = ActionEditView.save_instance
+
+        def save_and_let_the_other_approval_finish(view):
+            instance = save_instance(view)
+            task_state = action.current_workflow_task_state
+            assert task_state is not None
+            task_state.approve(user=other_moderator)
+            return instance
+
+        with patch.object(ActionEditView, 'save_instance', save_and_let_the_other_approval_finish):
+            response = h.post_edit(
+                client, moderator, action, 'workflow-action', **{'workflow-action-name': 'approve'}, name='Edited while approving'
+            )
+
+        assert response.status_code == 302
+        assert response['Location'] == h.edit_url(action)
+        assert any('no longer in moderation' in message for message in h.message_texts(response))
+        assert workflow_statuses(action) == ['approved']
+        action.refresh_from_db()
+        assert action.latest_revision.content['name'] == 'Edited while approving'
 
     def test_second_approval_of_a_two_step_workflow_publishes(self, client, two_step_plan):
         action = ActionFactory.create(plan=two_step_plan, name='Published name')

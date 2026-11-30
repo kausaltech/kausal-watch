@@ -340,6 +340,11 @@ msgstr "Yhteyshenkilöt"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' ei ollut enää moderoitavana, joten muutoksesi tallennettiin luonnoksena."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' on päivitetty ja julkaistu."
 
