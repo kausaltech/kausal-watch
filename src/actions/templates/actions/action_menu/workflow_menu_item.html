@@ -1,0 +1,22 @@
+{% load wagtailadmin_tags %}
+{% comment %}
+    Wagtail's workflow_menu_item.html, but a button that submits the form right away
+    is disabled after the first click, like the save and publish buttons. Otherwise a
+    second click while a slow approval is saved posts the workflow action twice.
+{% endcomment %}
+{% if launch_modal %}
+<button class="button" data-workflow-action-name="{{ name }}" data-workflow-action-modal-url="{{ url }}">
+    {% if icon_name %}{% icon name=icon_name %}{% endif %}{{ label }}
+</button>
+{% else %}
+<button
+    class="button button-longrunning"
+    data-workflow-action-name="{{ name }}"
+    data-controller="w-progress"
+    data-action="w-progress#activate"
+>
+    {% if icon_name %}{% icon name=icon_name classname="button-longrunning__icon" %}{% endif %}
+    {% icon name="spinner" %}
+    <em data-w-progress-target="label">{{ label }}</em>
+</button>
+{% endif %}

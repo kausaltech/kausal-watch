@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 from unittest.mock import patch
@@ -140,6 +141,18 @@ class TestButtons:
         submit(client, editor, action)
 
         assert menu(client, moderator, action) == ['action-save', 'action-cancel-workflow', 'approve', 'reject']
+
+    def test_approve_button_is_disabled_while_the_approval_is_saved(self, client, action, editor, moderator):
+        # Approving can take seconds; a second click would post the approval again.
+        submit(client, editor, action)
+        client.force_login(moderator)
+
+        page = client.get(h.edit_url(action)).content.decode()
+
+        approve_button = re.search(r'<button[^>]*data-workflow-action-name="approve"[^>]*>', page)
+        assert approve_button is not None
+        assert 'data-controller="w-progress"' in approve_button.group(0)
+        assert 'data-action="w-progress#activate"' in approve_button.group(0)
 
     def test_editor_can_resubmit_or_cancel_after_changes_were_requested(self, client, action, editor, moderator):
         submit(client, editor, action)

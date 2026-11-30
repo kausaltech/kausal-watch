@@ -1943,6 +1943,11 @@ def construct_snippet_action_menu(menu_items: list[ActionMenuItem], request: Htt
             url_name = instance.snippet_viewset.get_url_name('delete')
             return reverse(url_name, args=[quote(instance.pk)])
 
+    for menu_item in menu_items:
+        # The stubs lack WorkflowMenuItem: the approve and request-changes buttons
+        if isinstance(menu_item, action_menu.WorkflowMenuItem):  # type: ignore[attr-defined]
+            menu_item.template_name = 'actions/action_menu/workflow_menu_item.html'
+
     for menu_item in list(menu_items):
         if type(menu_item) not in (
             action_menu.SaveMenuItem,
