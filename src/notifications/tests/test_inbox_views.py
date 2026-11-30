@@ -130,7 +130,7 @@ def test_front_page_and_sidebar_show_unread(client, action, moderator, editor):
 
     content = client.get(reverse('wagtailadmin_home')).content.decode()
 
-    assert '1 unread notification.' in content
+    assert '<span>1</span> unread notification' in content
     assert 'data-inbox-unread' in content
 
 
@@ -139,7 +139,7 @@ def test_nothing_shown_without_unread(client, action, moderator):
 
     content = client.get(reverse('wagtailadmin_home')).content.decode()
 
-    assert 'unread-notifications-panel' not in content
+    assert 'unread notification' not in content
     assert 'data-inbox-unread' not in content
     assert 'data-inbox-link' in content
 

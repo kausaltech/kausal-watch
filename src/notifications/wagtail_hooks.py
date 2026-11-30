@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from django.templatetags.static import static
 from django.urls import path, reverse
@@ -8,15 +8,16 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
 from wagtail.admin.menu import MenuItem
+from wagtail.admin.site_summary import SummaryItem
 from wagtail.admin.ui.sidebar import LinkMenuItem as LinkMenuItemComponent
 
 from kausal_common.users import user_or_bust
-from kausal_common.views.types import Component
 
 from . import wagtail_admin as wagtail_admin  # noqa: PLC0414
 from .channel_settings import NotificationChannelsPanel
 from .inbox import inbox_enabled
 from .inbox_views import (
+    UNREAD_COUNT_CAP,
     InboxView,
     mark_all_read_view,
     open_view,
@@ -75,29 +76,31 @@ def inbox_css():
     return format_html('<link rel="stylesheet" href="{}">', static('notifications/css/inbox.css'))
 
 
-class UnreadNotificationsPanel(Component):
-    name = 'unread_notifications'
-    order = 50
-    template_name = 'notifications/unread_panel.html'
+class UnreadNotificationsSummaryItem(SummaryItem):
+    # After the indicators and actions
+    order = 200
+    template_name = 'notifications/site_summary/unread_notifications.html'
 
-    def __init__(self, count: int):
+    def __init__(self, request: HttpRequest, count: int):
+        super().__init__(request)
         self.count = count
 
     def get_context_data(self, parent_context: RenderContext) -> RenderContext:  # type: ignore[override]
-        ctx: dict[str, Any] = dict(super().get_context_data(parent_context) or {})
-        ctx['label'] = unread_label(self.count)
-        ctx['inbox_url'] = reverse('notifications_inbox')
-        return ctx
+        return {
+            'count': min(self.count, UNREAD_COUNT_CAP),
+            'capped': self.count > UNREAD_COUNT_CAP,
+            'inbox_url': reverse('notifications_inbox'),
+        }
 
 
-# Runs after the admin site's own hook, which removes every panel it does not know.
-@hooks.register('construct_homepage_panels', order=500)
-def add_unread_notifications_panel(request: HttpRequest, panels: list[Component]) -> None:
+# Runs after the admin site's own hook, which removes Wagtail's summary items
+@hooks.register('construct_homepage_summary_items', order=1001)
+def add_unread_notifications_summary_item(request: HttpRequest, items: list[SummaryItem]) -> None:
     if not inbox_enabled():
         return
     count = unread_count(user_or_bust(request.user))
     if count:
-        panels.append(UnreadNotificationsPanel(count))
+        items.append(UnreadNotificationsSummaryItem(request, count))
 
 
 @hooks.register('register_account_settings_panel')
