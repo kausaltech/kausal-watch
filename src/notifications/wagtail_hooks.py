@@ -21,6 +21,7 @@ from .inbox_views import (
     InboxView,
     delete_all_read_view,
     delete_view,
+    inbox_link_label,
     mark_all_read_view,
     mark_read_view,
     open_view,
@@ -55,6 +56,7 @@ class InboxMenuItem(MenuItem):
     def render_component(self, request: HttpRequest) -> LinkMenuItemComponent:
         count = unread_count(user_or_bust(request.user))
         attrs = {**self.attrs, 'data-inbox-link': '', 'data-inbox-count-url': reverse('notifications_inbox_unread_count')}
+        attrs['aria-label'] = inbox_link_label(count)
         if count:
             attrs['data-inbox-unread'] = ''
             attrs['title'] = unread_label(count)

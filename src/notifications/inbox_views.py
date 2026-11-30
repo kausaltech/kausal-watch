@@ -39,6 +39,12 @@ def unread_label(count: int) -> str:
     return ngettext('%(count)d unread notification', '%(count)d unread notifications', count) % {'count': count}
 
 
+def inbox_link_label(count: int) -> str:
+    if not count:
+        return _('Inbox')
+    return _('Inbox, %(unread)s') % {'unread': unread_label(count)}
+
+
 def notification_message(notification: InboxNotification) -> str:
     actor = notification.actor.get_full_name() if notification.actor else _('Someone')
     params = {'actor': actor, 'title': notification.object_title}
@@ -63,7 +69,12 @@ def _require_inbox() -> None:
 def unread_count_view(request: HttpRequest) -> JsonResponse:
     _require_inbox()
     count = unread_count(user_or_bust(request.user))
-    return JsonResponse({'count': min(count, UNREAD_COUNT_CAP), 'capped': count > UNREAD_COUNT_CAP, 'label': unread_label(count)})
+    return JsonResponse({
+        'count': min(count, UNREAD_COUNT_CAP),
+        'capped': count > UNREAD_COUNT_CAP,
+        'label': unread_label(count),
+        'link_label': inbox_link_label(count),
+    })
 
 
 class InboxView(WagtailAdminTemplateMixin, TemplateView):
