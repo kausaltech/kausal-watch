@@ -334,6 +334,7 @@ def register_icons(icons):
         # CSS-classname-based icons for the menu items. This doesn't work anymore with newer versions of Wagtail.
         'fontawesome-bell',
         'fontawesome-bell-regular',
+        'fontawesome-envelope-open-regular',
         'fontawesome-link-slash',
         'fontawesome-rotate-left',
         'fontawesome-chart-line',
