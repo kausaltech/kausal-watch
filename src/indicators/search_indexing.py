@@ -1,5 +1,5 @@
 """
-Thread-safe suppression of modelsearch's per-save reindex for Indicator, for bulk writes.
+Thread-safe suppression of the per-save search reindex for Indicator, for bulk writes.
 
 Every ``Indicator.save()`` otherwise reindexes the indicator in the search backend synchronously
 (modelsearch runs the reindex task inline via the immediate task backend). In a bulk write that is
@@ -39,28 +39,31 @@ def disable_indicator_search_auto_update() -> Iterator[None]:
 
 
 def guarded_indicator_search_post_save(instance: Any, **kwargs: Any) -> None:
-    """Delegate to modelsearch's handler, unless the reindex is suppressed for this thread."""
+    """Delegate to the usual save handler, unless the reindex is suppressed for this thread."""
     if _search_auto_update_is_disabled():
         return
-    from modelsearch.signal_handlers import post_save_signal_handler
+    from search.auto_update import post_save_if_indexed_fields
 
-    post_save_signal_handler(instance=instance, **kwargs)
+    post_save_if_indexed_fields(instance=instance, **kwargs)
 
 
 def install_search_auto_update_guard() -> None:
     """
-    Replace modelsearch's Indicator post_save handler with a thread-suppressible one.
+    Replace the Indicator post_save search handler with a thread-suppressible one.
 
-    ``indicators`` loads after ``wagtail.search``, so modelsearch has already connected its handler
-    by the time this runs in ``AppConfig.ready``.
+    ``indicators`` loads after ``wagtail.search`` and ``actions``, so by the time this runs in
+    ``AppConfig.ready`` the handler is modelsearch's, or the one ``search.auto_update`` replaced it
+    with; disconnect both, as the guard delegates to the latter.
     """
     from django.db.models.signals import post_save
 
     from modelsearch.signal_handlers import post_save_signal_handler
 
     from indicators.models import Indicator
+    from search.auto_update import post_save_if_indexed_fields
 
     post_save.disconnect(post_save_signal_handler, sender=Indicator)
+    post_save.disconnect(post_save_if_indexed_fields, sender=Indicator)
     post_save.connect(guarded_indicator_search_post_save, sender=Indicator, dispatch_uid='indicator_search_guard')
 
 

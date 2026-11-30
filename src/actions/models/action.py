@@ -879,7 +879,6 @@ class Action(
             ],
         ),
         index.FilterField('plan'),
-        index.FilterField('updated_at'),
         index.FilterField('visibility'),
     ]
     search_auto_update = True

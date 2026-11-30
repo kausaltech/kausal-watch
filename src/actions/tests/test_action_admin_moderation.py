@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ValidationError
@@ -377,6 +377,24 @@ class TestCancelling:
         h.post_edit(client, h.make_contact_person(action), action, 'cancel-workflow')
 
         assert workflow_statuses(action) == ['in_progress']
+
+
+class TestSearchIndex:
+    @pytest.fixture
+    def reindexed_actions(self):
+        task = MagicMock()
+        with patch('modelsearch.signal_handlers.insert_or_update_object_task', task):
+            yield lambda: [call.args[2] for call in task.enqueue.call_args_list if call.args[1] == 'action']
+
+    def test_saving_a_draft_does_not_reindex_the_action(self, client, action, editor, reindexed_actions):
+        h.post_edit(client, editor, action, name='Draft name')
+
+        assert str(action.pk) not in reindexed_actions()
+
+    def test_publishing_reindexes_the_action(self, client, action, plan_admin, reindexed_actions):
+        h.post_edit(client, plan_admin, action, 'publish', name='New name')
+
+        assert str(action.pk) in reindexed_actions()
 
 
 class TestPublishing:
