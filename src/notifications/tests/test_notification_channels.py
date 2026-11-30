@@ -184,6 +184,7 @@ class TestSettingsPage:
         assert 'How you are notified' in content
         assert 'Changes were requested on an action I submitted' in content
         assert 'An action is waiting for my review' not in content
+        assert 'aria-label="Changes were requested on an action I submitted: Email"' in content
 
     def test_hidden_without_the_moderation_ui(self, client, settings, editor):
         settings.ENABLE_ACTION_MODERATION_UI = False

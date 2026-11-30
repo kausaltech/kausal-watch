@@ -52,7 +52,12 @@ def test_unread_count(client, action, moderator, editor):
 
     data = client.get(reverse('notifications_inbox_unread_count')).json()
 
-    assert data == {'count': 1, 'capped': False, 'label': '1 unread notification'}
+    assert data == {
+        'count': 1,
+        'capped': False,
+        'label': '1 unread notification',
+        'link_label': 'Inbox, 1 unread notification',
+    }
 
 
 def test_unread_count_is_capped(client, action, moderator, editor):
@@ -133,6 +138,7 @@ def test_front_page_and_sidebar_show_unread(client, action, moderator, editor):
     assert 'Unread notifications' in content
     assert '<span class="inbox-summary__count" aria-hidden="true">1</span>' in content
     assert 'data-inbox-unread' in content
+    assert 'Inbox, 1 unread notification' in content
 
 
 def test_nothing_shown_without_unread(client, action, moderator):
@@ -210,3 +216,5 @@ def test_read_and_unread_look_different(client, action, moderator, editor):
     assert content.count('inbox__item--unread') == 1
     assert content.count('inbox__item--read') == 1
     assert content.count('aria-label="Delete"') == 2
+    assert content.count('aria-label="Mark as read"') == 1
+    assert content.count('aria-describedby="inbox-message-') == 3

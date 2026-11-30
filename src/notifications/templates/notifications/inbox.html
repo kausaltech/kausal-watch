@@ -30,7 +30,7 @@
                 {% for notification, message in rows %}
                     <li class="inbox__item {% if notification.read_at %}inbox__item--read{% else %}inbox__item--unread{% endif %}">
                         <div class="inbox__body">
-                            <a href="{% url 'notifications_inbox_open' notification.pk %}" class="inbox__link">
+                            <a href="{% url 'notifications_inbox_open' notification.pk %}" class="inbox__link" id="inbox-message-{{ notification.pk }}">
                                 {% if not notification.read_at %}<span class="visuallyhidden">{% trans "Unread:" %}</span>{% endif %}
                                 {{ message }}
                             </a>
@@ -47,13 +47,13 @@
                                 <form method="POST" action="{% url 'notifications_inbox_mark_read' notification.pk %}">
                                     {% csrf_token %}
                                     <input type="hidden" name="p" value="{{ page_obj.number }}">
-                                    <button type="submit" class="button button-small button-secondary">{% trans "Mark as read" %}</button>
+                                    <button type="submit" class="inbox__icon-button" aria-label="{% trans 'Mark as read' %}" aria-describedby="inbox-message-{{ notification.pk }}" title="{% trans 'Mark as read' %}">{% icon name="fontawesome-envelope-open-regular" %}</button>
                                 </form>
                             {% endif %}
                             <form method="POST" action="{% url 'notifications_inbox_delete' notification.pk %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="p" value="{{ page_obj.number }}">
-                                <button type="submit" class="button button-small button-secondary button--icon inbox__delete" aria-label="{% trans 'Delete' %}" title="{% trans 'Delete' %}">{% icon name="bin" %}</button>
+                                <button type="submit" class="inbox__icon-button" aria-label="{% trans 'Delete' %}" aria-describedby="inbox-message-{{ notification.pk }}" title="{% trans 'Delete' %}">{% icon name="bin" %}</button>
                             </form>
                         </div>
                     </li>

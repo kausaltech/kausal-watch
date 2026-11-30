@@ -11,8 +11,9 @@
     try {
       const response = await fetch(link.dataset.inboxCountUrl, { credentials: 'same-origin' });
       if (!response.ok) return;
-      const { count, label } = await response.json();
+      const { count, label, link_label: linkLabel } = await response.json();
       link.toggleAttribute('data-inbox-unread', count > 0);
+      link.setAttribute('aria-label', linkLabel);
       if (count > 0) {
         link.setAttribute('title', label);
       } else {
