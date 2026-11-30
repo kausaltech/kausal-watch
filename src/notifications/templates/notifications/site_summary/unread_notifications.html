@@ -1,0 +1,12 @@
+{% load i18n wagtailadmin_tags %}
+
+<li>
+    {% icon name="fontawesome-bell" %}
+    <a href="{{ inbox_url }}">
+    {% if capped %}
+        {% blocktranslate with n=count %}More than <span>{{ n }}</span> unread notifications{% endblocktranslate %}
+    {% else %}
+        {% blocktranslate count counter=count with n=count %}<span>{{ n }}</span> unread notification{% plural %}<span>{{ n }}</span> unread notifications{% endblocktranslate %}
+    {% endif %}
+    </a>
+</li>
