@@ -7,27 +7,54 @@
     {% include "wagtailadmin/shared/header.html" with title=view.get_page_title icon=view.header_icon %}
 
     <div class="nice-padding inbox">
-        {% if has_unread %}
-            <form method="POST" action="{% url 'notifications_inbox_mark_all_read' %}" class="inbox__toolbar">
-                {% csrf_token %}
-                <button type="submit" class="button button-small button-secondary">{% trans "Mark all as read" %}</button>
-            </form>
+        {% if has_unread or has_read %}
+            <div class="inbox__toolbar">
+                {% if has_unread %}
+                    <form method="POST" action="{% url 'notifications_inbox_mark_all_read' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="p" value="{{ page_obj.number }}">
+                        <button type="submit" class="button button-small button-secondary">{% trans "Mark all as read" %}</button>
+                    </form>
+                {% endif %}
+                {% if has_read %}
+                    <form method="POST" action="{% url 'notifications_inbox_delete_read' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="button button-small button-secondary">{% trans "Delete all read" %}</button>
+                    </form>
+                {% endif %}
+            </div>
         {% endif %}
 
         {% if rows %}
             <ul class="inbox__list">
                 {% for notification, message in rows %}
-                    <li class="inbox__item{% if not notification.read_at %} inbox__item--unread{% endif %}">
-                        <a href="{% url 'notifications_inbox_open' notification.pk %}" class="inbox__link">
-                            {% if not notification.read_at %}<span class="visuallyhidden">{% trans "Unread:" %}</span>{% endif %}
-                            {{ message }}
-                        </a>
-                        {% if notification.comment %}
-                            <blockquote class="inbox__comment">{{ notification.comment|linebreaksbr }}</blockquote>
-                        {% endif %}
-                        <div class="inbox__meta">
-                            {% if notification.plan %}{{ notification.plan.name }} · {% endif %}
-                            {% human_readable_date notification.created_at %}
+                    <li class="inbox__item {% if notification.read_at %}inbox__item--read{% else %}inbox__item--unread{% endif %}">
+                        <div class="inbox__body">
+                            <a href="{% url 'notifications_inbox_open' notification.pk %}" class="inbox__link">
+                                {% if not notification.read_at %}<span class="visuallyhidden">{% trans "Unread:" %}</span>{% endif %}
+                                {{ message }}
+                            </a>
+                            {% if notification.comment %}
+                                <blockquote class="inbox__comment">{{ notification.comment|linebreaksbr }}</blockquote>
+                            {% endif %}
+                            <div class="inbox__meta">
+                                {% if notification.plan %}{{ notification.plan.name }} · {% endif %}
+                                {% human_readable_date notification.created_at %}
+                            </div>
+                        </div>
+                        <div class="inbox__actions">
+                            {% if not notification.read_at %}
+                                <form method="POST" action="{% url 'notifications_inbox_mark_read' notification.pk %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="p" value="{{ page_obj.number }}">
+                                    <button type="submit" class="button button-small button-secondary">{% trans "Mark as read" %}</button>
+                                </form>
+                            {% endif %}
+                            <form method="POST" action="{% url 'notifications_inbox_delete' notification.pk %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="p" value="{{ page_obj.number }}">
+                                <button type="submit" class="button button-small button-secondary button--icon inbox__delete" aria-label="{% trans 'Delete' %}" title="{% trans 'Delete' %}">{% icon name="bin" %}</button>
+                            </form>
                         </div>
                     </li>
                 {% endfor %}

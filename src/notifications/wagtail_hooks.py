@@ -19,7 +19,10 @@ from .inbox import inbox_enabled
 from .inbox_views import (
     UNREAD_COUNT_CAP,
     InboxView,
+    delete_all_read_view,
+    delete_view,
     mark_all_read_view,
+    mark_read_view,
     open_view,
     unread_count,
     unread_count_view,
@@ -39,6 +42,9 @@ def register_inbox_urls():
         path('inbox/unread-count/', unread_count_view, name='notifications_inbox_unread_count'),
         path('inbox/<int:pk>/open/', open_view, name='notifications_inbox_open'),
         path('inbox/mark-all-read/', mark_all_read_view, name='notifications_inbox_mark_all_read'),
+        path('inbox/<int:pk>/mark-read/', mark_read_view, name='notifications_inbox_mark_read'),
+        path('inbox/<int:pk>/delete/', delete_view, name='notifications_inbox_delete'),
+        path('inbox/delete-read/', delete_all_read_view, name='notifications_inbox_delete_read'),
     ]
 
 
@@ -59,7 +65,7 @@ class InboxMenuItem(MenuItem):
 
 @hooks.register('register_admin_menu_item')
 def register_inbox_menu_item():
-    return InboxMenuItem(_('Inbox'), reverse('notifications_inbox'), icon_name='fontawesome-bell', order=1)
+    return InboxMenuItem(_('Inbox'), reverse('notifications_inbox'), icon_name='fontawesome-bell-regular', order=1)
 
 
 @hooks.register('insert_global_admin_js')
