@@ -5355,6 +5355,10 @@ msgstr "Die Werte dieses Indikators nicht in einer Tabelle auf der Indikatorseit
 msgid "hide from indicator list"
 msgstr "aus Indikatorliste ausblenden"
 
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr "Zeige diesen Indikator nicht in den Indikatorlisten der öffentlichen Website an. Er ist weiterhin über einen direkten Link erreichbar und kann auf Seiten angezeigt werden."
+
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"
 msgstr "Hat Daten"

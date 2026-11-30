@@ -5522,6 +5522,10 @@ msgstr "usable for indicator categorisation"
 msgid "hide from indicator list"
 msgstr ""
 
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr ""
+
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"
 msgstr ""

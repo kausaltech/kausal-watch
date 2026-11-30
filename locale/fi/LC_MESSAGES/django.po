@@ -5381,10 +5381,12 @@ msgid "Do not show this indicator's values in a table on the indicator page."
 msgstr "Älä näytä tämän mittarin arvoja taulukkona mittarisivulla."
 
 #: src/indicators/models/indicator.py
-#, fuzzy
-#| msgid "Other indicators"
 msgid "hide from indicator list"
-msgstr "muut mittarit"
+msgstr "piilota mittariluettelosta"
+
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr "Älä näytä tätä mittaria julkisen sivuston mittariluetteloissa. Mittariin pääsee silti suoralla linkillä, ja sen voi näyttää sivuilla."
 
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"

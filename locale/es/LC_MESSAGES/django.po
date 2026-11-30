@@ -5875,6 +5875,10 @@ msgstr "Elija cómo ordenar los indicadores en las páginas de acción"
 msgid "hide from indicator list"
 msgstr "Otros indicadores"
 
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr ""
+
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"
 msgstr "Tiene datos"
