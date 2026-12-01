@@ -2,12 +2,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from django.conf import settings
+
 from fastmcp import FastMCP
 
 from kausal_common.deployment import get_deployment_build_id
+from kausal_common.mcp.django_models import create_django_models_provider
 
-from .tools import register_action_tools, register_organization_tools, register_plan_tools, register_user_tools
-from .tools.helpers import tool_registry
+from .tools import action, organization, plan, user  # noqa: F401
+from .tools.helpers import watch_tools
 
 # Create FastMCP without built-in auth - we handle auth ourselves via MCPAuthMiddleware
 mcp = FastMCP(
@@ -39,15 +42,9 @@ def get_plan_metadata_instructions() -> str:
         return file.read()
 
 
-def register_tools():
-    # Register tools from separate modules
-    register_plan_tools(mcp)
-    register_action_tools(mcp)
-    register_organization_tools(mcp)
-    register_user_tools(mcp)
-
-    for tool, tool_annotations in tool_registry:
-        mcp.tool(tool, annotations=tool_annotations)
-
-
-register_tools()
+mcp.add_provider(watch_tools)
+mcp.add_provider(
+    create_django_models_provider(
+        first_party_apps=[*settings.WATCH_APPS, 'kausal_watch_extensions'],
+    )
+)

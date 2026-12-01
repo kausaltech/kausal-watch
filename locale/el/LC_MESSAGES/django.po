@@ -370,6 +370,11 @@ msgstr "Πρόσωπα επικοινωνίας"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' δεν βρισκόταν πλέον υπό έλεγχο, οπότε οι αλλαγές σας αποθηκεύτηκαν ως πρόχειρο."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' εγκρίθηκε και δημοσιεύθηκε."
 
@@ -4023,6 +4028,14 @@ msgid "Category change history messages"
 msgstr "Σελίδες τύπου κατηγορίας"
 
 #: src/actions/wagtail_hooks.py
+msgid "Overdue"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+msgid "Your submissions in moderation"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
 #, fuzzy
 #| msgid "Unpublished"
 msgid "Plan published"
@@ -5905,6 +5918,10 @@ msgstr "Επιλέξτε τον τρόπο διάταξης των δεικτώ�
 #| msgid "other indicators"
 msgid "hide from indicator list"
 msgstr "άλλοι δείκτες"
+
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr ""
 
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"

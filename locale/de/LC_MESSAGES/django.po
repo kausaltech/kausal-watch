@@ -337,6 +337,11 @@ msgstr "Ansprechpersonen"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' befand sich nicht mehr in der Moderation, daher wurden Ihre Änderungen als Entwurf gespeichert."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' genehmigt und veröffentlicht."
 
@@ -3672,6 +3677,14 @@ msgid "Category change history messages"
 msgstr "Einträge im Kategorieänderungsverlauf"
 
 #: src/actions/wagtail_hooks.py
+msgid "Overdue"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+msgid "Your submissions in moderation"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
 msgid "Plan published"
 msgstr "Plan veröffentlicht"
 
@@ -5341,6 +5354,10 @@ msgstr "Die Werte dieses Indikators nicht in einer Tabelle auf der Indikatorseit
 #: src/indicators/models/indicator.py
 msgid "hide from indicator list"
 msgstr "aus Indikatorliste ausblenden"
+
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr "Zeige diesen Indikator nicht in den Indikatorlisten der öffentlichen Website an. Er ist weiterhin über einen direkten Link erreichbar und kann auf Seiten angezeigt werden."
 
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"

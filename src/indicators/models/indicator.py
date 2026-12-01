@@ -449,12 +449,15 @@ class Indicator(
     )
     # Keeps an indicator out of the public UI indicator lists (planIndicators /
     # relatedPlanIndicators) while leaving it reachable by direct link or embed.
-    # Set programmatically (e.g. by the emission-tree grouping command); intentionally
-    # not editable in the admin (no panel).
+    # General admins set it in the indicator edit form; the emission-tree grouping
+    # command also sets it programmatically.
     hide_from_indicator_list = models.BooleanField(
         default=False,
-        editable=False,
         verbose_name=_('hide from indicator list'),
+        help_text=_(
+            'Do not show this indicator in the indicator lists of the public site. '
+            'It can still be reached through a direct link and shown on pages.'
+        ),
     )
 
     sent_notifications = GenericRelation('notifications.SentNotification', related_query_name='indicator')

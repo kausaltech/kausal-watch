@@ -336,6 +336,11 @@ msgstr ""
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr ""
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr ""
 
@@ -3782,6 +3787,14 @@ msgid "Category change history messages"
 msgstr "Action and indicator categorisation"
 
 #: src/actions/wagtail_hooks.py
+msgid "Overdue"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+msgid "Your submissions in moderation"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
 msgid "Plan published"
 msgstr ""
 
@@ -5507,6 +5520,10 @@ msgstr "usable for indicator categorisation"
 
 #: src/indicators/models/indicator.py
 msgid "hide from indicator list"
+msgstr ""
+
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
 msgstr ""
 
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py

@@ -23,6 +23,8 @@ def create_site_general_content(sender, **kwargs):
 
 
 class ContentConfig(AppConfig):
+    """Plan website titles, ownership details, and general introductory content."""
+
     name = 'content'
     verbose_name = _('Content')
 

@@ -1,6 +1,6 @@
-from typing import TYPE_CHECKING, Annotated, Any
+from typing import Annotated, Any
 
-from fastmcp import Context
+from fastmcp import Context  # noqa: TC002 - FastMCP evaluates tool annotations at runtime
 from fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
@@ -24,15 +24,12 @@ from .helpers import (
     check_operation_result,
     execute_operation,
     execute_schema_query,
-    register_tool,
     require_mcp_plan_write_authorization,
+    watch_tools,
 )
 
-if TYPE_CHECKING:
-    from fastmcp import FastMCP
 
-
-@register_tool(annotations=ToolAnnotations(title='List actions in a plan', readOnlyHint=True, openWorldHint=False))
+@watch_tools.tool(annotations=ToolAnnotations(title='List actions in a plan', read_only_hint=True, open_world_hint=False))
 async def list_actions(
     plan: Annotated[str, "The plan identifier (e.g., 'sunnydale', 'tampere-ilmasto')"],
     category: Annotated[str | None, 'Filter by category ID (includes descendants)'] = None,
@@ -71,8 +68,8 @@ async def list_actions(
     return '\n'.join(lines)
 
 
-@register_tool(
-    annotations=ToolAnnotations(title='Get detailed information about action(s)', readOnlyHint=True, openWorldHint=False)
+@watch_tools.tool(
+    annotations=ToolAnnotations(title='Get detailed information about action(s)', read_only_hint=True, open_world_hint=False)
 )
 async def get_actions(
     ids: Annotated[list[str], 'List of action IDs to fetch'],
@@ -115,7 +112,7 @@ def parse_and_validate_action_query(query: str):
     return document
 
 
-@register_tool(annotations=ToolAnnotations(title='Query actions in a plan', readOnlyHint=True, openWorldHint=False))
+@watch_tools.tool(annotations=ToolAnnotations(title='Query actions in a plan', read_only_hint=True, open_world_hint=False))
 async def query_actions(
     plan: Annotated[str, "The plan identifier (e.g., 'sunnydale', 'bremen-klima-copy1')"],
     fields: Annotated[
@@ -179,7 +176,7 @@ async def query_actions(
     return result.data.get('planActions', [])
 
 
-@register_tool(annotations=ToolAnnotations(title='Create a new action in a plan'))
+@watch_tools.tool(annotations=ToolAnnotations(title='Create a new action in a plan'))
 async def create_action(
     plan_id: Annotated[str, 'The ID (pk or identifier) of the plan to create the action in'],
     name: Annotated[str, 'Name of the action'],
@@ -220,7 +217,7 @@ async def create_action(
     return check_operation_result(result.action.create_action)
 
 
-@register_tool(annotations=ToolAnnotations(title='Update a single action in a plan', idempotentHint=True))
+@watch_tools.tool(annotations=ToolAnnotations(title='Update a single action in a plan', idempotent_hint=True))
 async def update_action(  # noqa: PLR0913
     plan_id: Annotated[str, 'The ID (pk or identifier) of the plan'],
     id: Annotated[str, 'The action ID (pk) or identifier'],
@@ -282,7 +279,7 @@ async def update_action(  # noqa: PLR0913
     return check_operation_result(result.action.update_action)
 
 
-@register_tool(annotations=ToolAnnotations(title='Update an attribute for a single action in a plan', idempotentHint=True))
+@watch_tools.tool(annotations=ToolAnnotations(title='Update an attribute for a single action in a plan', idempotent_hint=True))
 async def update_action_attribute(
     plan_id: Annotated[str, 'The ID (pk or identifier) of the plan'],
     action_id: Annotated[str, 'The action ID (pk) or identifier'],
@@ -337,7 +334,7 @@ async def update_action_attribute(
     return f"Updated attribute '{attribute_type_id}' on action {action.identifier} ({action.id})"
 
 
-@register_tool(annotations=ToolAnnotations(title='Update multiple actions in a plan', idempotentHint=True))
+@watch_tools.tool(annotations=ToolAnnotations(title='Update multiple actions in a plan', idempotent_hint=True))
 async def update_actions(
     plan_id: Annotated[str, 'The ID (pk or identifier) of the plan to update the actions in'],
     actions: Annotated[list[ActionUpdateInput], 'List of updates to perform'],
@@ -371,8 +368,3 @@ async def update_actions(
     )
     update_result = check_operation_result(result.action.update_actions)
     return f'Updated {update_result.count} actions (IDs: {", ".join(update_result.ids)})'
-
-
-def register_action_tools(_mcp: FastMCP) -> None:
-    """Register all action-related MCP tools."""
-    pass

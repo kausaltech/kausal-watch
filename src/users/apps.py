@@ -23,6 +23,8 @@ def remove_user_related_menu_items(hooks):
 
 
 class UsersConfig(AppConfig):
+    """User accounts, authentication details, and temporary MCP write authorizations."""
+
     name = 'users'
     verbose_name = _('Users')
 

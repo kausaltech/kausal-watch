@@ -3,6 +3,8 @@ from django.utils.translation import gettext_lazy as _
 
 
 class IndicatorsConfig(AppConfig):
+    """Indicators, historical values, goals, dimensions, and links to actions."""
+
     name = 'indicators'
     verbose_name = _('Indicators')
 

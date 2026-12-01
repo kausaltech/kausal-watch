@@ -370,6 +370,11 @@ msgstr "Personas de contacto"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' ya no estaba en moderación, por lo que sus cambios se guardaron como borrador."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' aprobado y publicado."
 
@@ -3987,6 +3992,14 @@ msgid "Category change history messages"
 msgstr "Páginas de tipo categoría"
 
 #: src/actions/wagtail_hooks.py
+msgid "Overdue"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+msgid "Your submissions in moderation"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
 #, fuzzy
 #| msgid "Unpublished"
 msgid "Plan published"
@@ -5861,6 +5874,10 @@ msgstr "Elija cómo ordenar los indicadores en las páginas de acción"
 #| msgid "Other indicators"
 msgid "hide from indicator list"
 msgstr "Otros indicadores"
+
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr ""
 
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"

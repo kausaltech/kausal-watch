@@ -33,6 +33,8 @@ def monkeypatch_deferring_forward_many_to_many_manager():
 
 
 class ActionsConfig(AppConfig):
+    """Action plans, actions, tasks, categories, custom attributes, and plan permissions."""
+
     name = 'actions'
     verbose_name = pgettext_lazy('Action model', 'Actions')
 
@@ -41,6 +43,11 @@ class ActionsConfig(AppConfig):
         import actions.signals
 
         actions.signals.register_signal_handlers()
+
+        # wagtail.search, which comes before this app, has connected modelsearch's handlers by now
+        import search.auto_update
+
+        search.auto_update.register_signal_handlers()
         monkeypatch_deferring_forward_many_to_many_manager()
 
         from actions.attribute_type_admin import check_attribute_value_models

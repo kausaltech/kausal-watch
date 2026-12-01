@@ -340,6 +340,11 @@ msgstr "Yhteyshenkilöt"
 
 #: src/actions/action_admin.py
 #, python-format
+msgid "%(model_name)s '%(object)s' was no longer in moderation, so your changes were saved as a draft."
+msgstr "%(model_name)s '%(object)s' ei ollut enää moderoitavana, joten muutoksesi tallennettiin luonnoksena."
+
+#: src/actions/action_admin.py
+#, python-format
 msgid "%(model_name)s '%(object)s' approved and published."
 msgstr "%(model_name)s '%(object)s' on päivitetty ja julkaistu."
 
@@ -3699,6 +3704,14 @@ msgid "Category change history messages"
 msgstr "Luokkien muutoskuvaukset"
 
 #: src/actions/wagtail_hooks.py
+msgid "Overdue"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+msgid "Your submissions in moderation"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
 msgid "Plan published"
 msgstr "Toimenpideohjelma julkaistu"
 
@@ -5368,10 +5381,12 @@ msgid "Do not show this indicator's values in a table on the indicator page."
 msgstr "Älä näytä tämän mittarin arvoja taulukkona mittarisivulla."
 
 #: src/indicators/models/indicator.py
-#, fuzzy
-#| msgid "Other indicators"
 msgid "hide from indicator list"
-msgstr "muut mittarit"
+msgstr "piilota mittariluettelosta"
+
+#: src/indicators/models/indicator.py
+msgid "Do not show this indicator in the indicator lists of the public site. It can still be reached through a direct link and shown on pages."
+msgstr "Älä näytä tätä mittaria julkisen sivuston mittariluetteloissa. Mittariin pääsee silti suoralla linkillä, ja sen voi näyttää sivuilla."
 
 #: src/indicators/models/indicator.py src/indicators/wagtail_admin.py
 msgid "Has data"

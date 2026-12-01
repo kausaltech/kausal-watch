@@ -67,6 +67,10 @@ class SearchableModel[QS: models.QuerySet[Any] = models.QuerySet[Any]](Indexed):
         from search.context import get_index_language
 
         language = get_index_language()
+        # Important!
+        # If you add new fields to filter by here,
+        # please make sure to add them also in search.auto_update.index_update_fields
+        # because those control which fields trigger reindexing
         qs = super().get_indexed_objects()
         if issubclass(cls, RestrictedVisibilityModel):
             qs = qs.filter(visibility=RestrictedVisibilityModel.VisibilityState.PUBLIC)
