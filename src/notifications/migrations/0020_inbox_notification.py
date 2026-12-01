@@ -20,7 +20,7 @@ class Migration(migrations.Migration):
             name='InboxNotification',
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('type', models.CharField(choices=[('action_submitted', 'Action waiting for review'), ('action_changes_requested', 'Changes requested on an action'), ('action_approved', 'Action approved'), ('action_withdrawn', 'Action withdrawn from moderation')], max_length=50, verbose_name='type')),
+                ('type', models.CharField(choices=[('action_submitted', 'Waiting for review'), ('action_changes_requested', 'Changes requested'), ('action_approved', 'Approved'), ('action_withdrawn', 'Withdrawn from review')], max_length=50, verbose_name='type')),
                 ('object_id', models.CharField(blank=True, max_length=255)),
                 ('object_title', models.CharField(blank=True, max_length=1000)),
                 ('comment', models.TextField(blank=True, verbose_name='comment')),
