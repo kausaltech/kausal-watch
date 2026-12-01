@@ -51,13 +51,13 @@ def notification_message(notification: InboxNotification) -> str:
     T = InboxNotification.Type
     match notification.type:
         case T.ACTION_SUBMITTED:
-            return _('The action "%(title)s" is waiting for your review.') % params
+            return _('"%(title)s" is waiting for your review.') % params
         case T.ACTION_CHANGES_REQUESTED:
-            return _('%(actor)s requested changes to the action "%(title)s".') % params
+            return _('%(actor)s requested changes to "%(title)s".') % params
         case T.ACTION_APPROVED:
-            return _('%(actor)s approved the action "%(title)s".') % params
+            return _('%(actor)s approved "%(title)s".') % params
         case T.ACTION_WITHDRAWN:
-            return _('%(actor)s withdrew the action "%(title)s" from review.') % params
+            return _('%(actor)s withdrew "%(title)s" from review.') % params
     return notification.object_title
 
 

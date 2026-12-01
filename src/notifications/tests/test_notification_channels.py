@@ -182,9 +182,9 @@ class TestSettingsPage:
         content = client.get(reverse('wagtailadmin_account')).content.decode()
 
         assert 'How you are notified' in content
-        assert 'Changes were requested on an action I submitted' in content
-        assert 'An action is waiting for my review' not in content
-        assert 'aria-label="Changes were requested on an action I submitted: Email"' in content
+        assert 'Changes requested on my submission' in content
+        assert 'Waiting for my review' not in content
+        assert 'aria-label="Changes requested on my submission: Email"' in content
 
     def test_hidden_without_the_moderation_ui(self, client, settings, editor):
         settings.ENABLE_ACTION_MODERATION_UI = False
