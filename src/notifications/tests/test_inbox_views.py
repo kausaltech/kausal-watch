@@ -8,9 +8,12 @@ import pytest
 
 from actions.tests import action_admin_helpers as h
 from actions.tests.factories import ActionFactory, PlanFactory
+from admin_site.tests.factories import ClientPlanFactory
 from notifications.inbox import notify
 from notifications.inbox_views import UNREAD_COUNT_CAP
 from notifications.models import InboxNotification
+from people.tests.factories import PersonFactory
+from users.tests.factories import UserFactory
 
 if TYPE_CHECKING:
     from actions.models import Action
@@ -95,6 +98,27 @@ def test_opening_marks_read_and_redirects_to_the_action(client, action, moderato
     assert response.url == h.edit_url(action)
     notification.refresh_from_db()
     assert notification.read_at is not None
+
+
+def test_opening_a_notification_from_another_plan_switches_to_it(client):
+    active_plan, other_plan = PlanFactory.create(), PlanFactory.create()
+    for plan in (active_plan, other_plan):
+        ClientPlanFactory.create(plan=plan)
+    user = UserFactory.create(selected_admin_plan=active_plan)
+    PersonFactory.create(user=user, general_admin_plans=[active_plan, other_plan])
+    action = ActionFactory.create(plan=other_plan)
+    [notification] = notify([user], Type.ACTION_SUBMITTED, action, plan=other_plan)
+    client.force_login(user)
+
+    response = client.get(reverse('notifications_inbox_open', args=[notification.pk]))
+    assert response.url == h.edit_url(action)
+    response = client.get(response.url)
+    response = client.get(response.url)
+
+    assert response.url == h.edit_url(action)
+    assert client.get(response.url).status_code == 200
+    user.refresh_from_db()
+    assert user.get_active_admin_plan() == other_plan
 
 
 def test_opening_a_deleted_object_says_it_is_gone(client, action, moderator, editor):
