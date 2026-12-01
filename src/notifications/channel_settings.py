@@ -24,12 +24,12 @@ if TYPE_CHECKING:
 Type = InboxNotification.Type
 
 REVIEWER_ROWS: list[tuple[InboxNotification.Type, Promise]] = [
-    (Type.ACTION_SUBMITTED, _('An action is waiting for my review')),
-    (Type.ACTION_WITHDRAWN, _('An action waiting for my review was withdrawn')),
+    (Type.ACTION_SUBMITTED, _('Waiting for my review')),
+    (Type.ACTION_WITHDRAWN, _('Withdrawn from my review')),
 ]
 SUBMITTER_ROWS: list[tuple[InboxNotification.Type, Promise]] = [
-    (Type.ACTION_CHANGES_REQUESTED, _('Changes were requested on an action I submitted')),
-    (Type.ACTION_APPROVED, _('An action I submitted was approved')),
+    (Type.ACTION_CHANGES_REQUESTED, _('Changes requested on my submission')),
+    (Type.ACTION_APPROVED, _('My submission was approved')),
 ]
 
 

@@ -649,10 +649,10 @@ class InboxNotification(models.Model):
     """A notification in a user's inbox in the admin."""
 
     class Type(models.TextChoices):
-        ACTION_SUBMITTED = 'action_submitted', _('Action waiting for review')
-        ACTION_CHANGES_REQUESTED = 'action_changes_requested', _('Changes requested on an action')
-        ACTION_APPROVED = 'action_approved', _('Action approved')
-        ACTION_WITHDRAWN = 'action_withdrawn', _('Action withdrawn from moderation')
+        ACTION_SUBMITTED = 'action_submitted', _('Waiting for review')
+        ACTION_CHANGES_REQUESTED = 'action_changes_requested', _('Changes requested')
+        ACTION_APPROVED = 'action_approved', _('Approved')
+        ACTION_WITHDRAWN = 'action_withdrawn', _('Withdrawn from review')
 
     recipient: FK[User] = models.ForeignKey(
         'users.User', on_delete=models.CASCADE, related_name='inbox_notifications', verbose_name=_('recipient')
