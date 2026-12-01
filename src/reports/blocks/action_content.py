@@ -1,9 +1,5 @@
 from __future__ import annotations
 
-from collections.abc import Iterable
-from typing import TYPE_CHECKING
-
-from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from wagtail import blocks
 
@@ -15,27 +11,6 @@ from actions.blocks.base import ActionContentBlockBase, ActionReportContentField
 from actions.blocks.choosers import ActionAttributeTypeChooserBlock, CategoryLevelChooserBlock, CategoryTypeChooserBlock
 from actions.blocks.stream_block import generate_stream_block
 from reports import report_formatters as formatters
-
-if TYPE_CHECKING:
-    from django.db.models import Model
-
-
-class FieldBlockWithHelpPanel(ActionReportContentField):
-    def get_help_label(self, value: Model):
-        return None
-
-    def get_help_panel(self, block_value, snapshot):
-        value = self.value_for_action_snapshot(block_value, snapshot) or ''
-        if not isinstance(value, Iterable) or isinstance(value, str):
-            value = [value]
-        value = '; '.join(str(v) for v in value)
-        label = self.get_help_label(block_value)
-        if label is None:
-            label = self.label
-        heading = f'{label} ({snapshot.report})'
-        # The value comes from user-editable data (e.g., text attributes a contact person can edit), and Wagtail's
-        # help panel template renders its content with `|safe`, so it must be escaped here.
-        return HelpPanel(format_html('{}', value), heading=heading)
 
 
 @register_streamfield_block
