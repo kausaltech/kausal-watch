@@ -25,7 +25,9 @@ def test_watch_composes_existing_and_shared_tools():
     tools = {tool.name: tool for tool in async_to_sync(mcp.list_tools)()}
     assert {'list_plans', 'update_action', 'list_django_apps', 'list_django_models', 'describe_django_models'} <= tools.keys()
     assert tools['describe_django_models'].output_schema is not None
-    assert tools['list_plans'].annotations.read_only_hint is True
+    list_plan_annotations = tools['list_plans'].annotations
+    assert list_plan_annotations is not None
+    assert list_plan_annotations.read_only_hint is True
     assert 'ctx' not in tools['update_action'].parameters['properties']
 
 

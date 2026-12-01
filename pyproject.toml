@@ -179,6 +179,7 @@ lint = [
   "ondivi",
   "ruff",
   "types-factory-boy>=0.4.1",
+  "types-jsonschema>=4.26.0.20261006",
   "types-jwcrypto>=1.5.0.20251102",
   "types-oauthlib",
   "types-psutil",
