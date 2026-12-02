@@ -14,7 +14,7 @@ from wagtail.admin.ui.sidebar import LinkMenuItem as LinkMenuItemComponent
 from kausal_common.users import user_or_bust
 
 from . import wagtail_admin as wagtail_admin  # noqa: PLC0414
-from .channel_settings import NotificationChannelsPanel
+from .channel_settings import NotificationChannelsPanel, inbox_visible
 from .inbox import inbox_enabled
 from .inbox_views import (
     UNREAD_COUNT_CAP,
@@ -51,7 +51,7 @@ def register_inbox_urls():
 
 class InboxMenuItem(MenuItem):
     def is_shown(self, request: HttpRequest) -> bool:
-        return inbox_enabled()
+        return inbox_visible(request)
 
     def render_component(self, request: HttpRequest) -> LinkMenuItemComponent:
         count = unread_count(user_or_bust(request.user))
@@ -104,7 +104,7 @@ class UnreadNotificationsSummaryItem(SummaryItem):
 # Runs after the admin site's own hook, which removes Wagtail's summary items
 @hooks.register('construct_homepage_summary_items', order=1001)
 def add_unread_notifications_summary_item(request: HttpRequest, items: list[SummaryItem]) -> None:
-    if not inbox_enabled():
+    if not inbox_visible(request):
         return
     count = unread_count(user_or_bust(request.user))
     if count:
