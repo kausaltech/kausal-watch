@@ -1812,7 +1812,8 @@ class UpdateReferencesVisitor(AbstractVisitor):
             if self.update_extractable_references(rev_obj):
                 updated = True
             if updated:
-                new_rev = rev_obj.save_revision(changed=False)
+                # A draft need not validate against live content (see `_copy_instance_revision()`)
+                new_rev = rev_obj.save_revision(changed=False, clean=False)
                 if page.live_revision_id == page.latest_revision_id:
                     # `Page.copy()` makes the revision it creates both the latest and the live one, even if the
                     # original has an unpublished draft, so the live one still references the originals as well. (It
@@ -2205,7 +2206,9 @@ def _copy_instance_revision(
     draft_attributes = getattr(rev_obj, 'draft_attributes', None)
     if draft_attributes:
         draft_attributes.replace_references(clone_visitor)
-    new_rev = rev_obj.save_revision(changed=False)
+    # Copy the draft as it is: it need not validate against the live content, e.g., it may take an identifier that
+    # another object has been given since. That only matters if someone publishes it.
+    new_rev = rev_obj.save_revision(changed=False, clean=False)
     instance.latest_revision = new_rev
     instance.save(update_fields=['latest_revision'])
 

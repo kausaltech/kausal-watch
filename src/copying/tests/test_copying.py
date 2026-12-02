@@ -44,6 +44,7 @@ from actions.models.category import Category, CategoryIcon, CategoryType
 from actions.models.plan import Plan
 from actions.tests.factories import (
     ActionContactFactory,
+    ActionFactory,
     ActionStatusFactory,
     ActionTaskFactory,
     AttributeCategoryChoiceFactory,
@@ -1127,6 +1128,27 @@ def test_action_revision_references_are_updated(plan_with_pages, action, user):
     assert action_copy.latest_revision is not None
     rev_obj = action_copy.latest_revision.as_object()
     assert rev_obj.plan_id == plan_copy.pk
+
+
+def test_action_draft_clashing_with_another_action_is_copied(plan_with_pages, action, user):
+    """
+    A draft is copied as it is, even if it would not validate against the plan's live content.
+
+    Here the draft takes an identifier that another action has meanwhile been given. That is no
+    reason to fail the copy; it becomes a problem only if someone publishes the draft.
+    """
+    # With moderation, saving a revision keeps it as an unpublished draft
+    plan_with_pages.features.moderation_workflow = WorkflowFactory.create()
+    plan_with_pages.features.save(update_fields=['moderation_workflow'])
+    other_action = ActionFactory.create(plan=plan_with_pages)
+    action.identifier = other_action.identifier
+    action.save_revision(user=user, clean=False)
+
+    plan_copy = copy_plan(plan_with_pages)
+
+    action_copy = plan_copy.actions.get(copy_of=action)
+    assert action_copy.latest_revision is not None
+    assert action_copy.latest_revision.as_object().identifier == other_action.identifier
 
 
 def test_original_action_revision_is_unchanged(plan_with_pages, action, user):
