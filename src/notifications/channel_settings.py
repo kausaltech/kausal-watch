@@ -6,19 +6,26 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
 from django import forms
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from wagtail.admin.views.account import BaseSettingsPanel, notifications_tab
+from wagtail.models import GroupApprovalTask
 
-from actions.models import ActionContactPerson
+from kausal_common.users import user_or_bust
+
+from actions.models import ActionContactPerson, Plan
 from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification, NotificationPreference
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from django.db.models import QuerySet
     from django.forms import BoundField
+    from django.http import HttpRequest
     from django.utils.functional import Promise
 
+    from people.models import Person
     from users.models import User
 
 Type = InboxNotification.Type
@@ -33,34 +40,57 @@ SUBMITTER_ROWS: list[tuple[InboxNotification.Type, Promise]] = [
 ]
 
 
-def _reviews_actions(user: User) -> bool:
-    person = user.get_corresponding_person()
-    if person is None:
-        return False
-    if person.general_admin_plans.exists():
-        return True
-    if ActionContactPerson.objects.filter(ActionContactPerson.moderators_q(), person=person).exists():
-        return True
-    return user.groups.filter(groupapprovaltask__active=True).exists()
+MODERATED = Q(features__moderation_workflow__isnull=False)
 
 
-def _edits_actions(user: User) -> bool:
-    person = user.get_corresponding_person()
-    if person is None:
-        return False
-    return person.general_admin_plans.exists() or person.contact_for_actions.exists() or person.organization_plan_admins.exists()
+def _reviews_actions(user: User, person: Person) -> bool:
+    if person.general_admin_plans.filter(MODERATED).exists():
+        return True
+    moderators = ActionContactPerson.objects.filter(ActionContactPerson.moderators_q(), person=person)
+    if moderators.filter(action__plan__features__moderation_workflow__isnull=False).exists():
+        return True
+    group_tasks = GroupApprovalTask.objects.filter(active=True, groups__in=user.groups.all())
+    group_plans = Plan.objects.filter(MODERATED, features__moderation_workflow__workflow_tasks__task__in=group_tasks)
+    return _has_role_in(person, group_plans)
+
+
+def _has_role_in(person: Person, plans: QuerySet[Plan]) -> bool:
+    return (
+        person.general_admin_plans.filter(pk__in=plans).exists()
+        or person.contact_for_actions.filter(plan__in=plans).exists()
+        or person.organization_plan_admins.filter(plan__in=plans).exists()
+    )
 
 
 def rows_for(user: User) -> list[tuple[InboxNotification.Type, Promise]]:
-    """Return the notification types the user can receive, by their roles across their plans."""
-    if user.is_superuser:
-        return REVIEWER_ROWS + SUBMITTER_ROWS
+    """Return the notification types the user can receive, by their roles in plans with moderation."""
+    person = user.get_corresponding_person()
     rows: list[tuple[InboxNotification.Type, Promise]] = []
-    if _reviews_actions(user):
+    if person is not None and _reviews_actions(user, person):
         rows += REVIEWER_ROWS
-    if _edits_actions(user):
+    moderated_plans = Plan.objects.filter(MODERATED)
+    if user.is_superuser and moderated_plans.exists():
+        rows += SUBMITTER_ROWS
+    elif person is not None and _has_role_in(person, moderated_plans):
         rows += SUBMITTER_ROWS
     return rows
+
+
+def inbox_visible(request: HttpRequest) -> bool:
+    """Tell whether the user has notifications in their inbox, or can get one that applies to them with In app on."""
+    if not inbox_enabled():
+        return False
+    cached = getattr(request, '_inbox_visible', None)
+    if cached is not None:
+        return cached
+    user = user_or_bust(request.user)
+    visible = InboxNotification.objects.filter(recipient=user).unarchived().exists()
+    if not visible:
+        kinds = [kind for kind, _label in rows_for(user)]
+        switched_off = NotificationPreference.objects.filter(user=user, kind__in=kinds, in_app=False).count()
+        visible = len(kinds) > switched_off
+    request._inbox_visible = visible  # type: ignore[attr-defined]
+    return visible
 
 
 class NotificationChannelsForm(forms.Form):

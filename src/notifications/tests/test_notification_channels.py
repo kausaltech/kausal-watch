@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from django.contrib.auth.models import Group
 from django.urls import reverse
 from wagtail.users.models import UserProfile
 
@@ -173,6 +174,23 @@ class TestRows:
 
     def test_user_without_roles_sees_none(self):
         assert rows_for(UserFactory.create()) == []
+
+    def test_review_group_member_with_a_role_in_the_plan_reviews(self, plan, action):
+        group = Group.objects.create(name='Reviewers')
+        h.add_group_step(plan, group)
+        member = h.make_contact_person(action)
+        outsider = h.make_plan_admin(PlanFactory.create())
+        for user in (member, outsider):
+            user.groups.add(group)
+
+        assert [kind for kind, _ in rows_for(member)] == ALL_KINDS
+        assert rows_for(outsider) == []
+
+    def test_roles_in_a_plan_without_moderation_count_for_nothing(self):
+        action = ActionFactory.create(plan=PlanFactory.create())
+        assert rows_for(h.make_contact_person(action)) == []
+        assert rows_for(h.make_moderator(action)) == []
+        assert rows_for(h.make_plan_admin(action.plan)) == []
 
 
 class TestSettingsPage:
