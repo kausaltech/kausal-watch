@@ -29,6 +29,11 @@ def truncate_filename(directories: list[str], filename: str) -> str:
     It uses a path separator and makes sure the result fits into a Django file field.
     """
 
+    # Storage treats everything from the first dot on as the extension when it renames a clashing
+    # file, and shortens only what precedes it. With dots in the stem that may be too little to fit
+    # `max_length`, so keep the extension's dot as the only one.
+    filename_path = Path(filename)
+    filename = filename_path.stem.replace('.', '_') + filename_path.suffix
     # Adapted from wagtail/images/models.py
     full_path = str(Path(*directories, filename))
     if len(full_path) >= 95:
