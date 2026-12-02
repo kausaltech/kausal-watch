@@ -11,7 +11,7 @@ from actions.tests.factories import ActionFactory, PlanFactory
 from admin_site.tests.factories import ClientPlanFactory
 from notifications.inbox import notify
 from notifications.inbox_views import UNREAD_COUNT_CAP
-from notifications.models import InboxNotification
+from notifications.models import InboxNotification, NotificationPreference
 from people.tests.factories import PersonFactory
 from users.tests.factories import UserFactory
 
@@ -31,7 +31,9 @@ def moderation_ui(settings):
 
 @pytest.fixture
 def action() -> Action:
-    return ActionFactory.create(plan=PlanFactory.create())
+    plan = PlanFactory.create()
+    h.enable_moderation(plan)
+    return ActionFactory.create(plan=plan)
 
 
 @pytest.fixture
@@ -104,6 +106,7 @@ def test_opening_a_notification_from_another_plan_switches_to_it(client):
     active_plan, other_plan = PlanFactory.create(), PlanFactory.create()
     for plan in (active_plan, other_plan):
         ClientPlanFactory.create(plan=plan)
+        h.enable_moderation(plan)
     user = UserFactory.create(selected_admin_plan=active_plan)
     PersonFactory.create(user=user, general_admin_plans=[active_plan, other_plan])
     action = ActionFactory.create(plan=other_plan)
@@ -242,3 +245,48 @@ def test_read_and_unread_look_different(client, action, moderator, editor):
     assert content.count('aria-label="Delete"') == 2
     assert content.count('aria-label="Mark as read"') == 1
     assert content.count('aria-describedby="inbox-message-') == 3
+
+
+def test_no_inbox_without_moderation(client):
+    action = ActionFactory.create(plan=PlanFactory.create())
+    user = h.make_moderator(action)
+    client.force_login(user)
+
+    assert 'data-inbox-link' not in client.get(reverse('wagtailadmin_home')).content.decode()
+
+
+def test_no_inbox_with_in_app_switched_off_everywhere(client, action, moderator):
+    for kind in InboxNotification.Type:
+        NotificationPreference.objects.create(user=moderator, kind=kind, in_app=False)
+    client.force_login(moderator)
+
+    assert 'data-inbox-link' not in client.get(reverse('wagtailadmin_home')).content.decode()
+
+
+def test_inbox_stays_with_in_app_on_for_one_type(client, action, moderator):
+    for kind in InboxNotification.Type:
+        NotificationPreference.objects.create(user=moderator, kind=kind, in_app=kind == Type.ACTION_APPROVED)
+    client.force_login(moderator)
+
+    assert 'data-inbox-link' in client.get(reverse('wagtailadmin_home')).content.decode()
+
+
+def test_existing_notifications_keep_the_inbox(client, action, moderator, editor):
+    notify_moderator(action, moderator, editor)
+    for kind in InboxNotification.Type:
+        NotificationPreference.objects.create(user=moderator, kind=kind, in_app=False)
+    client.force_login(moderator)
+
+    assert 'data-inbox-link' in client.get(reverse('wagtailadmin_home')).content.decode()
+
+    InboxNotification.objects.filter(recipient=moderator).delete()
+
+    assert 'data-inbox-link' not in client.get(reverse('wagtailadmin_home')).content.decode()
+
+
+def test_existing_notifications_keep_the_inbox_without_a_role(client, action, editor):
+    outsider = h.make_plan_admin(PlanFactory.create())
+    notify([outsider], Type.ACTION_SUBMITTED, action, plan=action.plan, actor=editor)
+    client.force_login(outsider)
+
+    assert 'data-inbox-link' in client.get(reverse('wagtailadmin_home')).content.decode()
