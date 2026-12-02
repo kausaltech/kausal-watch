@@ -476,7 +476,6 @@ UNIQUE_FIELD_COPY_POLICIES: dict[type[Model], dict[str, str]] = {
         # copying starts
         'common': UNIQUE_FIELD_POLICY_UNSUPPORTED_IF_SET,
         'dataset_schema': UNIQUE_FIELD_POLICY_REPLACED_BEFORE_SAVE,
-        'kausal_paths_node_uuid': UNIQUE_FIELD_POLICY_UNSUPPORTED_IF_SET,
         'reference_value': UNIQUE_FIELD_POLICY_CLEARED_THEN_RESTORED,
         'uuid': UNIQUE_FIELD_POLICY_REGENERATED,
     },

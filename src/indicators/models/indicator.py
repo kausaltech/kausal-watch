@@ -430,7 +430,6 @@ class Indicator(
     kausal_paths_node_uuid = models.CharField(
         max_length=200,
         editable=True,
-        unique=True,
         blank=True,
         null=True,
         verbose_name=_('Node identifier'),  # TODO: change to Node UUID once it"s actually a UUID

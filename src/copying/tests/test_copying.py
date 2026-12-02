@@ -864,12 +864,18 @@ def test_copy_indicator_dataset_schema_does_not_copy_external_scopes(plan_with_p
 
 
 @pytest.mark.parametrize('indicator__common', [None])
-def test_rejects_copy_indicator_with_kausal_paths_node_uuid(plan_with_pages, indicator):
+def test_copy_indicator_keeps_kausal_paths_node_uuid(plan_with_pages, indicator):
+    # The copy of the plan stays linked to the same Paths instance, so the copy of the indicator keeps its node
     indicator.kausal_paths_node_uuid = 'node-uuid'
     indicator.save(update_fields=['kausal_paths_node_uuid'])
 
-    with pytest.raises(ValueError, match=r'indicators\.Indicator\.kausal_paths_node_uuid'):
-        copy_plan(plan_with_pages, copy_indicators=True)
+    plan_copy = copy_plan(plan_with_pages, copy_indicators=True)
+
+    indicator_copy = plan_copy.indicators.get(name=indicator.name)
+    assert indicator_copy.pk != indicator.pk
+    assert indicator_copy.kausal_paths_node_uuid == 'node-uuid'
+    indicator.refresh_from_db()
+    assert indicator.kausal_paths_node_uuid == 'node-uuid'
 
 
 @pytest.mark.parametrize('with_parent', [False, True])
