@@ -10,6 +10,7 @@ import pytest
 
 from actions.tests import action_admin_helpers as h
 from actions.tests.factories import ActionFactory, PlanFactory
+from notifications.inbox_views import notification_message
 from notifications.models import InboxNotification
 
 if TYPE_CHECKING:
@@ -123,3 +124,39 @@ def test_group_step_reaches_only_members_who_can_edit_the_action(client, plan, a
     h.post_workflow_action(client, moderator, action, 'approve')
 
     assert inbox() == [(plan_admin.email, Type.ACTION_SUBMITTED)]
+
+
+def test_submission_names_the_submitter_and_the_step(client, action, editor, moderator):
+    submit(client, editor, action)
+
+    notification = InboxNotification.objects.get(recipient=moderator)
+    assert notification.submitter == editor
+    assert notification.step_name == 'Moderation step 0'
+    assert notification_message(notification) == (
+        f'"{action}", submitted by {editor.get_full_name()}, is waiting for your review at step "Moderation step 0".'
+    )
+
+
+def test_group_step_names_the_original_submitter(client, plan, action, editor, moderator):
+    group = Group.objects.create(name='Reviewers')
+    h.add_group_step(plan, group)
+    plan_admin = h.make_plan_admin(plan)
+    plan_admin.groups.add(group)
+    submit(client, editor, action)
+
+    h.post_workflow_action(client, moderator, action, 'approve')
+
+    notification = InboxNotification.objects.get(recipient=plan_admin)
+    assert notification.submitter == editor
+    assert notification.step_name == 'Group step'
+
+
+def test_changes_requested_names_who_and_at_which_step(client, action, editor, moderator):
+    submit(client, editor, action)
+
+    h.post_workflow_action(client, moderator, action, 'reject', {'comment': 'Please fix the name'})
+
+    notification = InboxNotification.objects.get(recipient=editor)
+    assert notification_message(notification) == (
+        f'{moderator.get_full_name()} requested changes to "{action}" at step "Moderation step 0".'
+    )

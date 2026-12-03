@@ -7,7 +7,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('actions', '0208_enable_contact_person_roles_where_in_use'),
         ('contenttypes', '0002_remove_content_type_name'),
@@ -20,23 +19,87 @@ class Migration(migrations.Migration):
             name='InboxNotification',
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('type', models.CharField(choices=[('action_submitted', 'Waiting for review'), ('action_changes_requested', 'Changes requested'), ('action_approved', 'Approved'), ('action_withdrawn', 'Withdrawn from review')], max_length=50, verbose_name='type')),
+                (
+                    'type',
+                    models.CharField(
+                        choices=[
+                            ('action_submitted', 'Waiting for review'),
+                            ('action_changes_requested', 'Changes requested'),
+                            ('action_approved', 'Approved'),
+                            ('action_withdrawn', 'Withdrawn from review'),
+                        ],
+                        max_length=50,
+                        verbose_name='type',
+                    ),
+                ),
                 ('object_id', models.CharField(blank=True, max_length=255)),
                 ('object_title', models.CharField(blank=True, max_length=1000)),
                 ('comment', models.TextField(blank=True, verbose_name='comment')),
+                ('step_name', models.CharField(blank=True, max_length=255, verbose_name='step')),
                 ('created_at', models.DateTimeField(default=django.utils.timezone.now, verbose_name='created at')),
                 ('read_at', models.DateTimeField(blank=True, null=True, verbose_name='read at')),
                 ('archived_at', models.DateTimeField(blank=True, null=True, verbose_name='archived at')),
-                ('actor', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to=settings.AUTH_USER_MODEL, verbose_name='actor')),
-                ('content_type', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='contenttypes.contenttype')),
-                ('plan', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='+', to='actions.plan', verbose_name='plan')),
-                ('recipient', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='inbox_notifications', to=settings.AUTH_USER_MODEL, verbose_name='recipient')),
+                (
+                    'actor',
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name='+',
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='actor',
+                    ),
+                ),
+                (
+                    'submitter',
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name='+',
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='submitter',
+                    ),
+                ),
+                (
+                    'content_type',
+                    models.ForeignKey(
+                        blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='contenttypes.contenttype'
+                    ),
+                ),
+                (
+                    'plan',
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='+',
+                        to='actions.plan',
+                        verbose_name='plan',
+                    ),
+                ),
+                (
+                    'recipient',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='inbox_notifications',
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='recipient',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'inbox notification',
                 'verbose_name_plural': 'inbox notifications',
                 'ordering': ('-created_at', '-pk'),
-                'indexes': [models.Index(condition=models.Q(('archived_at__isnull', True), ('read_at__isnull', True)), fields=['recipient'], name='inbox_unread_by_recipient'), models.Index(fields=['recipient', '-created_at'], name='inbox_by_recipient_newest')],
+                'indexes': [
+                    models.Index(
+                        condition=models.Q(('archived_at__isnull', True), ('read_at__isnull', True)),
+                        fields=['recipient'],
+                        name='inbox_unread_by_recipient',
+                    ),
+                    models.Index(fields=['recipient', '-created_at'], name='inbox_by_recipient_newest'),
+                ],
             },
         ),
     ]

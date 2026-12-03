@@ -26,6 +26,8 @@ def dispatch(
     plan: Plan | None = None,
     actor: User | None = None,
     comment: str = '',
+    submitter: User | None = None,
+    step_name: str = '',
 ) -> None:
     """
     Notify the recipients through the channels they have chosen for this kind of notification.
@@ -43,6 +45,6 @@ def dispatch(
     in_app = [user for user in recipients if (p := preferences.get(user.pk)) is None or p.in_app]
     by_email = [user for user in recipients if (p := preferences.get(user.pk)) is None or p.email]
     if in_app:
-        notify(in_app, kind, obj, plan=plan, actor=actor, comment=comment)
+        notify(in_app, kind, obj, plan=plan, actor=actor, comment=comment, submitter=submitter, step_name=step_name)
     if by_email:
         send_email(by_email)
