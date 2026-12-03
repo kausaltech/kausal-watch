@@ -45,17 +45,36 @@ def inbox_link_label(count: int) -> str:
     return _('Inbox, %(unread)s') % {'unread': unread_label(count)}
 
 
+def _name(user: User | None) -> str:
+    if user is None:
+        return _('Someone')
+    return user.get_full_name() or user.email
+
+
 def notification_message(notification: InboxNotification) -> str:
-    actor = notification.actor.get_full_name() if notification.actor else _('Someone')
-    params = {'actor': actor, 'title': notification.object_title}
+    params = {
+        'actor': _name(notification.actor),
+        'submitter': _name(notification.submitter),
+        'title': notification.object_title,
+        'step': notification.step_name,
+    }
     T = InboxNotification.Type
+    has_step = bool(notification.step_name)
     match notification.type:
-        case T.ACTION_SUBMITTED:
+        case T.ACTION_SUBMITTED if notification.submitter is None:
             return _('"%(title)s" is waiting for your review.') % params
+        case T.ACTION_SUBMITTED if has_step:
+            return _('"%(title)s", submitted by %(submitter)s, is waiting for your review at step "%(step)s".') % params
+        case T.ACTION_SUBMITTED:
+            return _('"%(title)s", submitted by %(submitter)s, is waiting for your review.') % params
+        case T.ACTION_CHANGES_REQUESTED if has_step:
+            return _('%(actor)s requested changes to "%(title)s" at step "%(step)s".') % params
         case T.ACTION_CHANGES_REQUESTED:
             return _('%(actor)s requested changes to "%(title)s".') % params
         case T.ACTION_APPROVED:
             return _('%(actor)s approved "%(title)s".') % params
+        case T.ACTION_WITHDRAWN if has_step:
+            return _('%(actor)s withdrew "%(title)s" from review at step "%(step)s".') % params
         case T.ACTION_WITHDRAWN:
             return _('%(actor)s withdrew "%(title)s" from review.') % params
     return notification.object_title
