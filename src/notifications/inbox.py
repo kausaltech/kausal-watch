@@ -28,6 +28,8 @@ def notify(
     plan: Plan | None = None,
     actor: User | None = None,
     comment: str = '',
+    submitter: User | None = None,
+    step_name: str = '',
 ) -> list[InboxNotification]:
     content_type = ContentType.objects.get_for_model(obj)
     unique_recipients = {user.pk: user for user in recipients if actor is None or user.pk != actor.pk}
@@ -41,6 +43,8 @@ def notify(
             object_title=str(obj)[:1000],
             actor=actor,
             comment=comment,
+            submitter=submitter,
+            step_name=step_name[:255],
         )
         for user in unique_recipients.values()
     )
