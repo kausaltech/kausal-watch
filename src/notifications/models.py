@@ -670,6 +670,11 @@ class InboxNotification(models.Model):
         'users.User', on_delete=models.SET_NULL, null=True, blank=True, related_name='+', verbose_name=_('actor')
     )
     comment = models.TextField(blank=True, verbose_name=_('comment'))
+    # The moderation's submitter and step when the notification was created, as both move on
+    submitter: FK[User | None] = models.ForeignKey(
+        'users.User', on_delete=models.SET_NULL, null=True, blank=True, related_name='+', verbose_name=_('submitter')
+    )
+    step_name = models.CharField(max_length=255, blank=True, verbose_name=_('step'))
     created_at = models.DateTimeField(default=timezone.now, verbose_name=_('created at'))
     read_at = models.DateTimeField(null=True, blank=True, verbose_name=_('read at'))
     archived_at = models.DateTimeField(null=True, blank=True, verbose_name=_('archived at'))

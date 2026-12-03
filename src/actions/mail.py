@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
@@ -75,7 +75,19 @@ class DispatchingNotifierMixin(EmailNotificationMixin):
             context = self.get_context(instance, **kwargs)  # type: ignore[attr-defined]
             sent = self.send_notifications(template_set, context, valid, **kwargs)  # type: ignore[attr-defined]
 
-        dispatch(self.kind, recipients, send_email=send_email, obj=action, plan=action.plan, actor=actor, comment=comment)
+        workflow_state = instance if isinstance(instance, WorkflowState) else instance.workflow_state
+        task_state = instance if isinstance(instance, TaskState) else workflow_state.current_task_state
+        dispatch(
+            self.kind,
+            recipients,
+            send_email=send_email,
+            obj=action,
+            plan=action.plan,
+            actor=actor,
+            comment=comment,
+            submitter=cast('User | None', workflow_state.requested_by),
+            step_name=task_state.task.name if task_state is not None else '',
+        )
         return sent
 
 
