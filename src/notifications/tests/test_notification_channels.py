@@ -72,6 +72,11 @@ def submit(client, user: User, action: Action):
 
 
 class TestModerationFollowsTheChoice:
+    @pytest.fixture(autouse=True)
+    def no_confirmation(self, editor):
+        # Keeps the submitter's confirmation out of the way of the events these tests are about
+        choose(editor, Type.ACTION_SUBMISSION_RECEIVED, email=False, in_app=False)
+
     def test_without_a_choice_both_channels(self, client, mailoutbox, action, editor, moderator):
         submit(client, editor, action)
 
@@ -155,16 +160,27 @@ class TestModerationFollowsTheChoice:
 
         submit(client, editor, action)
 
-        assert emailed(mailoutbox) == [moderator.email]
+        # Without the inbox, every choice is ignored, so the submitter's confirmation is emailed too
+        assert emailed(mailoutbox) == sorted([moderator.email, editor.email])
         assert inbox_of(moderator) == []
 
 
-ALL_KINDS = [Type.ACTION_SUBMITTED, Type.ACTION_WITHDRAWN, Type.ACTION_CHANGES_REQUESTED, Type.ACTION_APPROVED]
+ALL_KINDS = [
+    Type.ACTION_SUBMITTED,
+    Type.ACTION_WITHDRAWN,
+    Type.ACTION_SUBMISSION_RECEIVED,
+    Type.ACTION_CHANGES_REQUESTED,
+    Type.ACTION_APPROVED,
+]
 
 
 class TestRows:
     def test_editor_sees_only_their_submissions(self, editor):
-        assert [kind for kind, _ in rows_for(editor)] == [Type.ACTION_CHANGES_REQUESTED, Type.ACTION_APPROVED]
+        assert [kind for kind, _ in rows_for(editor)] == [
+            Type.ACTION_SUBMISSION_RECEIVED,
+            Type.ACTION_CHANGES_REQUESTED,
+            Type.ACTION_APPROVED,
+        ]
 
     def test_moderator_sees_all(self, moderator):
         assert [kind for kind, _ in rows_for(moderator)] == ALL_KINDS
