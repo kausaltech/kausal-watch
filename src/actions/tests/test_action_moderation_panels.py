@@ -266,6 +266,15 @@ class TestReviewPanel:
 
         assert plan_labels(review_panel(client, h.make_moderator(action))) == []
 
+    def test_names_the_plan_when_the_only_plan_listed_is_not_the_active_one(self, client, plan, action, editor):
+        other_plan = PlanFactory.create(name='Rainyside')
+        ClientPlanFactory.create(plan=other_plan)
+        submit(client, editor, action)
+        moderator = h.make_moderator(action)
+        moderator.person.general_admin_plans.add(other_plan)
+
+        assert plan_labels(review_panel(client, select_plan(moderator, other_plan))) == [plan.name]
+
     def test_shows_no_progress_for_a_single_step_workflow(self, client, action, editor):
         submit(client, editor, action)
 
@@ -341,6 +350,14 @@ class TestSubmissionsPanel:
         submit(client, editor, action)
 
         assert 'Action in moderation' in submissions_panel(client, editor)
+
+    def test_submission_names_its_plan_when_another_plan_is_active(self, client, plan, action, editor):
+        other_plan = PlanFactory.create(name='Rainyside')
+        ClientPlanFactory.create(plan=other_plan)
+        submit(client, editor, action)
+        editor.person.general_admin_plans.add(other_plan)
+
+        assert plan_labels(submissions_panel(client, select_plan(editor, other_plan))) == [plan.name]
 
     def test_submissions_in_all_plans_are_listed_with_the_active_plan_first(self, client, plan, action, editor):
         other_plan = PlanFactory.create()
