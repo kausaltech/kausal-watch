@@ -22,8 +22,9 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.fixture(autouse=True, params=[False, True], ids=['without_inbox', 'with_inbox'])
-def moderation_ui(request, settings):
+def moderation_ui(request, settings) -> bool:
     settings.ENABLE_ACTION_MODERATION_UI = request.param
+    return request.param
 
 
 @pytest.fixture
@@ -56,12 +57,14 @@ def submit(client, user: User, action: Action):
     return h.post_edit(client, user, action, 'submit', name='Draft name')
 
 
-def test_submission_emails_the_actions_moderators(client, mailoutbox, plan, action, editor, moderator):
+def test_submission_emails_the_actions_moderators(client, mailoutbox, moderation_ui, plan, action, editor, moderator):
     h.make_plan_admin(plan)
 
     submit(client, editor, action)
 
-    assert recipients(mailoutbox) == [moderator.email]
+    # The moderators' review request, and with the moderation UI the submitter's confirmation
+    expected = [moderator.email, editor.email] if moderation_ui else [moderator.email]
+    assert recipients(mailoutbox) == sorted(expected)
 
 
 def test_requesting_changes_emails_the_submitter(client, mailoutbox, action, editor, moderator):
@@ -98,12 +101,13 @@ def switch_off(user: User, notification: str) -> None:
     profile.save()
 
 
-def test_submitted_switch_stops_the_submission_email(client, mailoutbox, action, editor, moderator):
+def test_submitted_switch_stops_the_submission_email(client, mailoutbox, moderation_ui, action, editor, moderator):
     switch_off(moderator, 'submitted')
 
     submit(client, editor, action)
 
-    assert recipients(mailoutbox) == []
+    # Only the submitter's confirmation is left, which needs the moderation UI
+    assert recipients(mailoutbox) == ([editor.email] if moderation_ui else [])
 
 
 def test_submitted_switch_stops_the_withdrawal_email(client, mailoutbox, action, editor, moderator):

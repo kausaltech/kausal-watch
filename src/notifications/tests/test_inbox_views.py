@@ -90,6 +90,23 @@ def test_inbox_lists_only_own_notifications(client, action, moderator, editor):
     assert 'Have a look' in content
 
 
+@pytest.mark.parametrize(
+    ('kind', 'step_name', 'expected'),
+    [
+        (Type.ACTION_CHANGES_REQUESTED, 'Review', 'Changes were requested to &quot;{action}&quot; at step &quot;Review&quot;.'),
+        (Type.ACTION_APPROVED, '', '&quot;{action}&quot; was approved.'),
+        (Type.ACTION_WITHDRAWN, '', '&quot;{action}&quot; was withdrawn from review.'),
+    ],
+)
+def test_messages_leave_out_an_unknown_person(client, action, editor, kind, step_name, expected):
+    notify([editor], kind, action, plan=action.plan, actor=None, step_name=step_name)
+    client.force_login(editor)
+
+    content = client.get(reverse('notifications_inbox')).content.decode()
+
+    assert expected.format(action=action) in content
+
+
 def test_opening_marks_read_and_redirects_to_the_action(client, action, moderator, editor):
     notification = notify_moderator(action, moderator, editor)
     client.force_login(moderator)
