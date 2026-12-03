@@ -75,19 +75,21 @@ class RowLabelsMixin:
     """
     Label each listed action's title with Wagtail's status labels.
 
-    The label names the action's plan when the actions are in several plans, and tells when it is overdue.
+    The label names the action's plan when the actions are in several plans or in a plan other than the active one,
+    and tells when it is overdue.
     """
 
     _row_labels: dict[str, list[tuple[str, str]]]
 
-    def _label_rows(self, rows: list[tuple[Action, datetime | None]]) -> None:
+    def _label_rows(self, rows: list[tuple[Action, datetime | None]], active_plan: Plan) -> None:
         """Label the rows, given each action and when it started waiting for review at its current step."""
-        several_plans = len({action.plan_id for action, _ in rows}) > 1
+        # Unless all of them are in the active plan
+        name_plans = {action.plan_id for action, _ in rows} != {active_plan.pk}
         overdue_since = timezone.now() - OVERDUE_AFTER
         self._row_labels = {}
         for action, waiting_since in rows:
             labels = []
-            if several_plans:
+            if name_plans:
                 labels.append((action.plan.name_i18n, 'w-status--label'))
             if waiting_since is not None and waiting_since < overdue_since:
                 labels.append((str(_('Overdue')), 'w-status--primary'))
@@ -138,7 +140,7 @@ class ActionsToModeratePanel(RowLabelsMixin, WorkflowObjectsToModeratePanel):
         if user.is_superuser:
             plan_ids = _superuser_review_plan_ids(user)
             states = [state for state in states if state['obj'].plan_id in plan_ids]
-        self._label_rows([(state['obj'], state['task_state'].started_at) for state in states])
+        self._label_rows([(state['obj'], state['task_state'].started_at) for state in states], request.get_active_admin_plan())
         for state in states:
             # A single step's progress would always be the same empty circle
             if len(state['workflow_tasks']) < 2:
@@ -157,7 +159,9 @@ class ActionsInModerationPanel(RowLabelsMixin, UserObjectsInWorkflowModerationPa
         request = parent_context['request']
         states = [state for state in context['workflow_states'] if isinstance(state.content_object, Action)]
         _with_plans([state.content_object for state in states])
-        self._label_rows([(state.content_object, _waiting_for_review_since(state)) for state in states])
+        self._label_rows(
+            [(state.content_object, _waiting_for_review_since(state)) for state in states], request.get_active_admin_plan()
+        )
         context['workflow_states'] = sorted(
             states,
             key=lambda state: _row_order(request, state.content_object, state.current_task_state.started_at),
