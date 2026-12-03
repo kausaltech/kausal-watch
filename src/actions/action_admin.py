@@ -41,7 +41,7 @@ from wagtail.admin.utils import get_latest_str
 from wagtail.admin.widgets import AdminAutoHeightTextInput
 from wagtail.admin.widgets.button import ListingButton
 from wagtail.log_actions import registry as log_registry
-from wagtail.models import TaskState
+from wagtail.models import TaskState, WorkflowState
 from wagtail.snippets.models import SnippetAdminURLFinder, register_snippet
 from wagtail.snippets.side_panels import SnippetStatusSidePanel
 from wagtail.snippets.views.snippets import (
@@ -862,6 +862,24 @@ class ActionCreateView(
         return super().get_success_url()
 
 
+def changes_requested(action: Action) -> dict[str, Any] | None:
+    """Tell who sent the action back for changes, when and why, while it waits for them."""
+    if not settings.ENABLE_ACTION_MODERATION_UI:
+        return None
+    workflow_state = action.current_workflow_state
+    if workflow_state is None or workflow_state.status != WorkflowState.STATUS_NEEDS_CHANGES:
+        return None
+    task_state = workflow_state.current_task_state
+    if task_state is None:
+        return None
+    task_state = task_state.specific
+    return {
+        'by': task_state.finished_by,
+        'at': task_state.finished_at,
+        'comment': task_state.get_comment(),
+    }
+
+
 class ActionEditView(
     InitialPlanFormMixin,
     ActionInstanceContextMixin,
@@ -987,6 +1005,8 @@ class ActionEditView(
             menu.menu_items = [item for item in menu.menu_items if item.name != self.ContinueEditingActionMenuItem.name]
         # Display warnings for any attributes that were lost during draft deserialization
         self._display_draft_attribute_warnings()
+        context['changes_requested'] = changes_requested(self.object)
+        context['moderation_ui'] = settings.ENABLE_ACTION_MODERATION_UI
         return context
 
     def _display_draft_attribute_warnings(self) -> None:
@@ -1287,6 +1307,8 @@ DISABLED_URL_NAMES = frozenset({
 
 
 class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
+    # Adds the notice while the action waits for requested changes
+    edit_template_name = 'actions/action_edit.html'
     model = Action
     url_prefix = 'actions/action'
     icon = 'kausal-action'

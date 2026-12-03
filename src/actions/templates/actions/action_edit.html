@@ -1,0 +1,35 @@
+{% extends "wagtailsnippets/snippets/edit.html" %}
+
+{% block extra_css %}
+    {{ block.super }}
+    {% if moderation_ui %}
+    <style>
+        /* Actions cannot be scheduled for publishing, so hide Wagtail's "No publishing schedule set" line */
+        [data-side-panel="status"] div:has(> .w-ml-8.w-pr-4.w-label-3) {
+            display: none;
+        }
+    </style>
+    {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    {% if changes_requested %}
+        <script>
+            // Opens the status panel, where the comment is, without making Wagtail remember it as left open
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const panel = document.querySelector('[data-side-panel="status"]');
+                    if (!panel) return;
+                    let remembered = null;
+                    try { remembered = localStorage.getItem('wagtail:side-panel-open'); } catch (e) {}
+                    panel.dispatchEvent(new Event('open'));
+                    try {
+                        if (remembered === null) localStorage.removeItem('wagtail:side-panel-open');
+                        else localStorage.setItem('wagtail:side-panel-open', remembered);
+                    } catch (e) {}
+                });
+            });
+        </script>
+    {% endif %}
+{% endblock %}
