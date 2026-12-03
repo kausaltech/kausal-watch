@@ -61,7 +61,8 @@ def test_submission_emails_the_actions_moderators(client, mailoutbox, plan, acti
 
     submit(client, editor, action)
 
-    assert recipients(mailoutbox) == [moderator.email]
+    # The moderators' review request, and the submitter's confirmation
+    assert recipients(mailoutbox) == sorted([moderator.email, editor.email])
 
 
 def test_requesting_changes_emails_the_submitter(client, mailoutbox, action, editor, moderator):
@@ -103,7 +104,8 @@ def test_submitted_switch_stops_the_submission_email(client, mailoutbox, action,
 
     submit(client, editor, action)
 
-    assert recipients(mailoutbox) == []
+    # Only the submitter's confirmation is left
+    assert recipients(mailoutbox) == [editor.email]
 
 
 def test_submitted_switch_stops_the_withdrawal_email(client, mailoutbox, action, editor, moderator):

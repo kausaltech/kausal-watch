@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('notifications', '0020_inbox_notification'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -17,15 +16,38 @@ class Migration(migrations.Migration):
             name='NotificationPreference',
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('kind', models.CharField(choices=[('action_submitted', 'Waiting for review'), ('action_changes_requested', 'Changes requested'), ('action_approved', 'Approved'), ('action_withdrawn', 'Withdrawn from review')], max_length=50, verbose_name='notification')),
+                (
+                    'kind',
+                    models.CharField(
+                        choices=[
+                            ('action_submitted', 'Waiting for review'),
+                            ('action_submission_received', 'Submission received'),
+                            ('action_changes_requested', 'Changes requested'),
+                            ('action_approved', 'Approved'),
+                            ('action_withdrawn', 'Withdrawn from review'),
+                        ],
+                        max_length=50,
+                        verbose_name='notification',
+                    ),
+                ),
                 ('email', models.BooleanField(default=True, verbose_name='email')),
                 ('in_app', models.BooleanField(default=True, verbose_name='in app')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='notification_preferences', to=settings.AUTH_USER_MODEL, verbose_name='user')),
+                (
+                    'user',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='notification_preferences',
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='user',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'notification preference',
                 'verbose_name_plural': 'notification preferences',
-                'constraints': [models.UniqueConstraint(fields=('user', 'kind'), name='unique_notification_preference_per_user_and_kind')],
+                'constraints': [
+                    models.UniqueConstraint(fields=('user', 'kind'), name='unique_notification_preference_per_user_and_kind')
+                ],
             },
         ),
     ]

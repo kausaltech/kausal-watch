@@ -8,7 +8,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext as _, ngettext
+from django.utils.translation import gettext as _, gettext_lazy, ngettext
 from django.views.decorators.http import require_POST
 from django.views.generic import TemplateView
 from wagtail.admin.admin_url_finder import AdminURLFinder
@@ -21,6 +21,7 @@ from notifications.models import InboxNotification, InboxNotificationQuerySet
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse, HttpResponseBase
+    from django.utils.functional import Promise
 
     from users.models import User
 
@@ -47,8 +48,41 @@ def inbox_link_label(count: int) -> str:
 
 def _name(user: User | None) -> str:
     if user is None:
-        return _('Someone')
+        return ''
     return user.get_full_name() or user.email
+
+
+_T = InboxNotification.Type
+# Each type's sentence, keyed by whether the step is known; types without a step variant fall back to the other
+MESSAGES: dict[tuple[InboxNotification.Type, bool], Promise] = {
+    (_T.ACTION_SUBMITTED, True): gettext_lazy(
+        '"%(title)s", submitted by %(submitter)s, is waiting for your review at step "%(step)s".'
+    ),
+    (_T.ACTION_SUBMITTED, False): gettext_lazy('"%(title)s", submitted by %(submitter)s, is waiting for your review.'),
+    (_T.ACTION_SUBMISSION_RECEIVED, True): gettext_lazy('"%(title)s" was received and is waiting for review at step "%(step)s".'),
+    (_T.ACTION_SUBMISSION_RECEIVED, False): gettext_lazy('"%(title)s" was received and is waiting for review.'),
+    (_T.ACTION_CHANGES_REQUESTED, True): gettext_lazy('%(actor)s requested changes to "%(title)s" at step "%(step)s".'),
+    (_T.ACTION_CHANGES_REQUESTED, False): gettext_lazy('%(actor)s requested changes to "%(title)s".'),
+    (_T.ACTION_APPROVED, False): gettext_lazy('%(actor)s approved "%(title)s".'),
+    (_T.ACTION_WITHDRAWN, True): gettext_lazy('%(actor)s withdrew "%(title)s" from review at step "%(step)s".'),
+    (_T.ACTION_WITHDRAWN, False): gettext_lazy('%(actor)s withdrew "%(title)s" from review.'),
+}
+# Whom each type's sentence names
+NAMED_PERSON: dict[InboxNotification.Type, str] = {
+    _T.ACTION_SUBMITTED: 'submitter',
+    _T.ACTION_CHANGES_REQUESTED: 'actor',
+    _T.ACTION_APPROVED: 'actor',
+    _T.ACTION_WITHDRAWN: 'actor',
+}
+# The same sentences for when that person is unknown, such as a deleted user
+NAMELESS_MESSAGES: dict[tuple[InboxNotification.Type, bool], Promise] = {
+    (_T.ACTION_SUBMITTED, False): gettext_lazy('"%(title)s" is waiting for your review.'),
+    (_T.ACTION_CHANGES_REQUESTED, True): gettext_lazy('Changes were requested to "%(title)s" at step "%(step)s".'),
+    (_T.ACTION_CHANGES_REQUESTED, False): gettext_lazy('Changes were requested to "%(title)s".'),
+    (_T.ACTION_APPROVED, False): gettext_lazy('"%(title)s" was approved.'),
+    (_T.ACTION_WITHDRAWN, True): gettext_lazy('"%(title)s" was withdrawn from review at step "%(step)s".'),
+    (_T.ACTION_WITHDRAWN, False): gettext_lazy('"%(title)s" was withdrawn from review.'),
+}
 
 
 def notification_message(notification: InboxNotification) -> str:
@@ -58,26 +92,13 @@ def notification_message(notification: InboxNotification) -> str:
         'title': notification.object_title,
         'step': notification.step_name,
     }
-    T = InboxNotification.Type
-    has_step = bool(notification.step_name)
-    match notification.type:
-        case T.ACTION_SUBMITTED if notification.submitter is None:
-            return _('"%(title)s" is waiting for your review.') % params
-        case T.ACTION_SUBMITTED if has_step:
-            return _('"%(title)s", submitted by %(submitter)s, is waiting for your review at step "%(step)s".') % params
-        case T.ACTION_SUBMITTED:
-            return _('"%(title)s", submitted by %(submitter)s, is waiting for your review.') % params
-        case T.ACTION_CHANGES_REQUESTED if has_step:
-            return _('%(actor)s requested changes to "%(title)s" at step "%(step)s".') % params
-        case T.ACTION_CHANGES_REQUESTED:
-            return _('%(actor)s requested changes to "%(title)s".') % params
-        case T.ACTION_APPROVED:
-            return _('%(actor)s approved "%(title)s".') % params
-        case T.ACTION_WITHDRAWN if has_step:
-            return _('%(actor)s withdrew "%(title)s" from review at step "%(step)s".') % params
-        case T.ACTION_WITHDRAWN:
-            return _('%(actor)s withdrew "%(title)s" from review.') % params
-    return notification.object_title
+    kind = _T(notification.type)
+    person = NAMED_PERSON.get(kind)
+    sentences = NAMELESS_MESSAGES if person and getattr(notification, person) is None else MESSAGES
+    message = sentences.get((kind, bool(notification.step_name))) or sentences.get((kind, False))
+    if message is None:
+        return notification.object_title
+    return str(message) % params
 
 
 def _require_inbox() -> None:
