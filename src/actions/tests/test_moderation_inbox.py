@@ -62,8 +62,8 @@ def test_submission_notifies_the_actions_moderators(client, plan, action, editor
 
     submit(client, editor, action)
 
-    assert inbox() == [(moderator.email, Type.ACTION_SUBMITTED)]
-    notification = InboxNotification.objects.get()
+    assert inbox() == sorted([(moderator.email, Type.ACTION_SUBMITTED), (editor.email, Type.ACTION_SUBMISSION_RECEIVED)])
+    notification = InboxNotification.objects.get(type=Type.ACTION_SUBMITTED)
     assert notification.content_object == action
     assert notification.plan == plan
     assert notification.actor == editor
@@ -97,10 +97,10 @@ def test_cancelling_notifies_the_actions_moderators(client, action, editor, mode
     assert inbox() == [(moderator.email, Type.ACTION_WITHDRAWN)]
 
 
-def test_actor_is_not_notified_of_their_own_submission(client, action, moderator):
+def test_actor_gets_no_review_request_for_their_own_submission(client, action, moderator):
     submit(client, moderator, action)
 
-    assert inbox() == []
+    assert inbox() == [(moderator.email, Type.ACTION_SUBMISSION_RECEIVED)]
 
 
 def test_nothing_is_created_without_the_moderation_ui(client, settings, action, editor, moderator):
@@ -156,7 +156,28 @@ def test_changes_requested_names_who_and_at_which_step(client, action, editor, m
 
     h.post_workflow_action(client, moderator, action, 'reject', {'comment': 'Please fix the name'})
 
-    notification = InboxNotification.objects.get(recipient=editor)
+    notification = InboxNotification.objects.get(recipient=editor, type=Type.ACTION_CHANGES_REQUESTED)
     assert notification_message(notification) == (
         f'{moderator.get_full_name()} requested changes to "{action}" at step "Moderation step 0".'
     )
+
+
+def test_submitter_gets_a_confirmation_at_the_first_step_only(client, plan, action, editor, moderator):
+    group = Group.objects.create(name='Reviewers')
+    h.add_group_step(plan, group)
+    submit(client, editor, action)
+    confirmation = InboxNotification.objects.get(recipient=editor, type=Type.ACTION_SUBMISSION_RECEIVED)
+    assert notification_message(confirmation) == f'"{action}" was received and is waiting for review at step "Moderation step 0".'
+
+    h.post_workflow_action(client, moderator, action, 'approve')
+
+    assert InboxNotification.objects.filter(recipient=editor, type=Type.ACTION_SUBMISSION_RECEIVED).count() == 1
+
+
+def test_confirmation_arrives_read(client, action, editor, moderator):
+    submit(client, editor, action)
+
+    confirmation = InboxNotification.objects.get(recipient=editor, type=Type.ACTION_SUBMISSION_RECEIVED)
+    assert confirmation.read_at is not None
+    assert not InboxNotification.objects.filter(recipient=editor).unread().exists()
+    assert InboxNotification.objects.filter(recipient=moderator).unread().exists()

@@ -35,6 +35,7 @@ REVIEWER_ROWS: list[tuple[InboxNotification.Type, Promise]] = [
     (Type.ACTION_WITHDRAWN, _('Withdrawn from my review')),
 ]
 SUBMITTER_ROWS: list[tuple[InboxNotification.Type, Promise]] = [
+    (Type.ACTION_SUBMISSION_RECEIVED, _('My submission was received')),
     (Type.ACTION_CHANGES_REQUESTED, _('Changes requested on my submission')),
     (Type.ACTION_APPROVED, _('My submission was approved')),
 ]

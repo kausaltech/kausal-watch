@@ -650,6 +650,7 @@ class InboxNotification(models.Model):
 
     class Type(models.TextChoices):
         ACTION_SUBMITTED = 'action_submitted', _('Waiting for review')
+        ACTION_SUBMISSION_RECEIVED = 'action_submission_received', _('Submission received')
         ACTION_CHANGES_REQUESTED = 'action_changes_requested', _('Changes requested')
         ACTION_APPROVED = 'action_approved', _('Approved')
         ACTION_WITHDRAWN = 'action_withdrawn', _('Withdrawn from review')

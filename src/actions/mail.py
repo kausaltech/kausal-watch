@@ -184,14 +184,19 @@ class ActionSubmissionReceivedEmailNotifier(BaseActionModeratorApprovalTaskState
 
     # Follows the user's preference for submission notifications
     notification = 'submitted'
+    kind = InboxNotification.Type.ACTION_SUBMISSION_RECEIVED
 
     def get_template_set(self, instance, **kwargs):
         base = 'actions/notifications/task_state_submission_received'
         return {'subject': f'{base}_subject.txt', 'text': f'{base}.txt', 'html': f'{base}.txt'}
 
     def __call__(self, instance=None, **kwargs):
-        # Email only, not through the dispatch
-        return Notifier.__call__(self, instance, **kwargs)
+        if not self.can_handle(instance, **kwargs):
+            return False
+        action = instance.workflow_state.content_object
+        recipients = self.get_recipient_users(instance, **kwargs)
+        # The submitter is the recipient here, so they are not left out as the person who acted
+        return self.dispatch_for_action(instance, action, recipients, None, '', **kwargs)
 
     def get_recipient_users(self, task_state, **kwargs):
         user = kwargs.get('user')

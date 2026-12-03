@@ -24,6 +24,7 @@ class Migration(migrations.Migration):
                     models.CharField(
                         choices=[
                             ('action_submitted', 'Waiting for review'),
+                            ('action_submission_received', 'Submission received'),
                             ('action_changes_requested', 'Changes requested'),
                             ('action_approved', 'Approved'),
                             ('action_withdrawn', 'Withdrawn from review'),
