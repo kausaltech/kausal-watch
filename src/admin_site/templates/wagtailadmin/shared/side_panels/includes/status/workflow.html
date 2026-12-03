@@ -1,0 +1,20 @@
+{% extends "wagtailadmin/shared/side_panels/includes/status/workflow.html" %}
+{% load i18n wagtailadmin_tags action_moderation %}
+
+{% block bottom %}
+    {{ block.super }}
+    {% changes_requested object as requested %}
+    {% if requested %}
+        <div class="changes-requested w-help-text">
+            {% if requested.comment %}
+                <div class="w-flex w-space-x-4">
+                    {% icon name='comment' classname='w-w-4 w-h-4 w-text-info-100 w-shrink-0' %}
+                    <p class="changes-requested__comment w-flex-1"><span class="w-sr-only">{% trans "Comment:" %} </span>“{{ requested.comment|linebreaksbr }}”</p>
+                </div>
+            {% endif %}
+            {% if requested.by %}
+                <p class="w-ml-8">{% blocktrans trimmed with name=requested.by|user_display_name %}by {{ name }}{% endblocktrans %}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
