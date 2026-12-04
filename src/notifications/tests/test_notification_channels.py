@@ -220,6 +220,33 @@ class TestRows:
 
 
 class TestSettingsPage:
+    def test_saving_sets_the_matching_wagtail_switches(self, moderator):
+        rows = rows_for(moderator)
+        data = {f'{kind}-{channel}': 'on' for kind, _ in rows for channel in ('email', 'in_app')}
+        del data[f'{Type.ACTION_SUBMITTED}-email']
+        del data[f'{Type.ACTION_CHANGES_REQUESTED}-email']
+        form = NotificationChannelsForm(data, user=moderator, rows=rows)
+        assert form.is_valid()
+
+        form.save()
+
+        profile = UserProfile.get_for_user(moderator)
+        assert (profile.submitted_notifications, profile.rejected_notifications, profile.approved_notifications) == (
+            False,
+            False,
+            True,
+        )
+
+    def test_saving_leaves_switches_of_rows_not_shown(self, editor):
+        rows = [(kind, label) for kind, label in rows_for(editor) if kind != Type.ACTION_APPROVED]
+        data = {f'{kind}-{channel}': '' for kind, _ in rows for channel in ('email', 'in_app')}
+        form = NotificationChannelsForm(data, user=editor, rows=rows)
+        assert form.is_valid()
+
+        form.save()
+
+        assert UserProfile.get_for_user(editor).approved_notifications is True
+
     def test_email_starts_from_the_earlier_wagtail_switch(self, editor):
         profile = UserProfile.get_for_user(editor)
         profile.rejected_notifications = False
