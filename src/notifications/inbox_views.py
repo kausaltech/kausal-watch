@@ -34,16 +34,10 @@ def unread_count(user: User) -> int:
     return InboxNotification.objects.filter(recipient=user).unread()[: UNREAD_COUNT_CAP + 1].count()
 
 
-def unread_label(count: int) -> str:
+def new_notifications_label(count: int) -> str:
     if count > UNREAD_COUNT_CAP:
-        return _('More than %(count)d unread notifications') % {'count': UNREAD_COUNT_CAP}
-    return ngettext('%(count)d unread notification', '%(count)d unread notifications', count) % {'count': count}
-
-
-def inbox_link_label(count: int) -> str:
-    if not count:
-        return _('Inbox')
-    return _('Inbox, %(unread)s') % {'unread': unread_label(count)}
+        return _('More than %(count)d new notifications') % {'count': UNREAD_COUNT_CAP}
+    return ngettext('%(count)d new notification', '%(count)d new notifications', count) % {'count': count}
 
 
 def _name(user: User | None) -> str:
@@ -112,8 +106,7 @@ def unread_count_view(request: HttpRequest) -> JsonResponse:
     return JsonResponse({
         'count': min(count, UNREAD_COUNT_CAP),
         'capped': count > UNREAD_COUNT_CAP,
-        'label': unread_label(count),
-        'link_label': inbox_link_label(count),
+        'label': new_notifications_label(count),
     })
 
 
