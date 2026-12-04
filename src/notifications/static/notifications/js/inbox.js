@@ -1,24 +1,21 @@
 (function () {
   const POLL_MS = 30000;
 
-  function inboxLink() {
+  function newNotificationsItem() {
     return document.querySelector('[data-inbox-link]');
   }
 
   async function refresh() {
-    const link = inboxLink();
-    if (!link || document.hidden) return;
+    const item = newNotificationsItem();
+    if (!item || document.hidden) return;
     try {
-      const response = await fetch(link.dataset.inboxCountUrl, { credentials: 'same-origin' });
+      const response = await fetch(item.dataset.inboxCountUrl, { credentials: 'same-origin' });
       if (!response.ok) return;
-      const { count, label, link_label: linkLabel } = await response.json();
-      link.toggleAttribute('data-inbox-unread', count > 0);
-      link.setAttribute('aria-label', linkLabel);
-      if (count > 0) {
-        link.setAttribute('title', label);
-      } else {
-        link.removeAttribute('title');
-      }
+      const { count, label } = await response.json();
+      item.toggleAttribute('data-inbox-unread', count > 0);
+      item.setAttribute('aria-label', label);
+      const text = item.querySelector('.menuitem-label');
+      if (text) text.textContent = label;
     } catch (e) {
       // Try again on the next poll
     }

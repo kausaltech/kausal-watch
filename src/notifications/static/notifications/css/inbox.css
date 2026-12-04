@@ -2,19 +2,14 @@
     /* Fixed so the dark theme's lighter red keeps the white count readable */
     --inbox-unread-red: hsl(0 57.4% 51.2%);
 }
-[data-inbox-link] { position: relative; }
-[data-inbox-link][data-inbox-unread]::after {
-    content: '';
-    position: absolute;
-    top: 0.6rem;
-    left: 1.9rem;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--inbox-unread-red);
-    /* Sets the dot apart from the dark sidebar */
-    box-shadow: 0 0 0 1px var(--w-color-white);
-}
+/* The "N new notifications" item: red, at the bottom of the main menu, hidden while nothing is unread */
+.sidebar-main-menu__list > li:has(> .inbox-alert:not([data-inbox-unread])) { display: none; }
+.sidebar-main-menu:has(.inbox-alert[data-inbox-unread]) { display: flex; flex-direction: column; flex-grow: 1; }
+.sidebar-main-menu:has(.inbox-alert[data-inbox-unread]) .sidebar-main-menu__list { display: flex; flex-direction: column; flex-grow: 1; }
+.sidebar-main-menu__list > li:has(> .inbox-alert) { margin-top: auto; }
+.inbox-alert[data-inbox-unread],
+.inbox-alert[data-inbox-unread]:hover,
+.inbox-alert[data-inbox-unread]:focus { background-color: var(--inbox-unread-red); color: var(--w-color-white); }
 .inbox__toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .inbox__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--w-color-border-furniture); }
 .inbox__item {

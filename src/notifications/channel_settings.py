@@ -77,21 +77,24 @@ def rows_for(user: User) -> list[tuple[InboxNotification.Type, Promise]]:
     return rows
 
 
-def inbox_visible(request: HttpRequest) -> bool:
+def inbox_visible_for_user(user: User) -> bool:
     """Tell whether the user has notifications in their inbox, or can get one that applies to them with In app on."""
     if not inbox_enabled():
         return False
-    cached = getattr(request, '_inbox_visible', None)
+    cached = getattr(user, '_inbox_visible', None)
     if cached is not None:
         return cached
-    user = user_or_bust(request.user)
     visible = InboxNotification.objects.filter(recipient=user).unarchived().exists()
     if not visible:
         kinds = [kind for kind, _label in rows_for(user)]
         switched_off = NotificationPreference.objects.filter(user=user, kind__in=kinds, in_app=False).count()
         visible = len(kinds) > switched_off
-    request._inbox_visible = visible  # type: ignore[attr-defined]
+    user._inbox_visible = visible  # type: ignore[attr-defined]
     return visible
+
+
+def inbox_visible(request: HttpRequest) -> bool:
+    return inbox_visible_for_user(user_or_bust(request.user))
 
 
 class NotificationChannelsForm(forms.Form):
