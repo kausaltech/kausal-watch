@@ -21,14 +21,14 @@ from .inbox_views import (
     InboxView,
     delete_all_read_view,
     delete_view,
-    inbox_link_label,
     mark_all_read_view,
     mark_read_view,
+    new_notifications_label,
     open_view,
     unread_count,
     unread_count_view,
-    unread_label,
 )
+from .sidebar import add_inbox_to_account_menu
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
@@ -49,25 +49,35 @@ def register_inbox_urls():
     ]
 
 
-class InboxMenuItem(MenuItem):
+class NewNotificationsMenuItem(MenuItem):
+    """The red "N new notifications" item, at the bottom of the main menu and hidden while nothing is unread."""
+
     def is_shown(self, request: HttpRequest) -> bool:
         return inbox_visible(request)
 
     def render_component(self, request: HttpRequest) -> LinkMenuItemComponent:
         count = unread_count(user_or_bust(request.user))
-        attrs = {**self.attrs, 'data-inbox-link': '', 'data-inbox-count-url': reverse('notifications_inbox_unread_count')}
-        attrs['aria-label'] = inbox_link_label(count)
+        label = new_notifications_label(count)
+        attrs = {
+            **self.attrs,
+            'data-inbox-link': '',
+            'data-inbox-count-url': reverse('notifications_inbox_unread_count'),
+            'aria-label': label,
+        }
         if count:
             attrs['data-inbox-unread'] = ''
-            attrs['title'] = unread_label(count)
-        return LinkMenuItemComponent(
-            self.name, self.label, self.url, icon_name=self.icon_name, classname=self.classname, attrs=attrs
-        )
+        return LinkMenuItemComponent(self.name, label, self.url, icon_name=self.icon_name, classname='inbox-alert', attrs=attrs)
 
 
 @hooks.register('register_admin_menu_item')
-def register_inbox_menu_item():
-    return InboxMenuItem(_('Inbox'), reverse('notifications_inbox'), icon_name='fontawesome-bell-regular', order=1)
+def register_new_notifications_menu_item():
+    # Last in the menu; its CSS moves it to the bottom, above the user menu
+    return NewNotificationsMenuItem(
+        _('New notifications'), reverse('notifications_inbox'), icon_name='fontawesome-bell-regular', order=100000
+    )
+
+
+add_inbox_to_account_menu()
 
 
 @hooks.register('insert_global_admin_js')

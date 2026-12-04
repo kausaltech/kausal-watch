@@ -46,6 +46,12 @@ def editor(action) -> User:
     return h.make_contact_person(action)
 
 
+def sidebar_props(html: str) -> str:
+    """Return the data of the admin sidebar, which holds the user menu."""
+    start = html.index('id="wagtail-sidebar-props"')
+    return html[start : html.index('</script>', start)]
+
+
 def notify_moderator(action: Action, moderator: User, editor: User, **kwargs) -> InboxNotification:
     [notification] = notify([moderator], Type.ACTION_SUBMITTED, action, plan=action.plan, actor=editor, **kwargs)
     return notification
@@ -57,12 +63,7 @@ def test_unread_count(client, action, moderator, editor):
 
     data = client.get(reverse('notifications_inbox_unread_count')).json()
 
-    assert data == {
-        'count': 1,
-        'capped': False,
-        'label': '1 unread notification',
-        'link_label': 'Inbox, 1 unread notification',
-    }
+    assert data == {'count': 1, 'capped': False, 'label': '1 new notification'}
 
 
 def test_unread_count_is_capped(client, action, moderator, editor):
@@ -182,7 +183,8 @@ def test_front_page_and_sidebar_show_unread(client, action, moderator, editor):
     assert 'Unread notifications' in content
     assert '<span class="inbox-summary__count" aria-hidden="true">1</span>' in content
     assert 'data-inbox-unread' in content
-    assert 'Inbox, 1 unread notification' in content
+    assert '1 new notification' in content
+    assert '"inbox"' in sidebar_props(content)
 
 
 def test_nothing_shown_without_unread(client, action, moderator):
@@ -193,6 +195,7 @@ def test_nothing_shown_without_unread(client, action, moderator):
     assert 'Unread notifications' not in content
     assert 'data-inbox-unread' not in content
     assert 'data-inbox-link' in content
+    assert '"inbox"' in sidebar_props(content)
 
 
 def test_inbox_is_off_without_the_moderation_ui(client, settings, moderator):
@@ -201,7 +204,9 @@ def test_inbox_is_off_without_the_moderation_ui(client, settings, moderator):
 
     assert client.get(reverse('notifications_inbox')).status_code == 404
     assert client.get(reverse('notifications_inbox_unread_count')).status_code == 404
-    assert 'data-inbox-link' not in client.get(reverse('wagtailadmin_home')).content.decode()
+    content = client.get(reverse('wagtailadmin_home')).content.decode()
+    assert 'data-inbox-link' not in content
+    assert '"inbox"' not in sidebar_props(content)
 
 
 def test_mark_one_read(client, action, moderator, editor):
