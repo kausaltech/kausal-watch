@@ -16,7 +16,7 @@ from kausal_common.users import user_or_bust
 from actions.models import ActionContactPerson, Plan
 from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification, NotificationPreference
-from notifications.preferences import email_by_default
+from notifications.preferences import email_by_default, write_back_to_wagtail_switches
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -128,6 +128,7 @@ class NotificationChannelsForm(forms.Form):
                     'in_app': self.cleaned_data[f'{kind}-in_app'],
                 },
             )
+        write_back_to_wagtail_switches(self.user, {kind: self.cleaned_data[f'{kind}-email'] for kind in self.kinds})
 
 
 class NotificationChannelsPanel(BaseSettingsPanel):

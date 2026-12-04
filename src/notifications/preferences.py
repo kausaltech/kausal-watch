@@ -26,6 +26,29 @@ WAGTAIL_SWITCHES: dict[InboxNotification.Type, str] = {
 }
 
 
+# The row whose email choice is written back to each switch, so that page moderation emails follow the table too
+SWITCH_SET_FROM: dict[str, InboxNotification.Type] = {
+    'submitted': Type.ACTION_SUBMITTED,
+    'rejected': Type.ACTION_CHANGES_REQUESTED,
+    'approved': Type.ACTION_APPROVED,
+}
+
+
+def write_back_to_wagtail_switches(user: User, email_choices: dict[InboxNotification.Type, bool]) -> None:
+    """Set the user's Wagtail switches from their email choices in the settings table."""
+    profile = UserProfile.get_for_user(user)
+    changed = []
+    for switch, kind in SWITCH_SET_FROM.items():
+        if kind not in email_choices:
+            continue
+        field = f'{switch}_notifications'
+        if getattr(profile, field) != email_choices[kind]:
+            setattr(profile, field, email_choices[kind])
+            changed.append(field)
+    if changed:
+        profile.save(update_fields=changed)
+
+
 def email_by_default(user: User, kind: InboxNotification.Type) -> bool:
     """Tell whether the user gets the kind by email when they have not chosen in the settings table."""
     switch = WAGTAIL_SWITCHES.get(kind)
