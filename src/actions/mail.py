@@ -20,6 +20,7 @@ from wagtail.users.models import UserProfile
 from aplans.email_sender import EmailSender
 
 from notifications.dispatch import dispatch
+from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification
 
 from .models import Action
@@ -47,15 +48,15 @@ class DispatchingNotifierMixin(EmailNotificationMixin):
     # The switch on Wagtail's `UserProfile` that also governs this email
     profile_switch: ClassVar[str]
 
-    def filter_email_recipients(self, users: Iterable[User | None]) -> set[User]:
-        """Filter like Wagtail's `get_valid_recipients()`, by the given switch."""
+    def filter_email_recipients(self, users: Iterable[User | None], *, follow_switch: bool = True) -> set[User]:
+        """Filter like Wagtail's `get_valid_recipients()`, by the given switch unless told otherwise."""
         return {
             user
             for user in users
             if user
             and user.is_active
             and user.email
-            and getattr(UserProfile.get_for_user(user), f'{self.profile_switch}_notifications')
+            and (not follow_switch or getattr(UserProfile.get_for_user(user), f'{self.profile_switch}_notifications'))
         }
 
     def get_valid_recipients(self, instance, **kwargs):
@@ -68,7 +69,8 @@ class DispatchingNotifierMixin(EmailNotificationMixin):
 
         def send_email(users: Sequence[User]) -> None:
             nonlocal sent
-            valid = self.filter_email_recipients(users)
+            # With the inbox, the dispatch has applied the settings table, which replaces Wagtail's switch
+            valid = self.filter_email_recipients(users, follow_switch=not inbox_enabled())
             if not valid:
                 return
             template_set = self.get_template_set(instance, **kwargs)

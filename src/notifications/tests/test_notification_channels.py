@@ -114,7 +114,7 @@ class TestModerationFollowsTheChoice:
 
         assert emailed(mailoutbox) == [moderator.email]
 
-    def test_wagtails_switch_still_stops_the_email_but_not_the_inbox(self, client, mailoutbox, action, editor, moderator):
+    def test_without_a_choice_the_earlier_wagtail_switch_decides_the_email(self, client, mailoutbox, action, editor, moderator):
         profile = UserProfile.get_for_user(moderator)
         profile.submitted_notifications = False
         profile.save()
@@ -123,6 +123,16 @@ class TestModerationFollowsTheChoice:
 
         assert emailed(mailoutbox) == []
         assert inbox_of(moderator) == [Type.ACTION_SUBMITTED]
+
+    def test_a_saved_choice_overrides_the_earlier_wagtail_switch(self, client, mailoutbox, action, editor, moderator):
+        profile = UserProfile.get_for_user(moderator)
+        profile.submitted_notifications = False
+        profile.save()
+        choose(moderator, Type.ACTION_SUBMITTED, email=True)
+
+        submit(client, editor, action)
+
+        assert emailed(mailoutbox) == [moderator.email]
 
     def test_changes_requested(self, client, mailoutbox, action, editor, moderator):
         choose(editor, Type.ACTION_CHANGES_REQUESTED, email=False)
@@ -210,6 +220,28 @@ class TestRows:
 
 
 class TestSettingsPage:
+    def test_email_starts_from_the_earlier_wagtail_switch(self, editor):
+        profile = UserProfile.get_for_user(editor)
+        profile.rejected_notifications = False
+        profile.save()
+
+        form = NotificationChannelsForm(user=editor, rows=rows_for(editor))
+
+        assert form.fields[f'{Type.ACTION_CHANGES_REQUESTED}-email'].initial is False
+        assert form.fields[f'{Type.ACTION_CHANGES_REQUESTED}-in_app'].initial is True
+        assert form.fields[f'{Type.ACTION_APPROVED}-email'].initial is True
+
+    @pytest.mark.parametrize('inbox', [True, False], ids=['with_inbox', 'without_inbox'])
+    def test_replaced_wagtail_switches_are_hidden_with_the_inbox(self, client, settings, plan, inbox):
+        settings.ENABLE_ACTION_MODERATION_UI = inbox
+        client.force_login(h.make_superuser(plan))
+
+        content = client.get(reverse('wagtailadmin_account')).content.decode()
+
+        for switch in ('submitted', 'approved', 'rejected'):
+            assert (f'name="notifications-{switch}_notifications"' in content) is not inbox
+        assert 'name="notifications-updated_comments_notifications"' in content
+
     def test_shows_the_table(self, client, editor):
         client.force_login(editor)
 

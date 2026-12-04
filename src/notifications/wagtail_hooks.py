@@ -28,6 +28,7 @@ from .inbox_views import (
     unread_count,
     unread_count_view,
 )
+from .preferences import hide_replaced_wagtail_switches
 from .sidebar import add_inbox_to_account_menu
 
 if TYPE_CHECKING:
@@ -78,6 +79,7 @@ def register_new_notifications_menu_item():
 
 
 add_inbox_to_account_menu()
+hide_replaced_wagtail_switches()
 
 
 @hooks.register('insert_global_admin_js')
