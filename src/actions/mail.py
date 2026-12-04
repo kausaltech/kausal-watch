@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, ClassVar, cast
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 from django.utils.translation import override
-from wagtail.admin.admin_url_finder import AdminURLFinder
 from wagtail.admin.mail import (
     EmailNotificationMixin,
     GroupApprovalTaskStateSubmissionEmailNotifier,
@@ -20,6 +19,7 @@ from wagtail.users.models import UserProfile
 from aplans.email_sender import EmailSender
 
 from notifications.dispatch import dispatch
+from notifications.email_links import RecipientLinkFinder
 from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification
 
@@ -111,7 +111,7 @@ class BaseActionModeratorApprovalTaskStateEmailNotifier(DispatchingNotifierMixin
         context['plan'] = getattr(content_object, 'plan', None)
         context['task'] = task_state.task.specific
         # Without a user, the finder skips the permission check; the recipients are not logged in
-        context['admin_url_finder'] = AdminURLFinder(None)
+        context['admin_url_finder'] = RecipientLinkFinder(context)
         context['model_name'] = content_object._meta.verbose_name
         context['submitter'] = task_state.revision.user if task_state.revision else task_state.workflow_state.requested_by
         return context
@@ -258,6 +258,7 @@ class WorkflowStateApprovalWithCommentEmailNotifier(DispatchingNotifierMixin, Wo
         task_state = workflow_state.current_task_state.specific
         if task_state:
             context['comment'] = task_state.get_comment()
+        context['admin_url_finder'] = RecipientLinkFinder(context)
         return context
 
 
@@ -267,6 +268,11 @@ class WorkflowStateRejectionDispatchingEmailNotifier(DispatchingNotifierMixin, W
     notification = 'rejected'
     kind = InboxNotification.Type.ACTION_CHANGES_REQUESTED
     profile_switch = 'rejected'
+
+    def get_context(self, workflow_state, **kwargs):
+        context = super().get_context(workflow_state, **kwargs)
+        context['admin_url_finder'] = RecipientLinkFinder(context)
+        return context
 
     def __call__(self, instance=None, **kwargs):
         if not self.can_handle(instance, **kwargs):
