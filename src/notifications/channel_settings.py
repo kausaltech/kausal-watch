@@ -16,6 +16,7 @@ from kausal_common.users import user_or_bust
 from actions.models import ActionContactPerson, Plan
 from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification, NotificationPreference
+from notifications.preferences import email_by_default
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -106,11 +107,12 @@ class NotificationChannelsForm(forms.Form):
         self.rows: list[tuple[Promise, BoundField, BoundField]] = []
         for kind, label in rows:
             preference = preferences.get(kind)
+            default = {'email': email_by_default(user, kind), 'in_app': True}
             for channel, channel_label in (('email', _('Email')), ('in_app', _('In app'))):
                 field_label = f'{label}: {channel_label}'
                 self.fields[f'{kind}-{channel}'] = forms.BooleanField(
                     required=False,
-                    initial=getattr(preference, channel) if preference else True,
+                    initial=getattr(preference, channel) if preference else default[channel],
                     label=field_label,
                     widget=forms.CheckboxInput(attrs={'aria-label': field_label}),
                 )
