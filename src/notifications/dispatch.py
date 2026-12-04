@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from notifications.inbox import inbox_enabled, notify
 from notifications.models import NotificationPreference
+from notifications.preferences import email_by_default
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Sequence
@@ -43,7 +44,8 @@ def dispatch(
         preference.user_id: preference for preference in NotificationPreference.objects.filter(user__in=recipients, kind=kind)
     }
     in_app = [user for user in recipients if (p := preferences.get(user.pk)) is None or p.in_app]
-    by_email = [user for user in recipients if (p := preferences.get(user.pk)) is None or p.email]
+    # Without a choice in the settings table, the email follows the user's earlier Wagtail switch
+    by_email = [user for user in recipients if (p.email if (p := preferences.get(user.pk)) else email_by_default(user, kind))]
     if in_app:
         notify(in_app, kind, obj, plan=plan, actor=actor, comment=comment, submitter=submitter, step_name=step_name)
     if by_email:
