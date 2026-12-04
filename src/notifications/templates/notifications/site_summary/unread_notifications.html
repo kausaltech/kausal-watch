@@ -1,0 +1,12 @@
+{% load i18n wagtailadmin_tags %}
+
+<li class="inbox-summary">
+    <span class="inbox-summary__bell">
+        {% icon name="fontawesome-bell-regular" %}
+        <span class="inbox-summary__count" aria-hidden="true">{{ count }}{% if capped %}+{% endif %}</span>
+    </span>
+    <a href="{{ inbox_url }}">
+        {% trans "Unread notifications" %}
+        <span class="w-sr-only">({{ count }}{% if capped %}+{% endif %})</span>
+    </a>
+</li>

@@ -333,6 +333,8 @@ def register_icons(icons):
         # `ModelAdminMenuItem` and `GroupMenuItem` for this hard-coded prefix, and if it's there, it uses
         # CSS-classname-based icons for the menu items. This doesn't work anymore with newer versions of Wagtail.
         'fontawesome-bell',
+        'fontawesome-bell-regular',
+        'fontawesome-envelope-open-regular',
         'fontawesome-link-slash',
         'fontawesome-rotate-left',
         'fontawesome-chart-line',
