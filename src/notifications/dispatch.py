@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from notifications.email_links import linking_to
 from notifications.inbox import inbox_enabled, notify
 from notifications.models import NotificationPreference
 from notifications.preferences import email_by_default
@@ -46,7 +47,10 @@ def dispatch(
     in_app = [user for user in recipients if (p := preferences.get(user.pk)) is None or p.in_app]
     # Without a choice in the settings table, the email follows the user's earlier Wagtail switch
     by_email = [user for user in recipients if (p.email if (p := preferences.get(user.pk)) else email_by_default(user, kind))]
+    created = []
     if in_app:
-        notify(in_app, kind, obj, plan=plan, actor=actor, comment=comment, submitter=submitter, step_name=step_name)
+        created = notify(in_app, kind, obj, plan=plan, actor=actor, comment=comment, submitter=submitter, step_name=step_name)
     if by_email:
-        send_email(by_email)
+        # So that each recipient's link in the email marks their inbox notification read
+        with linking_to(created):
+            send_email(by_email)

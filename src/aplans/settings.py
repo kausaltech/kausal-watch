@@ -334,6 +334,7 @@ MIDDLEWARE = [
     f'{PROJECT_NAME}.middleware.AdminMiddleware',
     'request_log.middleware.LogUnsafeRequestMiddleware',
     'hijack.middleware.HijackUserMiddleware',
+    'notifications.email_links.MarkReadFromEmailLinkMiddleware',
 ]
 
 ROOT_URLCONF = f'{PROJECT_NAME}.urls'
