@@ -606,7 +606,7 @@ class TestWorkflowCombinations:
         assert 'Action in moderation' in html
         assert 'Action of another plan' in html
 
-    def test_plan_and_overdue_labels_follow_the_title_in_that_order(self, client, plan, action, editor):
+    def test_overdue_and_plan_labels_follow_the_title_in_that_order(self, client, plan, action, editor):
         plan.name = 'Sunnyside'
         plan.save(update_fields=['name'])
         other_plan = PlanFactory.create()
@@ -621,7 +621,7 @@ class TestWorkflowCombinations:
         html = review_panel(client, select_plan(moderator, plan))
 
         assert re.search(
-            r'Action in moderation</a>\s*<span class="w-status w-status--label">\s*Sunnyside\s*</span>\s*'
-            r'<span class="w-status w-status--primary">\s*Overdue\s*</span>',
+            r'Action in moderation</a>\s*<span class="w-status w-status--primary">\s*Overdue\s*</span>\s*'
+            r'<span class="w-status w-status--label">\s*Sunnyside\s*</span>',
             html,
         )
