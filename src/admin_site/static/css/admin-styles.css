@@ -655,3 +655,19 @@ with Wagtail's styles but so far these are required.
 .w-field__wrapper:has(> .w-field--report_template_fields_widget) {
   max-width: 75rem;
 }
+
+/* Wagtail floats dashboard labels to the cell's end, meant for its language column */
+.listing--dashboard .title .w-status--label {
+  float: none;
+}
+.listing--dashboard .title .w-status {
+  margin-inline-start: 0.5em;
+}
+
+/* The language and privacy columns stay empty for actions */
+#awaiting-review-section .listing--dashboard col:nth-child(2),
+#awaiting-review-section .listing--dashboard col:nth-child(3),
+#objects-in-workflow-section .listing--dashboard col:nth-child(2),
+#objects-in-workflow-section .listing--dashboard col:nth-child(3) {
+  width: 0;
+}

@@ -89,10 +89,10 @@ class RowLabelsMixin:
         self._row_labels = {}
         for action, waiting_since in rows:
             labels = []
-            if name_plans:
-                labels.append((action.plan.name_i18n, 'w-status--label'))
             if waiting_since is not None and waiting_since < overdue_since:
                 labels.append((str(_('Overdue')), 'w-status--primary'))
+            if name_plans:
+                labels.append((action.plan.name_i18n, 'w-status--label'))
             if labels:
                 self._row_labels[action.get_admin_edit_url()] = labels
 
