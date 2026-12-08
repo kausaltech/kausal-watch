@@ -3317,22 +3317,22 @@ msgstr "Element %(index)s von %(total)s"
 #: src/actions/templates/actions/notifications/task_state_submitted.txt
 #, python-format
 msgid "Submitted by %(name)s."
-msgstr ""
+msgstr "Eingereicht von %(name)s."
 
 #: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
 #, python-format
 msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
-msgstr ""
+msgstr "Ihre %(model_name)s \"%(title)s\" wurde zur Moderation eingereicht"
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
 msgid "You can view the %(model_name)s here:"
-msgstr ""
+msgstr "Sie können die %(model_name)s hier anzeigen:"
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
 msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
-msgstr ""
+msgstr "Ihre %(model_name)s \"%(title)s\" wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Sie werden benachrichtigt, sobald sie geprüft wurde."
 
 #: src/actions/templates/site_summary/actions.html
 #, python-format
