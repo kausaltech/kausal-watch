@@ -1981,7 +1981,7 @@ msgstr "acciones del grupo de impacto"
 
 #: src/actions/models/action.py
 msgid "Approve with comment"
-msgstr ""
+msgstr "Aprobar con comentario"
 
 #: src/actions/models/action.py
 msgid "Request changes"
@@ -4048,11 +4048,11 @@ msgstr "Páginas de tipo categoría"
 
 #: src/actions/wagtail_hooks.py
 msgid "Overdue"
-msgstr ""
+msgstr "Con retraso"
 
 #: src/actions/wagtail_hooks.py
 msgid "Your submissions in moderation"
-msgstr ""
+msgstr "Sus envíos en moderación"
 
 #: src/actions/wagtail_hooks.py
 #, fuzzy
@@ -4381,16 +4381,13 @@ msgid "Your Kausal Watch admin portal has moved."
 msgstr ""
 
 #: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
-#, fuzzy
-#| msgid "comment"
 msgid "Comment:"
-msgstr "comentario"
+msgstr "Comentario:"
 
 #: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
-#, fuzzy, python-format
-#| msgid "Submitted by %(name)s."
+#, python-format
 msgid "by %(name)s"
-msgstr "Enviada por %(name)s."
+msgstr "por %(name)s"
 
 #: src/admin_site/utils.py
 msgid "Public field"
@@ -6390,36 +6387,36 @@ msgstr "Notificaciones"
 
 #: src/notifications/channel_settings.py
 msgid "Waiting for my review"
-msgstr ""
+msgstr "En espera de mi revisión"
 
 #: src/notifications/channel_settings.py
 msgid "Withdrawn from my review"
-msgstr ""
+msgstr "Retirado de mi revisión"
 
 #: src/notifications/channel_settings.py
 msgid "My submission was received"
-msgstr ""
+msgstr "Mi envío fue recibido"
 
 #: src/notifications/channel_settings.py
 msgid "Changes requested on my submission"
-msgstr ""
+msgstr "Se solicitaron cambios en mi envío"
 
 #: src/notifications/channel_settings.py
 msgid "My submission was approved"
-msgstr ""
+msgstr "Mi envío fue aprobado"
 
 #: src/notifications/channel_settings.py
 #: src/notifications/templates/notifications/account/notification_channels.html
 msgid "In app"
-msgstr ""
+msgstr "En la aplicación"
 
 #: src/notifications/channel_settings.py
 msgid "How you are notified"
-msgstr ""
+msgstr "Cómo recibe las notificaciones"
 
 #: src/notifications/channel_settings.py
 msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
-msgstr ""
+msgstr "Elija para cada tipo de notificación si la recibe por correo electrónico, en la bandeja de entrada o de ambas formas."
 
 #: src/notifications/forms.py
 #, python-format
@@ -6449,103 +6446,100 @@ msgid "These are sent when a visitor has left feedback for this plan."
 msgstr "Se envían cuando un visitante ha dejado comentarios para este plan."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "receive action feedback notifications"
+#, python-format
 msgid "More than %(count)d new notifications"
-msgstr "recibir notificaciones de acciones"
+msgstr "Más de %(count)d notificaciones nuevas"
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "The content of the notification"
+#, python-format
 msgid "%(count)d new notification"
 msgid_plural "%(count)d new notifications"
-msgstr[0] "Contenido de la notificación"
-msgstr[1] "Contenido de la notificación"
+msgstr[0] "%(count)d notificación nueva"
+msgstr[1] "%(count)d notificaciones nuevas"
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review at step \"%(step)s\"."
-msgstr ""
+msgstr "\"%(title)s\", enviado por %(submitter)s, está en espera de su revisión en el paso \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
-msgstr ""
+msgstr "\"%(title)s\", enviado por %(submitter)s, está en espera de su revisión."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was received and is waiting for review at step \"%(step)s\"."
-msgstr ""
+msgstr "\"%(title)s\" se recibió y está en espera de revisión en el paso \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was received and is waiting for review."
-msgstr ""
+msgstr "\"%(title)s\" se recibió y está en espera de revisión."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s requested changes to \"%(title)s\" at step \"%(step)s\"."
-msgstr ""
+msgstr "%(actor)s solicitó cambios en \"%(title)s\" en el paso \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s requested changes to \"%(title)s\"."
-msgstr ""
+msgstr "%(actor)s solicitó cambios en \"%(title)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s approved \"%(title)s\"."
-msgstr ""
+msgstr "%(actor)s aprobó \"%(title)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s withdrew \"%(title)s\" from review at step \"%(step)s\"."
-msgstr ""
+msgstr "%(actor)s retiró \"%(title)s\" de la revisión en el paso \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s withdrew \"%(title)s\" from review."
-msgstr ""
+msgstr "%(actor)s retiró \"%(title)s\" de la revisión."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" is waiting for your review."
-msgstr ""
+msgstr "\"%(title)s\" está en espera de su revisión."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "Changes were requested to \"%(title)s\" at step \"%(step)s\"."
-msgstr ""
+msgstr "Se solicitaron cambios en \"%(title)s\" en el paso \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "Changes were requested to \"%(title)s\"."
-msgstr ""
+msgstr "Se solicitaron cambios en \"%(title)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was approved."
-msgstr ""
+msgstr "\"%(title)s\" fue aprobado."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was withdrawn from review at step \"%(step)s\"."
-msgstr ""
+msgstr "\"%(title)s\" fue retirado de la revisión en el paso \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "The %(model_name)s \"%(title)s\" has been withdrawn from moderation."
+#, python-format
 msgid "\"%(title)s\" was withdrawn from review."
-msgstr "El sitio %(model_name)s \"%(title)s\" ha sido retirado de la moderación."
+msgstr "\"%(title)s\" fue retirado de la revisión."
 
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
-msgstr ""
+msgstr "Bandeja de entrada"
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" is no longer available."
-msgstr ""
+msgstr "\"%(title)s\" ya no está disponible."
 
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
@@ -6778,87 +6772,67 @@ msgstr "recibir notificaciones de acciones"
 
 #: src/notifications/models.py
 msgid "Waiting for review"
-msgstr ""
+msgstr "En espera de revisión"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Permission denied"
 msgid "Submission received"
-msgstr "Permiso denegado"
+msgstr "Envío recibido"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Accessibility"
 msgid "Changes requested"
-msgstr "Accesibilidad"
+msgstr "Cambios solicitados"
 
 #: src/notifications/models.py
 msgid "Withdrawn from review"
-msgstr ""
+msgstr "Retirado de la revisión"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Recipients"
 msgid "recipient"
-msgstr "Destinatarios"
+msgstr "destinatario"
 
 #: src/notifications/models.py
 msgid "actor"
-msgstr ""
+msgstr "autor"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Submitted"
 msgid "submitter"
-msgstr "Enviada"
+msgstr "remitente"
 
 #: src/notifications/models.py
 msgid "step"
-msgstr ""
+msgstr "paso"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "created at"
 msgid "read at"
-msgstr "creado en"
+msgstr "leído el"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "inbox notification"
-msgstr "Notificaciones puntuales"
+msgstr "notificación de la bandeja de entrada"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "inbox notifications"
-msgstr "Notificaciones puntuales"
+msgstr "notificaciones de la bandeja de entrada"
 
 #: src/notifications/models.py
 msgid "user"
 msgstr "usuario"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Notifications"
 msgid "notification"
-msgstr "Notificaciones"
+msgstr "notificación"
 
 #: src/notifications/models.py
 msgid "in app"
-msgstr ""
+msgstr "en la aplicación"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Notification preferences"
 msgid "notification preference"
-msgstr "Preferencias de notificación"
+msgstr "preferencia de notificación"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Notification preferences"
 msgid "notification preferences"
-msgstr "Preferencias de notificación"
+msgstr "preferencias de notificación"
 
 #: src/notifications/notifications.py
 msgctxt "task_late"
@@ -6948,42 +6922,32 @@ msgid "Manually scheduled notification"
 msgstr "Notificación programada manualmente"
 
 #: src/notifications/templates/notifications/account/notification_channels.html
-#, fuzzy
-#| msgid "Notifications"
 msgid "Notification"
-msgstr "Notificaciones"
+msgstr "Notificación"
 
 #: src/notifications/templates/notifications/inbox.html
-#, fuzzy
-#| msgid "Mark as processed"
 msgid "Mark all as read"
-msgstr "Marcar como procesado"
+msgstr "Marcar todo como leído"
 
 #: src/notifications/templates/notifications/inbox.html
 msgid "Delete all read"
-msgstr ""
+msgstr "Eliminar todo lo leído"
 
 #: src/notifications/templates/notifications/inbox.html
 msgid "Unread:"
-msgstr ""
+msgstr "No leída:"
 
 #: src/notifications/templates/notifications/inbox.html
-#, fuzzy
-#| msgid "Mark as processed"
 msgid "Mark as read"
-msgstr "Marcar como procesado"
+msgstr "Marcar como leída"
 
 #: src/notifications/templates/notifications/inbox.html
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "You have no notifications."
-msgstr "Notificaciones puntuales"
+msgstr "No tiene notificaciones."
 
 #: src/notifications/templates/notifications/site_summary/unread_notifications.html
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "Unread notifications"
-msgstr "Notificaciones puntuales"
+msgstr "Notificaciones no leídas"
 
 #: src/notifications/wagtail_admin.py
 msgid "Cannot schedule a notification for the past"
@@ -7028,10 +6992,8 @@ msgid "Notification preferences"
 msgstr "Preferencias de notificación"
 
 #: src/notifications/wagtail_hooks.py
-#, fuzzy
-#| msgid "Notifications"
 msgid "New notifications"
-msgstr "Notificaciones"
+msgstr "Notificaciones nuevas"
 
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"

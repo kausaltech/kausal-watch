@@ -1868,7 +1868,7 @@ msgstr "toimenpiteen vaikuttavuusryhmät"
 
 #: src/actions/models/action.py
 msgid "Approve with comment"
-msgstr ""
+msgstr "Hyväksy kommentin kera"
 
 #: src/actions/models/action.py
 msgid "Request changes"
@@ -3760,11 +3760,11 @@ msgstr "Luokkien muutoskuvaukset"
 
 #: src/actions/wagtail_hooks.py
 msgid "Overdue"
-msgstr ""
+msgstr "Myöhässä"
 
 #: src/actions/wagtail_hooks.py
 msgid "Your submissions in moderation"
-msgstr ""
+msgstr "Moderoitavana olevat lähetyksesi"
 
 #: src/actions/wagtail_hooks.py
 msgid "Plan published"
@@ -4071,16 +4071,13 @@ msgid "Your Kausal Watch admin portal has moved."
 msgstr "Kausal Watch -ylläpitosivustosi on vaihtanut osoitetta."
 
 #: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
-#, fuzzy
-#| msgid "comment"
 msgid "Comment:"
-msgstr "kommentti"
+msgstr "Kommentti:"
 
 #: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
-#, fuzzy, python-format
-#| msgid "Submitted by %(name)s."
+#, python-format
 msgid "by %(name)s"
-msgstr "Lähettäjä: %(name)s."
+msgstr "Pyytäjä: %(name)s"
 
 #: src/admin_site/utils.py
 msgid "Public field"
@@ -5875,36 +5872,36 @@ msgstr "Herätteet"
 
 #: src/notifications/channel_settings.py
 msgid "Waiting for my review"
-msgstr ""
+msgstr "Odottaa tarkastustani"
 
 #: src/notifications/channel_settings.py
 msgid "Withdrawn from my review"
-msgstr ""
+msgstr "Vedetty pois tarkastuksestani"
 
 #: src/notifications/channel_settings.py
 msgid "My submission was received"
-msgstr ""
+msgstr "Lähetykseni vastaanotettiin"
 
 #: src/notifications/channel_settings.py
 msgid "Changes requested on my submission"
-msgstr ""
+msgstr "Lähetykseeni pyydettiin muutoksia"
 
 #: src/notifications/channel_settings.py
 msgid "My submission was approved"
-msgstr ""
+msgstr "Lähetykseni hyväksyttiin"
 
 #: src/notifications/channel_settings.py
 #: src/notifications/templates/notifications/account/notification_channels.html
 msgid "In app"
-msgstr ""
+msgstr "Sovelluksessa"
 
 #: src/notifications/channel_settings.py
 msgid "How you are notified"
-msgstr ""
+msgstr "Miten saat herätteet"
 
 #: src/notifications/channel_settings.py
 msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
-msgstr ""
+msgstr "Valitse kunkin herätetyypin kohdalla, saatko sen sähköpostiin, saapuneisiin vai molempiin."
 
 #: src/notifications/forms.py
 #, python-format
@@ -5934,104 +5931,100 @@ msgid "These are sent when a visitor has left feedback for this plan."
 msgstr "Näitä lähetetään kun sivuston vierailija on jättänyt palautetta toimenpideohjelmasta."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "receive action feedback notifications"
+#, python-format
 msgid "More than %(count)d new notifications"
-msgstr "vastaanota herätteitä toimenpiteen palautteista"
+msgstr "Yli %(count)d uutta herätettä"
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "The content of the notification"
+#, python-format
 msgid "%(count)d new notification"
 msgid_plural "%(count)d new notifications"
-msgstr[0] "Herätteen sisältö"
-msgstr[1] "Herätteen sisältö"
+msgstr[0] "%(count)d uusi heräte"
+msgstr[1] "%(count)d uutta herätettä"
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review at step \"%(step)s\"."
-msgstr ""
+msgstr "\"%(title)s\" odottaa tarkastustasi vaiheessa \"%(step)s\". Lähettäjä: %(submitter)s."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
-msgstr ""
+msgstr "\"%(title)s\" odottaa tarkastustasi. Lähettäjä: %(submitter)s."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was received and is waiting for review at step \"%(step)s\"."
-msgstr ""
+msgstr "\"%(title)s\" vastaanotettiin ja odottaa tarkastusta vaiheessa \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was received and is waiting for review."
-msgstr ""
+msgstr "\"%(title)s\" vastaanotettiin ja odottaa tarkastusta."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s requested changes to \"%(title)s\" at step \"%(step)s\"."
-msgstr ""
+msgstr "%(actor)s pyysi muutoksia kohteeseen \"%(title)s\" vaiheessa \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s requested changes to \"%(title)s\"."
-msgstr ""
+msgstr "%(actor)s pyysi muutoksia kohteeseen \"%(title)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s approved \"%(title)s\"."
-msgstr ""
+msgstr "%(actor)s hyväksyi kohteen \"%(title)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s withdrew \"%(title)s\" from review at step \"%(step)s\"."
-msgstr ""
+msgstr "%(actor)s veti kohteen \"%(title)s\" pois tarkastuksesta vaiheessa \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "%(actor)s withdrew \"%(title)s\" from review."
-msgstr ""
+msgstr "%(actor)s veti kohteen \"%(title)s\" pois tarkastuksesta."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" is waiting for your review."
-msgstr ""
+msgstr "\"%(title)s\" odottaa tarkastustasi."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "Changes were requested to \"%(title)s\" at step \"%(step)s\"."
-msgstr ""
+msgstr "Kohteeseen \"%(title)s\" pyydettiin muutoksia vaiheessa \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "Changes were requested to \"%(title)s\"."
-msgstr ""
+msgstr "Kohteeseen \"%(title)s\" pyydettiin muutoksia."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was approved."
-msgstr ""
+msgstr "\"%(title)s\" hyväksyttiin."
 
 #: src/notifications/inbox_views.py
 #, python-format
 msgid "\"%(title)s\" was withdrawn from review at step \"%(step)s\"."
-msgstr ""
+msgstr "\"%(title)s\" vedettiin pois tarkastuksesta vaiheessa \"%(step)s\"."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "The %(model_name)s \"%(title)s\" has been withdrawn from moderation."
+#, python-format
 msgid "\"%(title)s\" was withdrawn from review."
-msgstr "%(model_name)s \"%(title)s\" on peruutettu katselmoinnista."
+msgstr "\"%(title)s\" vedettiin pois tarkastuksesta."
 
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
-msgstr ""
+msgstr "Saapuneet"
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "%(field)s (no longer customizable)"
+#, python-format
 msgid "\"%(title)s\" is no longer available."
-msgstr "%(field)s (ei enää mukautettavissa)"
+msgstr "\"%(title)s\" ei ole enää saatavilla."
 
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
@@ -6267,89 +6260,67 @@ msgstr "vastaanota herätteitä toimenpiteen palautteista"
 
 #: src/notifications/models.py
 msgid "Waiting for review"
-msgstr ""
+msgstr "Odottaa tarkastusta"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Permission denied"
 msgid "Submission received"
-msgstr "Ei käyttövaltuuksia"
+msgstr "Lähetys vastaanotettu"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "access request"
 msgid "Changes requested"
-msgstr "pääsypyyntö"
+msgstr "Muutoksia pyydetty"
 
 #: src/notifications/models.py
 msgid "Withdrawn from review"
-msgstr ""
+msgstr "Vedetty pois tarkastuksesta"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Recipients"
 msgid "recipient"
-msgstr "Vastaanottajat"
+msgstr "vastaanottaja"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "factor"
 msgid "actor"
 msgstr "tekijä"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Submitted"
 msgid "submitter"
-msgstr "Lähetetty"
+msgstr "lähettäjä"
 
 #: src/notifications/models.py
 msgid "step"
-msgstr ""
+msgstr "vaihe"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "created at"
 msgid "read at"
-msgstr "luomisaika"
+msgstr "luettu"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "inbox notification"
-msgstr "Kertaluonteiset ilmoitukset"
+msgstr "saapunut heräte"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "inbox notifications"
-msgstr "Kertaluonteiset ilmoitukset"
+msgstr "saapuneet herätteet"
 
 #: src/notifications/models.py
 msgid "user"
 msgstr "käyttäjä"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Notifications"
 msgid "notification"
-msgstr "Herätteet"
+msgstr "heräte"
 
 #: src/notifications/models.py
 msgid "in app"
-msgstr ""
+msgstr "sovelluksessa"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Notification preferences"
 msgid "notification preference"
-msgstr "Heräteasetukset"
+msgstr "heräteasetus"
 
 #: src/notifications/models.py
-#, fuzzy
-#| msgid "Notification preferences"
 msgid "notification preferences"
-msgstr "Heräteasetukset"
+msgstr "heräteasetukset"
 
 #: src/notifications/notifications.py
 msgctxt "task_late"
@@ -6473,42 +6444,32 @@ msgid "Manually scheduled notification"
 msgstr "Manuaalisesti ajastettu ilmoitus"
 
 #: src/notifications/templates/notifications/account/notification_channels.html
-#, fuzzy
-#| msgid "Notifications"
 msgid "Notification"
-msgstr "Herätteet"
+msgstr "Heräte"
 
 #: src/notifications/templates/notifications/inbox.html
-#, fuzzy
-#| msgid "Mark as processed"
 msgid "Mark all as read"
-msgstr "Merkitse käsitellyksi"
+msgstr "Merkitse kaikki luetuiksi"
 
 #: src/notifications/templates/notifications/inbox.html
 msgid "Delete all read"
-msgstr ""
+msgstr "Poista kaikki luetut"
 
 #: src/notifications/templates/notifications/inbox.html
 msgid "Unread:"
-msgstr ""
+msgstr "Lukematon:"
 
 #: src/notifications/templates/notifications/inbox.html
-#, fuzzy
-#| msgid "Mark as processed"
 msgid "Mark as read"
-msgstr "Merkitse käsitellyksi"
+msgstr "Merkitse luetuksi"
 
 #: src/notifications/templates/notifications/inbox.html
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "You have no notifications."
-msgstr "Kertaluonteiset ilmoitukset"
+msgstr "Sinulla ei ole herätteitä."
 
 #: src/notifications/templates/notifications/site_summary/unread_notifications.html
-#, fuzzy
-#| msgid "One-off notifications"
 msgid "Unread notifications"
-msgstr "Kertaluonteiset ilmoitukset"
+msgstr "Lukemattomat herätteet"
 
 #: src/notifications/wagtail_admin.py
 msgid "Cannot schedule a notification for the past"
@@ -6552,10 +6513,8 @@ msgid "Notification preferences"
 msgstr "Heräteasetukset"
 
 #: src/notifications/wagtail_hooks.py
-#, fuzzy
-#| msgid "Notifications"
 msgid "New notifications"
-msgstr "Herätteet"
+msgstr "Uudet herätteet"
 
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
