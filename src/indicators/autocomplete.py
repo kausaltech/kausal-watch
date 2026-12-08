@@ -3,7 +3,6 @@ from typing import TYPE_CHECKING
 from dal import autocomplete
 
 from indicators.models import CommonIndicator, Indicator, Quantity, Unit
-from orgs.models import Organization
 
 if TYPE_CHECKING:
     from aplans.types import WatchAdminRequest
@@ -43,12 +42,8 @@ class IndicatorAutocomplete(autocomplete.Select2QuerySetView):
     def get_queryset(self):
         if not self.request.user.is_authenticated:
             return Indicator.objects.none()
-        qs = Indicator.objects.all()
         plan = self.request.user.get_active_admin_plan()
-        if self.request.user.is_superuser:
-            qs = qs.filter(organization__in=Organization.objects.available_for_plan(plan))
-        else:
-            qs = qs.filter(organization=plan.organization)
+        qs = Indicator.objects.filter(plans__in=plan.get_all_related_plans(inclusive=True)).distinct()
         return qs.filter(name_i18n__icontains=self.q)
 
 
