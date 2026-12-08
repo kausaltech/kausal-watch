@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:50+0200\n"
+"POT-Creation-Date: 2026-12-15 13:04+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -21,6 +21,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.15.1\n"
+
+#: src/actions/blocks/action_content_blocks.py
+msgid "Label"
+msgstr "Selite"
+
+#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
+#: src/reports/tests/test_indicators_sheet.py
+msgid "Unit"
+msgstr "Yksikkö"
+
+#: src/admin_site/templates/admin_site/own_indicators_panel.html
+msgid "Edit data"
+msgstr "Muokkaa dataa"
 
 #: src/access_requests/emails.py
 #, python-format
@@ -100,6 +113,7 @@ msgid "Pending"
 msgstr "Odottaa"
 
 #: src/access_requests/models.py src/aplans/graphql_types.py
+#: src/notifications/models.py
 msgid "Approved"
 msgstr "Hyväksytty"
 
@@ -136,6 +150,7 @@ msgstr "tila"
 #: src/access_requests/models.py src/actions/models/action.py
 #: src/actions/models/pledge.py src/actions/models/public_user.py
 #: src/admin_site/models.py src/aplans/utils.py src/feedback/models.py
+#: src/notifications/models.py
 msgid "created at"
 msgstr "luomisaika"
 
@@ -179,6 +194,8 @@ msgstr "Henkilöt, jotka ovat pyytäneet pääsyä katsomaan tätä toimenpideoh
 #: src/access_requests/templates/access_requests/panel.html
 #: src/actions/pledge_participants_admin.py
 #: src/admin_site/templates/admin_site/pledge_participants_panel.html
+#: src/notifications/channel_settings.py
+#: src/notifications/templates/notifications/account/notification_channels.html
 msgid "Email"
 msgstr "Sähköposti"
 
@@ -373,6 +390,7 @@ msgstr "Viimeksi päivitetty"
 #: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
 #: src/actions/wagtail_hooks.py src/content/models.py
 #: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
+#: src/reports/tests/test_deleted_field_targets.py
 #: src/reports/tests/test_excel_roundtrip.py
 #: src/reports/tests/test_indicators_sheet.py
 msgctxt "Action model"
@@ -455,7 +473,9 @@ msgstr "Muokkaa"
 msgid "Edit '%(title)s'"
 msgstr "Muokkaa kohdetta '%(title)s'"
 
-#: src/actions/action_admin.py src/orgs/wagtail_admin.py
+#: src/actions/action_admin.py
+#: src/notifications/templates/notifications/inbox.html
+#: src/orgs/wagtail_admin.py
 msgid "Delete"
 msgstr "Poista"
 
@@ -808,10 +828,6 @@ msgstr "Osiot"
 #: src/actions/blocks/action_content_blocks.py
 msgid "The task sections shown on the action page, in this order. Sections not listed are not shown."
 msgstr "Toimenpiteen sivulla näytettävät tehtäväosiot tässä järjestyksessä. Osioita, joita ei ole listassa, ei näytetä."
-
-#: src/actions/blocks/action_content_blocks.py
-msgid "Label"
-msgstr "Selite"
 
 #: src/actions/blocks/action_content_blocks.py
 msgid "Value"
@@ -1861,6 +1877,10 @@ msgid "impact group actions"
 msgstr "toimenpiteen vaikuttavuusryhmät"
 
 #: src/actions/models/action.py
+msgid "Approve with comment"
+msgstr ""
+
+#: src/actions/models/action.py
 msgid "Request changes"
 msgstr "Pyydä muutoksia"
 
@@ -2509,7 +2529,7 @@ msgstr "Näkyvyys"
 msgid "Internal: only signed-in users who have been granted access to this plan can view it. Public: anyone can view it, without signing in."
 msgstr "Ei-julkinen: vain kirjautuneet käyttäjät, joille on myönnetty pääsy tähän toimenpideohjelmaan, voivat nähdä sen. Julkinen: kuka tahansa voi nähdä sen ilman kirjautumista."
 
-#: src/actions/models/plan.py
+#: src/actions/models/plan.py src/notifications/models.py
 msgid "archived at"
 msgstr "arkistointiaika"
 
@@ -3092,7 +3112,7 @@ msgstr "käyttäjän valtuustunnus"
 msgid "Opaque secret used as a bearer credential after the user signs up."
 msgstr "Läpinäkymätön salaisuus, jota käytetään bearer-tunnisteena käyttäjän rekisteröitymisen jälkeen."
 
-#: src/actions/models/public_user.py
+#: src/actions/models/public_user.py src/notifications/models.py
 msgid "email"
 msgstr "sähköposti"
 
@@ -3335,25 +3355,25 @@ msgstr "Vedä"
 msgid "Item %(index)s of %(total)s"
 msgstr "Kohde %(index)s / %(total)s"
 
-#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
-msgid "Submitted by %(name)s."
-msgstr "Lähettäjä: %(name)s."
-
-#: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
-#, python-format
-msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
-msgstr "%(model_name)s \"%(title)s\" on lähetetty moderointiin"
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgstr "%(model_name)s \"%(title)s\" on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Saat ilmoituksen, kun se on käsitelty."
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
 msgid "You can view the %(model_name)s here:"
 msgstr "%(model_name)s löytyy täältä:"
 
-#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
 #, python-format
-msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
-msgstr "%(model_name)s \"%(title)s\" on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Saat ilmoituksen, kun se on käsitelty."
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+msgstr "%(model_name)s \"%(title)s\" on lähetetty moderointiin"
+
+#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#, python-format
+msgid "Submitted by %(name)s."
+msgstr "Lähettäjä: %(name)s."
 
 #: src/actions/templates/site_summary/actions.html
 #, python-format
@@ -4014,10 +4034,6 @@ msgstr "Viimeisin datapiste"
 msgid "Edit this indicator"
 msgstr "Muokkaa tätä mittaria"
 
-#: src/admin_site/templates/admin_site/own_indicators_panel.html
-msgid "Edit data"
-msgstr "Muokkaa dataa"
-
 #: src/admin_site/templates/admin_site/panels/translations_panel.html
 #, fuzzy
 #| msgid "Organizations"
@@ -4636,7 +4652,7 @@ msgstr "asiakirjat"
 msgid "action"
 msgstr "toimenpide"
 
-#: src/feedback/models.py
+#: src/feedback/models.py src/notifications/models.py
 msgid "comment"
 msgstr "kommentti"
 
@@ -5822,11 +5838,6 @@ msgstr "Muokkausoikeudet"
 msgid "The indicator is still shown on pages. Remove it from the content blocks of these pages first."
 msgstr "Raporttityyppi on yhä käytössä toimenpiteiden sivuilla. Poista ensin raporttien vertailu -lohkot."
 
-#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
-#: src/reports/tests/test_indicators_sheet.py
-msgid "Unit"
-msgstr "Yksikkö"
-
 #: src/indicators/wagtail_admin.py
 msgid "Dimensions must be the same as in all indicators linked to this one"
 msgstr "Dimensioiden täytyy olla samat kuin kaikissa tähän mittariin linkitetyissä mittareissa"
@@ -5860,6 +5871,39 @@ msgstr "Tavoitteet päivitetty"
 msgid "Notifications"
 msgstr "Herätteet"
 
+#: src/notifications/channel_settings.py
+msgid "Waiting for my review"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Withdrawn from my review"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "My submission was received"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Changes requested on my submission"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "My submission was approved"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+#: src/notifications/templates/notifications/account/notification_channels.html
+msgid "In app"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "How you are notified"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
+msgstr ""
+
 #: src/notifications/forms.py
 #, python-format
 msgid "General notifications for action '%s'"
@@ -5886,6 +5930,106 @@ msgstr "Herätteet toimenpideohjelman '%s' palautteista"
 #: src/notifications/forms.py
 msgid "These are sent when a visitor has left feedback for this plan."
 msgstr "Näitä lähetetään kun sivuston vierailija on jättänyt palautetta toimenpideohjelmasta."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "receive action feedback notifications"
+msgid "More than %(count)d new notifications"
+msgstr "vastaanota herätteitä toimenpiteen palautteista"
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "The content of the notification"
+msgid "%(count)d new notification"
+msgid_plural "%(count)d new notifications"
+msgstr[0] "Herätteen sisältö"
+msgstr[1] "Herätteen sisältö"
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was received and is waiting for review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was received and is waiting for review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s requested changes to \"%(title)s\" at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s requested changes to \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s approved \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s withdrew \"%(title)s\" from review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s withdrew \"%(title)s\" from review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" is waiting for your review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "Changes were requested to \"%(title)s\" at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "Changes were requested to \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was approved."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was withdrawn from review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "The %(model_name)s \"%(title)s\" has been withdrawn from moderation."
+msgid "\"%(title)s\" was withdrawn from review."
+msgstr "%(model_name)s \"%(title)s\" on peruutettu katselmoinnista."
+
+#: src/notifications/inbox_views.py src/notifications/sidebar.py
+msgid "Inbox"
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "%(field)s (no longer customizable)"
+msgid "\"%(title)s\" is no longer available."
+msgstr "%(field)s (ei enää mukautettavissa)"
 
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
@@ -6119,6 +6263,92 @@ msgstr "vastaanota yleisiä herätteitä toimenpiteestä"
 msgid "receive action feedback notifications"
 msgstr "vastaanota herätteitä toimenpiteen palautteista"
 
+#: src/notifications/models.py
+msgid "Waiting for review"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Permission denied"
+msgid "Submission received"
+msgstr "Ei käyttövaltuuksia"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "access request"
+msgid "Changes requested"
+msgstr "pääsypyyntö"
+
+#: src/notifications/models.py
+msgid "Withdrawn from review"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Recipients"
+msgid "recipient"
+msgstr "Vastaanottajat"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "factor"
+msgid "actor"
+msgstr "tekijä"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Submitted"
+msgid "submitter"
+msgstr "Lähetetty"
+
+#: src/notifications/models.py
+msgid "step"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "created at"
+msgid "read at"
+msgstr "luomisaika"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "inbox notification"
+msgstr "Kertaluonteiset ilmoitukset"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "inbox notifications"
+msgstr "Kertaluonteiset ilmoitukset"
+
+#: src/notifications/models.py
+msgid "user"
+msgstr "käyttäjä"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notifications"
+msgid "notification"
+msgstr "Herätteet"
+
+#: src/notifications/models.py
+msgid "in app"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notification preferences"
+msgid "notification preference"
+msgstr "Heräteasetukset"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notification preferences"
+msgid "notification preferences"
+msgstr "Heräteasetukset"
+
 #: src/notifications/notifications.py
 msgctxt "task_late"
 msgid "This is an automatic reminder about updating the task information of your action in the action plan. There is an action whose deadline has passed. The action is shown to be late until you mark it as done and fill in some details."
@@ -6240,6 +6470,44 @@ msgstr "Uusia pääsypyyntöjä"
 msgid "Manually scheduled notification"
 msgstr "Manuaalisesti ajastettu ilmoitus"
 
+#: src/notifications/templates/notifications/account/notification_channels.html
+#, fuzzy
+#| msgid "Notifications"
+msgid "Notification"
+msgstr "Herätteet"
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "Mark as processed"
+msgid "Mark all as read"
+msgstr "Merkitse käsitellyksi"
+
+#: src/notifications/templates/notifications/inbox.html
+msgid "Delete all read"
+msgstr ""
+
+#: src/notifications/templates/notifications/inbox.html
+msgid "Unread:"
+msgstr ""
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "Mark as processed"
+msgid "Mark as read"
+msgstr "Merkitse käsitellyksi"
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "You have no notifications."
+msgstr "Kertaluonteiset ilmoitukset"
+
+#: src/notifications/templates/notifications/site_summary/unread_notifications.html
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "Unread notifications"
+msgstr "Kertaluonteiset ilmoitukset"
+
 #: src/notifications/wagtail_admin.py
 msgid "Cannot schedule a notification for the past"
 msgstr "Ilmoitusta ei voi ajastaa menneisyyteen"
@@ -6280,6 +6548,12 @@ msgstr "Herätteiden sisältö"
 #: src/notifications/wagtail_admin.py
 msgid "Notification preferences"
 msgstr "Heräteasetukset"
+
+#: src/notifications/wagtail_hooks.py
+#, fuzzy
+#| msgid "Notifications"
+msgid "New notifications"
+msgstr "Herätteet"
 
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
@@ -8410,9 +8684,6 @@ msgstr "Kopioi tunniste"
 #~ msgid "postal address"
 #~ msgstr "postiosoite"
 
-#~ msgid "user"
-#~ msgstr "käyttäjä"
-
 #~ msgid "Set if the person has an user account"
 #~ msgstr "Aseta jos henkilöllä on käyttäjätunnus palveluun"
 
@@ -8439,9 +8710,6 @@ msgstr "Kopioi tunniste"
 
 #~ msgid "Creating new indicators is not allowed"
 #~ msgstr "Uusien mittareiden luominen ei ole sallittua"
-
-#~ msgid "Permission denied"
-#~ msgstr "Ei käyttövaltuuksia"
 
 #~ msgid "collection"
 #~ msgstr "kokoelma"
