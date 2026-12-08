@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:43+0200\n"
+"POT-Creation-Date: 2026-12-08 13:55+0200\n"
 "PO-Revision-Date: 2026-06-09 11:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Danish <https://weblate.kausal.tech/projects/watch/django/da/>\n"
@@ -106,6 +106,7 @@ msgid "Pending"
 msgstr "Overskrift"
 
 #: src/access_requests/models.py src/aplans/graphql_types.py
+#: src/notifications/models.py
 msgid "Approved"
 msgstr "Godkendt"
 
@@ -142,6 +143,7 @@ msgstr "status"
 #: src/access_requests/models.py src/actions/models/action.py
 #: src/actions/models/pledge.py src/actions/models/public_user.py
 #: src/admin_site/models.py src/aplans/utils.py src/feedback/models.py
+#: src/notifications/models.py
 msgid "created at"
 msgstr "oprettet kl"
 
@@ -196,6 +198,8 @@ msgstr ""
 #: src/access_requests/templates/access_requests/panel.html
 #: src/actions/pledge_participants_admin.py
 #: src/admin_site/templates/admin_site/pledge_participants_panel.html
+#: src/notifications/channel_settings.py
+#: src/notifications/templates/notifications/account/notification_channels.html
 msgid "Email"
 msgstr ""
 
@@ -486,7 +490,9 @@ msgstr "Redigere"
 msgid "Edit '%(title)s'"
 msgstr "Rediger '%(title)s'"
 
-#: src/actions/action_admin.py src/orgs/wagtail_admin.py
+#: src/actions/action_admin.py
+#: src/notifications/templates/notifications/inbox.html
+#: src/orgs/wagtail_admin.py
 msgid "Delete"
 msgstr "Slet"
 
@@ -1910,6 +1916,10 @@ msgid "impact group actions"
 msgstr "påvirke gruppehandlinger"
 
 #: src/actions/models/action.py
+msgid "Approve with comment"
+msgstr ""
+
+#: src/actions/models/action.py
 msgid "Request changes"
 msgstr "Anmod om ændringer"
 
@@ -2562,7 +2572,7 @@ msgstr "synlighed"
 msgid "Internal: only signed-in users who have been granted access to this plan can view it. Public: anyone can view it, without signing in."
 msgstr ""
 
-#: src/actions/models/plan.py
+#: src/actions/models/plan.py src/notifications/models.py
 msgid "archived at"
 msgstr "arkiveret kl"
 
@@ -3155,7 +3165,7 @@ msgstr "brugertoken"
 msgid "Opaque secret used as a bearer credential after the user signs up."
 msgstr "Uigennemsigtig hemmelighed, der bruges som bearer-legitimation efter brugerens tilmelding."
 
-#: src/actions/models/public_user.py
+#: src/actions/models/public_user.py src/notifications/models.py
 msgid "email"
 msgstr ""
 
@@ -3429,25 +3439,25 @@ msgstr "Træk"
 msgid "Item %(index)s of %(total)s"
 msgstr "Element %(index)s af %(total)s"
 
-#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
-msgid "Submitted by %(name)s."
-msgstr "Indsendt af %(name)s."
-
-#: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
-#, python-format
-msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
-msgstr "Din %(model_name)s \"%(title)s\" er indsendt til moderation"
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgstr "Din %(model_name)s \"%(title)s\" er indsendt til godkendelse i moderationstrinnet \"%(task)s\". Du får besked, når den er blevet gennemgået."
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
 msgid "You can view the %(model_name)s here:"
 msgstr "Du kan se din %(model_name)s her:"
 
-#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
 #, python-format
-msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
-msgstr "Din %(model_name)s \"%(title)s\" er indsendt til godkendelse i moderationstrinnet \"%(task)s\". Du får besked, når den er blevet gennemgået."
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+msgstr "Din %(model_name)s \"%(title)s\" er indsendt til moderation"
+
+#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#, python-format
+msgid "Submitted by %(name)s."
+msgstr "Indsendt af %(name)s."
 
 #: src/actions/templates/site_summary/actions.html
 #, python-format
@@ -4169,6 +4179,18 @@ msgstr "Log ind på Kausal"
 msgid "Your Kausal Watch admin portal has moved."
 msgstr "Din administrationsportal til Kausal Watch er flyttet."
 
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, fuzzy
+#| msgid "comment"
+msgid "Comment:"
+msgstr "kommentar"
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, fuzzy, python-format
+#| msgid "Submitted by %(name)s."
+msgid "by %(name)s"
+msgstr "Indsendt af %(name)s."
+
 #: src/admin_site/utils.py
 msgid "Public field"
 msgstr "Offentligt felt"
@@ -4740,7 +4762,7 @@ msgstr "dokumenter"
 msgid "action"
 msgstr "handling"
 
-#: src/feedback/models.py
+#: src/feedback/models.py src/notifications/models.py
 msgid "comment"
 msgstr "kommentar"
 
@@ -5968,6 +5990,39 @@ msgstr "Mål opdateret"
 msgid "Notifications"
 msgstr "Meddelelser"
 
+#: src/notifications/channel_settings.py
+msgid "Waiting for my review"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Withdrawn from my review"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "My submission was received"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Changes requested on my submission"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "My submission was approved"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+#: src/notifications/templates/notifications/account/notification_channels.html
+msgid "In app"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "How you are notified"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
+msgstr ""
+
 #: src/notifications/forms.py
 #, python-format
 msgid "General notifications for action '%s'"
@@ -5994,6 +6049,105 @@ msgstr "Tilbagemeldinger for planen '%s'"
 #: src/notifications/forms.py
 msgid "These are sent when a visitor has left feedback for this plan."
 msgstr "Disse sendes, når en besøgende har givet feedback til denne plan."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "receive action feedback notifications"
+msgid "More than %(count)d new notifications"
+msgstr "modtage meddelelser om handlingsfeedback"
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "The content of the notification"
+msgid "%(count)d new notification"
+msgid_plural "%(count)d new notifications"
+msgstr[0] "Indholdet af meddelelsen"
+msgstr[1] "Indholdet af meddelelsen"
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was received and is waiting for review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was received and is waiting for review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s requested changes to \"%(title)s\" at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s requested changes to \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s approved \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s withdrew \"%(title)s\" from review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s withdrew \"%(title)s\" from review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" is waiting for your review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "Changes were requested to \"%(title)s\" at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "Changes were requested to \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was approved."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was withdrawn from review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "The %(model_name)s \"%(title)s\" has been withdrawn from moderation."
+msgid "\"%(title)s\" was withdrawn from review."
+msgstr "%(model_name)s \"%(title)s\" er trukket tilbage fra moderation."
+
+#: src/notifications/inbox_views.py src/notifications/sidebar.py
+msgid "Inbox"
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" is no longer available."
+msgstr ""
 
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
@@ -6224,6 +6378,92 @@ msgstr "modtage generelle handlingsmeddelelser"
 msgid "receive action feedback notifications"
 msgstr "modtage meddelelser om handlingsfeedback"
 
+#: src/notifications/models.py
+msgid "Waiting for review"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Permission denied"
+msgid "Submission received"
+msgstr "Adgang nægtet"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Accessibility"
+msgid "Changes requested"
+msgstr "Tilgængelighed"
+
+#: src/notifications/models.py
+msgid "Withdrawn from review"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Recipients"
+msgid "recipient"
+msgstr "Modtagere"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "factor"
+msgid "actor"
+msgstr "faktor"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Submitted"
+msgid "submitter"
+msgstr "Indsendt"
+
+#: src/notifications/models.py
+msgid "step"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "created at"
+msgid "read at"
+msgstr "oprettet kl"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "inbox notification"
+msgstr "Engangsmeddelelser"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "inbox notifications"
+msgstr "Engangsmeddelelser"
+
+#: src/notifications/models.py
+msgid "user"
+msgstr "bruger"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notifications"
+msgid "notification"
+msgstr "Meddelelser"
+
+#: src/notifications/models.py
+msgid "in app"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notification preferences"
+msgid "notification preference"
+msgstr "Notifikationspræferencer"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notification preferences"
+msgid "notification preferences"
+msgstr "Notifikationspræferencer"
+
 #: src/notifications/notifications.py
 msgctxt "task_late"
 msgid "This is an automatic reminder about updating the task information of your action in the action plan. There is an action whose deadline has passed. The action is shown to be late until you mark it as done and fill in some details."
@@ -6311,6 +6551,44 @@ msgstr ""
 msgid "Manually scheduled notification"
 msgstr "Manuelt planlagt meddelelse"
 
+#: src/notifications/templates/notifications/account/notification_channels.html
+#, fuzzy
+#| msgid "Notifications"
+msgid "Notification"
+msgstr "Meddelelser"
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "Mark as processed"
+msgid "Mark all as read"
+msgstr "Markere som behandlet"
+
+#: src/notifications/templates/notifications/inbox.html
+msgid "Delete all read"
+msgstr ""
+
+#: src/notifications/templates/notifications/inbox.html
+msgid "Unread:"
+msgstr ""
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "Mark as processed"
+msgid "Mark as read"
+msgstr "Markere som behandlet"
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "You have no notifications."
+msgstr "Engangsmeddelelser"
+
+#: src/notifications/templates/notifications/site_summary/unread_notifications.html
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "Unread notifications"
+msgstr "Engangsmeddelelser"
+
 #: src/notifications/wagtail_admin.py
 msgid "Cannot schedule a notification for the past"
 msgstr "En meddelelse kan ikke planlægges til et tidspunkt i fortiden"
@@ -6351,6 +6629,12 @@ msgstr "Meddelelses indhold"
 #: src/notifications/wagtail_admin.py
 msgid "Notification preferences"
 msgstr "Notifikationspræferencer"
+
+#: src/notifications/wagtail_hooks.py
+#, fuzzy
+#| msgid "Notifications"
+msgid "New notifications"
+msgstr "Meddelelser"
 
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
@@ -8539,9 +8823,6 @@ msgstr "Kopiér identifikator"
 #~ msgid "postal address"
 #~ msgstr "postadresse"
 
-#~ msgid "user"
-#~ msgstr "bruger"
-
 #~ msgid "Set if the person has an user account"
 #~ msgstr "Indstil hvis personen har en brugerkonto"
 
@@ -8571,9 +8852,6 @@ msgstr "Kopiér identifikator"
 
 #~ msgid "Creating new indicators is not allowed"
 #~ msgstr "Det er ikke tilladt at oprette nye indikatorer"
-
-#~ msgid "Permission denied"
-#~ msgstr "Adgang nægtet"
 
 #~ msgid "collection"
 #~ msgstr "kollektion"

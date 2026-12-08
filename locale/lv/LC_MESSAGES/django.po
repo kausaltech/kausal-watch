@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:43+0200\n"
+"POT-Creation-Date: 2026-12-08 13:55+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Latvian <https://weblate.kausal.tech/projects/watch/django/lv/>\n"
@@ -102,6 +102,7 @@ msgid "Pending"
 msgstr "Virsraksts"
 
 #: src/access_requests/models.py src/aplans/graphql_types.py
+#: src/notifications/models.py
 #, fuzzy
 #| msgid "Approve"
 msgid "Approved"
@@ -140,6 +141,7 @@ msgstr "statuss"
 #: src/access_requests/models.py src/actions/models/action.py
 #: src/actions/models/pledge.py src/actions/models/public_user.py
 #: src/admin_site/models.py src/aplans/utils.py src/feedback/models.py
+#: src/notifications/models.py
 msgid "created at"
 msgstr "izveidots vietnē"
 
@@ -194,6 +196,8 @@ msgstr ""
 #: src/access_requests/templates/access_requests/panel.html
 #: src/actions/pledge_participants_admin.py
 #: src/admin_site/templates/admin_site/pledge_participants_panel.html
+#: src/notifications/channel_settings.py
+#: src/notifications/templates/notifications/account/notification_channels.html
 msgid "Email"
 msgstr ""
 
@@ -501,7 +505,9 @@ msgstr "Rediģēt"
 msgid "Edit '%(title)s'"
 msgstr "vietnes nosaukums"
 
-#: src/actions/action_admin.py src/orgs/wagtail_admin.py
+#: src/actions/action_admin.py
+#: src/notifications/templates/notifications/inbox.html
+#: src/orgs/wagtail_admin.py
 msgid "Delete"
 msgstr "Dzēst"
 
@@ -2029,6 +2035,10 @@ msgid "impact group actions"
 msgstr "ietekmes grupas rīcības"
 
 #: src/actions/models/action.py
+msgid "Approve with comment"
+msgstr ""
+
+#: src/actions/models/action.py
 msgid "Request changes"
 msgstr "Pieprasīt izmaiņas"
 
@@ -2737,7 +2747,7 @@ msgstr "redzamība"
 msgid "Internal: only signed-in users who have been granted access to this plan can view it. Public: anyone can view it, without signing in."
 msgstr ""
 
-#: src/actions/models/plan.py
+#: src/actions/models/plan.py src/notifications/models.py
 msgid "archived at"
 msgstr "arhivēts vietnē"
 
@@ -3362,7 +3372,7 @@ msgstr "Ir dati"
 msgid "Opaque secret used as a bearer credential after the user signs up."
 msgstr ""
 
-#: src/actions/models/public_user.py
+#: src/actions/models/public_user.py src/notifications/models.py
 msgid "email"
 msgstr ""
 
@@ -3662,12 +3672,12 @@ msgstr ""
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
-msgid "You can view the %(model_name)s here:"
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
 msgstr ""
 
-#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
-msgid "Submitted by %(name)s."
+msgid "You can view the %(model_name)s here:"
 msgstr ""
 
 #: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
@@ -3675,9 +3685,9 @@ msgstr ""
 msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
 msgstr ""
 
-#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#: src/actions/templates/actions/notifications/task_state_submitted.txt
 #, python-format
-msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgid "Submitted by %(name)s."
 msgstr ""
 
 #: src/actions/templates/site_summary/actions.html
@@ -4464,6 +4474,17 @@ msgstr "Pierakstīties Kausal"
 msgid "Your Kausal Watch admin portal has moved."
 msgstr ""
 
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, fuzzy
+#| msgid "comment"
+msgid "Comment:"
+msgstr "komentārs"
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, python-format
+msgid "by %(name)s"
+msgstr ""
+
 #: src/admin_site/utils.py
 #, fuzzy
 #| msgid "Public"
@@ -5094,7 +5115,7 @@ msgstr "dokumenti"
 msgid "action"
 msgstr "rīcība"
 
-#: src/feedback/models.py
+#: src/feedback/models.py src/notifications/models.py
 msgid "comment"
 msgstr "komentārs"
 
@@ -6470,6 +6491,39 @@ msgstr "Pēdējo reizi atjaunināts"
 msgid "Notifications"
 msgstr "Paziņojumi"
 
+#: src/notifications/channel_settings.py
+msgid "Waiting for my review"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Withdrawn from my review"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "My submission was received"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Changes requested on my submission"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "My submission was approved"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+#: src/notifications/templates/notifications/account/notification_channels.html
+msgid "In app"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "How you are notified"
+msgstr ""
+
+#: src/notifications/channel_settings.py
+msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
+msgstr ""
+
 #: src/notifications/forms.py
 #, python-format
 msgid "General notifications for action '%s'"
@@ -6496,6 +6550,106 @@ msgstr "Atgriezeniskie paziņojumi par plānu '%s'"
 #: src/notifications/forms.py
 msgid "These are sent when a visitor has left feedback for this plan."
 msgstr "Tie tiek nosūtīti, ja apmeklētājs ir atstājis atsauksmi par šo plānu."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "receive action feedback notifications"
+msgid "More than %(count)d new notifications"
+msgstr "saņemt rīcības atgriezeniskās saites paziņojumus"
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "The local time of day when notifications are sent"
+msgid "%(count)d new notification"
+msgid_plural "%(count)d new notifications"
+msgstr[0] "Vietējais diennakts laiks, kad tiek nosūtīti paziņojumi"
+msgstr[1] "Vietējais diennakts laiks, kad tiek nosūtīti paziņojumi"
+msgstr[2] "Vietējais diennakts laiks, kad tiek nosūtīti paziņojumi"
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was received and is waiting for review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was received and is waiting for review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s requested changes to \"%(title)s\" at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s requested changes to \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s approved \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s withdrew \"%(title)s\" from review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "%(actor)s withdrew \"%(title)s\" from review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" is waiting for your review."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "Changes were requested to \"%(title)s\" at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "Changes were requested to \"%(title)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was approved."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" was withdrawn from review at step \"%(step)s\"."
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
+msgid "\"%(title)s\" was withdrawn from review."
+msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
+
+#: src/notifications/inbox_views.py src/notifications/sidebar.py
+msgid "Inbox"
+msgstr ""
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" is no longer available."
+msgstr ""
 
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
@@ -6738,6 +6892,90 @@ msgstr "saņemt vispārīgus rīcības paziņojumus"
 msgid "receive action feedback notifications"
 msgstr "saņemt rīcības atgriezeniskās saites paziņojumus"
 
+#: src/notifications/models.py
+msgid "Waiting for review"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Permission denied"
+msgid "Submission received"
+msgstr "Atļauja liegta"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Accessibility"
+msgid "Changes requested"
+msgstr "Pieejamība"
+
+#: src/notifications/models.py
+msgid "Withdrawn from review"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Recipients"
+msgid "recipient"
+msgstr "Saņēmēji"
+
+#: src/notifications/models.py
+msgid "actor"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "updated by"
+msgid "submitter"
+msgstr "atjaunināja"
+
+#: src/notifications/models.py
+msgid "step"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "created at"
+msgid "read at"
+msgstr "izveidots vietnē"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "inbox notification"
+msgstr "Vienreizēji paziņojumi"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "inbox notifications"
+msgstr "Vienreizēji paziņojumi"
+
+#: src/notifications/models.py
+msgid "user"
+msgstr "lietotājs"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notifications"
+msgid "notification"
+msgstr "Paziņojumi"
+
+#: src/notifications/models.py
+msgid "in app"
+msgstr ""
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notification preferences"
+msgid "notification preference"
+msgstr "Paziņojumu preferences"
+
+#: src/notifications/models.py
+#, fuzzy
+#| msgid "Notification preferences"
+msgid "notification preferences"
+msgstr "Paziņojumu preferences"
+
 #: src/notifications/notifications.py
 msgctxt "task_late"
 msgid "This is an automatic reminder about updating the task information of your action in the action plan. There is an action whose deadline has passed. The action is shown to be late until you mark it as done and fill in some details."
@@ -6825,6 +7063,44 @@ msgstr ""
 msgid "Manually scheduled notification"
 msgstr ""
 
+#: src/notifications/templates/notifications/account/notification_channels.html
+#, fuzzy
+#| msgid "Notifications"
+msgid "Notification"
+msgstr "Paziņojumi"
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "Mark as processed"
+msgid "Mark all as read"
+msgstr "Atzīmēt kā apstrādātu"
+
+#: src/notifications/templates/notifications/inbox.html
+msgid "Delete all read"
+msgstr ""
+
+#: src/notifications/templates/notifications/inbox.html
+msgid "Unread:"
+msgstr ""
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "Mark as processed"
+msgid "Mark as read"
+msgstr "Atzīmēt kā apstrādātu"
+
+#: src/notifications/templates/notifications/inbox.html
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "You have no notifications."
+msgstr "Vienreizēji paziņojumi"
+
+#: src/notifications/templates/notifications/site_summary/unread_notifications.html
+#, fuzzy
+#| msgid "One-off notifications"
+msgid "Unread notifications"
+msgstr "Vienreizēji paziņojumi"
+
 #: src/notifications/wagtail_admin.py
 #, fuzzy
 #| msgid "Should notifications be sent?"
@@ -6873,6 +7149,12 @@ msgstr "Paziņojuma saturs"
 #: src/notifications/wagtail_admin.py
 msgid "Notification preferences"
 msgstr "Paziņojumu preferences"
+
+#: src/notifications/wagtail_hooks.py
+#, fuzzy
+#| msgid "Notifications"
+msgid "New notifications"
+msgstr "Paziņojumi"
 
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
@@ -9185,9 +9467,6 @@ msgstr "identifikators"
 #~ msgid "postal address"
 #~ msgstr "pasta adrese"
 
-#~ msgid "user"
-#~ msgstr "lietotājs"
-
 #~ msgid "Set if the person has an user account"
 #~ msgstr "Iestatīt, ja personai ir lietotāja konts"
 
@@ -9217,9 +9496,6 @@ msgstr "identifikators"
 
 #~ msgid "Creating new indicators is not allowed"
 #~ msgstr "Jaunu rādītāju izveide nav atļauta"
-
-#~ msgid "Permission denied"
-#~ msgstr "Atļauja liegta"
 
 #~ msgid "collection"
 #~ msgstr "kolekcija"
