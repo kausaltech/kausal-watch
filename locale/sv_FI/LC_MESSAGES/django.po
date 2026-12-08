@@ -6571,7 +6571,7 @@ msgstr ""
 
 #: src/notifications/models.py
 msgid "Changes requested"
-msgstr ""
+msgstr "Ändringar begärda"
 
 #: src/notifications/models.py
 msgid "Withdrawn from review"
