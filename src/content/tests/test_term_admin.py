@@ -36,6 +36,8 @@ def _form(plan, user, changes: dict[str, str] | None = None) -> SiteGeneralConte
         value = unbound[name].value()
         if value not in (None, ''):  # an empty rich text value is not valid Draftail input
             data[name] = value
+        if unbound.fields[name].show_hidden_initial:  # as the browser posts it back
+            data[unbound[name].html_initial_name] = unbound[name].initial or ''
     data.update(changes or {})
     return form_class(data, instance=sgc, plan=plan, for_user=user)
 
@@ -106,6 +108,7 @@ def test_superuser_edit_page_shows_the_terms_panel(client, plan, superuser):
     assert response.status_code == 200
     html = response.content.decode()
     assert 'data-plan-terms' in html
+    assert 'name="initial-term__action__de__sg"' in html  # what the page showed, for save_terms
     assert 'Strategische Ziele' in html  # preview of a sentence that starts with the plural
     # The warning for an adjective + noun term (D3), in whichever admin language is active
     assert 'compound noun' in html or 'zusammengesetztes Substantiv' in html
@@ -119,3 +122,13 @@ def test_plan_admin_edit_page_has_no_terms_panel(client, plan):
     response = client.get(url)
     assert response.status_code == 200
     assert 'data-plan-terms' not in response.content.decode()
+
+
+def test_stale_form_keeps_terms_it_did_not_change(plan, superuser):
+    """A form opened before another superuser added a term must not delete that term on save."""
+    stale_data = {**_form(plan, superuser).data, 'site_title': 'New title'}
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+    form = _form_class()(stale_data, instance=plan.general_content, plan=plan, for_user=superuser)
+    assert form.is_valid(), form.errors
+    form.save()
+    assert PlanTerm.objects.filter(plan=plan, concept='action', language='de').exists()
