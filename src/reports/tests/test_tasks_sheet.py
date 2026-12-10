@@ -18,6 +18,7 @@ from openpyxl import load_workbook
 from actions.models.action import ActionTask, ActionTaskContactPerson, ActionTaskResponsibleParty
 from actions.models.features import PlanFeatures
 from actions.tests.factories import ActionFactory, ActionTaskFactory, PlanFactory
+from content.terms import PLURAL, Concept
 from orgs.tests.factories import OrganizationFactory
 from people.tests.factories import PersonFactory
 from reports.export import export_dashboard_report_for_plan
@@ -113,7 +114,7 @@ def test_assignee_columns_follow_the_plan_feature(plan, action, superuser, repor
 def test_sheet_uses_the_plan_term_and_is_only_in_report_export(plan_with_pages, superuser):
     report = ReportFactory.create(type=ReportTypeFactory.create(plan=plan_with_pages))
     ActionTaskFactory.create(action=ActionFactory.create(plan=plan_with_pages))
-    sheet_name = str(plan_with_pages.general_content.get_action_task_term_display_plural())
+    sheet_name = plan_with_pages.get_term(Concept.ACTION_TASK).label(PLURAL)
 
     report.mark_as_complete(superuser)
     report_output = report.get_xlsx_exporter(user=superuser).generate_xlsx()

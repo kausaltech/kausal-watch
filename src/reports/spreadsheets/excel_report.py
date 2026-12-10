@@ -22,6 +22,7 @@ from aplans.utils import convert_html_to_text
 from actions.models.action import Action, ActionTask
 from actions.models.plan import Plan
 from admin_site.models import BuiltInFieldCustomization
+from content.terms import PLURAL, Concept
 from indicators.models.indicator import Indicator
 from orgs.models import Organization
 from people.models import Person
@@ -376,7 +377,7 @@ class ExcelReport:
 
     def _tasks_sheet_name(self) -> str:
         """Return the plan's term for tasks, made valid as a unique Excel sheet name."""
-        name = str(self.plan.general_content.get_action_task_term_display_plural())
+        name = self.plan.get_term(Concept.ACTION_TASK).label(PLURAL)
         name = re.sub(r'[\[\]:*?/\\]', ' ', name).strip()[:EXCEL_SHEET_NAME_MAX_LENGTH] or _('Tasks')
         taken = {sheet.get_name().casefold() for sheet in self.workbook.worksheets()}
         if name.casefold() in taken:

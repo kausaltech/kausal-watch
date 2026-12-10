@@ -37,6 +37,7 @@ from actions.models.category import (
     CategoryType,
 )
 from actions.models.plan import Plan
+from content.terms import PLURAL, Concept
 from orgs.models import Organization
 from reports.graphene_types import GrapheneValueClassProperties, generate_graphene_report_value_node_class
 from reports.types import SerializedVersion
@@ -475,7 +476,7 @@ class ActionTasksFormatter(ActionManyToOneFieldFormatter):
     def xlsx_column_labels(self, value, plan: Plan | None = None) -> list[str]:
         if plan is None:
             return super().xlsx_column_labels(value)
-        return [str(plan.general_content.get_action_task_term_display_plural())]
+        return [plan.get_term(Concept.ACTION_TASK).label(PLURAL)]
 
 
 class ActionIndicatorsFormatter(ActionManyToOneFieldFormatter):

@@ -7,6 +7,7 @@ from aplans.utils import InstancesEditableByMixin, InstancesVisibleForMixin
 from actions.action_admin import ActionViewSet
 from actions.models import Action
 from admin_site.tests.factories import BuiltInFieldCustomizationFactory
+from content.terms import PLURAL, Concept
 
 pytestmark = pytest.mark.django_db
 
@@ -63,7 +64,7 @@ def _is_shown(panel, rf, user, action):
 
 
 def _tasks_heading(action):
-    return str(action.plan.general_content.get_action_task_term_display_plural())
+    return action.plan.get_term(Concept.ACTION_TASK).label(PLURAL)
 
 
 def test_tasks_tab_is_shown_without_customization(rf, action, action_contact_person_user):

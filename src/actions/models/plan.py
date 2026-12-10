@@ -82,7 +82,8 @@ if TYPE_CHECKING:
     from actions.models.attributes import AttributeType
     from actions.models.category import CommonCategoryType
     from admin_site.models import Client, ClientPlan
-    from content.models import SiteGeneralContent
+    from content.models import PlanTerm, SiteGeneralContent
+    from content.terms import Concept, TermForms
     from documentation.models import DocumentationRootPage
     from feedback.models import UserFeedback
     from indicators.models import IndicatorDimension, IndicatorLevelQuerySet
@@ -769,6 +770,7 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
     domains: RevMany[PlanDomain]
     features: PlanFeatures
     general_content: RevOne[Plan, SiteGeneralContent]
+    terms: RevMany[PlanTerm]
     notification_settings: RevOne[Plan, NotificationSettings]
     organization_plan_admins: RevMany[OrganizationPlanAdmin]
     report_types: RevMany[ReportType]
@@ -1126,6 +1128,42 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
             view_url=self.get_view_url(),
             title=self.general_content.site_title,
         )
+
+    def get_term(self, concept: Concept, language: str | None = None) -> TermForms:
+        """
+        Return the plan's term for `concept` in `language` (default: the active language).
+
+        A `PlanTerm` row for the language (or for its base language, e.g. 'de' for 'de-CH') wins;
+        otherwise the plan's preset (`general_content.action_term` etc.) is used.
+        """
+        from content.models import SiteGeneralContent
+        from content.terms import PRESET_FIELDS, base_language, normalize_language, preset_term
+
+        language = normalize_language(language or translation.get_language() or self.primary_language)
+        rows = self._get_term_rows()
+        row = rows.get((str(concept), language)) or rows.get((str(concept), base_language(language)))
+        if row is not None:
+            return row.to_term_forms(language)
+        try:
+            preset = getattr(self.general_content, PRESET_FIELDS[concept])
+        except SiteGeneralContent.DoesNotExist:
+            preset = None
+        return preset_term(concept, preset, language)
+
+    def _get_term_rows(self) -> dict[tuple[str, str], PlanTerm]:
+        from content.terms import normalize_language
+
+        rows: dict[tuple[str, str], PlanTerm] | None = self.__dict__.get('_term_rows')
+        if rows is None:
+            rows = {(row.concept, normalize_language(row.language)): row for row in self.terms.all()}
+            self.__dict__['_term_rows'] = rows
+        return rows
+
+    def clear_term_cache(self) -> None:
+        self.__dict__.pop('_term_rows', None)
+        prefetched = getattr(self, '_prefetched_objects_cache', None)
+        if prefetched is not None:
+            prefetched.pop('terms', None)
 
     def invalidate_cache(self):
         from asgiref.sync import async_to_sync

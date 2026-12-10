@@ -185,6 +185,7 @@ PLAN_CLONE_STRUCTURE: CloneStructure = {
         'notification_preferences': EXCLUDED,  # notification preferences are personal/runtime state, not plan content
     },
     'general_content': {},
+    'terms': {},
     'impact_groups': {
         'actions': EXCLUDED,  # ImpactGroupAction already copied via actions → impact_groups
         'children': EXCLUDED,  # all ImpactGroups are already copied via plan → impact_groups
