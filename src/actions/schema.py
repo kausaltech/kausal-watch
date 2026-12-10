@@ -1153,6 +1153,39 @@ def get_translated_category_page(_info, **_kwargs) -> Prefetch:  # pyright: igno
     return Prefetch('category_pages', to_attr='category_pages_locale', queryset=qs)
 
 
+def _visible_related_indicators_attr(plan: Plan | None) -> str:
+    """
+    Return the attribute to prefetch the visible related indicators of a plan's actions into.
+
+    The attribute is named after the order of the indicators, so that the indicators of an action are
+    only used if its plan orders them in the same way.
+    """
+    from actions.models.features import OrderBy
+
+    ordering = plan.features.indicator_ordering if plan is not None else OrderBy.NONE
+    if plan is not None and ordering == OrderBy.NAME:
+        return f'_visible_related_indicators_by_name_{plan.primary_language}'
+    return f'_visible_related_indicators_by_{ordering}'
+
+
+def prefetch_visible_related_indicators(info: GQLInfo, *_args) -> Prefetch:  # pyright: ignore[reportMissingTypeArgument]
+    """
+    Prefetch the related indicators of actions that the user may see, ordered as the active plan orders them.
+
+    `ActionNode.resolve_related_indicators()` queries the related indicators of an action again if its plan
+    orders them differently.
+    """
+    from indicators.models import ActionIndicator
+
+    qs = ActionIndicator.objects.get_queryset().visible_for_user(user_or_none(info.context.user))
+    # The organization gives the language of the indicator's translated fields
+    qs = qs.select_related('indicator__organization')
+    plan = info.context.active_plan
+    if plan is not None:
+        qs = qs.order_by_setting(plan)
+    return Prefetch('related_indicators', queryset=qs, to_attr=_visible_related_indicators_attr(plan))
+
+
 def prefetch_category_icons(_info: GQLInfo, *_args) -> list[Prefetch]:  # pyright: ignore[reportMissingTypeArgument]
     """Prefetch the icons of categories and their common categories, which `Category.get_icon()` chooses from."""
     return [
@@ -2005,6 +2038,8 @@ class ActionNode(AdminButtonsMixin, AttributesMixin, DjangoNode[Action]):
     view_url = graphene.String(client_url=graphene.String(required=False), required=True)
     edit_url = graphene.String()
     similar_actions = graphene.List('actions.schema.ActionNode')
+    # Declared here and not left to be generated from the model, so that the optimizer sees the resolver's hints
+    related_indicators = graphene.List(graphene.NonNull('indicators.schema.ActionIndicatorNode'), required=True)
     status_summary = graphene.Field('actions.schema.ActionStatusSummaryNode', required=True)
     timeliness = graphene.Field('actions.schema.ActionTimelinessNode', required=True)
     color = graphene.String(required=False)
@@ -2080,10 +2115,13 @@ class ActionNode(AdminButtonsMixin, AttributesMixin, DjangoNode[Action]):
 
     @staticmethod
     @gql_optimizer.resolver_hints(
-        model_field='related_indicators',
+        prefetch_related=prefetch_visible_related_indicators,
     )
     def resolve_related_indicators(root: Action, info: GQLInfo) -> Iterable[ActionIndicator]:
-        plan = root.plan
+        plan = info.context.cache.for_plan_id(root.plan_id).plan
+        prefetched: list[ActionIndicator] | None = getattr(root, _visible_related_indicators_attr(plan), None)
+        if prefetched is not None:
+            return prefetched
         indicators = root.get_visible_related_indicators(user_or_none(info.context.user))
         #  When accessing as Action draft revision, indicators are a FakeQuerySet without the
         #  features of ActionIndicatorQuerySet
