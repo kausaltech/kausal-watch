@@ -399,6 +399,9 @@ class WatchObjectCache:
     # hundreds of times (e.g. an organization's logo on each of its actions), and the rendition's
     # URL can cost a storage call, such as an S3 URL signature.
     image_rendition_attrs: dict[tuple[int, str], dict[str, Any]]
+    # Choice options by attribute type id. Every attribute of a listing has its own instance of its
+    # attribute type, and clients ask for the options of each.
+    attribute_type_choice_options: dict[int, list[AttributeTypeChoiceOption]]
 
     def __init__(self, user: User | None = None) -> None:
         self.plan_caches = {}
@@ -411,6 +414,15 @@ class WatchObjectCache:
         self.plans_with_task_contact_persons_loaded = set()
         self.plans_with_task_responsible_parties_loaded = set()
         self.image_rendition_attrs = {}
+        self.attribute_type_choice_options = {}
+
+    def get_attribute_type_choice_options(self, attribute_type: AttributeType) -> list[AttributeTypeChoiceOption]:
+        """Return all choice options of `attribute_type`, archived ones included, querying them once per request."""
+        options = self.attribute_type_choice_options.get(attribute_type.pk)
+        if options is None:
+            options = list(attribute_type.choice_options.all())
+            self.attribute_type_choice_options[attribute_type.pk] = options
+        return options
 
     def for_plan_id(self, plan_id: int) -> PlanSpecificCache:
         plan_cache = self.plan_caches.get(plan_id)

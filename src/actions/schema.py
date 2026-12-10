@@ -1036,6 +1036,7 @@ AttributeTypeFormat = django_choices_to_graphene(AttributeType._meta.get_field('
 @register_django_node
 class AttributeTypeNode(DjangoNode[AttributeType]):
     format = graphene.Field(AttributeTypeFormat, required=True)
+    choice_options = graphene.List(graphene.NonNull('actions.schema.AttributeTypeChoiceOptionNode'), required=True)
 
     class Meta:
         # `choiceOptions` returns ALL options including archived ones. Each
@@ -1045,6 +1046,12 @@ class AttributeTypeNode(DjangoNode[AttributeType]):
         # the corresponding names regardless of archive state).
         model = AttributeType
         fields = public_fields(AttributeType)
+
+    @staticmethod
+    def resolve_choice_options(root: AttributeType, info: GQLInfo) -> list[AttributeTypeChoiceOption]:
+        if 'choice_options' in getattr(root, '_prefetched_objects_cache', {}):
+            return list(root.choice_options.all())
+        return info.context.cache.get_attribute_type_choice_options(root)
 
 
 @register_django_node
