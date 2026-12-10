@@ -636,6 +636,17 @@ class PlanNode(DjangoNode[Plan]):
         return root_page.get_descendants(inclusive=True).live().public().type(AplansPage).specific()
 
     @staticmethod
+    @gql_optimizer.resolver_hints(
+        prefetch_related='action_implementation_phases',
+    )
+    def resolve_action_implementation_phases(root: Plan, _info: GQLInfo) -> list[ActionImplementationPhase]:
+        # Where the optimizer has not prefetched them, as under `relatedPlanActions { plan }`,
+        # prefetch onto the instance: the actions of a plan share it, so this queries once per plan.
+        prefetch_related_objects([root], 'action_implementation_phases')
+        # A list, so that the list field does not query again.
+        return list(root.action_implementation_phases.all())
+
+    @staticmethod
     def resolve_action_list_page(root: Plan, info: GQLInfo):
         return info.context.cache.for_plan(root).action_list_page
 
@@ -2854,7 +2865,14 @@ class Query:
 
         plans = plan_obj.get_all_related_plans().visible_for_user(user)
         qs = plans_actions_queryset(plans, category, first, order_by, user)
-        return gql_optimizer.query(qs, info)
+        actions = list(gql_optimizer.query(qs, info))
+        # When the optimizer joins the plan, every action gets its own instance of it, and the
+        # plan's own relations would be queried again for each action. Share one per plan.
+        plans_by_id: dict[int, Plan] = {}
+        for act in actions:
+            if Action.plan.is_cached(act):
+                act.plan = plans_by_id.setdefault(act.plan_id, act.plan)
+        return actions
 
     @staticmethod
     def resolve_plan_categories(_root, info, plan, **kwargs):
