@@ -89,6 +89,7 @@ from admin_site.wagtail import (
     get_translation_tabs,
     insert_model_translation_panels,
 )
+from content.terms import PLURAL, Concept
 from orgs.models import Organization
 from people.chooser import TaskPersonChooser
 from people.models import Person
@@ -1552,7 +1553,7 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
                             panels=task_panels,
                         ),
                     ],
-                    heading=plan.general_content.get_action_task_term_display_plural(),
+                    heading=plan.get_term(Concept.ACTION_TASK).label(PLURAL),
                     help_text=render_field_label('', public=True),
                 ),
             ]

@@ -1,68 +1,55 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, Self
 
 import reversion
+from django.core.exceptions import ValidationError
 from django.db import models
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
 from modeltrans.fields import TranslationField
 from wagtail.fields import RichTextField
 
 from aplans.utils import PlanRelatedModelWithRevision
 
+from content.terms import (
+    FORBIDDEN_FORM_CHARACTERS,
+    MAX_FORM_LENGTH,
+    SINGULAR,
+    Concept,
+    TermForms,
+    attribute_names,
+    form_specs,
+    normalize_language,
+)
+
 if TYPE_CHECKING:
+    from kausal_common.models.types import FK
+
+    from actions.models.plan import Plan
     from content.permissions import SiteGeneralContentPermissionPolicy
 
 
 @reversion.register()
 class SiteGeneralContent(PlanRelatedModelWithRevision):
+    # The `*_term` fields choose the plan's preset term for each concept. The forms of the presets
+    # are in `content.terms.PRESETS`; a plan's own terms (`PlanTerm`) take precedence. Get a
+    # plan's term with `plan.get_term(Concept.ACTION)`, not from these fields.
     class ActionTerm(models.TextChoices):
-        # When changing terms, make sure to also change ACTION_TERM_PLURAL below.
-        # Get a printable SiteGeneralContent instance's action term with `instance.get_action_term_display()` and, for
-        # plural, `instance.get_action_term_display_plural()`.
         ACTION = 'action', pgettext_lazy('Action model', 'Action')
         STRATEGY = 'strategy', _('Strategy')
         CASE_STUDY = 'case_study', _('Case study')
 
-    ACTION_TERM_PLURAL = {
-        ActionTerm.ACTION: pgettext_lazy('Action model', 'Actions'),
-        ActionTerm.STRATEGY: _('Strategies'),
-        ActionTerm.CASE_STUDY: _('Case studies'),
-    }
-
     class ActionTaskTerm(models.TextChoices):
-        # When changing terms, make sure to also change ACTION_TASK_TERM_PLURAL below.
-        # Get a printable SiteGeneralContent instance's action term with `instance.get_action_task_term_display()` and, for
-        # plural, `instance.get_action_task_term_display_plural()`.
         TASK = 'task', _('Task')
         MILESTONE = 'milestone', _('Milestone')
 
-    ACTION_TASK_TERM_PLURAL = {
-        ActionTaskTerm.TASK: _('Tasks'),
-        ActionTaskTerm.MILESTONE: _('Milestones'),
-    }
-
     class OrganizationTerm(models.TextChoices):
-        # When changing terms, make sure to also change ORGANIZATION_TERM_PLURAL below.
-        # Get a printable SiteGeneralContent instance's action term with `instance.get_organization_term_display()` and, for
-        # plural, `instance.get_organization_term_display_plural()`.
         ORGANIZATION = 'organization', _('Organization')
         DIVISION = 'division', _('Division')
 
-    ORGANIZATION_TERM_PLURAL = {
-        OrganizationTerm.ORGANIZATION: _('Organizations'),
-        OrganizationTerm.DIVISION: _('Divisions'),
-    }
-
     class IndicatorTerm(models.TextChoices):
-        # When changing terms, make sure to also change INDICATOR_TERM_PLURAL below.
-        # Get a printable SiteGeneralContent instance's indicator term with
-        # `instance.get_indicator_term_display()` and, for
-        # plural, `instance.get_indicator_term_display_plural()`.
         INDICATOR = 'indicator', _('Indicator')
         MEASURE = 'measure', _('Measure')
-
-    INDICATOR_TERM_PLURAL = {IndicatorTerm.INDICATOR: _('Indicators'), IndicatorTerm.MEASURE: _('Measures')}
 
     plan = models.OneToOneField(
         'actions.Plan',
@@ -170,16 +157,102 @@ class SiteGeneralContent(PlanRelatedModelWithRevision):
             return str(self.plan)
         return '[unknown]'
 
-    def get_action_term_display_plural(self):
-        # Analogous to get_action_term_display, which Django automatically generates
-        return SiteGeneralContent.ACTION_TERM_PLURAL[SiteGeneralContent.ActionTerm(self.action_term)]
 
-    def get_action_task_term_display_plural(self):
-        # Analogous to get_action_task_term_display, which Django automatically generates
-        return SiteGeneralContent.ACTION_TASK_TERM_PLURAL[SiteGeneralContent.ActionTaskTerm(self.action_task_term)]
+class PlanTerm(models.Model):
+    """
+    A plan's own term for a concept ("action", "task", ...) in one language.
 
-    def get_organization_term_display_plural(self):
-        return SiteGeneralContent.ORGANIZATION_TERM_PLURAL[SiteGeneralContent.OrganizationTerm(self.organization_term)]
+    Without a row, the plan uses its preset (`SiteGeneralContent.action_term` etc.). The forms are
+    stored exactly as entered, in mid-sentence case; nothing is derived from another form.
+    """
 
-    def get_indicator_term_display_plural(self):
-        return SiteGeneralContent.INDICATOR_TERM_PLURAL[SiteGeneralContent.IndicatorTerm(self.indicator_term)]
+    class ReviewStatus(models.TextChoices):
+        REVIEWED = 'reviewed', _('Reviewed')
+        # For forms filled in by a machine (e.g. an LLM suggestion) that nobody has checked yet
+        UNREVIEWED = 'unreviewed', _('Not reviewed')
+
+    plan: FK[Plan] = models.ForeignKey('actions.Plan', on_delete=models.CASCADE, related_name='terms', verbose_name=_('plan'))
+    concept = models.CharField(max_length=30, choices=[(c.value, c.label) for c in Concept], verbose_name=_('concept'))
+    language = models.CharField(max_length=8, verbose_name=_('language'))
+    forms = models.JSONField[dict[str, str], dict[str, str]](default=dict, verbose_name=_('forms'))
+    attributes = models.JSONField[dict[str, str], dict[str, str]](default=dict, blank=True, verbose_name=_('attributes'))
+    review_status = models.CharField(
+        max_length=20, choices=ReviewStatus.choices, default=ReviewStatus.REVIEWED, verbose_name=_('review status')
+    )
+    created_at = models.DateTimeField(auto_now_add=True, editable=False, verbose_name=_('created at'))
+    modified_at = models.DateTimeField(auto_now=True, editable=False, verbose_name=_('modified at'))
+
+    objects: ClassVar[models.Manager[Self]] = models.Manager()
+
+    plan_id: int
+
+    class Meta:
+        verbose_name = _('plan term')
+        verbose_name_plural = _('plan terms')
+        constraints = [
+            models.UniqueConstraint(fields=['plan', 'concept', 'language'], name='unique_plan_term_per_language'),
+        ]
+
+    def __str__(self):
+        return f'{self.plan_id} {self.concept} [{self.language}]: {self.forms.get(SINGULAR, "")}'
+
+    def clean(self):
+        super().clean()
+        errors = validate_term_forms(self.language, self.forms) + validate_term_attributes(self.language, self.attributes)
+        if errors:
+            raise ValidationError({'forms': errors})
+
+    def to_term_forms(self, language: str | None = None) -> TermForms:
+        return TermForms(
+            concept=Concept(self.concept),
+            language=normalize_language(language or self.language),
+            forms=dict(self.forms),
+            attributes=dict(self.attributes),
+            is_custom=True,
+        )
+
+
+def validate_form_value(value: object) -> list[str]:
+    """Return the problems with one form's value; an empty list if there are none."""
+    if not isinstance(value, str) or not value.strip():
+        return [gettext('A form must not be empty.')]
+    errors = []
+    if value != value.strip():
+        errors.append(gettext('A form must not start or end with a space.'))
+    if len(value) > MAX_FORM_LENGTH:
+        errors.append(gettext('A form may have at most %(max)d characters.') % {'max': MAX_FORM_LENGTH})
+    forbidden = sorted(set(value) & FORBIDDEN_FORM_CHARACTERS)
+    if forbidden:
+        errors.append(gettext('A form must not contain these characters: %(chars)s') % {'chars': ' '.join(forbidden)})
+    return errors
+
+
+def validate_term_forms(language: str, forms: object) -> list[str]:
+    """Check the forms of a term against the forms the language has."""
+    if not isinstance(forms, dict):
+        return [gettext('The forms must be a mapping from form name to value.')]
+    specs = form_specs(language)
+    errors = [
+        gettext('Unknown form "%(name)s" for language %(language)s.') % {'name': name, 'language': language}
+        for name in forms
+        if name not in specs
+    ]
+    errors += [
+        gettext('The form "%(name)s" is required.') % {'name': spec.name}
+        for spec in specs.values()
+        if spec.fallback is None and spec.name not in forms
+    ]
+    for name, value in forms.items():
+        errors += [f'{name}: {error}' for error in validate_form_value(value)]
+    return errors
+
+
+def validate_term_attributes(language: str, attributes: object) -> list[str]:
+    if not isinstance(attributes, dict):
+        return [gettext('The attributes must be a mapping from attribute name to value.')]
+    allowed = attribute_names(language)
+    return [
+        gettext('Unknown attribute "%(name)s" for language %(language)s.') % {'name': name, 'language': language}
+        for name in attributes
+        if name not in allowed
+    ]
