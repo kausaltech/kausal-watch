@@ -20,7 +20,7 @@ from actions.models import (
     CategoryType,
     Plan,
 )
-from actions.models.category import Category
+from actions.models.category import Category, CategoryLevel
 from indicators.models import Indicator, IndicatorLevel
 from pages.models import ActionListPage, IndicatorListPage
 from reports.models import Report
@@ -74,6 +74,50 @@ class PlanSpecificCache:
     @cached_property
     def category_types_by_id(self) -> dict[int, CategoryType]:
         return {ct.id: ct for ct in self.category_types}
+
+    @cached_property
+    def category_levels_by_type_id(self) -> dict[int, list[CategoryLevel]]:
+        """Return the levels of all of the plan's category types, in order."""
+        levels: dict[int, list[CategoryLevel]] = {ct.pk: [] for ct in self.category_types}
+        for level in CategoryLevel.objects.filter(type__plan=self.plan).order_by('type', 'order'):
+            ct = self.category_types_by_id.get(level.type_id)
+            if ct is None:
+                continue
+            level.type = ct
+            levels[ct.pk].append(level)
+        return levels
+
+    def get_category_levels(self, category_type: CategoryType) -> list[CategoryLevel]:
+        """Return the levels of `category_type`, querying them only if it is not one of the plan's category types."""
+        levels = self.category_levels_by_type_id.get(category_type.pk)
+        if levels is None:
+            return list(category_type.levels.all())
+        return levels
+
+    @cached_property
+    def category_parent_ids(self) -> dict[int, int | None]:
+        """Return the parent ids of the plan's categories by category id."""
+        qs = Category.objects.filter(type__plan=self.plan).values_list('id', 'parent_id')
+        return dict(qs)
+
+    def get_category_depth(self, category: Category, max_depth: int) -> int | None:
+        """
+        Return how many ancestors `category` has, counting at most `max_depth` of them.
+
+        Returns None if the plan's categories do not agree with `category` on its parent, e.g. for a draft
+        that moves it, so that the caller follows the category's own parents.
+        """
+        parent_ids = self.category_parent_ids
+        if category.pk not in parent_ids or parent_ids[category.pk] != category.parent_id:
+            return None
+        depth = 0
+        parent_id = category.parent_id
+        while parent_id is not None and depth < max_depth:
+            if parent_id not in parent_ids:
+                return None
+            depth += 1
+            parent_id = parent_ids[parent_id]
+        return depth
 
     @cached_property
     def action_statuses(self) -> list[ActionStatus]:

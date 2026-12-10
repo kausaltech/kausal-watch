@@ -242,6 +242,7 @@ class CategoryType(
         on_delete=models.CASCADE,
         related_name='category_types',
     )
+    plan_id: int
     common = models.ForeignKey(
         CommonCategoryType,
         blank=True,
@@ -385,6 +386,7 @@ class CategoryLevel(OrderedModel):
         related_name='levels',
         verbose_name=_('type'),
     )
+    type_id: int
     name = models.CharField(max_length=100, verbose_name=_('name'))
     name_plural = models.CharField(max_length=100, verbose_name=_('plural name'), null=True, blank=True)
 

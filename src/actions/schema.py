@@ -1098,6 +1098,10 @@ class CategoryTypeNode(ResolveShortDescriptionFromLeadParagraphShim, DjangoNode[
         return [at for at in attribute_types if at.is_instance_visible_for(user, plan, None)]
 
     @staticmethod
+    def resolve_levels(root: CategoryType, info: GQLInfo) -> list[CategoryLevel]:
+        return info.context.cache.for_plan_id(root.plan_id).get_category_levels(root)
+
+    @staticmethod
     @gql_optimizer.resolver_hints(
         model_field='select_widget',
     )
@@ -1308,17 +1312,21 @@ class CategoryNode(ResolveShortDescriptionFromLeadParagraphShim, AttributesMixin
         return CategoryNode._resolve_field_with_fallback_to_common(root, 'image')
 
     @staticmethod
-    def resolve_level(root: Category, _info: GQLInfo):
-        depth = 0
-        obj = root
-        # Uh oh, Category is not a tree model yet
-        while obj.parent is not None:
-            obj = obj.parent
-            depth += 1
-            if depth == 5:
-                break
+    def resolve_level(root: Category, info: GQLInfo):
+        max_depth = 5
+        plan_cache = info.context.cache.for_plan_id(root.type.plan_id)
+        depth = plan_cache.get_category_depth(root, max_depth)
+        if depth is None:
+            depth = 0
+            obj = root
+            # Uh oh, Category is not a tree model yet
+            while obj.parent is not None:
+                obj = obj.parent
+                depth += 1
+                if depth == max_depth:
+                    break
 
-        levels = list(root.type.levels.all())
+        levels = plan_cache.get_category_levels(root.type)
         if depth >= len(levels):
             return None
         return levels[depth]
