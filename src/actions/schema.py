@@ -677,9 +677,9 @@ class PlanNode(DjangoNode[Plan]):
         return info.context.build_absolute_uri(reverse('action-report-export', kwargs={'plan_identifier': root.identifier}))
 
     @staticmethod
-    @gql_optimizer.resolver_hints(
-        model_field='actions',
-    )
+    # Empty hints, so that the optimizer does not prefetch all of the plan's actions: the resolver filters
+    # them, which would query them again. The resolver optimizes the actions it returns instead.
+    @gql_optimizer.resolver_hints()
     def resolve_actions(
         root: Plan,
         info: GQLInfo,
@@ -708,6 +708,7 @@ class PlanNode(DjangoNode[Plan]):
                 ) from None
             qs = qs.filter(responsible_organizations=responsible_organization_id)
 
+        qs = gql_optimizer.query(qs, info)
         if first is not None and first > 0:
             qs = qs[0:first]
 
