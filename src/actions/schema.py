@@ -151,6 +151,7 @@ if TYPE_CHECKING:
     from actions.models.attributes import Attribute
     from actions.models.plan import PlanQuerySet
     from admin_site.models import BaseChangeLogMessage
+    from content.schema import PlanTermNode
     from indicators.models import ActionIndicator, IndicatorLevelQuerySet
     from indicators.schema import IndicatorNode  # noqa: TC004 (strawberry.lazy handles runtime resolution)
     from orgs.models import OrganizationQuerySet
@@ -543,6 +544,12 @@ class PlanNode(DjangoNode[Plan]):
 
     features = graphene.Field(PlanFeaturesNode, required=True)
     general_content = graphene.Field('aplans.schema.SiteGeneralContentNode', required=True)
+    terms = graphene.List(
+        graphene.NonNull('content.schema.PlanTermNode'),
+        language=graphene.String(description='Defaults to the language of the request'),
+        required=True,
+        description='The words the plan uses for actions, tasks, indicators and organizations, with all their forms',
+    )
     all_related_plans = graphene.List(graphene.NonNull('actions.schema.PlanNode'), required=True)
 
     action_update_target_interval = graphene.Int()
@@ -721,6 +728,13 @@ class PlanNode(DjangoNode[Plan]):
         # Visibility also reads fields that the client may have omitted.
         attribute_types = gql_optimizer.query(attribute_types, info).defer(None)
         return [at for at in attribute_types if at.is_instance_visible_for(user, root, None)]
+
+    @staticmethod
+    def resolve_terms(root: Plan, _info: GQLInfo, language: str | None = None) -> list[PlanTermNode]:
+        from content.schema import PlanTermNode
+        from content.terms import Concept
+
+        return [PlanTermNode.from_term(root.get_term(concept, language)) for concept in Concept]
 
     @staticmethod
     def resolve_primary_orgs(root: Plan, _info: GQLInfo) -> OrganizationQuerySet:

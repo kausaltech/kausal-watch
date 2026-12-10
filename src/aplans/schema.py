@@ -41,6 +41,7 @@ if True:  # so that import re-ordering won't touch these
 from actions import schema as actions_schema
 from actions.graphql_admin_schema import AdminQuery
 from actions.models.action import Action, ActionContactPerson, ActionResponsibleParty
+from content import schema as content_schema  # noqa: F401 (registers the Strawberry types)
 from content.models import SiteGeneralContent
 from datasets import schema as datasets_schema
 from feedback import schema as feedback_schema
