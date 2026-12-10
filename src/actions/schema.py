@@ -2831,7 +2831,10 @@ class Query:
         if not id and not domain:
             raise GraphQLError("You must supply either id or domain as arguments to 'plan'")
 
-        qs = Plan.objects.get_queryset().visible_for_user(info.context.user)
+        # A subquery, and not `visible_for_user()` on the query itself: that makes the query DISTINCT,
+        # which over all of a plan's columns and the optimizer's joins costs more than the rest of it.
+        visible_plans = Plan.objects.get_queryset().visible_for_user(info.context.user)
+        qs = Plan.objects.get_queryset().filter(id__in=visible_plans.values('id'))
         if id:
             qs = qs.filter(identifier=id.lower())
         if domain:
