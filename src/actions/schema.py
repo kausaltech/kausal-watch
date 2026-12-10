@@ -1341,6 +1341,9 @@ class CategoryNode(ResolveShortDescriptionFromLeadParagraphShim, AttributesMixin
         return root.actions.get_queryset().visible_for_user(info.context.user).select_related('plan')
 
     @staticmethod
+    @gql_optimizer.resolver_hints(
+        prefetch_related=('indicator_relationships',),
+    )
     def resolve_indicator_relationships(root: Category, info: GQLInfo) -> list[IndicatorCategoryRelationshipModel]:
         return list(root.indicator_relationships.all())
 
