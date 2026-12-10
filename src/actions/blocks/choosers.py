@@ -1,3 +1,4 @@
+import copy
 from typing import TYPE_CHECKING
 
 from django.utils.functional import cached_property
@@ -44,6 +45,20 @@ class CategoryTypeChooserBlock(blocks.ChooserBlock[CategoryType]):
         from actions.chooser import CategoryTypeChooser
 
         return CategoryTypeChooser()
+
+    def bulk_to_python(self, values):
+        # The GraphQL API resolves the category type's translated fields with the plan's primary language,
+        # so load the plan along with it instead of once per block.
+        objects = CategoryType.objects.select_related('plan').in_bulk(values)
+        result: list[CategoryType | None] = []
+        seen_ids = set()
+        for pk in values:
+            obj = objects.get(pk)
+            if obj is not None and pk in seen_ids:
+                obj = copy.copy(obj)
+            result.append(obj)
+            seen_ids.add(pk)
+        return result
 
     def get_form_state(self, value):
         return self.widget.get_value_data(value)
