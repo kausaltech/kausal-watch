@@ -13,6 +13,7 @@ from content.terms import (
     Concept,
     TermForms,
     default_term,
+    needs_compound_warning,
     preset_term,
     render_term_tokens,
     term_gettext,
@@ -204,3 +205,17 @@ class TestEmailTemplates:
             env = make_jinja_environment(plan, Concept.ACTION_TASK)
             assert env.from_string('{% trans %}[[T:pl]]{% endtrans %}').render() == 'Tehtävät'
 
+
+@pytest.mark.parametrize(
+    ('language', 'value', 'expected'),
+    [
+        ('de', 'strategisches Ziel', True),
+        ('de-CH', 'strategisches Ziel', True),
+        ('de', 'Strategieziel', False),
+        ('de', 'KPI-Ziel', False),
+        ('de', 'Ziel A', False),
+        ('fi', 'strateginen tavoite', False),
+    ],
+)
+def test_compound_warning(language, value, expected):
+    assert needs_compound_warning(language, value) is expected
