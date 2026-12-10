@@ -146,6 +146,7 @@ dependencies = [
   "wagtail-localize",
   "wagtailgeowidget",
   "xlsxwriter",
+  "aiohttp>=3.14.5",
 ]
 
 [dependency-groups]
@@ -170,6 +171,7 @@ l10n = [
 ]
 lint = [
   "celery-types>=0.26.0",
+  "deepdiff>=9.2.1",
   "django-stubs",
   "djangorestframework-stubs",
   "graphene-stubs",
@@ -236,6 +238,7 @@ exclude = [
   "^scratchpad/",
   "^kausal_common/deployment/gunicorn\\.py$",
   "node_modules",
+  "query-store",
   "^.*/__generated__/.*$",
   # "^kausal_common/typings/",
 ]
@@ -320,6 +323,7 @@ exclude = [
   "Attic/",
   "private/",
   "scratchpad/",
+  "query-store/",
   "local_settings.py",
 ]
 stubPath = "kausal_common/typings"
@@ -374,6 +378,7 @@ norecursedirs = [
   "node_modules",
   "private",
   "venv",
+  "query-store",
 ]
 filterwarnings = [ "ignore::DeprecationWarning:easy_thumbnails" ]
 # Deliberately not `**/tests`: that would also expand into the `private/` submodule, which

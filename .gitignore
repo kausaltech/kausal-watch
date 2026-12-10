@@ -57,3 +57,4 @@ __generated__/
 scratchpad/
 .playwright/
 .pnpm-store/
+/query-store
