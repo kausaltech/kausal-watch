@@ -4,7 +4,8 @@ from typing import TYPE_CHECKING, Annotated, Any, cast
 
 import graphene
 import strawberry as sb
-from django.db.models import Count, Q
+from django.db.models import Count, IntegerField, OuterRef, Q, Subquery, Value
+from django.db.models.functions import Coalesce
 from graphql import DirectiveLocation
 from graphql.error import GraphQLError
 from strawberry.schema import Schema as StrawberrySchema
@@ -39,7 +40,7 @@ if True:  # so that import re-ordering won't touch these
 
 from actions import schema as actions_schema
 from actions.graphql_admin_schema import AdminQuery
-from actions.models.action import Action
+from actions.models.action import Action, ActionContactPerson, ActionResponsibleParty
 from content.models import SiteGeneralContent
 from datasets import schema as datasets_schema
 from feedback import schema as feedback_schema
@@ -58,10 +59,18 @@ from .graphql_types import DjangoNode, WorkflowStateEnum, get_plan_from_context
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
+    from django.db.models import QuerySet
+
     from aplans.graphql_types import GQLInfo
 
     from actions.models import Plan
     from users.models import User
+
+
+def _count_subquery(qs: QuerySet[Any], field: str) -> Coalesce:
+    """Count the distinct values of `field` in `qs`, which is filtered by an `OuterRef('pk')`."""
+    counts = qs.order_by().annotate(_group=Value(1)).values('_group').annotate(n=Count(field, distinct=True)).values('n')
+    return Coalesce(Subquery(counts, output_field=IntegerField()), 0)
 
 
 def mp_node_get_ancestors[QS: MP_NodeQuerySet[Any]](qs: QS, include_self: bool = False) -> QS:
@@ -158,10 +167,16 @@ class Query(
                     assert cache is not None
                     responsible_actions_filter = cache.organization_responsible_party_queryset_filter
                 else:
-                    responsible_actions_filter = Q(responsible_actions__action__in=visible_actions)
+                    # Subqueries, not joins: joining both the responsible parties and the contact
+                    # persons multiplies the rows that DISTINCT then has to sort.
+                    responsible_actions_filter = Q(
+                        id__in=ActionResponsibleParty.objects.filter(action__in=visible_actions).values('organization_id')
+                    )
                 query |= responsible_actions_filter
             if for_contact_persons:
-                query |= Q(people__contact_for_actions__in=visible_actions)
+                query |= Q(
+                    id__in=ActionContactPerson.objects.filter(action__in=visible_actions).values('person__organization_id')
+                )
             if not query and not info.context.user.is_authenticated:
                 raise GraphQLError('Unfiltered organization list only available when authenticated')
             qs = qs.filter(query)
@@ -172,31 +187,18 @@ class Query(
                 raise GraphQLError("withAncestors can only be used when 'plan' is set")
             qs = mp_node_get_ancestors(qs, include_self=True)
 
+        # The counts are subqueries: counting over joins of both the responsible parties and the
+        # people multiplies the rows that the grouping then has to sort.
         selections = get_fields(info)
         if 'actionCount' in selections and not consider_responsible_parties_within_action_revisions:
-            annotate_filter = Q(responsible_actions__action__in=visible_actions)
-            qs = qs.annotate(
-                action_count=Count(
-                    'responsible_actions__action',
-                    distinct=True,
-                    filter=annotate_filter,
-                )
-            )
+            responsible_parties = ActionResponsibleParty.objects.filter(organization=OuterRef('pk'), action__in=visible_actions)
+            qs = qs.annotate(action_count=_count_subquery(responsible_parties, 'action'))
 
         if 'contactPersonCount' in selections and plan_obj.features.public_contact_persons:
             # FIXME: Check visibility of related plans, too
-            annotate_filter = Q(people__contact_for_actions__in=visible_actions)
-            qs = qs.annotate(
-                contact_person_count=Count(
-                    'people',
-                    distinct=True,
-                    filter=annotate_filter,
-                )
-            )
+            people = Person.objects.filter(organization=OuterRef('pk'), contact_for_actions__in=visible_actions)
+            qs = qs.annotate(contact_person_count=_count_subquery(people, 'id'))
 
-        # The annotations above introduce a GROUP BY, and Django discards a model's default
-        # ordering whenever the query has one. Order explicitly so that the result doesn't
-        # depend on which count fields the client happened to request.
         qs = qs.order_by('path')
 
         qs = gql_optimizer.query(qs, info)

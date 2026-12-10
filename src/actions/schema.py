@@ -2463,11 +2463,14 @@ def _populate_plan_people_cache(info: GQLInfo, plan_id: int) -> None:
         .select_related('organization')
     )
     cache.populate_persons(persons_queryset)
+    # Subqueries, not joins: joining both the responsible parties and the people multiplies the
+    # rows that DISTINCT then has to sort.
+    responsible_orgs = ActionResponsibleParty.objects.filter(action__plan=plan).values('organization_id')
+    contact_person_orgs = Person.objects.filter(actioncontactperson__action__plan=plan).values('organization_id')
     cache.populate_organizations(
         Organization.objects
         .get_queryset()
-        .filter(Q(responsible_actions__action__plan=plan) | Q(people__in=persons_queryset))
-        .distinct()
+        .filter(Q(id__in=responsible_orgs) | Q(id__in=contact_person_orgs))
         .select_related('logo')
         .prefetch_related(Prefetch('logo__renditions', to_attr='prefetched_renditions'))
     )
