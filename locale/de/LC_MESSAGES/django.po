@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:43+0200\n"
+"POT-Creation-Date: 2026-12-10 14:34+0200\n"
 "PO-Revision-Date: 2026-09-28 14:31+0000\n"
 "Last-Translator: Bernhard Bliem <bernhard.bliem@kausal.tech>\n"
 "Language-Team: German <https://weblate.kausal.tech/projects/watch/django/de/>\n"
@@ -184,11 +184,11 @@ msgid "Requested"
 msgstr "Angefragt"
 
 #: src/access_requests/templates/access_requests/panel.html
-#: src/actions/wagtail_hooks.py
 #: src/people/templates/people/person_actions_menu.html
 #: src/people/wagtail_admin.py
+msgctxt "operations on an item"
 msgid "Actions"
-msgstr "Maßnahmen"
+msgstr "Aktionen"
 
 #: src/access_requests/templates/access_requests/panel.html
 msgid "Requested again"
@@ -368,8 +368,8 @@ msgid "Last updated"
 msgstr "Zuletzt aktualisiert"
 
 #: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
-#: src/content/models.py src/indicators/wagtail_admin.py
-#: src/reports/spreadsheets/excel_report.py
+#: src/actions/wagtail_hooks.py src/content/models.py
+#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_excel_roundtrip.py
 #: src/reports/tests/test_indicators_sheet.py
 msgctxt "Action model"

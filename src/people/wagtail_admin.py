@@ -19,7 +19,7 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.html import format_html, format_html_join
 from django.utils.text import capfirst, format_lazy
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.forms.choosers import BaseFilterForm
 from wagtail.admin.panels import FieldPanel, ObjectList, TabbedInterface
@@ -651,9 +651,8 @@ class PersonIndexView(WatchIndexView[Person]):
                 )
             )
         # The rarely used row actions live in a menu instead of the buttons shown on hover
-        columns.append(
-            HTMLColumn('actions', label=format_html('<span class="w-sr-only">{}</span>', _('Actions')), accessor=actions)
-        )
+        label = format_html('<span class="w-sr-only">{}</span>', pgettext_lazy('operations on an item', 'Actions'))
+        columns.append(HTMLColumn('actions', label=label, accessor=actions))
         return columns
 
     def search_queryset(self, queryset):
