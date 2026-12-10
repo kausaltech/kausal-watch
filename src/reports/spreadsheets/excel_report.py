@@ -378,7 +378,9 @@ class ExcelReport:
     def _tasks_sheet_name(self) -> str:
         """Return the plan's term for tasks, made valid as a unique Excel sheet name."""
         name = self.plan.get_term(Concept.ACTION_TASK).label(PLURAL)
-        name = re.sub(r'[\[\]:*?/\\]', ' ', name).strip()[:EXCEL_SHEET_NAME_MAX_LENGTH] or _('Tasks')
+        name = re.sub(r'[\[\]:*?/\\]', ' ', name)
+        # Excel refuses a sheet name that starts or ends with an apostrophe
+        name = name.strip().strip("'").strip()[:EXCEL_SHEET_NAME_MAX_LENGTH].strip("'") or _('Tasks')
         taken = {sheet.get_name().casefold() for sheet in self.workbook.worksheets()}
         if name.casefold() in taken:
             name = _('Tasks')
