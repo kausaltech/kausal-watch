@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:34+0200\n"
+"POT-Creation-Date: 2026-12-10 14:50+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -4039,6 +4039,15 @@ msgstr "Kirjaudu sisään"
 #: src/admin_site/templates/wagtailadmin/login.html
 msgid "Your Kausal Watch admin portal has moved."
 msgstr "Kausal Watch -ylläpitosivustosi on vaihtanut osoitetta."
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+msgid "Comment:"
+msgstr "Kommentti:"
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, python-format
+msgid "by %(name)s"
+msgstr "Kirjoittanut %(name)s"
 
 #: src/admin_site/utils.py
 msgid "Public field"

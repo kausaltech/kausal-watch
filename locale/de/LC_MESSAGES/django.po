@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:34+0200\n"
+"POT-Creation-Date: 2026-12-10 14:50+0200\n"
 "PO-Revision-Date: 2026-09-28 14:31+0000\n"
 "Last-Translator: Bernhard Bliem <bernhard.bliem@kausal.tech>\n"
 "Language-Team: German <https://weblate.kausal.tech/projects/watch/django/de/>\n"
@@ -4010,6 +4010,15 @@ msgstr "Bei Kausal anmelden"
 #: src/admin_site/templates/wagtailadmin/login.html
 msgid "Your Kausal Watch admin portal has moved."
 msgstr "Ihr Kausal Watch Admin-Portal ist umgezogen."
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+msgid "Comment:"
+msgstr "Kommentar:"
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, python-format
+msgid "by %(name)s"
+msgstr "von %(name)s"
 
 #: src/admin_site/utils.py
 msgid "Public field"

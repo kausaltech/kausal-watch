@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:34+0200\n"
+"POT-Creation-Date: 2026-12-10 14:50+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Latvian <https://weblate.kausal.tech/projects/watch/django/lv/>\n"
@@ -4440,6 +4440,17 @@ msgstr "Pierakstīties Kausal"
 
 #: src/admin_site/templates/wagtailadmin/login.html
 msgid "Your Kausal Watch admin portal has moved."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, fuzzy
+#| msgid "comment"
+msgid "Comment:"
+msgstr "komentārs"
+
+#: src/admin_site/templates/wagtailadmin/shared/side_panels/includes/status/workflow.html
+#, python-format
+msgid "by %(name)s"
 msgstr ""
 
 #: src/admin_site/utils.py
