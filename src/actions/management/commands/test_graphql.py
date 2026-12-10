@@ -80,29 +80,42 @@ def _exclude_obj(obj: Any, path: str) -> bool:
     return False
 
 
-def _print_query_profile(out: dict[str, Any], limit: int = 25) -> None:
-    """Print the per-field SQL query counts that GRAPHQL_ANALYZE_PERF adds to the response."""
+def _print_perf_profile(out: dict[str, Any], limit: int = 25) -> None:
+    """Print the per-field query counts and times that GRAPHQL_ANALYZE_PERF adds to the response."""
     from rich.console import Console
     from rich.table import Table
 
-    from kausal_common.strawberry.query_profiler import RESULTS_KEY
+    from kausal_common.strawberry.perf_profiler import RESULTS_KEY
 
     report = (out.get('extensions') or {}).get(RESULTS_KEY)
     if not report:
         return
+    outside = report['outsideResolvers']
     table = Table(
-        title='%d SQL queries (%d outside resolvers)' % (report['totalQueries'], report['outsideResolvers']),
+        title='%.0f ms, %d SQL queries; outside resolvers %.0f ms, %d queries. Slowest fields by own time:'
+        % (report['totalTimeMs'], report['totalQueries'], outside['timeMs'], outside['queries']),
         title_justify='left',
     )
     table.add_column('Path')
-    for col in ('Calls', 'Own', 'Total'):
+    for col in ('Calls', 'Own q', 'Total q', 'Own ms', 'SQL ms', 'Total ms'):
         table.add_column(col, justify='right')
-    table.add_column('Most repeated SQL', overflow='ellipsis', no_wrap=True, max_width=80)
-    for field in report['fields'][:limit]:
+    table.add_column('Most repeated SQL', overflow='ellipsis', no_wrap=True, max_width=60)
+    fields = sorted(report['fields'], key=lambda f: -f['timeMs'])
+    for field in fields[:limit]:
         repeated = field['repeatedSql']
         sql = '%dx %s' % (repeated[0]['count'], repeated[0]['sql']) if repeated else ''
         style = 'red' if field['nPlusOne'] else None
-        table.add_row(field['path'], str(field['calls']), str(field['queries']), str(field['totalQueries']), sql, style=style)
+        table.add_row(
+            field['path'],
+            str(field['calls']),
+            str(field['queries']),
+            str(field['totalQueries']),
+            '%.1f' % field['timeMs'],
+            '%.1f' % field['sqlTimeMs'],
+            '%.1f' % field['totalTimeMs'],
+            sql,
+            style=style,
+        )
     Console().print(table)
 
 
@@ -253,7 +266,7 @@ class Command(BaseCommand):
             out = json.loads(resp.content)
             if _diff_responses(fn, data, out, ignore_fixed_errors=self.ignore_fixed_errors):
                 self.fail()
-            _print_query_profile(out)
+            _print_perf_profile(out)
 
             self.evaluate_perf(start_time, end_time, data, fn)
 
