@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import graphene
 from django.contrib.contenttypes.models import ContentType
+from django.db.models import Prefetch
 from django.forms import ModelForm
 from graphql.error import GraphQLError
 from wagtail.rich_text import RichText
@@ -16,11 +17,12 @@ from kausal_common.users import user_or_none
 from aplans.graphql_types import DjangoNode, get_plan_from_context, order_queryset, register_django_node
 from aplans.utils import RestrictedVisibilityModel, public_fields
 
-from actions.models import Action
+from actions.models import Action, Plan
 from actions.schema import ScenarioNode
 from indicators.models import (
     ActionIndicator,
     CommonIndicator,
+    CommonIndicatorNormalizator,
     Dimension,
     DimensionCategory,
     Framework,
@@ -47,9 +49,9 @@ if TYPE_CHECKING:
     from aplans.graphql_types import GQLInfo
 
     from actions.models.action import ActionQuerySet
-    from actions.models.plan import Plan, PlanQuerySet
+    from actions.models.plan import PlanQuerySet
     from admin_site.models import BaseChangeLogMessage
-    from indicators.models import CommonIndicatorNormalizator, IndicatorLevelQuerySet, IndicatorQuerySet
+    from indicators.models import IndicatorLevelQuerySet, IndicatorQuerySet
     from indicators.normalization import NormalizationWarning
 
 
@@ -172,6 +174,12 @@ class FrameworkNode(DjangoNode[Framework]):
         fields = public_fields(Framework)
 
 
+def prefetch_normalizations(_info: GQLInfo, *_args) -> Prefetch:  # pyright: ignore[reportMissingTypeArgument]
+    # `CommonIndicatorNormalization` is not a model type, so the optimizer cannot see what its fields need.
+    qs = CommonIndicatorNormalizator.objects.select_related('normalizer', 'unit')
+    return Prefetch('normalizations', queryset=qs)
+
+
 class CommonIndicatorNormalization(graphene.ObjectType):
     normalizer = graphene.Field(lambda: CommonIndicatorNode, required=True)
     unit = graphene.Field(UnitNode, required=True)
@@ -186,7 +194,7 @@ class CommonIndicatorNode(DjangoNode[CommonIndicator]):
 
     @staticmethod
     @gql_optimizer.resolver_hints(
-        model_field='normalizations',
+        prefetch_related=prefetch_normalizations,
     )
     def resolve_normalizations(root: CommonIndicator, info) -> Iterable[CommonIndicatorNormalizator]:
         return root.normalizations.all()
@@ -202,6 +210,23 @@ class FrameworkIndicatorNode(DjangoNode[FrameworkIndicator]):
     class Meta:
         model = FrameworkIndicator
         fields = public_fields(FrameworkIndicator)
+
+
+def _values_attr(include_dimensions: bool | None) -> str:
+    return 'prefetched_values_with_dimensions' if include_dimensions else 'prefetched_values_without_dimensions'
+
+
+def prefetch_indicator_values(_info: GQLInfo, include_dimensions: bool | None = None, *_args) -> Prefetch:  # pyright: ignore[reportMissingTypeArgument]
+    # The optimizer passes the field's arguments by position; `values` has only `includeDimensions`.
+    qs = IndicatorValue.objects.prefetch_related('categories')
+    if not include_dimensions:
+        qs = qs.filter(categories__isnull=True).distinct()
+    return Prefetch('values', queryset=qs, to_attr=_values_attr(include_dimensions))
+
+
+def prefetch_visible_indicator_plans(info: GQLInfo, *_args) -> Prefetch:  # pyright: ignore[reportMissingTypeArgument]
+    qs = Plan.objects.get_queryset().visible_for_user(info.context.user)
+    return Prefetch('plans', queryset=qs, to_attr='visible_plans')
 
 
 class NormalizedValue(graphene.ObjectType):
@@ -273,6 +298,8 @@ class IndicatorNode(DjangoNode[Indicator]):
         ),
     )
     values = graphene.List(graphene.NonNull(IndicatorValueNode), include_dimensions=graphene.Boolean(), required=True)
+    # Declared, not generated from the model, so that the optimizer sees the resolver's hints.
+    plans = graphene.List(graphene.NonNull('actions.schema.PlanNode'), required=True)
     level = graphene.String(plan=graphene.ID())
     actions = graphene.List(graphene.NonNull('actions.schema.ActionNode'), plan=graphene.ID(), required=True)
     change_log_message = graphene.Field('actions.schema.ChangeLogMessageInterface')
@@ -302,10 +329,10 @@ class IndicatorNode(DjangoNode[Indicator]):
         fields = public_fields(Indicator)
         model = Indicator
 
+    @staticmethod
     @gql_optimizer.resolver_hints(
         model_field='goals',
     )
-    @staticmethod
     def resolve_goals(root: Indicator, info, plan=None) -> QuerySet[IndicatorGoal]:
         # The plan parameter has been deprecated
         return root.goals.all()
@@ -338,9 +365,12 @@ class IndicatorNode(DjangoNode[Indicator]):
 
     @staticmethod
     @gql_optimizer.resolver_hints(
-        model_field='values',
+        prefetch_related=prefetch_indicator_values,
     )
     def resolve_values(root: Indicator, info, include_dimensions=None) -> Iterable[IndicatorValue]:
+        prefetched = getattr(root, _values_attr(include_dimensions), None)
+        if prefetched is not None:
+            return prefetched
         qs = root.values.all()
         if not include_dimensions:
             qs = qs.filter(categories__isnull=True).distinct()
@@ -394,7 +424,12 @@ class IndicatorNode(DjangoNode[Indicator]):
         return root.related_effects.filter(effect_indicator__visibility=RestrictedVisibilityModel.VisibilityState.PUBLIC)
 
     @staticmethod
-    def resolve_plans(root: Indicator, info) -> PlanQuerySet:
+    @gql_optimizer.resolver_hints(
+        prefetch_related=prefetch_visible_indicator_plans,
+    )
+    def resolve_plans(root: Indicator, info) -> list[Plan] | PlanQuerySet:
+        if hasattr(root, 'visible_plans'):
+            return root.visible_plans  # pyright: ignore
         plans = cast('PlanQuerySet', root.plans.all())
         return plans.visible_for_user(info.context.user)
 
