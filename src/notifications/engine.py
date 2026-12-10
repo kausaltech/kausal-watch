@@ -351,6 +351,7 @@ class NotificationEngine:
                 template.type,
                 context,
                 dump=self.dump,
+                plan=self.plan,
             )
             rendered['subject'] = template.subject + ' | ' + context['site']['title']
 

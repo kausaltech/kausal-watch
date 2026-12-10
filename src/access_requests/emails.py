@@ -165,7 +165,7 @@ def _build_message(req: AccessRequest) -> EmailMessage:
         'content_blocks': {},
         **base_template.get_notification_context(),
     }
-    template = make_jinja_environment().get_template('access_request_decided.mjml')
+    template = make_jinja_environment(plan).get_template('access_request_decided.mjml')
     html_body = render_mjml(template.render(context))
     msg = EmailMultiAlternatives(subject=content['subject'], body=plain_body, to=[req.email])
     msg.attach_alternative(html_body, 'text/html')

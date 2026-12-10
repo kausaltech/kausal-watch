@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import subprocess
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from django.conf import settings
 from django.utils.formats import date_format
@@ -11,6 +12,14 @@ from django.utils.translation.trans_real import DjangoTranslation
 
 from jinja2 import FileSystemLoader, StrictUndefined
 from jinja2.sandbox import SandboxedEnvironment
+
+from content.terms import Concept, default_term, render_term_tokens
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from actions.models.plan import Plan
+    from content.terms import TermForms
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +35,16 @@ MJML_CMD = [
 ]
 
 
-def make_jinja_environment():
+def make_jinja_environment(plan: Plan | None = None, concept: Concept = Concept.ACTION):
+    """
+    Return the environment for rendering email templates in the active language.
+
+    Term placeholders (`[[T]]`, `[[T:pl]]`) in translated messages are filled in with `plan`'s term
+    for `concept`, or with the default term if there is no plan. They are filled in before the
+    message's variables, so a placeholder in an action name, say, stays as it is.
+    """
+    language = get_language()
+    term: TermForms = plan.get_term(concept, language) if plan is not None else default_term(concept, language)
     loader = FileSystemLoader(Path(__file__).parent / 'mjml-templates')
     env = SandboxedEnvironment(
         trim_blocks=True,
@@ -38,10 +56,21 @@ def make_jinja_environment():
         ],
     )
     # In order to use gettext and related functions, we need to install them ourselves
-    trans = DjangoTranslation(get_language(), 'notifications')
-    env.install_gettext_callables(gettext=trans.gettext, ngettext=trans.ngettext, newstyle=True)  # type: ignore[attr-defined]
+    trans = DjangoTranslation(language, 'notifications')
+    env.install_gettext_callables(  # type: ignore[attr-defined]
+        gettext=_with_term(trans.gettext, term),
+        ngettext=_with_term(trans.ngettext, term),
+        newstyle=True,
+    )
     env.filters['format_date'] = date_format  # automatically takes active language into account
     return env
+
+
+def _with_term[**P](func: Callable[P, str], term: TermForms) -> Callable[P, str]:
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> str:
+        return render_term_tokens(func(*args, **kwargs), term)
+
+    return wrapper
 
 
 def render_mjml(mjml_in, dump=None):
@@ -71,7 +100,7 @@ def render_mjml(mjml_in, dump=None):
     return p.stdout
 
 
-def render_mjml_from_template(template_name, context, dump=None):
-    env = make_jinja_environment()
+def render_mjml_from_template(template_name, context, dump=None, plan: Plan | None = None):
+    env = make_jinja_environment(plan)
     template = env.get_template('%s.mjml' % template_name)
     return render_mjml(template.render(context), dump=dump)

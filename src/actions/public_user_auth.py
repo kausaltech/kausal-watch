@@ -309,7 +309,7 @@ def send_pin_email(to_email: str, raw_pin: str, plan: Plan | None = None) -> Non
             'content_blocks': {},
             **base_template.get_notification_context(),
         }
-        html_body = render_mjml_from_template('public_user_pin', context)
+        html_body = render_mjml_from_template('public_user_pin', context, plan=plan)
         msg = EmailMultiAlternatives(
             subject=subject,
             body=plain_body,

@@ -18,6 +18,7 @@ from content.terms import (
     term_gettext,
     term_ngettext,
 )
+from notifications.mjml import make_jinja_environment
 
 pytestmark = pytest.mark.django_db
 
@@ -180,4 +181,26 @@ class TestPlanTermModel:
             row.delete()
         plan.refresh_from_db()
         assert plan.cache_invalidated_at > before
+
+
+class TestEmailTemplates:
+    def test_trans_blocks_get_the_plans_term(self):
+        plan = _plan(action_term='strategy')
+        with translation.override('en'):
+            env = make_jinja_environment(plan)
+            rendered = env.from_string('{% trans name=name %}[[T]] {{ name }}: all [[T:pl]]{% endtrans %}').render(
+                name='[[T]] in a name stays'
+            )
+        assert rendered == 'Strategy [[T]] in a name stays: all strategies'
+
+    def test_without_plan_the_default_term_is_used(self):
+        with translation.override('en'):
+            env = make_jinja_environment()
+            assert env.from_string('{% trans %}All [[T:pl]]{% endtrans %}').render() == 'All actions'
+
+    def test_concept_can_be_chosen(self):
+        plan = _plan()
+        with translation.override('fi'):
+            env = make_jinja_environment(plan, Concept.ACTION_TASK)
+            assert env.from_string('{% trans %}[[T:pl]]{% endtrans %}').render() == 'Tehtävät'
 
