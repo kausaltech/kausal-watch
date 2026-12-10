@@ -1722,7 +1722,7 @@ msgstr ""
 
 #: src/actions/models/action.py
 msgid "Format of action task due dates shown in the public UI.             The default for all actions can be specified on the actions page."
-msgstr "Format des Start- und Enddatums von Aufgaben von Massnahmen, das in der öffentlichen Benutzeroberfläche angezeigt wird.             Der Standard für alle Massnahmen kann auf der Massnahmenseite festgelegt werden."
+msgstr "Format der Fristen von Aufgaben von Massnahmen, das in der öffentlichen Benutzeroberfläche angezeigt wird.             Der Standard für alle Massnahmen kann auf der Massnahmenseite festgelegt werden."
 
 #: src/actions/models/action.py
 msgid "completion date"
