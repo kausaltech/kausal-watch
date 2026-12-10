@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:50+0200\n"
+"POT-Creation-Date: 2026-12-11 00:26+0200\n"
 "PO-Revision-Date: 2026-09-28 07:54+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: English (Australia) <https://weblate.kausal.tech/projects/watch/django/en_AU/>\n"
@@ -129,7 +129,8 @@ msgstr ""
 
 #: src/access_requests/models.py src/actions/models/action.py
 #: src/actions/models/pledge.py src/actions/models/public_user.py
-#: src/admin_site/models.py src/aplans/utils.py src/feedback/models.py
+#: src/admin_site/models.py src/aplans/utils.py src/content/models.py
+#: src/feedback/models.py
 msgid "created at"
 msgstr ""
 
@@ -367,8 +368,8 @@ msgid "Last updated"
 msgstr ""
 
 #: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
-#: src/actions/wagtail_hooks.py src/content/models.py
-#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
+#: src/actions/wagtail_hooks.py src/indicators/wagtail_admin.py
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_excel_roundtrip.py
 #: src/reports/tests/test_indicators_sheet.py
 msgctxt "Action model"
@@ -1208,9 +1209,9 @@ msgid "Icons"
 msgstr ""
 
 #: src/actions/category_admin.py src/actions/models/plan.py
-#: src/content/models.py src/indicators/apps.py
-#: src/indicators/blocks/__init__.py src/indicators/wagtail_admin.py
-#: src/reports/report_formatters.py src/reports/spreadsheets/excel_report.py
+#: src/indicators/apps.py src/indicators/blocks/__init__.py
+#: src/indicators/wagtail_admin.py src/reports/report_formatters.py
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_indicators_sheet.py
 msgid "Indicators"
 msgstr ""
@@ -1721,7 +1722,7 @@ msgstr ""
 msgid "completed by"
 msgstr ""
 
-#: src/actions/models/action.py
+#: src/actions/models/action.py src/content/models.py
 msgid "modified at"
 msgstr ""
 
@@ -2900,6 +2901,7 @@ msgid "Production"
 msgstr ""
 
 #: src/actions/models/plan.py
+#: src/content/templates/content/plan_terms_panel.html
 msgid "Preview"
 msgstr ""
 
@@ -4477,27 +4479,11 @@ msgid "Case study"
 msgstr ""
 
 #: src/content/models.py
-msgid "Strategies"
-msgstr ""
-
-#: src/content/models.py
-msgid "Case studies"
-msgstr ""
-
-#: src/content/models.py
 msgid "Task"
 msgstr ""
 
 #: src/content/models.py
 msgid "Milestone"
-msgstr ""
-
-#: src/content/models.py src/reports/spreadsheets/excel_report.py
-msgid "Tasks"
-msgstr ""
-
-#: src/content/models.py
-msgid "Milestones"
 msgstr ""
 
 #: src/content/models.py src/indicators/wagtail_admin.py
@@ -4510,14 +4496,6 @@ msgstr "Organisation"
 msgid "Division"
 msgstr ""
 
-#: src/content/models.py src/orgs/apps.py src/orgs/wagtail_admin.py
-msgid "Organizations"
-msgstr "Organisations"
-
-#: src/content/models.py
-msgid "Divisions"
-msgstr ""
-
 #: src/content/models.py src/indicators/blocks/__init__.py
 #: src/indicators/rich_text.py src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_indicators_sheet.py
@@ -4527,10 +4505,6 @@ msgstr ""
 
 #: src/content/models.py
 msgid "Measure"
-msgstr ""
-
-#: src/content/models.py
-msgid "Measures"
 msgstr ""
 
 #: src/content/models.py
@@ -4613,8 +4587,237 @@ msgstr ""
 msgid "site general contents"
 msgstr ""
 
+#: src/content/models.py
+msgid "Reviewed"
+msgstr ""
+
+#: src/content/models.py
+msgid "Not reviewed"
+msgstr ""
+
+#: src/content/models.py
+msgid "concept"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "primary organization"
+msgid "language"
+msgstr "primary organisation"
+
+#: src/content/models.py
+msgid "forms"
+msgstr ""
+
+#: src/content/models.py
+msgid "attributes"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "synchronize with pages"
+msgid "review status"
+msgstr "synchronise with pages"
+
+#: src/content/models.py
+msgid "plan term"
+msgstr ""
+
+#: src/content/models.py
+msgid "plan terms"
+msgstr ""
+
+#: src/content/models.py
+msgid "A form must not be empty."
+msgstr ""
+
+#: src/content/models.py
+msgid "A form must not start or end with a space."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form may have at most %(max)d characters."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form must not contain these characters: %(chars)s"
+msgstr ""
+
+#: src/content/models.py
+msgid "The forms must be a mapping from form name to value."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "Unknown form \"%(name)s\" for language %(language)s."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "The form \"%(name)s\" is required."
+msgstr ""
+
+#: src/content/models.py
+msgid "The attributes must be a mapping from attribute name to value."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "Unknown attribute \"%(name)s\" for language %(language)s."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "The words this plan uses instead of the presets above, in each of its languages. Enter them as they appear in the middle of a sentence (e.g. \"action\", \"Maßnahme\", \"KPI\"): the first letter is capitalized automatically at the start of a sentence. Leave a concept empty to use the preset."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "The texts of this language have not been checked for custom terms, so some sentences may read badly with a term other than the preset."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "Concept"
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+#, python-format
+msgid "Preset: %(preset)s"
+msgstr ""
+
+#: src/content/term_admin.py
+msgid "Enter every form, or leave them all empty to use the preset."
+msgstr ""
+
+#: src/content/term_admin.py
+#, python-format
+msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Action"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Task"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Indicator"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Organization"
+msgstr "Organisation"
+
+#: src/content/terms.py
+msgid "Singular"
+msgstr ""
+
+#: src/content/terms.py
+msgid "Plural"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "action"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "actions"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "strategy"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "strategies"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "case study"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "case studies"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action_task sg"
+msgid "task"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action_task pl"
+msgid "tasks"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action_task sg"
+msgid "milestone"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action_task pl"
+msgid "milestones"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term indicator sg"
+msgid "indicator"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term indicator pl"
+msgid "indicators"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term indicator sg"
+msgid "measure"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term indicator pl"
+msgid "measures"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term organization sg"
+msgid "organization"
+msgstr "organisation"
+
+#: src/content/terms.py
+msgctxt "term organization pl"
+msgid "organizations"
+msgstr "organisations"
+
+#: src/content/terms.py
+msgctxt "term organization sg"
+msgid "division"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term organization pl"
+msgid "divisions"
+msgstr ""
+
 #: src/content/wagtail_admin.py
 msgid "Site settings"
+msgstr ""
+
+#: src/content/wagtail_admin.py
+msgid "Custom terms"
 msgstr ""
 
 #: src/copying/views.py
@@ -6369,6 +6572,10 @@ msgstr ""
 msgid "Notification preferences"
 msgstr ""
 
+#: src/orgs/apps.py src/orgs/wagtail_admin.py
+msgid "Organizations"
+msgstr "Organisations"
+
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
 msgstr ""
@@ -7487,6 +7694,10 @@ msgid "Target value"
 msgstr ""
 
 #: src/reports/spreadsheets/excel_report.py
+msgid "Tasks"
+msgstr ""
+
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_tasks_sheet.py
 msgid "Action identifier"
 msgstr ""
@@ -8065,29 +8276,24 @@ msgid "Copy identifier"
 msgstr ""
 
 #, fuzzy
-#~| msgid "organizations"
 #~ msgid "Publication status"
 #~ msgstr "organisations"
 
 #, fuzzy
-#~| msgid "synchronize with pages"
 #~ msgctxt "verbose name of model"
 #~ msgid "action change log message"
 #~ msgstr "synchronise with pages"
 
 #, fuzzy
-#~| msgid "synchronize with pages"
 #~ msgctxt "verbose name plural of model"
 #~ msgid "action change log messages"
 #~ msgstr "synchronise with pages"
 
 #, fuzzy
-#~| msgid "Action and indicator categorization"
 #~ msgid "indicator change log message"
 #~ msgstr "Action and indicator categorisation"
 
 #, fuzzy
-#~| msgid "Action and indicator categorization"
 #~ msgid "indicator change log messages"
 #~ msgstr "Action and indicator categorisation"
 
@@ -8095,17 +8301,14 @@ msgstr ""
 #~ msgstr "Descriptive name of the dataset schema"
 
 #, fuzzy
-#~| msgid "organization"
 #~ msgid "dataset schemas"
 #~ msgstr "organisation"
 
 #, fuzzy
-#~| msgid "organization"
 #~ msgid "dataset metrics"
 #~ msgstr "organisation"
 
 #, fuzzy
-#~| msgid "main organization for the plan"
 #~ msgid "The organization responsible for the data source"
 #~ msgstr "main organisation for the plan"
 
@@ -8118,9 +8321,6 @@ msgstr ""
 #~ msgid "A distinct name for this organization (generated automatically)"
 #~ msgstr "A distinct name for this organisation (generated automatically)"
 
-#~ msgid "organizations"
-#~ msgstr "organisations"
-
 #~ msgid "What is the minimum value this indicator can reach? It is used in visualizations as the Y axis minimum."
 #~ msgstr "What is the minimum value this indicator can reach? It is used in visualisations as the Y axis minimum."
 
@@ -8128,7 +8328,6 @@ msgstr ""
 #~ msgstr "What is the maximum value this indicator can reach? It is used in visualisations as the Y axis maximum."
 
 #, fuzzy
-#~| msgid "An optional logo for this organization"
 #~ msgid "Add suborganization under this organization"
 #~ msgstr "An optional logo for this organisation"
 
@@ -8136,7 +8335,6 @@ msgstr ""
 #~ msgstr "What is this person's organisation"
 
 #, fuzzy
-#~| msgid "organizations"
 #~ msgid "Automatic notifications"
 #~ msgstr "organisations"
 
@@ -8144,11 +8342,9 @@ msgstr ""
 #~ msgstr "An optional logo for this organisation"
 
 #, fuzzy
-#~| msgid "main organization for the plan"
 #~ msgid "Show only organizations in active plan"
 #~ msgstr "main organisation for the plan"
 
 #, fuzzy
-#~| msgid "Responsible organizations"
 #~ msgid "Show only editable organizations"
 #~ msgstr "Responsible organisations"

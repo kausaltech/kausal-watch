@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:50+0200\n"
+"POT-Creation-Date: 2026-12-11 00:26+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Latvian <https://weblate.kausal.tech/projects/watch/django/lv/>\n"
@@ -139,7 +139,8 @@ msgstr "statuss"
 
 #: src/access_requests/models.py src/actions/models/action.py
 #: src/actions/models/pledge.py src/actions/models/public_user.py
-#: src/admin_site/models.py src/aplans/utils.py src/feedback/models.py
+#: src/admin_site/models.py src/aplans/utils.py src/content/models.py
+#: src/feedback/models.py
 msgid "created at"
 msgstr "izveidots vietnē"
 
@@ -404,8 +405,8 @@ msgid "Last updated"
 msgstr "Pēdējo reizi atjaunināts"
 
 #: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
-#: src/actions/wagtail_hooks.py src/content/models.py
-#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
+#: src/actions/wagtail_hooks.py src/indicators/wagtail_admin.py
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_excel_roundtrip.py
 #: src/reports/tests/test_indicators_sheet.py
 #, fuzzy
@@ -1323,9 +1324,9 @@ msgid "Icons"
 msgstr "Ikonas"
 
 #: src/actions/category_admin.py src/actions/models/plan.py
-#: src/content/models.py src/indicators/apps.py
-#: src/indicators/blocks/__init__.py src/indicators/wagtail_admin.py
-#: src/reports/report_formatters.py src/reports/spreadsheets/excel_report.py
+#: src/indicators/apps.py src/indicators/blocks/__init__.py
+#: src/indicators/wagtail_admin.py src/reports/report_formatters.py
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_indicators_sheet.py
 msgid "Indicators"
 msgstr "Rādītāji"
@@ -1859,7 +1860,7 @@ msgstr "Datums, kad uzdevums tika pabeigts"
 msgid "completed by"
 msgstr "pabeidzis"
 
-#: src/actions/models/action.py
+#: src/actions/models/action.py src/content/models.py
 msgid "modified at"
 msgstr "modificēts vietnē"
 
@@ -3092,6 +3093,7 @@ msgid "Production"
 msgstr "Atrašanās vieta"
 
 #: src/actions/models/plan.py
+#: src/content/templates/content/plan_terms_panel.html
 msgid "Preview"
 msgstr ""
 
@@ -4811,28 +4813,12 @@ msgid "Case study"
 msgstr "Gadījuma izpēte"
 
 #: src/content/models.py
-msgid "Strategies"
-msgstr "Stratēģijas"
-
-#: src/content/models.py
-msgid "Case studies"
-msgstr "Gadījumu izpēte"
-
-#: src/content/models.py
 msgid "Task"
 msgstr "Uzdevums"
 
 #: src/content/models.py
 msgid "Milestone"
 msgstr "Stūrakmens"
-
-#: src/content/models.py src/reports/spreadsheets/excel_report.py
-msgid "Tasks"
-msgstr "Uzdevumi"
-
-#: src/content/models.py
-msgid "Milestones"
-msgstr "Stūrakmeņi"
 
 #: src/content/models.py src/indicators/wagtail_admin.py
 #: src/reports/spreadsheets/excel_report.py
@@ -4844,14 +4830,6 @@ msgstr "Organizācija"
 msgid "Division"
 msgstr "Nodaļa"
 
-#: src/content/models.py src/orgs/apps.py src/orgs/wagtail_admin.py
-msgid "Organizations"
-msgstr "Organizācijas"
-
-#: src/content/models.py
-msgid "Divisions"
-msgstr "Nodaļas"
-
 #: src/content/models.py src/indicators/blocks/__init__.py
 #: src/indicators/rich_text.py src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_indicators_sheet.py
@@ -4861,10 +4839,6 @@ msgstr "Indikators"
 
 #: src/content/models.py
 msgid "Measure"
-msgstr ""
-
-#: src/content/models.py
-msgid "Measures"
 msgstr ""
 
 #: src/content/models.py
@@ -4945,9 +4919,249 @@ msgstr "vietnes vispārīgais saturs"
 msgid "site general contents"
 msgstr "vietnes vispārējais saturs"
 
+#: src/content/models.py
+msgid "Reviewed"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "Not started"
+msgid "Not reviewed"
+msgstr "Nav uzsākta"
+
+#: src/content/models.py
+msgid "concept"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "primary language"
+msgid "language"
+msgstr "pamatvaloda"
+
+#: src/content/models.py
+msgid "forms"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "%(attribute_type)s (text)"
+msgid "attributes"
+msgstr "%(attribute_type)s (teksts)"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "Active tasks"
+msgid "review status"
+msgstr "Aktīvie uzdevumi"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "plan feature"
+msgid "plan term"
+msgstr "plāna funkcija"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "plan features"
+msgid "plan terms"
+msgstr "plāna funkcijas"
+
+#: src/content/models.py
+msgid "A form must not be empty."
+msgstr ""
+
+#: src/content/models.py
+msgid "A form must not start or end with a space."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form may have at most %(max)d characters."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form must not contain these characters: %(chars)s"
+msgstr ""
+
+#: src/content/models.py
+msgid "The forms must be a mapping from form name to value."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "Unknown form \"%(name)s\" for language %(language)s."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "The form \"%(name)s\" is required."
+msgstr ""
+
+#: src/content/models.py
+msgid "The attributes must be a mapping from attribute name to value."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "Unknown attribute \"%(name)s\" for language %(language)s."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "The words this plan uses instead of the presets above, in each of its languages. Enter them as they appear in the middle of a sentence (e.g. \"action\", \"Maßnahme\", \"KPI\"): the first letter is capitalized automatically at the start of a sentence. Leave a concept empty to use the preset."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "The texts of this language have not been checked for custom terms, so some sentences may read badly with a term other than the preset."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "Concept"
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+#, python-format
+msgid "Preset: %(preset)s"
+msgstr ""
+
+#: src/content/term_admin.py
+msgid "Enter every form, or leave them all empty to use the preset."
+msgstr ""
+
+#: src/content/term_admin.py
+#, python-format
+msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
+msgstr ""
+
+#: src/content/terms.py
+#, fuzzy
+msgctxt "term concept"
+msgid "Action"
+msgstr "Rīcība"
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Task"
+msgstr "Uzdevums"
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Indicator"
+msgstr "Indikators"
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Organization"
+msgstr "Organizācija"
+
+#: src/content/terms.py
+#, fuzzy
+#| msgid "Single"
+msgid "Singular"
+msgstr "Viena"
+
+#: src/content/terms.py
+msgid "Plural"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "action"
+msgstr "rīcība"
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "actions"
+msgstr "rīcības"
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "strategy"
+msgstr "stratēģija"
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "strategies"
+msgstr "stratēģijas"
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "case study"
+msgstr "gadījuma izpēte"
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "case studies"
+msgstr "gadījumu izpēte"
+
+#: src/content/terms.py
+msgctxt "term action_task sg"
+msgid "task"
+msgstr "uzdevums"
+
+#: src/content/terms.py
+msgctxt "term action_task pl"
+msgid "tasks"
+msgstr "uzdevumi"
+
+#: src/content/terms.py
+msgctxt "term action_task sg"
+msgid "milestone"
+msgstr "stūrakmens"
+
+#: src/content/terms.py
+msgctxt "term action_task pl"
+msgid "milestones"
+msgstr "stūrakmeņi"
+
+#: src/content/terms.py
+msgctxt "term indicator sg"
+msgid "indicator"
+msgstr "indikators"
+
+#: src/content/terms.py
+msgctxt "term indicator pl"
+msgid "indicators"
+msgstr "rādītāji"
+
+#: src/content/terms.py
+msgctxt "term indicator sg"
+msgid "measure"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term indicator pl"
+msgid "measures"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term organization sg"
+msgid "organization"
+msgstr "organizācija"
+
+#: src/content/terms.py
+msgctxt "term organization pl"
+msgid "organizations"
+msgstr "organizācijas"
+
+#: src/content/terms.py
+msgctxt "term organization sg"
+msgid "division"
+msgstr "nodaļa"
+
+#: src/content/terms.py
+msgctxt "term organization pl"
+msgid "divisions"
+msgstr "nodaļas"
+
 #: src/content/wagtail_admin.py
 msgid "Site settings"
 msgstr "Vietnes iestatījumi"
+
+#: src/content/wagtail_admin.py
+msgid "Custom terms"
+msgstr ""
 
 #: src/copying/views.py
 msgid "A unique value that identifies the copy internally and appears in URLs of testing or preview environments"
@@ -6863,6 +7077,10 @@ msgstr "Paziņojuma saturs"
 msgid "Notification preferences"
 msgstr "Paziņojumu preferences"
 
+#: src/orgs/apps.py src/orgs/wagtail_admin.py
+msgid "Organizations"
+msgstr "Organizācijas"
+
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
 msgstr ""
@@ -8016,6 +8234,10 @@ msgid "Target value"
 msgstr "atjauninātās vērtības, kas jāsaņem, kad"
 
 #: src/reports/spreadsheets/excel_report.py
+msgid "Tasks"
+msgstr "Uzdevumi"
+
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_tasks_sheet.py
 #, fuzzy
 #| msgid "Has action identifiers"
@@ -8690,7 +8912,6 @@ msgstr "identifikators"
 #~ msgstr "Ziņojuma lauka UUID"
 
 #, fuzzy
-#~| msgid "Confirm undoing marking action %(action)s as complete for report %(report)s"
 #~ msgid "Only plan admins can mark actions as complete for reports of this type"
 #~ msgstr "Apstiprināt atcelšanu, atzīmējot rīcību %(action)s kā pabeigtu ziņojumam %(report)s"
 
@@ -8784,7 +9005,6 @@ msgstr "identifikators"
 #~ msgstr "Objekta tips"
 
 #, fuzzy
-#~| msgid "order"
 #~ msgid "Order"
 #~ msgstr "pasūtījums"
 
@@ -8811,7 +9031,6 @@ msgstr "identifikators"
 #~ msgstr "Ne kontaktpersona"
 
 #, fuzzy
-#~| msgid "action status"
 #~ msgid "Publication status"
 #~ msgstr "rīcības statuss"
 
@@ -8819,7 +9038,6 @@ msgstr "identifikators"
 #~ msgstr "Atvainojamies, serveris uz laiku saskaras ar grūtībām."
 
 #, fuzzy
-#~| msgid "Remove row"
 #~ msgid "Remove"
 #~ msgstr "Noņemt rindu"
 
@@ -8863,44 +9081,36 @@ msgstr "identifikators"
 #~ msgstr "Šajā lapā ir nesaglabātas izmaiņas."
 
 #, fuzzy
-#~| msgid "notification settings"
 #~ msgid "visualizations"
 #~ msgstr "paziņojumu iestatījumi"
 
 #, fuzzy
-#~| msgid "action schedules"
 #~ msgctxt "verbose name of model"
 #~ msgid "action change log message"
 #~ msgstr "rīcības grafiki"
 
 #, fuzzy
-#~| msgid "action schedules"
 #~ msgctxt "verbose name plural of model"
 #~ msgid "action change log messages"
 #~ msgstr "rīcības grafiki"
 
 #, fuzzy
-#~| msgid "Indicators assigned to me"
 #~ msgid "indicator change log message"
 #~ msgstr "Man piešķirtie rādītāji"
 
 #, fuzzy
-#~| msgid "indicator goals"
 #~ msgid "indicator change log messages"
 #~ msgstr "rādītāju mērķi"
 
 #, fuzzy
-#~| msgid "category levels"
 #~ msgid "category change log messages"
 #~ msgstr "kategoriju līmeņi"
 
 #, fuzzy
-#~| msgid "Save changes"
 #~ msgid "Enable change log"
 #~ msgstr "Izmaiņu saglabāšana"
 
 #, fuzzy
-#~| msgid "Last modified"
 #~ msgid "Last modified at"
 #~ msgstr "Pēdējo reizi mainīts"
 
@@ -8908,7 +9118,6 @@ msgstr "identifikators"
 #~ msgstr "Nevar dzēst gadījumu, jo uz to atsaucas citi objekti."
 
 #, fuzzy, python-format
-#~| msgid "Cannot delete \"%s\" because it is connected to other objects such as plans, persons or actions."
 #~ msgid "Cannot delete \"%s\" because it is connected to other objects such as instances, persons or actions."
 #~ msgstr "Nevar dzēst \"%s\", jo tas ir saistīts ar citiem objektiem, piemēram, plāniem, personām vai rīcībām."
 
@@ -8924,27 +9133,22 @@ msgstr "identifikators"
 #~ msgstr "Filtrs: %(filter_label)s"
 
 #, fuzzy
-#~| msgid "Choose a category type"
 #~ msgid "Choose a dataset"
 #~ msgstr "Izvēlieties kategorijas veidu"
 
 #, fuzzy
-#~| msgid "Choose another category type"
 #~ msgid "Choose another dataset"
 #~ msgstr "Izvēlieties citu kategorijas veidu"
 
 #, fuzzy
-#~| msgid "dimensions"
 #~ msgid "dimension scope"
 #~ msgstr "izmēri"
 
 #, fuzzy
-#~| msgid "dimension categories"
 #~ msgid "dimension scopes"
 #~ msgstr "dimensiju kategorijas"
 
 #, fuzzy
-#~| msgid "Year"
 #~ msgid "Yearly"
 #~ msgstr "Gads"
 
@@ -8952,152 +9156,122 @@ msgstr "identifikators"
 #~ msgstr "Datu kopas shēmas aprakstošais nosaukums"
 
 #, fuzzy
-#~| msgid "Description to show after the field content"
 #~ msgid "Description of the content and use of the dataset"
 #~ msgstr "Apraksts, kas jānorāda pēc lauka satura"
 
 #, fuzzy
-#~| msgid "time resolution"
 #~ msgid "Time resolution"
 #~ msgstr "laika izšķirtspēja"
 
 #, fuzzy
-#~| msgid "start date"
 #~ msgid "Initial date"
 #~ msgstr "sākuma datums"
 
 #, fuzzy
-#~| msgid "Permissions"
 #~ msgid "Person permissions"
 #~ msgstr "Atļaujas"
 
 #, fuzzy
-#~| msgid "Permissions"
 #~ msgid "Group permissions"
 #~ msgstr "Atļaujas"
 
 #, fuzzy
-#~| msgid "dataset license"
 #~ msgid "dataset schemas"
 #~ msgstr "datu kopas licence"
 
 #, fuzzy
-#~| msgid "dataset license"
 #~ msgid "dataset metric"
 #~ msgstr "datu kopas licence"
 
 #, fuzzy
-#~| msgid "dataset license"
 #~ msgid "dataset metrics"
 #~ msgstr "datu kopas licence"
 
 #, fuzzy
-#~| msgid "dimensions"
 #~ msgid "dataset schema dimension"
 #~ msgstr "izmēri"
 
 #, fuzzy
-#~| msgid "dimensions"
 #~ msgid "dataset schema dimensions"
 #~ msgstr "izmēri"
 
 #, fuzzy
-#~| msgid "dataset license"
 #~ msgid "dataset schema scope"
 #~ msgstr "datu kopas licence"
 
 #, fuzzy
-#~| msgid "dataset licenses"
 #~ msgid "dataset schema scopes"
 #~ msgstr "datu kopas licences"
 
 #, fuzzy
-#~| msgid "Last data point"
 #~ msgid "data point"
 #~ msgstr "Pēdējais datu punkts"
 
 #, fuzzy
-#~| msgid "Last data point"
 #~ msgid "data points"
 #~ msgstr "Pēdējais datu punkts"
 
 #, fuzzy
-#~| msgid "comment"
 #~ msgid "Sticky comment"
 #~ msgstr "komentārs"
 
 #, fuzzy
-#~| msgid "created at"
 #~ msgid "resolved at"
 #~ msgstr "izveidots vietnē"
 
 #, fuzzy
-#~| msgid "comment"
 #~ msgid "comments"
 #~ msgstr "komentārs"
 
 #, fuzzy
-#~| msgid "Section"
 #~ msgid "edition"
 #~ msgstr "Sadaļa"
 
 #, fuzzy
-#~| msgid "author"
 #~ msgid "authority"
 #~ msgstr "autors"
 
 #, fuzzy
-#~| msgid "main organization for the plan"
 #~ msgid "The organization responsible for the data source"
 #~ msgstr "plāna galvenā organizācija"
 
 #, fuzzy
-#~| msgid "datasets"
 #~ msgid "Data source"
 #~ msgstr "datu kopas"
 
 #, fuzzy
-#~| msgid "datasets"
 #~ msgid "Data sources"
 #~ msgstr "datu kopas"
 
 #, fuzzy
-#~| msgid "Unknown"
 #~ msgid "Unknown schema"
 #~ msgstr "Nezināms"
 
 #, fuzzy, python-format
-#~| msgid "Notification preferences"
 #~ msgid "Data source reference in: %(schema)s"
 #~ msgstr "Paziņojumu preferences"
 
 #, fuzzy
-#~| msgid "Notification preferences"
 #~ msgid "Data source reference"
 #~ msgstr "Paziņojumu preferences"
 
 #, fuzzy
-#~| msgid "Notification preferences"
 #~ msgid "data source references"
 #~ msgstr "Paziņojumu preferences"
 
 #, fuzzy
-#~| msgid "Edit data"
 #~ msgid "Edit dataset"
 #~ msgstr "Rediģēt datus"
 
 #, fuzzy, python-format
-#~| msgid "Edit this person"
 #~ msgid "Edit this %(object)s"
 #~ msgstr "Rediģēt šo personu"
 
 #, fuzzy
-#~| msgid "created at"
 #~ msgid "Created at"
 #~ msgstr "izveidots vietnē"
 
 #, fuzzy
-#~| msgid "Last modified"
 #~ msgid "Last modified by"
 #~ msgstr "Pēdējo reizi mainīts"
 
@@ -9105,7 +9279,6 @@ msgstr "identifikators"
 #~ msgstr "Hierarhijā mezglu nevar pārvietot zem paša mezgla."
 
 #, fuzzy
-#~| msgid "Parent"
 #~ msgctxt "node"
 #~ msgid "Parent"
 #~ msgstr "Vecāks"
@@ -9140,11 +9313,7 @@ msgstr "identifikators"
 #~ msgid "Location"
 #~ msgstr "Atrašanās vieta"
 
-#~ msgid "organizations"
-#~ msgstr "organizācijas"
-
 #, fuzzy
-#~| msgid "This will mark the following actions as complete:"
 #~ msgid "This will delete the following objects:"
 #~ msgstr "Šādas rīcības tiks atzīmētas kā pabeigtas:"
 
@@ -9184,17 +9353,14 @@ msgstr "identifikators"
 #~ msgstr "cilvēki"
 
 #, fuzzy, python-format
-#~| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
 #~ msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
 
 #, fuzzy, python-format
-#~| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
 #~ msgid "The page \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
 #~ msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
 
 #, fuzzy, python-format
-#~| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
 #~ msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
 
@@ -9214,17 +9380,14 @@ msgstr "identifikators"
 #~ msgstr "kolekcija"
 
 #, fuzzy, python-format
-#~| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
 #~ msgid "The %(model_name)s \"%(title)s\" has been approved in workflow \"%(workflow)s\" with comment: \"%(comment)s\"."
 #~ msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
 
 #, fuzzy, python-format
-#~| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
 #~ msgid "The page \"%(title)s\" has been approved in workflow \"%(workflow)s\" with comment: \"%(comment)s\"."
 #~ msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
 
 #, fuzzy, python-format
-#~| msgid "%(model_name)s '%(object)s' has been submitted for moderation."
 #~ msgid "The %(model_name)s \"%(title)s\" has been approved in workflow \"%(workflow)s\" with comment: \"%(comment)s\""
 #~ msgstr "%(model_name)s '%(object)s' ir iesniegts rediģēšanai."
 
@@ -9238,12 +9401,10 @@ msgstr "identifikators"
 #~ msgstr "Kāda ir maksimālā vērtība, ko šis rādītājs var sasniegt? Tas tiek izmantots vizualizācijās kā Y ass maksimums."
 
 #, fuzzy
-#~| msgid "Basic information"
 #~ msgid "Further information"
 #~ msgstr "Pamatinformācija"
 
 #, fuzzy
-#~| msgid "Value field"
 #~ msgid "Value bounds"
 #~ msgstr "Vērtību lauks"
 
@@ -9273,12 +9434,10 @@ msgstr "identifikators"
 #~ msgstr "Kāda ir šīs personas organizācija"
 
 #, fuzzy
-#~| msgid "start date"
 #~ msgid "Start date"
 #~ msgstr "sākuma datums"
 
 #, fuzzy
-#~| msgid "end date"
 #~ msgid "End date"
 #~ msgstr "beigu datums"
 
@@ -9286,12 +9445,10 @@ msgstr "identifikators"
 #~ msgstr "Ietekme"
 
 #, fuzzy
-#~| msgid "Subject for email notifications"
 #~ msgid "Automatic notifications"
 #~ msgstr "E-pasta paziņojumu temats"
 
 #, fuzzy
-#~| msgid "Question"
 #~ msgid "Testing"
 #~ msgstr "Jautājums"
 
