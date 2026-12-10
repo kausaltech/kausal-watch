@@ -373,6 +373,7 @@ norecursedirs = [
   "**/media",
   "**/static",
   "**/templates",
+  "**/management/commands",
   "Attic",
   "data",
   "node_modules",
