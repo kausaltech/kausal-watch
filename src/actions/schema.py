@@ -2517,6 +2517,35 @@ def _populate_task_responsible_parties(info: GQLInfo, plan_id: int) -> None:
 PLAN_ACTIONS_RESOLVER_FIELDS = ('plan', 'status', 'implementation_phase', 'order')
 
 
+ENRICHED_ACTION_FIELDS = ('plan', 'status', 'implementation_phase')
+"""The relations that `PlanSpecificCache.enrich_action()` replaces with the plan cache's instances."""
+
+
+def _without_joins(qs: ActionQuerySet, fields: Sequence[str]) -> ActionQuerySet:
+    """
+    Leave out the `select_related()` joins of `fields`, made by the query optimizer.
+
+    Building the joined instances costs more than the join, and is wasted if they are replaced
+    anyway. A plan in particular is slow to instantiate, and every action would get its own.
+    """
+    joins = qs.query.select_related
+    if not isinstance(joins, dict) or not any(field in joins for field in fields):
+        return qs
+
+    def lookups(tree: dict[str, Any], prefix: str = '') -> list[str]:
+        result: list[str] = []
+        for name, subtree in tree.items():
+            result.append(prefix + name)
+            result += lookups(subtree, f'{prefix}{name}__')
+        return result
+
+    kept = {name: subtree for name, subtree in joins.items() if name not in fields}
+    qs = qs.select_related(None)
+    if kept:
+        qs = qs.select_related(*lookups(kept))
+    return qs
+
+
 def _with_fields_loaded(qs: ActionQuerySet, fields: Sequence[str]) -> ActionQuerySet:
     """
     Make sure `fields` are loaded even if the query optimizer narrowed `qs` with `only()`.
@@ -2873,6 +2902,7 @@ class Query:
         elif not user.can_access_public_site(plan=plan_obj):
             workflow_state = WorkflowStateEnum.PUBLISHED
         if workflow_state == WorkflowStateEnum.PUBLISHED:
+            qs = _without_joins(qs, ENRICHED_ACTION_FIELDS)
             if first is not None:
                 qs = qs[:first]
             actions = []
