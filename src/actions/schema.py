@@ -732,8 +732,12 @@ class PlanNode(DjangoNode[Plan]):
     @staticmethod
     def resolve_terms(root: Plan, _info: GQLInfo, language: str | None = None) -> list[PlanTermNode]:
         from content.schema import PlanTermNode
-        from content.terms import Concept
+        from content.terms import Concept, normalize_language
 
+        if language is not None:
+            plan_languages = {normalize_language(lang) for lang in [root.primary_language, *(root.other_languages or [])]}
+            if normalize_language(language) not in plan_languages:
+                raise GraphQLError('unsupported language: %s' % language)
         return [PlanTermNode.from_term(root.get_term(concept, language)) for concept in Concept]
 
     @staticmethod

@@ -142,3 +142,9 @@ def test_plan_terms_default_to_the_request_language(graphql_client_query_data):
     action = next(term for term in data['plan']['terms'] if term['concept'] == 'ACTION')
     assert action['language'] == 'de'
     assert action['forms'][1] == {'name': 'pl', 'value': 'Maßnahmen'}
+
+
+def test_plan_terms_reject_a_language_the_plan_does_not_have(graphql_client_query):
+    sgc = SiteGeneralContentFactory.create(plan__primary_language='fi')
+    response = graphql_client_query(TERMS_QUERY, variables=dict(plan=sgc.plan.identifier, language='english'))
+    assert 'unsupported language' in response['errors'][0]['message']
