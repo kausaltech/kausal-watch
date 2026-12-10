@@ -689,6 +689,7 @@ class CategoryPage(AplansPage):
         verbose_name=_('Category'),
         related_name='category_pages',
     )
+    category_id: int
     body = StreamField['StreamValue | None'](
         [
             ('text', blocks.RichTextBlock(label=_('Text'))),
@@ -715,7 +716,7 @@ class CategoryPage(AplansPage):
     subpage_types = [StaticPage, 'CategoryPage']
 
     graphql_fields = AplansPage.graphql_fields + [
-        GraphQLForeignKey('category', Category),
+        GraphQLForeignKey('category', Category, source='resolve_category_for_graphql'),
         make_grapple_streamfield(lambda: CategoryPage, 'body'),
         GraphQLForeignKey('layout', CategoryTypePageLevelLayout),
     ]
@@ -751,6 +752,16 @@ class CategoryPage(AplansPage):
             raise ValidationError({
                 'category': _('This category already has a page'),
             })
+
+    def resolve_category_for_graphql(self, info: GQLInfo) -> Category | None:
+        """
+        Load the category with what the GraphQL query asks of it and its parents.
+
+        Following the foreign key would load everything below the category one object at a time.
+        """
+        import graphene_django_optimizer as gql_optimizer
+
+        return gql_optimizer.query(Category.objects.filter(pk=self.category_id), info).first()
 
     def get_layout(self) -> CategoryTypePageLevelLayout | None:
         type_page = cast('CategoryTypePage | None', self.get_ancestors().type(CategoryTypePage).specific().last())
