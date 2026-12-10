@@ -72,6 +72,9 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
                         required=False,
                         max_length=MAX_FORM_LENGTH,
                         initial=row.forms.get(spec.name, '') if row is not None else '',
+                        # Post back the value the page showed, so that saving touches only the
+                        # terms the user changed (see `save_terms`)
+                        show_hidden_initial=True,
                     )
 
     def entered_forms(self, concept: Concept, language: str) -> dict[str, str]:
@@ -118,6 +121,10 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         existing = {(row.concept, normalize_language(row.language)): row for row in self.plan.terms.all()}
         for language in plan_languages(self.plan):
             for concept in Concept:
+                names = [term_field_name(concept, language, name) for name in form_specs(language)]
+                if not any(name in self.changed_data for name in names):
+                    # Unchanged on this page; someone else may have changed it since it was shown
+                    continue
                 values = {
                     name: self.cleaned_data.get(term_field_name(concept, language, name)) or '' for name in form_specs(language)
                 }
