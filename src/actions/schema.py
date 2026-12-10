@@ -83,9 +83,11 @@ from actions.models import (
     AttributeType,
     AttributeTypeChoiceOption,
     Category,
+    CategoryIcon,
     CategoryLevel,
     CategoryType,
     CommonCategory,
+    CommonCategoryIcon,
     CommonCategoryType,
     ImpactGroup,
     ImpactGroupAction,
@@ -1147,6 +1149,14 @@ def get_translated_category_page(_info, **_kwargs) -> Prefetch:  # pyright: igno
     return Prefetch('category_pages', to_attr='category_pages_locale', queryset=qs)
 
 
+def prefetch_category_icons(_info: GQLInfo, *_args) -> list[Prefetch]:  # pyright: ignore[reportMissingTypeArgument]
+    """Prefetch the icons of categories and their common categories, which `Category.get_icon()` chooses from."""
+    return [
+        Prefetch('icons', queryset=CategoryIcon.objects.select_related('image')),
+        Prefetch('common__icons', queryset=CommonCategoryIcon.objects.select_related('image')),
+    ]
+
+
 def prefetch_visible_category_actions(info: GQLInfo, **_kwargs) -> Prefetch:  # pyright: ignore[reportMissingTypeArgument]
     # `plan` is joined because an action's translated fields take their fallback language from it.
     qs = Action.objects.get_queryset().visible_for_user(info.context.user).select_related('plan')
@@ -1345,7 +1355,7 @@ class CategoryNode(ResolveShortDescriptionFromLeadParagraphShim, AttributesMixin
 
     @staticmethod
     @gql_optimizer.resolver_hints(
-        prefetch_related=('icons',),
+        prefetch_related=prefetch_category_icons,
         select_related=('common',),
         only=('common',),
     )
@@ -1357,7 +1367,7 @@ class CategoryNode(ResolveShortDescriptionFromLeadParagraphShim, AttributesMixin
 
     @staticmethod
     @gql_optimizer.resolver_hints(
-        prefetch_related=('icons',),
+        prefetch_related=prefetch_category_icons,
         select_related=('common',),
         only=('common',),
     )

@@ -529,18 +529,9 @@ class CommonCategory(CategoryBase, ClusterableModel):
         inherited_values = {field: getattr(self, field) for field in inherited_fields}
         return category_type.categories.create(common=self, **inherited_values, **translated_values)
 
-    def get_icon(self, language: str | None = None):
+    def get_icon(self, language: str | None = None) -> CommonCategoryIcon | None:
         """Get CommonCategoryIcon in the given language, falling back to an icon without a language."""
-        if language is None:
-            try:
-                return self.icons.get(language__isnull=True)
-            except CommonCategoryIcon.DoesNotExist:
-                return None
-        # At this point, language is not None
-        try:
-            return self.icons.get(language__iexact=language)
-        except CommonCategoryIcon.DoesNotExist:
-            return self.get_icon(language=None)
+        return _choose_icon(self.icons.all(), language)
 
 
 @reversion.register(follow=ModelWithAttributes.REVERSION_FOLLOW)
@@ -734,22 +725,7 @@ class Category(ModelWithAttributes, CategoryBase, ClusterableModel, PlanRelatedM
             return '%s %s' % (self.identifier, self.name)
         return self.name
 
-    def _get_icon_without_fallback_to_common_category(self, language: str | None = None) -> CategoryIcon | None:
-        if language is None:
-            try:
-                return self.icons.get(language__isnull=True)
-            except CategoryIcon.DoesNotExist:
-                return None
-        # At this point, language is not None.
-        # Match case-insensitively: icons store the language code as it appears in
-        # settings.LANGUAGES, which spells regions in upper case (es-US, sv-FI), while
-        # callers pass `get_language()`, which is always lower-cased by Django.
-        try:
-            return self.icons.get(language__iexact=language)
-        except CategoryIcon.DoesNotExist:
-            return self._get_icon_without_fallback_to_common_category(language=None)
-
-    def get_icon(self, language=None):
+    def get_icon(self, language: str | None = None) -> CategoryIcon | CommonCategoryIcon | None:
         """
         Get CategoryIcon in the given language, falling back to no language and the common category's icon.
 
@@ -757,8 +733,9 @@ class Category(ModelWithAttributes, CategoryBase, ClusterableModel, PlanRelatedM
         Otherwise falls back to the common category's icon in the requested language and finally to the common
         category's icon without a language.
         """
-        if self.icons.exists():
-            return self._get_icon_without_fallback_to_common_category(language)
+        icons = list(self.icons.all())
+        if icons:
+            return _choose_icon(icons, language)
         if self.common:
             return self.common.get_icon(language)
         return None
@@ -831,6 +808,24 @@ class Category(ModelWithAttributes, CategoryBase, ClusterableModel, PlanRelatedM
             at_qs = at_qs.filter(show_in_reporting_tab=False)
         # Convert to wrapper objects
         return [AttributeType.from_model_instance(at) for at in at_qs]
+
+
+def _choose_icon[I: Icon](icons: Iterable[I], language: str | None) -> I | None:
+    """
+    Choose the icon in `language`, falling back to the icon without a language.
+
+    The icons are filtered in Python so that prefetched icons can be used. The language is matched
+    case-insensitively: icons store the language code as it appears in settings.LANGUAGES, which spells
+    regions in upper case (es-US, sv-FI), while callers pass `get_language()`, which Django lower-cases.
+    """
+    wanted = language.lower() if language else None
+    fallback = None
+    for icon in icons:
+        if icon.language is None:
+            fallback = icon
+        elif wanted is not None and icon.language.lower() == wanted:
+            return icon
+    return fallback
 
 
 class Icon(models.Model):
