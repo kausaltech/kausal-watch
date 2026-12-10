@@ -95,3 +95,50 @@ def test_indicator_term(graphql_client_query_data, indicator_term):
     sgc = SiteGeneralContentFactory.create(indicator_term=indicator_term)
     data = graphql_client_query_data(GENERAL_CONTENT_QUERY, variables=dict(plan=sgc.plan.identifier))
     assert data['plan']['generalContent']['indicatorTerm'] == indicator_term.upper()
+
+
+TERMS_QUERY = """
+    query($plan: ID!, $language: String) {
+      plan(id: $plan) {
+        terms(language: $language) {
+          concept
+          language
+          isCustom
+          forms { name value }
+          attributes { name value }
+        }
+      }
+    }
+"""
+
+
+def test_plan_terms(graphql_client_query_data):
+    from content.models import PlanTerm
+
+    sgc = SiteGeneralContentFactory.create(action_term='strategy', plan__primary_language='fi')
+    PlanTerm.objects.create(plan=sgc.plan, concept='indicator', language='fi', forms={'sg': 'KPI', 'pl': 'KPI:t'})
+    data = graphql_client_query_data(TERMS_QUERY, variables=dict(plan=sgc.plan.identifier, language='fi'))
+    terms = {term['concept']: term for term in data['plan']['terms']}
+    assert list(terms) == ['ACTION', 'ACTION_TASK', 'INDICATOR', 'ORGANIZATION']
+    assert terms['ACTION'] == {
+        'concept': 'ACTION',
+        'language': 'fi',
+        'isCustom': False,
+        'forms': [{'name': 'sg', 'value': 'strategia'}, {'name': 'pl', 'value': 'strategiat'}],
+        'attributes': [],
+    }
+    assert terms['INDICATOR']['isCustom'] is True
+    assert terms['INDICATOR']['forms'] == [{'name': 'sg', 'value': 'KPI'}, {'name': 'pl', 'value': 'KPI:t'}]
+
+
+def test_plan_terms_default_to_the_request_language(graphql_client_query_data):
+    sgc = SiteGeneralContentFactory.create(plan__primary_language='en', plan__other_languages=['de'])
+    query = """
+        query($plan: ID!) @locale(lang: "de") {
+          plan(id: $plan) { terms { concept language forms { name value } } }
+        }
+    """
+    data = graphql_client_query_data(query, variables=dict(plan=sgc.plan.identifier))
+    action = next(term for term in data['plan']['terms'] if term['concept'] == 'ACTION')
+    assert action['language'] == 'de'
+    assert action['forms'][1] == {'name': 'pl', 'value': 'Maßnahmen'}
