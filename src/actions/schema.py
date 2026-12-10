@@ -4,7 +4,6 @@ from __future__ import annotations
 import uuid
 from collections.abc import AsyncGenerator
 from datetime import datetime
-from itertools import chain
 from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Generic, Protocol, TypeVar
 
 import graphene
@@ -1170,15 +1169,50 @@ def prefetch_workflow_states(_info, **_kwargs) -> Prefetch:  # pyright: ignore[r
     )
 
 
+def _prefetched_attributes_attr(relation_name: str) -> str:
+    return f'prefetched_{relation_name}'
+
+
+def prefetch_attributes(_info: GQLInfo, *_args) -> list[Prefetch]:  # pyright: ignore[reportMissingTypeArgument]
+    """
+    Prefetch the attributes of each `ModelWithAttributes` relation into a list.
+
+    Without `to_attr`, Django builds a filtered queryset for every object and relation to hold the
+    prefetched rows, and for generic relations that costs more than the query itself. The attributes'
+    `content_object` is not prefetched: it is the object they were prefetched for, and
+    `_saved_attributes()` sets it.
+    """
+    prefetches = []
+    for relation_name in ModelWithAttributes.ATTRIBUTE_RELATIONS:
+        model = Action._meta.get_field(relation_name).related_model
+        assert isinstance(model, type)
+        related = ['type']
+        if relation_name in ('choice_attributes', 'choice_with_text_attributes'):
+            related.append('choice__type')
+        qs = model._default_manager.select_related(*related)
+        prefetches.append(Prefetch(relation_name, queryset=qs, to_attr=_prefetched_attributes_attr(relation_name)))
+    return prefetches
+
+
+def _saved_attributes(obj: ModelWithAttributes) -> list[Attribute]:
+    attributes: list[Attribute] = []
+    for relation_name in ModelWithAttributes.ATTRIBUTE_RELATIONS:
+        prefetched: list[Attribute] | None = getattr(obj, _prefetched_attributes_attr(relation_name), None)
+        if prefetched is None:
+            attributes += getattr(obj, relation_name).all()
+            continue
+        for attribute in prefetched:
+            attribute.content_object = obj
+        attributes += prefetched
+    return attributes
+
+
 class AttributesMixin:
     attributes = graphene.List(graphene.NonNull(AttributeInterface), id=graphene.ID(required=False), required=True)
 
     @staticmethod
     @gql_optimizer.resolver_hints(
-        prefetch_related=[
-            *chain(*[(f'{rel}__type', f'{rel}__content_object') for rel in ModelWithAttributes.ATTRIBUTE_RELATIONS]),
-            *['choice_attributes__choice__type', 'choice_with_text_attributes__choice__type'],
-        ],
+        prefetch_related=prefetch_attributes,
     )
     def resolve_attributes(root: ModelWithAttributes, info: GQLInfo, id: str | None = None):
         request = info.context
@@ -1223,8 +1257,7 @@ class AttributesMixin:
                 instance = attribute_value.instantiate_attribute(attribute_type, root)
                 attributes.append(instance)
         else:
-            for relation_name in ModelWithAttributes.ATTRIBUTE_RELATIONS:
-                attributes += filter_attrs(getattr(root, relation_name).all())
+            attributes = filter_attrs(_saved_attributes(root))
         return sorted(attributes, key=lambda a: a.type.order)
 
 
