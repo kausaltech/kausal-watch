@@ -2415,11 +2415,11 @@ msgstr "Jos tämä on ylätason toimenpideohjelma, sitä pidetään yhtenä rinn
 
 #: src/actions/models/features.py
 msgid "plan feature"
-msgstr "toimenpiteen ominaisuus"
+msgstr "ohjelman ominaisuus"
 
 #: src/actions/models/features.py
 msgid "plan features"
-msgstr "toimenpiteen ominaisuudet"
+msgstr "ohjelman ominaisuudet"
 
 #: src/actions/models/features.py
 msgid "Hiding moderators requires contact persons to have different roles."
@@ -3584,7 +3584,7 @@ msgstr "Ilmoituksia ei voi ottaa käyttöön toimenpideohjelmalle, jolla ei ole 
 
 #: src/actions/wagtail_admin.py
 msgid "Plan notification settings"
-msgstr "Toimenpiteen heräteasetukset"
+msgstr "Ohjelman heräteasetukset"
 
 #: src/actions/wagtail_admin.py
 msgid "Site status"
@@ -5255,7 +5255,7 @@ msgstr "järjestämisperuste"
 
 #: src/indicators/models/indicator.py
 msgid "If set, this will be used as the primary criterion for sorting indicators."
-msgstr "Jos asetettu, tätä käytetään pääasiallisena järjestämisperusteena toimenpiteille."
+msgstr "Jos asetettu, tätä käytetään pääasiallisena järjestämisperusteena mittareille."
 
 #: src/indicators/models/indicator.py
 msgid "time resolution"
