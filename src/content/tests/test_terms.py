@@ -219,3 +219,21 @@ class TestEmailTemplates:
 )
 def test_compound_warning(language, value, expected):
     assert needs_compound_warning(language, value) is expected
+
+
+class TestCacheInvalidation:
+    def test_deleting_a_plan_with_terms_succeeds(self, django_capture_on_commit_callbacks):
+        plan = _plan()
+        PlanTerm.objects.create(plan=plan, concept='action', language='fi', forms={'sg': 'hanke'})
+        with django_capture_on_commit_callbacks(execute=True):
+            plan.delete()
+
+    def test_term_change_invalidates_related_plans(self, django_capture_on_commit_callbacks):
+        parent = _plan()
+        child = PlanFactory.create(parent=parent)
+        parent.refresh_from_db()
+        before = parent.cache_invalidated_at
+        with django_capture_on_commit_callbacks(execute=True):
+            PlanTerm.objects.create(plan=child, concept='action', language='fi', forms={'sg': 'hanke'})
+        parent.refresh_from_db()
+        assert parent.cache_invalidated_at > before
