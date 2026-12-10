@@ -179,3 +179,12 @@ def test_continuous_task_without_due_date(action, report):
     assert rows['Summer lunches'][_('Continuous')] is True
     assert rows['Summer lunches'][_('Due date')] is None
     assert rows['Insulate the depot'][_('Continuous')] is False
+
+
+def test_sheet_name_from_a_term_with_apostrophes(plan, superuser, report):
+    from content.models import PlanTerm
+
+    PlanTerm.objects.create(plan=plan, concept='action_task', language=plan.primary_language, forms={'sg': "'t", 'pl': "tasks'"})
+    plan.clear_term_cache()
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    assert 'Tasks' in load_workbook(io.BytesIO(output), read_only=True).sheetnames
