@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 14:50+0200\n"
+"POT-Creation-Date: 2026-12-11 00:26+0200\n"
 "PO-Revision-Date: 2026-03-11 10:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Swedish <https://weblate.kausal.tech/projects/watch/django/sv/>\n"
@@ -134,7 +134,8 @@ msgstr "status"
 
 #: src/access_requests/models.py src/actions/models/action.py
 #: src/actions/models/pledge.py src/actions/models/public_user.py
-#: src/admin_site/models.py src/aplans/utils.py src/feedback/models.py
+#: src/admin_site/models.py src/aplans/utils.py src/content/models.py
+#: src/feedback/models.py
 msgid "created at"
 msgstr "skapad vid"
 
@@ -370,8 +371,8 @@ msgid "Last updated"
 msgstr "Senast uppdaterad"
 
 #: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
-#: src/actions/wagtail_hooks.py src/content/models.py
-#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
+#: src/actions/wagtail_hooks.py src/indicators/wagtail_admin.py
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_excel_roundtrip.py
 #: src/reports/tests/test_indicators_sheet.py
 msgctxt "Action model"
@@ -1208,9 +1209,9 @@ msgid "Icons"
 msgstr "Ikoner"
 
 #: src/actions/category_admin.py src/actions/models/plan.py
-#: src/content/models.py src/indicators/apps.py
-#: src/indicators/blocks/__init__.py src/indicators/wagtail_admin.py
-#: src/reports/report_formatters.py src/reports/spreadsheets/excel_report.py
+#: src/indicators/apps.py src/indicators/blocks/__init__.py
+#: src/indicators/wagtail_admin.py src/reports/report_formatters.py
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_indicators_sheet.py
 msgid "Indicators"
 msgstr "Indikatorer"
@@ -1718,7 +1719,7 @@ msgstr "Datumet då uppgiften slutfördes"
 msgid "completed by"
 msgstr "fullgjord av"
 
-#: src/actions/models/action.py
+#: src/actions/models/action.py src/content/models.py
 msgid "modified at"
 msgstr "modifierad kl"
 
@@ -2849,6 +2850,7 @@ msgid "Production"
 msgstr "Produktion"
 
 #: src/actions/models/plan.py
+#: src/content/templates/content/plan_terms_panel.html
 msgid "Preview"
 msgstr "Förhandsgranskning"
 
@@ -4373,28 +4375,12 @@ msgid "Case study"
 msgstr "Åtgärd"
 
 #: src/content/models.py
-msgid "Strategies"
-msgstr "Strategier"
-
-#: src/content/models.py
-msgid "Case studies"
-msgstr "Åtgärder"
-
-#: src/content/models.py
 msgid "Task"
 msgstr "Uppgift"
 
 #: src/content/models.py
 msgid "Milestone"
 msgstr "Milstolpe"
-
-#: src/content/models.py src/reports/spreadsheets/excel_report.py
-msgid "Tasks"
-msgstr "Uppgifter"
-
-#: src/content/models.py
-msgid "Milestones"
-msgstr "Milstolpar"
 
 #: src/content/models.py src/indicators/wagtail_admin.py
 #: src/reports/spreadsheets/excel_report.py
@@ -4406,14 +4392,6 @@ msgstr "Organisation"
 msgid "Division"
 msgstr "Avdelning"
 
-#: src/content/models.py src/orgs/apps.py src/orgs/wagtail_admin.py
-msgid "Organizations"
-msgstr "Organisationer"
-
-#: src/content/models.py
-msgid "Divisions"
-msgstr "Avdelningar"
-
 #: src/content/models.py src/indicators/blocks/__init__.py
 #: src/indicators/rich_text.py src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_indicators_sheet.py
@@ -4423,10 +4401,6 @@ msgstr "Indikator"
 
 #: src/content/models.py
 msgid "Measure"
-msgstr "Mätetal"
-
-#: src/content/models.py
-msgid "Measures"
 msgstr "Mätetal"
 
 #: src/content/models.py
@@ -4505,9 +4479,252 @@ msgstr "webbplatsens allmänna innehåll"
 msgid "site general contents"
 msgstr "webbplatsens allmänna innehåll"
 
+#: src/content/models.py
+#, fuzzy
+#| msgid "Preview"
+msgid "Reviewed"
+msgstr "Förhandsgranskning"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "Preview"
+msgid "Not reviewed"
+msgstr "Förhandsgranskning"
+
+#: src/content/models.py
+msgid "concept"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "Other languages"
+msgid "language"
+msgstr "Andra språk"
+
+#: src/content/models.py
+msgid "forms"
+msgstr ""
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "Attribute"
+msgid "attributes"
+msgstr "Attribut"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "Site status"
+msgid "review status"
+msgstr "Webbplatsens status"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "plan feature"
+msgid "plan term"
+msgstr "plan funktion"
+
+#: src/content/models.py
+#, fuzzy
+#| msgid "plan features"
+msgid "plan terms"
+msgstr "plan funktion"
+
+#: src/content/models.py
+msgid "A form must not be empty."
+msgstr ""
+
+#: src/content/models.py
+msgid "A form must not start or end with a space."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form may have at most %(max)d characters."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form must not contain these characters: %(chars)s"
+msgstr ""
+
+#: src/content/models.py
+msgid "The forms must be a mapping from form name to value."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "Unknown form \"%(name)s\" for language %(language)s."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "The form \"%(name)s\" is required."
+msgstr ""
+
+#: src/content/models.py
+msgid "The attributes must be a mapping from attribute name to value."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "Unknown attribute \"%(name)s\" for language %(language)s."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "The words this plan uses instead of the presets above, in each of its languages. Enter them as they appear in the middle of a sentence (e.g. \"action\", \"Maßnahme\", \"KPI\"): the first letter is capitalized automatically at the start of a sentence. Leave a concept empty to use the preset."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "The texts of this language have not been checked for custom terms, so some sentences may read badly with a term other than the preset."
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+msgid "Concept"
+msgstr ""
+
+#: src/content/templates/content/plan_terms_panel.html
+#, python-format
+msgid "Preset: %(preset)s"
+msgstr ""
+
+#: src/content/term_admin.py
+msgid "Enter every form, or leave them all empty to use the preset."
+msgstr ""
+
+#: src/content/term_admin.py
+#, python-format
+msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Action"
+msgstr "Åtgärd"
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Task"
+msgstr "Uppgift"
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Indicator"
+msgstr "Indikator"
+
+#: src/content/terms.py
+msgctxt "term concept"
+msgid "Organization"
+msgstr "Organisation"
+
+#: src/content/terms.py
+#, fuzzy
+#| msgid "Single"
+msgid "Singular"
+msgstr "Enkel"
+
+#: src/content/terms.py
+msgid "Plural"
+msgstr ""
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "action"
+msgstr "åtgärd"
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "actions"
+msgstr "åtgärder"
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "strategy"
+msgstr "strategi"
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "strategies"
+msgstr "strategier"
+
+#: src/content/terms.py
+msgctxt "term action sg"
+msgid "case study"
+msgstr "åtgärd"
+
+#: src/content/terms.py
+msgctxt "term action pl"
+msgid "case studies"
+msgstr "åtgärder"
+
+#: src/content/terms.py
+msgctxt "term action_task sg"
+msgid "task"
+msgstr "uppgift"
+
+#: src/content/terms.py
+msgctxt "term action_task pl"
+msgid "tasks"
+msgstr "uppgifter"
+
+#: src/content/terms.py
+msgctxt "term action_task sg"
+msgid "milestone"
+msgstr "milstolpe"
+
+#: src/content/terms.py
+msgctxt "term action_task pl"
+msgid "milestones"
+msgstr "milstolpar"
+
+#: src/content/terms.py
+msgctxt "term indicator sg"
+msgid "indicator"
+msgstr "indikator"
+
+#: src/content/terms.py
+msgctxt "term indicator pl"
+msgid "indicators"
+msgstr "indikatorer"
+
+#: src/content/terms.py
+msgctxt "term indicator sg"
+msgid "measure"
+msgstr "mätetal"
+
+#: src/content/terms.py
+msgctxt "term indicator pl"
+msgid "measures"
+msgstr "mätetal"
+
+#: src/content/terms.py
+msgctxt "term organization sg"
+msgid "organization"
+msgstr "organisation"
+
+#: src/content/terms.py
+msgctxt "term organization pl"
+msgid "organizations"
+msgstr "organisationer"
+
+#: src/content/terms.py
+msgctxt "term organization sg"
+msgid "division"
+msgstr "avdelning"
+
+#: src/content/terms.py
+msgctxt "term organization pl"
+msgid "divisions"
+msgstr "avdelningar"
+
 #: src/content/wagtail_admin.py
 msgid "Site settings"
 msgstr "Webbplatsinställningar"
+
+#: src/content/wagtail_admin.py
+#, fuzzy
+#| msgid "Customer use"
+msgid "Custom terms"
+msgstr "Används av kunder"
 
 #: src/copying/views.py
 msgid "A unique value that identifies the copy internally and appears in URLs of testing or preview environments"
@@ -6221,6 +6438,10 @@ msgstr "Aviseringens innehåll"
 msgid "Notification preferences"
 msgstr "Aviseringsinställningar"
 
+#: src/orgs/apps.py src/orgs/wagtail_admin.py
+msgid "Organizations"
+msgstr "Organisationer"
+
 #: src/orgs/chooser.py src/people/wagtail_admin.py
 msgid "Search term"
 msgstr "Sökterm"
@@ -7281,6 +7502,10 @@ msgid "Target value"
 msgstr "Tidigaste värde"
 
 #: src/reports/spreadsheets/excel_report.py
+msgid "Tasks"
+msgstr "Uppgifter"
+
+#: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_tasks_sheet.py
 #, fuzzy
 #| msgid "Has action identifiers"
@@ -8331,9 +8556,6 @@ msgstr "Kopiera identifierare"
 #~ msgid "Location"
 #~ msgstr "åtgärd"
 
-#~ msgid "organizations"
-#~ msgstr "organisationer"
-
 #, fuzzy
 #~ msgid "This will delete the following objects:"
 #~ msgstr "Detta kommer att markera följande åtgärder som slutförda:"
@@ -8539,9 +8761,6 @@ msgstr "Kopiera identifierare"
 #~ msgid "contact form"
 #~ msgstr "kontaktformulär"
 
-#~ msgid "Attribute"
-#~ msgstr "Attribut"
-
 #~ msgid "Value attribute"
 #~ msgstr "Värdeattribut"
 
@@ -8552,9 +8771,6 @@ msgstr "Kopiera identifierare"
 #, fuzzy
 #~ msgid "Short name of plan"
 #~ msgstr "kort namn"
-
-#~ msgid "Other languages"
-#~ msgstr "Andra språk"
 
 #, fuzzy
 #~ msgid "Domain name"
