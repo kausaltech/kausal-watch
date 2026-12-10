@@ -25,14 +25,29 @@ def create_site_general_content(sender, **kwargs):
 
 def invalidate_plan_cache_on_term_change(sender, instance, **kwargs):
     """
-    Make the GraphQL cache forget a plan whose terms changed.
+    Make the GraphQL cache forget a plan whose terms changed, and the plans related to it.
 
-    Admin requests already do this after every write (`aplans.middleware`); this covers the other
-    writers, such as Celery tasks and the shell.
+    Admin requests already invalidate the active plan after every write (`aplans.middleware`);
+    this covers the other writers, such as Celery tasks and the shell, and the related plans, whose
+    cached responses can include this plan's terms (`allRelatedPlans`).
     """
-    plan = instance.plan
-    plan.clear_term_cache()
-    transaction.on_commit(plan.invalidate_cache)
+    from actions.models import Plan
+
+    from .models import PlanTerm
+
+    if PlanTerm.plan.is_cached(instance):  # type: ignore[attr-defined]
+        instance.plan.clear_term_cache()
+    plan_id = instance.plan_id
+
+    def invalidate() -> None:
+        # The plan is gone if the term was deleted because the plan was
+        plan = Plan.objects.qs.filter(pk=plan_id).first()
+        if plan is None:
+            return
+        for related_plan in plan.get_all_related_plans(inclusive=True):
+            related_plan.invalidate_cache()
+
+    transaction.on_commit(invalidate)
 
 
 class ContentConfig(AppConfig):
