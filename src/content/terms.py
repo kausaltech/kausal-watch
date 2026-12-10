@@ -393,3 +393,52 @@ def term_ngettext(
 term_gettext_lazy = lazy(term_gettext, str)
 term_ngettext_lazy = lazy(term_ngettext, str)
 
+
+# --- Admin support -----------------------------------------------------------------------------
+
+# Sentences in which the term form shows a new term, to judge whether it reads well. Taken from the
+# rewritten strings (plan phase 4), plus constructions known to be risky for some terms. Not
+# translated: each list is in its own language.
+PREVIEW_SENTENCES: dict[str, tuple[str, ...]] = {
+    'default': ('[[T]]', '[[T:pl]]', '…: [[T]]', '…: [[T:pl]]'),
+    'en': (
+        '[[T:pl]]',
+        'Choose [[T]]',
+        '[[T]]: not enough in-progress tasks',
+        'Supersede original [[T:pl]]',
+        '[[T]] is late',
+        'Implement [[T]]',
+    ),
+    'fi': (
+        '[[T:pl]]',
+        'Valitse [[T]]',
+        'Vapautetut [[T:pl]]: 5',
+        'Korvaa alkuperäiset [[T:pl]]',
+        '[[T]] on myöhässä',
+    ),
+    'de': (
+        '[[T:pl]]',
+        'Auswahl: [[T]]',
+        'Aktive [[T:pl]]',
+        'Kann alle [[T:pl]] verwalten',
+        '5 [[T:pl]] freigegeben.',
+    ),
+}
+
+
+def preview_sentences(language: str) -> tuple[str, ...]:
+    return _lookup_by_language(PREVIEW_SENTENCES, language)
+
+
+def needs_compound_warning(language: str, value: str) -> bool:
+    """
+    Tell whether a German term of several words has a lower-case word before the last one.
+
+    Such a word is usually an adjective (*strategisches Ziel*), whose ending changes after an
+    article or determiner ("alle strategischen Ziele"); the forms we store cannot express that, so
+    a compound (*Strategieziel*) is the safer choice (plan decision D3).
+    """
+    if base_language(language) != 'de':
+        return False
+    words = value.split()
+    return len(words) > 1 and any(word[:1].islower() for word in words[:-1])

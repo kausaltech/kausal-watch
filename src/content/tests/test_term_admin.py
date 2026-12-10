@@ -1,0 +1,121 @@
+from __future__ import annotations
+
+from typing import Any
+
+from django.urls import reverse
+
+import pytest
+
+from actions.tests.factories import PlanFactory
+from content.models import PlanTerm, SiteGeneralContent
+from content.term_admin import SiteGeneralContentForm, term_field_name
+from content.terms import Concept
+from people.tests.factories import PersonFactory
+from users.tests.factories import UserFactory
+
+pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture
+def plan():
+    return PlanFactory.create(primary_language='de', other_languages=['fi'])
+
+
+def _form_class() -> type[SiteGeneralContentForm]:
+    viewset: Any = SiteGeneralContent.snippet_viewset  # type: ignore[attr-defined]
+    return viewset.get_form_class(for_update=True)
+
+
+def _form(plan, user, changes: dict[str, str] | None = None) -> SiteGeneralContentForm:
+    """Return the form bound to the current values, with `changes` applied."""
+    form_class = _form_class()
+    sgc = plan.general_content
+    unbound = form_class(instance=sgc, plan=plan, for_user=user)
+    data = {}
+    for name in unbound.fields:
+        value = unbound[name].value()
+        if value not in (None, ''):  # an empty rich text value is not valid Draftail input
+            data[name] = value
+    data.update(changes or {})
+    return form_class(data, instance=sgc, plan=plan, for_user=user)
+
+
+def _field(concept: Concept, language: str, form: str) -> str:
+    return term_field_name(concept, language, form)
+
+
+def test_term_fields_are_only_for_superusers(plan, superuser):
+    plan_admin = PersonFactory.create(general_admin_plans=[plan]).user
+    assert not _form_class()(instance=plan.general_content, plan=plan, for_user=plan_admin).term_fields_shown
+    form = _form_class()(instance=plan.general_content, plan=plan, for_user=superuser)
+    assert form.term_fields_shown
+    assert _field(Concept.ACTION, 'fi', 'pl') in form.fields
+
+
+def test_saving_creates_updates_and_deletes_terms(plan, superuser):
+    form = _form(
+        plan,
+        superuser,
+        {
+            _field(Concept.ACTION, 'de', 'sg'): 'Projekt',
+            _field(Concept.ACTION, 'de', 'pl'): 'Projekte',
+            _field(Concept.INDICATOR, 'fi', 'sg'): 'KPI',
+            _field(Concept.INDICATOR, 'fi', 'pl'): 'KPI:t',
+        },
+    )
+    assert form.is_valid(), form.errors
+    form.save()
+    rows = {(row.concept, row.language): row.forms for row in PlanTerm.objects.filter(plan=plan)}
+    assert rows == {('action', 'de'): {'sg': 'Projekt', 'pl': 'Projekte'}, ('indicator', 'fi'): {'sg': 'KPI', 'pl': 'KPI:t'}}
+    assert plan.get_term(Concept.ACTION, 'de').plural == 'Projekte'
+
+    # The stored values come back as initial values; emptying a concept removes its term
+    unbound = _form_class()(instance=plan.general_content, plan=plan, for_user=superuser)
+    assert unbound[_field(Concept.ACTION, 'de', 'sg')].value() == 'Projekt'
+    form = _form(plan, superuser, {_field(Concept.INDICATOR, 'fi', 'sg'): '', _field(Concept.INDICATOR, 'fi', 'pl'): ''})
+    assert form.is_valid(), form.errors
+    form.save()
+    assert set(PlanTerm.objects.filter(plan=plan).values_list('concept', 'language')) == {('action', 'de')}
+
+
+def test_partial_and_invalid_terms_are_rejected(plan, superuser):
+    form = _form(
+        plan,
+        superuser,
+        {
+            _field(Concept.ACTION, 'de', 'sg'): 'Projekt',
+            _field(Concept.ACTION_TASK, 'fi', 'sg'): 'teh%tävä',
+            _field(Concept.ACTION_TASK, 'fi', 'pl'): 'tehtävät',
+        },
+    )
+    assert not form.is_valid()
+    assert _field(Concept.ACTION, 'de', 'pl') in form.errors
+    assert _field(Concept.ACTION_TASK, 'fi', 'sg') in form.errors
+    assert not PlanTerm.objects.filter(plan=plan).exists()
+
+
+def test_superuser_edit_page_shows_the_terms_panel(client, plan, superuser):
+    client.force_login(superuser)
+    superuser.selected_admin_plan = plan
+    superuser.save()
+    PlanTerm.objects.create(
+        plan=plan, concept='action', language='de', forms={'sg': 'strategisches Ziel', 'pl': 'strategische Ziele'}
+    )
+    url = reverse('wagtailsnippets_content_sitegeneralcontent:edit', args=[plan.general_content.pk])
+    response = client.get(url)
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'data-plan-terms' in html
+    assert 'Strategische Ziele' in html  # preview of a sentence that starts with the plural
+    # The warning for an adjective + noun term (D3), in whichever admin language is active
+    assert 'compound noun' in html or 'zusammengesetztes Substantiv' in html
+
+
+def test_plan_admin_edit_page_has_no_terms_panel(client, plan):
+    user = UserFactory.create()
+    PersonFactory.create(user=user, general_admin_plans=[plan])
+    client.force_login(user)
+    url = reverse('wagtailsnippets_content_sitegeneralcontent:edit', args=[plan.general_content.pk])
+    response = client.get(url)
+    assert response.status_code == 200
+    assert 'data-plan-terms' not in response.content.decode()

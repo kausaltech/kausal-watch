@@ -1,0 +1,91 @@
+{% load i18n %}
+<div class="plan-terms" data-plan-terms>
+  <p class="help">
+    {% blocktrans trimmed %}
+      The words this plan uses instead of the presets above, in each of its languages. Enter them as they
+      appear in the middle of a sentence (e.g. "action", "Maßnahme", "KPI"): the first letter is
+      capitalized automatically at the start of a sentence. Leave a concept empty to use the preset.
+    {% endblocktrans %}
+  </p>
+  {% for block in languages %}
+    <section class="plan-terms__language" lang="{{ block.language }}">
+      <h3>{{ block.name }} ({{ block.language }})</h3>
+      {% if not block.audited %}
+        <p class="help-block help-warning">
+          {% blocktrans trimmed %}
+            The texts of this language have not been checked for custom terms, so some sentences may read
+            badly with a term other than the preset.
+          {% endblocktrans %}
+        </p>
+      {% endif %}
+      <table class="listing">
+        <thead>
+          <tr>
+            <th>{% trans "Concept" %}</th>
+            {% for label in block.form_labels %}<th>{{ label }}</th>{% endfor %}
+            <th>{% trans "Preview" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in block.rows %}
+            <tr data-term-row>
+              <th scope="row">
+                {{ row.concept.label }}
+                <div class="help">{% blocktrans with preset=row.preset_label %}Preset: {{ preset }}{% endblocktrans %}</div>
+              </th>
+              {% for bound_field in row.fields %}
+                <td>
+                  {{ bound_field }}
+                  {% for error in bound_field.errors %}<p class="error-message">{{ error }}</p>{% endfor %}
+                </td>
+              {% endfor %}
+              <td>
+                <ul class="plan-terms__preview">
+                  {% for preview in row.previews %}
+                    <li data-term-preview="{{ preview.template }}" data-preset-text="{{ preview.preset_text }}">{{ preview.text }}</li>
+                  {% endfor %}
+                </ul>
+                {% for warning in row.warnings %}<p class="help-block help-warning">{{ warning }}</p>{% endfor %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endfor %}
+</div>
+<script>
+  (function () {
+    // Mirrors content.terms.render_term_tokens: fill in [[T]] / [[T:<form>]], capitalizing the first
+    // character only at the start of a sentence. Forms without a value fall back to the singular;
+    // with every form empty, the preset applies.
+    var TOKEN = /\[\[T(?::([a-z.]+))?\]\]/g;
+    var SENTENCE_START = /(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*$/;
+    function render(template, forms) {
+      return template.replace(TOKEN, function (match, name, offset) {
+        var value = forms[name || 'sg'] || forms.sg || '';
+        if (SENTENCE_START.test(template.slice(0, offset))) {
+          value = value.charAt(0).toUpperCase() + value.slice(1);
+        }
+        return value;
+      });
+    }
+    document.querySelectorAll('[data-plan-terms] [data-term-row]').forEach(function (row) {
+      var inputs = row.querySelectorAll('input[name^="term__"]');
+      var previews = row.querySelectorAll('[data-term-preview]');
+      function update() {
+        var forms = {};
+        var any = false;
+        inputs.forEach(function (input) {
+          var name = input.name.split('__').pop();
+          forms[name] = input.value.trim();
+          any = any || forms[name] !== '';
+        });
+        previews.forEach(function (li) {
+          li.textContent = any ? render(li.dataset.termPreview, forms) : li.dataset.presetText;
+        });
+      }
+      inputs.forEach(function (input) { input.addEventListener('input', update); });
+    });
+  })();
+</script>

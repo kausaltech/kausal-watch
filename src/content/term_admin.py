@@ -1,0 +1,216 @@
+"""
+The term form in the plan's site settings: each concept's term in each plan language.
+
+Only superusers (Kausal staff) see and change it (plan decision D8). Leaving every form of a
+concept empty in a language removes the plan's own term there, so the plan's preset applies again.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any
+
+from django import forms
+from django.db import transaction
+from django.utils.translation import get_language_info, gettext
+from wagtail.admin.panels import Panel
+
+from admin_site.forms import WatchAdminModelForm
+from content.models import PlanTerm, SiteGeneralContent, validate_form_value
+from content.terms import (
+    MAX_FORM_LENGTH,
+    PRESET_FIELDS,
+    Concept,
+    TermForms,
+    form_specs,
+    is_audited_language,
+    needs_compound_warning,
+    normalize_language,
+    preset_term,
+    preview_sentences,
+    render_term_tokens,
+)
+
+if TYPE_CHECKING:
+    from actions.models.plan import Plan
+
+
+def term_field_name(concept: Concept, language: str, form: str) -> str:
+    return f'term__{concept}__{normalize_language(language)}__{form}'
+
+
+def plan_languages(plan: Plan) -> list[str]:
+    return [plan.primary_language, *(lang for lang in plan.other_languages or [] if lang != plan.primary_language)]
+
+
+def language_name(language: str) -> str:
+    try:
+        return str(get_language_info(normalize_language(language))['name_translated'])
+    except KeyError:
+        return language
+
+
+class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
+    """The site settings form, with the term fields added for superusers."""
+
+    term_fields_shown: bool
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        user = getattr(self, 'for_user', None)
+        self.term_fields_shown = bool(self.plan is not None and user is not None and user.is_superuser)
+        if not self.term_fields_shown:
+            return
+        assert self.plan is not None
+        existing = {(row.concept, normalize_language(row.language)): row for row in self.plan.terms.all()}
+        for language in plan_languages(self.plan):
+            for concept in Concept:
+                row = existing.get((str(concept), normalize_language(language)))
+                for spec in form_specs(language).values():
+                    self.fields[term_field_name(concept, language, spec.name)] = forms.CharField(
+                        label=f'{concept.label} ({spec.label}, {language})',
+                        required=False,
+                        max_length=MAX_FORM_LENGTH,
+                        initial=row.forms.get(spec.name, '') if row is not None else '',
+                    )
+
+    def entered_forms(self, concept: Concept, language: str) -> dict[str, str]:
+        """Return the forms entered for a concept and language (bound data, else the stored ones)."""
+        result = {}
+        for name in form_specs(language):
+            bound = self[term_field_name(concept, language, name)]
+            value = bound.value() or ''
+            result[name] = value.strip() if isinstance(value, str) else ''
+        return result
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if not self.term_fields_shown:
+            return cleaned_data
+        assert self.plan is not None
+        for language in plan_languages(self.plan):
+            for concept in Concept:
+                self._clean_term(concept, language)
+        return cleaned_data
+
+    def _clean_term(self, concept: Concept, language: str) -> None:
+        names = list(form_specs(language))
+        values = {name: self.cleaned_data.get(term_field_name(concept, language, name)) or '' for name in names}
+        if not any(values.values()):
+            return
+        for name, value in values.items():
+            field_name = term_field_name(concept, language, name)
+            if not value:
+                self.add_error(field_name, gettext('Enter every form, or leave them all empty to use the preset.'))
+                continue
+            for error in validate_form_value(value):
+                self.add_error(field_name, error)
+
+    def save(self, commit=True):
+        instance = super().save(commit=commit)
+        if commit and self.term_fields_shown:
+            self.save_terms()
+        return instance
+
+    @transaction.atomic
+    def save_terms(self) -> None:
+        assert self.plan is not None
+        existing = {(row.concept, normalize_language(row.language)): row for row in self.plan.terms.all()}
+        for language in plan_languages(self.plan):
+            for concept in Concept:
+                values = {
+                    name: self.cleaned_data.get(term_field_name(concept, language, name)) or '' for name in form_specs(language)
+                }
+                row = existing.get((str(concept), normalize_language(language)))
+                if not any(values.values()):
+                    if row is not None:
+                        row.delete()
+                    continue
+                if row is None:
+                    row = PlanTerm(plan=self.plan, concept=str(concept), language=language)
+                elif row.forms == values:
+                    continue
+                row.forms = values
+                row.review_status = PlanTerm.ReviewStatus.REVIEWED
+                row.full_clean()
+                row.save()
+        self.plan.clear_term_cache()
+
+
+@dataclass
+class TermRow:
+    concept: Concept
+    fields: list[forms.BoundField]
+    previews: list[dict[str, str]]
+    preset_label: str
+    warnings: list[str] = field(default_factory=list)
+
+
+@dataclass
+class LanguageBlock:
+    language: str
+    name: str
+    audited: bool
+    form_labels: list[str]
+    rows: list[TermRow]
+
+
+class PlanTermsPanel(Panel):
+    """One block per plan language with the term of each concept, a preview and warnings."""
+
+    class BoundPanel(Panel.BoundPanel[Any, Any, Any]):
+        template_name = 'content/plan_terms_panel.html'
+
+        def is_shown(self) -> bool:
+            return bool(getattr(self.form, 'term_fields_shown', False)) and super().is_shown()
+
+        def get_context_data(self, parent_context=None):
+            ctx = super().get_context_data(parent_context) or {}
+            form: SiteGeneralContentForm = self.form
+            assert form.plan is not None
+            ctx['languages'] = [self._language_block(form, form.plan, language) for language in plan_languages(form.plan)]
+            return ctx
+
+        def _language_block(self, form: SiteGeneralContentForm, plan: Plan, language: str) -> LanguageBlock:
+            rows = []
+            for concept in Concept:
+                entered = form.entered_forms(concept, language)
+                preset = preset_term(concept, getattr(plan.general_content, PRESET_FIELDS[concept]), language)
+                if any(entered.values()):
+                    term = TermForms(concept=concept, language=normalize_language(language), forms=entered, is_custom=True)
+                else:
+                    term = preset
+                previews = [
+                    {
+                        'template': sentence,
+                        'text': render_term_tokens(sentence, term),
+                        'preset_text': render_term_tokens(sentence, preset),
+                    }
+                    for sentence in preview_sentences(language)
+                ]
+                warnings = [
+                    gettext(
+                        '"%(value)s" has a lower-case word before the last word. Its ending may have to change '
+                        'after an article ("alle …"), which a stored form cannot do. Prefer a compound noun.'
+                    )
+                    % {'value': value}
+                    for value in entered.values()
+                    if value and needs_compound_warning(language, value)
+                ]
+                fields = [form[term_field_name(concept, language, name)] for name in form_specs(language)]
+                rows.append(
+                    TermRow(
+                        concept=concept,
+                        fields=fields,
+                        previews=previews,
+                        preset_label=' / '.join(preset.all_forms().values()),
+                        warnings=warnings,
+                    )
+                )
+            return LanguageBlock(
+                language=language,
+                name=language_name(language),
+                audited=is_audited_language(language),
+                form_labels=[str(spec.label) for spec in form_specs(language).values()],
+                rows=rows,
+            )
