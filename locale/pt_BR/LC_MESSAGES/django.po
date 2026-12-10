@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 15:43+0200\n"
+"POT-Creation-Date: 2026-12-10 14:34+0200\n"
 "PO-Revision-Date: 2026-09-28 07:47+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Portuguese (Brazil) <https://weblate.kausal.tech/projects/watch/django/pt_BR/>\n"
@@ -198,10 +198,9 @@ msgid "Requested"
 msgstr "Solicitar alterações"
 
 #: src/access_requests/templates/access_requests/panel.html
-#: src/actions/wagtail_hooks.py
 #: src/people/templates/people/person_actions_menu.html
 #: src/people/wagtail_admin.py
-#, fuzzy
+msgctxt "operations on an item"
 msgid "Actions"
 msgstr "Ações"
 
@@ -394,8 +393,8 @@ msgid "Last updated"
 msgstr "Última atualização"
 
 #: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
-#: src/content/models.py src/indicators/wagtail_admin.py
-#: src/reports/spreadsheets/excel_report.py
+#: src/actions/wagtail_hooks.py src/content/models.py
+#: src/indicators/wagtail_admin.py src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_excel_roundtrip.py
 #: src/reports/tests/test_indicators_sheet.py
 #, fuzzy

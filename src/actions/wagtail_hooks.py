@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
 from wagtail import hooks
 from wagtail.admin.menu import MenuItem
 from wagtail.admin.search import SearchArea
@@ -245,7 +245,7 @@ class ActionsSearchArea(SearchArea):
 @hooks.register('register_admin_search_area')
 def register_documents_search_area():
     return ActionsSearchArea(
-        _('Actions'),
+        pgettext_lazy('Action model', 'Actions'),
         reverse('wagtailsnippets_actions_action:list'),
         name='actions',
         icon_name='kausal-action',
