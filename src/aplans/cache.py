@@ -351,6 +351,10 @@ class WatchObjectCache:
     # Plans whose task assignments have been loaded, per relation, by the resolvers that serve them
     plans_with_task_contact_persons_loaded: set[int]
     plans_with_task_responsible_parties_loaded: set[int]
+    # Attributes of image renditions by image id and filter spec. A listing may show the same image
+    # hundreds of times (e.g. an organization's logo on each of its actions), and the rendition's
+    # URL can cost a storage call, such as an S3 URL signature.
+    image_rendition_attrs: dict[tuple[int, str], dict[str, Any]]
 
     def __init__(self, user: User | None = None) -> None:
         self.plan_caches = {}
@@ -362,6 +366,7 @@ class WatchObjectCache:
         self.plans_with_people_loaded = set()
         self.plans_with_task_contact_persons_loaded = set()
         self.plans_with_task_responsible_parties_loaded = set()
+        self.image_rendition_attrs = {}
 
     def for_plan_id(self, plan_id: int) -> PlanSpecificCache:
         plan_cache = self.plan_caches.get(plan_id)

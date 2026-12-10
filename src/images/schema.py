@@ -42,6 +42,12 @@ class ImageRendition(DjangoNode[AplansRendition]):
         return dict(lazy=False)
 
 
+def _prefetch_renditions(_info: GQLInfo, *_args) -> Prefetch:  # pyright: ignore[reportMissingTypeArgument]
+    # A new object for every query: Django adds the path it is prefetched through to the
+    # `Prefetch` it is given, so a shared one would grow a longer prefix with every request.
+    return Prefetch('renditions', to_attr='prefetched_renditions')
+
+
 @replace_image_node
 class ImageNode(DjangoNode[AplansImage]):
     rendition = graphene.Field(
@@ -70,10 +76,10 @@ class ImageNode(DjangoNode[AplansImage]):
     def type(cls) -> dict:
         return dict(lazy=False)
 
-    @gql_optimizer.resolver_hints(
-        prefetch_related=(Prefetch('renditions', to_attr='prefetched_renditions'),),
-    )
     @staticmethod
+    @gql_optimizer.resolver_hints(
+        prefetch_related=_prefetch_renditions,
+    )
     def resolve_rendition(root: AplansImage, info: GQLInfo, size: str | None = None, crop: bool = True) -> ImageRendition | None:
         if size is not None:
             try:
@@ -98,11 +104,17 @@ class ImageNode(DjangoNode[AplansImage]):
         else:
             size = '800x600'
 
+        if crop:
+            format_str = 'fill-%s-c50' % size
+        else:
+            format_str = 'max-%s' % size
+
+        cache_key = (root.pk, format_str)
+        attrs = info.context.cache.image_rendition_attrs.get(cache_key)
+        if attrs is not None:
+            return ImageRendition(**attrs)
+
         try:
-            if crop:
-                format_str = 'fill-%s-c50' % size
-            else:
-                format_str = 'max-%s' % size
             rendition = root.get_rendition(format_str)
         except (FileNotFoundError, SourceImageIOError) as e:
             # We ignore the error so that the query will not fail, but report it to
@@ -110,4 +122,6 @@ class ImageNode(DjangoNode[AplansImage]):
             sentry_sdk.capture_exception(e)
             return None
 
-        return ImageRendition(id=rendition.pk, **rendition.get_fqdn_attrs(info.context))
+        attrs = dict(id=rendition.pk, **rendition.get_fqdn_attrs(info.context))
+        info.context.cache.image_rendition_attrs[cache_key] = attrs
+        return ImageRendition(**attrs)
