@@ -34,10 +34,8 @@ def invalidate_plan_caches(sender, instance, **kwargs):
     """
     from actions.models import Plan
 
-    from .models import PlanTerm, SiteGeneralContent
+    from .models import PlanTerm
 
-    if isinstance(instance, SiteGeneralContent) and kwargs.get('created'):
-        return  # A new plan's settings; nothing can have been cached with them
     if isinstance(instance, PlanTerm) and PlanTerm.plan.is_cached(instance):  # type: ignore[attr-defined]
         instance.plan.clear_term_cache()
     plan_id = instance.plan_id
@@ -76,8 +74,9 @@ class ContentConfig(AppConfig):
                 sender=PlanTerm,
                 dispatch_uid=f'invalidate_plan_cache_on_term_change_{signal is post_save}',
             )
-        post_save.connect(
-            invalidate_plan_caches,
-            sender=SiteGeneralContent,
-            dispatch_uid='invalidate_plan_cache_on_site_settings_change',
-        )
+        for signal in (post_save, post_delete):
+            signal.connect(
+                invalidate_plan_caches,
+                sender=SiteGeneralContent,
+                dispatch_uid=f'invalidate_plan_cache_on_site_settings_change_{signal is post_save}',
+            )
