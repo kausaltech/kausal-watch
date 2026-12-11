@@ -1,8 +1,15 @@
+from typing import TYPE_CHECKING
+
 from django.apps import AppConfig
 from django.db import transaction
 from django.db.models.signals import post_delete, post_save
 from django.utils import translation
 from django.utils.translation import gettext, gettext_lazy as _
+
+import sentry_sdk
+
+if TYPE_CHECKING:
+    from actions.models import Plan
 
 
 def create_site_general_content(sender, **kwargs):
@@ -23,14 +30,38 @@ def create_site_general_content(sender, **kwargs):
     obj.save()
 
 
+def _supersession_chain(plan: Plan) -> list[Plan]:
+    """Return the plans connected to `plan` by supersession, either way and at any distance (`plan` too)."""
+    found = {plan.pk: plan}
+    queue = [plan]
+    while queue:
+        current = queue.pop()
+        neighbours = list(current.superseded_plans.all())
+        if current.superseded_by is not None:
+            neighbours.append(current.superseded_by)
+        for neighbour in neighbours:
+            if neighbour.pk not in found:  # Also stops at a cycle
+                found[neighbour.pk] = neighbour
+                queue.append(neighbour)
+    return list(found.values())
+
+
+def _plans_showing_terms_of(plan: Plan) -> list[Plan]:
+    """Return the plan, its related plans and the plans connected to it by supersession."""
+    plans = {related.pk: related for related in plan.get_all_related_plans(inclusive=True)}
+    plans.update((connected.pk, connected) for connected in _supersession_chain(plan))
+    return list(plans.values())
+
+
 def invalidate_plan_caches(sender, instance, **kwargs):
     """
     Make the GraphQL cache forget a plan whose terms or site settings changed, and its related plans.
 
     Admin requests already invalidate the active plan after every write (`aplans.middleware`);
-    this covers the other writers, such as Celery tasks and the shell, and the related plans, whose
-    cached responses can include this plan's terms and settings (`allRelatedPlans`). `instance` is
-    a `PlanTerm` or the plan's `SiteGeneralContent`, which holds its term presets.
+    this covers the other writers, such as Celery tasks and the shell, and the plans whose cached
+    responses can include this plan's terms and settings: its related plans (`allRelatedPlans`)
+    and the plans it supersedes or is superseded by (`supersededPlans`, `supersedingPlans`).
+    `instance` is a `PlanTerm` or the plan's `SiteGeneralContent`, which holds its term presets.
     """
     from actions.models import Plan
 
@@ -52,8 +83,18 @@ def invalidate_plan_caches(sender, instance, **kwargs):
         plan = Plan.objects.qs.filter(pk=plan_id).first()
         if plan is None:
             return
-        for related_plan in plan.get_all_related_plans(inclusive=True):
-            related_plan.invalidate_cache()
+        # A failure must not fail a request whose changes are already committed, and one plan's
+        # failure (e.g. Redis gone while notifying) must not keep the others stale
+        try:
+            plans = _plans_showing_terms_of(plan)
+        except Exception as e:
+            sentry_sdk.capture_exception(e)
+            plans = [plan]
+        for related_plan in plans:
+            try:
+                related_plan.invalidate_cache()
+            except Exception as e:
+                sentry_sdk.capture_exception(e)
 
     invalidate.invalidated_plan_id = plan_id  # type: ignore[attr-defined]
     invalidate.done = False  # type: ignore[attr-defined]

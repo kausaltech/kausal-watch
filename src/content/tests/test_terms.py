@@ -288,6 +288,60 @@ class TestCacheInvalidation:
         plan.clear_term_cache()
         assert not plan.get_term(Concept.ACTION, 'de').is_custom
 
+    def test_one_related_plan_failing_does_not_keep_the_others_stale(self, django_capture_on_commit_callbacks):
+        parent = _plan()
+        child = PlanFactory.create(parent=parent)
+        parent.refresh_from_db()
+        before = parent.cache_invalidated_at
+        original = Plan.invalidate_cache
+
+        def invalidate_cache(self):
+            if self.pk == child.pk:
+                raise ConnectionError('Redis is gone')
+            return original(self)
+
+        with (
+            patch.object(Plan, 'invalidate_cache', invalidate_cache),
+            patch('content.apps.sentry_sdk.capture_exception') as capture,
+            django_capture_on_commit_callbacks(execute=True),
+        ):
+            PlanTerm.objects.create(plan=child, concept='action', language='fi', forms={'sg': 'hanke'})
+        capture.assert_called_once()
+        parent.refresh_from_db()
+        assert parent.cache_invalidated_at > before
+
+    def test_term_change_invalidates_superseding_and_superseded_plans(self, django_capture_on_commit_callbacks):
+        old = _plan()
+        current = _plan()
+        newest = _plan()
+        Plan.objects.filter(pk=old.pk).update(superseded_by=current)
+        Plan.objects.filter(pk=current.pk).update(superseded_by=newest)
+        before = {plan.pk: Plan.objects.get(pk=plan.pk).cache_invalidated_at for plan in (old, newest)}
+        with django_capture_on_commit_callbacks(execute=True):
+            PlanTerm.objects.create(plan=current, concept='action', language='fi', forms={'sg': 'hanke'})
+        for plan in (old, newest):
+            assert Plan.objects.get(pk=plan.pk).cache_invalidated_at > before[plan.pk]
+
+    def test_supersession_is_followed_past_related_plans(self, django_capture_on_commit_callbacks):
+        first, second, third = _plan(), _plan(), _plan()
+        Plan.objects.filter(pk=first.pk).update(superseded_by=second)
+        Plan.objects.filter(pk=second.pk).update(superseded_by=third)
+        first.related_plans.add(second)
+        before = Plan.objects.get(pk=third.pk).cache_invalidated_at
+        with django_capture_on_commit_callbacks(execute=True):
+            PlanTerm.objects.create(plan=first, concept='action', language='fi', forms={'sg': 'hanke'})
+        assert Plan.objects.get(pk=third.pk).cache_invalidated_at > before
+
+    def test_a_supersession_cycle_does_not_stop_the_invalidation(self, django_capture_on_commit_callbacks):
+        plan = _plan()
+        Plan.objects.filter(pk=plan.pk).update(superseded_by=plan)
+        plan.refresh_from_db()
+        before = plan.cache_invalidated_at
+        with django_capture_on_commit_callbacks(execute=True):
+            PlanTerm.objects.create(plan=plan, concept='action', language='fi', forms={'sg': 'hanke'})
+        plan.refresh_from_db()
+        assert plan.cache_invalidated_at > before
+
     def test_one_invalidation_per_plan_and_transaction(self, django_capture_on_commit_callbacks):
         plan = _plan(other_languages=['en'])
         with django_capture_on_commit_callbacks() as callbacks:
