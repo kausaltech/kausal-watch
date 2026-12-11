@@ -310,3 +310,13 @@ def test_pivot_whose_index_is_named_like_one_of_its_columns(plan, superuser, rep
     assert aggregated is not None
     assert aggregated.columns[0] != 'Work packages'
     assert set(aggregated.columns[1:]) == {'Work packages', 'Done'}
+
+
+def test_summary_sheet_names_are_free_without_phases(plan_with_pages, superuser):
+    ActionTaskFactory.create(action=ActionFactory.create(plan=plan_with_pages))
+    report = ReportFactory.create(type=ReportTypeFactory.create(plan=plan_with_pages, fields__0='tasks'))
+    with translation.override(plan_with_pages.primary_language):
+        name = _('Summary') + ' 1'
+    _set_task_term(plan_with_pages, name)
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    assert name in load_workbook(io.BytesIO(output), read_only=True).sheetnames

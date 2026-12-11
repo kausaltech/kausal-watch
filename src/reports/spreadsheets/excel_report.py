@@ -419,8 +419,9 @@ class ExcelReport:
         summaries = not self.report.disable_summary_sheets
         if summaries and self.report.type.plan.features.output_report_action_print_layout:
             taken.add(_('Profiles').casefold())
-        summary_sheet = re.compile(re.escape(_('Summary').casefold()) + r' \d+')
-        if name.casefold() in taken or (summaries and summary_sheet.fullmatch(name.casefold())):
+        if summaries:
+            taken.update(f'{_("Summary")} {number}'.casefold() for number in range(1, len(self._pivot_specs()) + 1))
+        if name.casefold() in taken:
             name = _('Tasks')
         return name
 
@@ -787,18 +788,14 @@ class ExcelReport:
             aggregate_function='len',
         ).sort(index)
 
-    def post_process(self, action_df: pl.DataFrame):  # noqa: C901
-        if self.report.disable_summary_sheets:
-            return
-        if getattr(self.report.type.plan.features, 'output_report_action_print_layout', False):
-            write_action_summaries(self, action_df)
-
+    def _pivot_specs(self) -> list[dict[str, Any]]:
+        """Return the summary sheets the report can have; one per spec at most, none without phases."""
         # Look columns up by the field that made them: another field (e.g. the tasks, under a
         # plan's own term) may have asked for the same label and got it first
         phase = self.column_labels_by_block.get(('implementation_phase', _('Implementation phase')))
         parent = self.column_labels_by_block.get(('responsible_parties', pgettext('organization', 'Parent')))
         if phase is None:
-            return
+            return []
         pivot_specs: list[dict[str, Any]] = [
             # Pivot sheet: Implementation phase
             {
@@ -813,14 +810,22 @@ class ExcelReport:
                 'type': 'column',
             })
         # Pivot sheet: Category (level) x Implementation phase
-        category_labels = self.category_field_labels
-        for label in category_labels:
+        for label in self.category_field_labels:
             assert len(label) == 1
             pivot_specs.append({
                 'group': (label[0], phase),
                 'type': 'column',
                 'subtype': 'stacked',
             })
+        return pivot_specs
+
+    def post_process(self, action_df: pl.DataFrame):
+        if self.report.disable_summary_sheets:
+            return
+        if getattr(self.report.type.plan.features, 'output_report_action_print_layout', False):
+            write_action_summaries(self, action_df)
+
+        pivot_specs = self._pivot_specs()
         sheet_number = 1
 
         def is_column_data_missing(field_label: str) -> bool:
