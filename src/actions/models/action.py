@@ -45,6 +45,7 @@ from wagtail.search.queryset import SearchableQuerySetMixin
 
 from modelsearch import index
 
+from kausal_common.models.permissions import PermissionedModel, PermissionedQuerySet
 from kausal_common.models.rich_text import RichTextEditorCompatibleMixin
 from kausal_common.models.types import MLModelManager
 from kausal_common.users import user_or_none
@@ -62,7 +63,7 @@ from aplans.utils import (
 )
 
 from actions.models.category import Category
-from actions.permission_policy import ActionPermissionPolicy
+from actions.permission_policy import ActionPermissionPolicy, ActionTaskPermissionPolicy
 from admin_site.models import BaseChangeLogMessage
 from content.terms import admin_term_gettext_lazy, admin_term_pgettext_lazy, term_gettext
 from indicators.models import Indicator
@@ -117,8 +118,15 @@ if typing.TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-class ActionQuerySet(SearchableQuerySetMixin, MultilingualQuerySet['Action'], PlanRelatedModelQuerySet['Action']):
-    def modifiable_by(self, user: User) -> Self:
+class ActionQuerySet(  # type: ignore[override]
+    SearchableQuerySetMixin,
+    MultilingualQuerySet['Action'],
+    PlanRelatedModelQuerySet['Action'],
+    PermissionedQuerySet['Action'],
+):
+    def modifiable_by(self, user: UserOrAnon) -> Self:
+        if not isinstance(user, User):
+            return self.none()
         if user.is_superuser:
             return self
         person = user.get_corresponding_person()
@@ -419,6 +427,7 @@ class Action(
     ModelWithAttributes,
     ClusterableModel,
     RestrictedVisibilityModel,
+    PermissionedModel,
     SearchableModel[ActionQuerySet],
 ):
     """One action/measure tracked in an action plan."""
@@ -2145,7 +2154,7 @@ class ActionDecisionLevel(PlanRelatedModelWithRevision):
         return self.name
 
 
-class ActionTaskQuerySet(MultilingualQuerySet['ActionTask']):
+class ActionTaskQuerySet(MultilingualQuerySet['ActionTask'], PermissionedQuerySet['ActionTask']):  # type: ignore[override]
     def active(self):
         return self.exclude(state__in=(ActionTask.CANCELLED, ActionTask.COMPLETED))
 
@@ -2185,7 +2194,13 @@ class ActionRelatedModelTransModelMixin:
 
 
 @reversion.register(follow=['responsible_parties', 'contact_persons'])
-class ActionTask(RichTextEditorCompatibleMixin, ActionRelatedModelTransModelMixin, ClusterableModel, PlanRelatedModel):
+class ActionTask(
+    RichTextEditorCompatibleMixin,
+    ActionRelatedModelTransModelMixin,
+    ClusterableModel,
+    PlanRelatedModel,
+    PermissionedModel,
+):
     """
     A task that should be completed during the execution of an action.
 
@@ -2261,6 +2276,10 @@ class ActionTask(RichTextEditorCompatibleMixin, ActionRelatedModelTransModelMixi
     details_i18n: str | None
 
     objects = ActionTaskManager()
+
+    @classmethod
+    def permission_policy(cls) -> ActionTaskPermissionPolicy:
+        return ActionTaskPermissionPolicy(cls)
 
     public_fields: ClassVar = [
         'id',
