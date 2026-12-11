@@ -3711,8 +3711,8 @@ class Mutation(graphene.ObjectType[Any]):
     @staticmethod
     def resolve_action(root, info: GQLInfo):
         user = user_or_none(info.context.user)
-        if user is None or not user.is_superuser:
-            raise PermissionDeniedError(info, 'Superuser required for this operation.')
+        if user is None or not user.is_active:
+            raise PermissionDeniedError(info, 'Authentication required for this operation.')
         return get_action_mutation_namespace()()
 
 
