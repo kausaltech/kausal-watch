@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:08+0200\n"
+"POT-Creation-Date: 2026-12-11 21:42+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -360,6 +360,7 @@ msgstr "Kenttä \"%(attribute_type)s\": %(message)s"
 #: src/copying/views.py src/reports/action_reporting.py
 #: src/reports/spreadsheets/excel_report.py
 #: src/reports/templates/reports/panels/report_submissions_panel.html
+#: src/reports/tests/test_tasks_sheet.py
 msgid "Identifier"
 msgstr "Tunniste"
 
@@ -4585,6 +4586,15 @@ msgid "Concept"
 msgstr "Käsite"
 
 #: src/content/term_admin.py
+#, python-format
+msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
+msgstr "\"%(value)s\" sisältää pienellä alkukirjaimella kirjoitetun sanan ennen viimeistä sanaa. Sen pääte voi joutua muuttumaan artikkelin jälkeen (\"alle …\"), mitä tallennettu muoto ei pysty tekemään. Suosi yhdyssanaa."
+
+#: src/content/term_admin.py
+msgid "Someone else has changed this term since you opened the page. Reload the page to see it."
+msgstr "Joku muu on muuttanut tätä termiä sen jälkeen, kun avasit sivun. Lataa sivu uudelleen nähdäksesi muutoksen."
+
+#: src/content/term_admin.py
 msgid "Enter every form, or leave them all empty to use the preset."
 msgstr "Täytä kaikki muodot tai jätä ne kaikki tyhjiksi, jos haluat käyttää vakiotermiä."
 
@@ -4597,11 +4607,6 @@ msgstr "Termi kielelle %(language)s: %(forms)s"
 #, python-format
 msgid "Preset: %(preset)s"
 msgstr "Vakiotermi: %(preset)s"
-
-#: src/content/term_admin.py
-#, python-format
-msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
-msgstr "\"%(value)s\" sisältää pienellä alkukirjaimella kirjoitetun sanan ennen viimeistä sanaa. Sen pääte voi joutua muuttumaan artikkelin jälkeen (\"alle …\"), mitä tallennettu muoto ei pysty tekemään. Suosi yhdyssanaa."
 
 #: src/content/terms.py
 msgctxt "term concept"
