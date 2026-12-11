@@ -125,23 +125,32 @@ class TestPlanGetTerm:
         assert default_term(Concept.ORGANIZATION, 'fi').plural == 'organisaatiot'
 
 
+# Passed as variables, so that `makemessages` does not put these test messages in the catalogs
+CHOOSE = 'Choose [[T]]'
+OF_THE_PLAN = '[[T:pl]] of the plan'
+ONE = 'One [[T]]'
+MANY = '%(n)d [[T:pl]]'
+PRESET_CONTEXT = 'term action sg'
+PRESET = 'action'
+
+
 class TestTermGettext:
     def test_fills_in_the_plans_term(self):
         plan = _plan(action_term='strategy')
         with translation.override('en'):
-            assert term_gettext('Choose [[T]]', plan) == 'Choose strategy'
-            assert term_gettext('[[T:pl]] of the plan', plan, concept=Concept.ACTION_TASK) == 'Tasks of the plan'
+            assert term_gettext(CHOOSE, plan) == 'Choose strategy'
+            assert term_gettext(OF_THE_PLAN, plan, concept=Concept.ACTION_TASK) == 'Tasks of the plan'
 
     def test_ngettext(self):
         plan = _plan()
         PlanTerm.objects.create(plan=plan, concept='action', language='en', forms={'sg': 'project', 'pl': 'projects'})
         with translation.override('en'):
-            assert term_ngettext('One [[T]]', '%(n)d [[T:pl]]', 2, plan) % {'n': 2} == '2 projects'
+            assert term_ngettext(ONE, MANY, 2, plan) % {'n': 2} == '2 projects'
 
     def test_pgettext_looks_the_message_up_in_its_context(self):
         plan = _plan()
         with translation.override('fi'):
-            assert term_pgettext('term action sg', 'action', plan) == 'toimenpide'
+            assert term_pgettext(PRESET_CONTEXT, PRESET, plan) == 'toimenpide'
 
 
 class TestPlanTermModel:
@@ -165,6 +174,8 @@ class TestPlanTermModel:
             {'sg': '<b>hanke</b>'},
             {'sg': ' hanke'},
             {'sg': 'x' * 61},
+            {'sg': 'han\x0bke'},
+            {'sg': 'han\nke'},
             ['hanke'],
         ],
     )
@@ -257,6 +268,15 @@ class TestCacheInvalidation:
         parent.refresh_from_db()
         assert parent.cache_invalidated_at > before
 
+    def test_deleting_site_settings_invalidates_the_plan(self, django_capture_on_commit_callbacks):
+        plan = _plan()
+        plan.refresh_from_db()
+        before = plan.cache_invalidated_at
+        with django_capture_on_commit_callbacks(execute=True):
+            SiteGeneralContent.objects.filter(plan=plan).delete()
+        plan.refresh_from_db()
+        assert plan.cache_invalidated_at > before
+
     def test_refresh_from_db_forgets_cached_terms(self):
         plan = _plan()
         assert not plan.get_term(Concept.ACTION, 'fi').is_custom
@@ -278,6 +298,11 @@ class TestPlanTermLanguage:
         PlanTerm.objects.create(plan=plan, concept='action', language='de-CH', forms={'sg': 'Projekt'})
         with pytest.raises(IntegrityError), transaction.atomic():
             PlanTerm.objects.bulk_create([PlanTerm(plan=plan, concept='action', language='de-ch', forms={'sg': 'Vorhaben'})])
+
+    def test_unsupported_language_written_directly_is_reported(self):
+        with patch('content.models.sentry_sdk.capture_message') as capture:
+            PlanTerm.objects.create(plan=_plan(), concept='action', language='fii', forms={'sg': 'hanke'})
+        capture.assert_called_once()
 
     def test_unsupported_language_is_rejected(self):
         with pytest.raises(ValidationError):

@@ -245,3 +245,9 @@ def test_text_like_an_array_formula_is_not_a_formula(plan, action, superuser, re
     cells = [cell for row in sheet.iter_rows() for cell in row if cell.value == '{=1+1}']
     assert cells
     assert all(cell.data_type == 's' for cell in cells)
+
+
+def test_control_characters_in_the_task_term_leave_the_sheet_name(plan, superuser, report):
+    _set_task_term(plan, 'Work\x0bpackages')
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    assert 'Work packages' in load_workbook(io.BytesIO(output), read_only=True).sheetnames
