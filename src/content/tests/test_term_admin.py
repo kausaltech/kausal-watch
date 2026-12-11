@@ -205,3 +205,20 @@ def test_language_names_come_from_settings_for_languages_django_does_not_know():
 
     assert language_name('mww') != 'mww'
     assert language_name('so') != 'so'
+
+
+def test_stored_line_break_dropped_by_the_browser_is_not_an_edit(plan, superuser):
+    forms = {'sg': 'Work\npackage', 'pl': 'Work\npackages'}
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms=forms)
+    # The browser posts the text inputs' values without the line breaks, the hidden initial ones as they are
+    changes = {_field(Concept.ACTION, 'de', name): value.replace('\n', '') for name, value in forms.items()}
+    form = _form(plan, superuser, {**changes, 'site_title': 'New title'})
+    assert form.is_valid(), form.errors
+    form.save()
+    assert PlanTerm.objects.get(plan=plan, concept='action').forms == forms
+
+
+def test_regional_language_names():
+    from content.term_admin import language_name
+
+    assert language_name('de-CH') != language_name('de')

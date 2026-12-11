@@ -47,13 +47,18 @@ def plan_languages(plan: Plan) -> list[str]:
 
 
 def language_name(language: str) -> str:
+    """Return the name of a language: ours from the settings (which has 'German (Switzerland)'), else Django's."""
+    names = {normalize_language(code): name for code, name in settings.LANGUAGES}
+    if normalize_language(language) in names:
+        return str(names[normalize_language(language)])
     try:
         return str(get_language_info(normalize_language(language))['name_translated'])
     except KeyError:
-        pass
-    # A language Django does not know (e.g. 'mww'): the name in our settings
-    names = {normalize_language(code): name for code, name in settings.LANGUAGES}
-    return str(names.get(normalize_language(language), language))
+        return language
+
+
+def _without_line_breaks(value: str) -> str:
+    return value.replace('\r', '').replace('\n', '')
 
 
 class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
@@ -114,7 +119,17 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         (one with only a singular, say) must not block an unrelated edit, and someone else may
         have changed the term since the page was shown.
         """
-        return any(term_field_name(concept, language, name) in self.changed_data for name in form_specs(language))
+        return any(self._form_changed(term_field_name(concept, language, name)) for name in form_specs(language))
+
+    def _form_changed(self, field_name: str) -> bool:
+        if field_name not in self.changed_data:
+            return False
+        # A browser drops line breaks from a text input's value, though not from the hidden input
+        # with the initial value; a stored form with one (written some other way) is not an edit
+        bound = self[field_name]
+        initial = bound.field.widget.value_from_datadict(self.data, self.files, bound.html_initial_name) or ''
+        submitted = bound.data or ''
+        return _without_line_breaks(submitted) != _without_line_breaks(initial)
 
     def _submitted(self, concept: Concept, language: str, name: str) -> str:
         """
