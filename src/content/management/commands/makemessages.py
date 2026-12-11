@@ -4,13 +4,12 @@ from __future__ import annotations
 
 from django.core.management.commands import makemessages
 
-# xgettext keyword specs: the argument positions of the message, the plural and the context
-# (`c`), and the argument count for which a spec applies (`t`).
+# xgettext keyword specs: the argument positions of the message, its plural, and its context (`c`)
 TERM_KEYWORDS = [
     *(f'--keyword={name}:1' for name in ('term_gettext', 'term_gettext_lazy')),
-    *(f'--keyword={name}:1,3c,3t' for name in ('term_gettext', 'term_gettext_lazy')),
+    *(f'--keyword={name}:1c,2' for name in ('term_pgettext', 'term_pgettext_lazy')),
     *(f'--keyword={name}:1,2' for name in ('term_ngettext', 'term_ngettext_lazy')),
-    *(f'--keyword={name}:1,2,5c,5t' for name in ('term_ngettext', 'term_ngettext_lazy')),
+    *(f'--keyword={name}:1c,2,3' for name in ('term_npgettext', 'term_npgettext_lazy')),
 ]
 
 

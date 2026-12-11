@@ -19,6 +19,7 @@ from content.terms import (
     render_term_tokens,
     term_gettext,
     term_ngettext,
+    term_pgettext,
 )
 from notifications.mjml import make_jinja_environment
 
@@ -136,6 +137,11 @@ class TestTermGettext:
         PlanTerm.objects.create(plan=plan, concept='action', language='en', forms={'sg': 'project', 'pl': 'projects'})
         with translation.override('en'):
             assert term_ngettext('One [[T]]', '%(n)d [[T:pl]]', 2, plan) % {'n': 2} == '2 projects'
+
+    def test_pgettext_looks_the_message_up_in_its_context(self):
+        plan = _plan()
+        with translation.override('fi'):
+            assert term_pgettext('term action sg', 'action', plan) == 'toimenpide'
 
 
 class TestPlanTermModel:

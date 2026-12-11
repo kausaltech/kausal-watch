@@ -356,13 +356,23 @@ def _render(message: str, plan: Plan, concept: Concept | str) -> str:
     return render_term_tokens(message, plan.get_term(Concept(concept), language))
 
 
-def term_gettext(message: str, plan: Plan, context: str = '', concept: Concept | str = Concept.ACTION) -> str:
+# The context, if any, comes first and the concept is keyword-only, as in Django's `pgettext`, so
+# that `makemessages` can tell the message and its context from the other arguments (see
+# `content.management.commands.makemessages`).
+
+
+def term_gettext(message: str, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
     """
     Translate `message` and fill in the plan's term for `concept`.
 
     The plan is required: there is no "current plan", so code that has no plan to hand cannot use
     a plan's term by accident.
     """
+    return term_pgettext('', message, plan, concept=concept)
+
+
+def term_pgettext(context: str, message: str, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
+    """Like `term_gettext`, for a message with a context."""
     language = translation.get_language() or plan.primary_language
     override = _lookup_override(plan, message, context, language)
     if override is not None:
@@ -374,15 +384,15 @@ def term_gettext(message: str, plan: Plan, context: str = '', concept: Concept |
     return _render(translated, plan, concept)
 
 
-def term_ngettext(
-    singular: str,
-    plural: str,
-    number: int,
-    plan: Plan,
-    context: str = '',
-    concept: Concept | str = Concept.ACTION,
-) -> str:
+def term_ngettext(singular: str, plural: str, number: int, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
     """Like `term_gettext`, for a message with singular and plural variants chosen by `number`."""
+    return term_npgettext('', singular, plural, number, plan, concept=concept)
+
+
+def term_npgettext(
+    context: str, singular: str, plural: str, number: int, plan: Plan, *, concept: Concept | str = Concept.ACTION
+) -> str:
+    """Like `term_ngettext`, for a message with a context."""
     if context:
         translated = translation.npgettext(context, singular, plural, number)
     else:
@@ -391,7 +401,9 @@ def term_ngettext(
 
 
 term_gettext_lazy = lazy(term_gettext, str)
+term_pgettext_lazy = lazy(term_pgettext, str)
 term_ngettext_lazy = lazy(term_ngettext, str)
+term_npgettext_lazy = lazy(term_npgettext, str)
 
 
 # --- Admin support -----------------------------------------------------------------------------
