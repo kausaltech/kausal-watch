@@ -176,3 +176,32 @@ def test_unchanged_singular_only_term_does_not_block_other_edits(plan, superuser
     assert form.is_valid(), form.errors
     form.save()
     assert PlanTerm.objects.get(plan=plan, concept='indicator').forms == {'sg': 'KPI'}
+
+
+def test_unchanged_overlong_term_does_not_block_other_edits(plan, superuser):
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'x' * 61, 'pl': 'y' * 61})
+    form = _form(plan, superuser, {'site_title': 'New title'})
+    assert form.is_valid(), form.errors
+
+
+def test_forms_of_only_line_breaks_are_refused_not_taken_for_empty(plan, superuser):
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+    form = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): '\n', _field(Concept.ACTION, 'de', 'pl'): '\r\n'})
+    assert not form.is_valid()
+    assert PlanTerm.objects.filter(plan=plan, concept='action').exists()
+
+
+def test_spaces_around_a_form_are_dropped(plan, superuser):
+    form = _form(
+        plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): ' Projekt ', _field(Concept.ACTION, 'de', 'pl'): 'Projekte'}
+    )
+    assert form.is_valid(), form.errors
+    form.save()
+    assert PlanTerm.objects.get(plan=plan, concept='action').forms == {'sg': 'Projekt', 'pl': 'Projekte'}
+
+
+def test_language_names_come_from_settings_for_languages_django_does_not_know():
+    from content.term_admin import language_name
+
+    assert language_name('mww') != 'mww'
+    assert language_name('so') != 'so'

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from django import forms
+from django.conf import settings
 from django.db import transaction
 from django.utils.translation import get_language_info, gettext
 from wagtail.admin.panels import Panel
@@ -49,7 +50,10 @@ def language_name(language: str) -> str:
     try:
         return str(get_language_info(normalize_language(language))['name_translated'])
     except KeyError:
-        return language
+        pass
+    # A language Django does not know (e.g. 'mww'): the name in our settings
+    names = {normalize_language(code): name for code, name in settings.LANGUAGES}
+    return str(names.get(normalize_language(language), language))
 
 
 class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
@@ -72,7 +76,10 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
                     self.fields[term_field_name(concept, language, spec.name)] = forms.CharField(
                         label=f'{concept.label} ({spec.label}, {language})',
                         required=False,
-                        max_length=MAX_FORM_LENGTH,
+                        # Not stripped and without a max_length validator: `_clean_term` checks a
+                        # form, and only if the term changed (see `term_changed`)
+                        strip=False,
+                        widget=forms.TextInput(attrs={'maxlength': MAX_FORM_LENGTH}),
                         initial=row.forms.get(spec.name, '') if row is not None else '',
                         # Post back the value the page showed, so that saving touches only the
                         # terms the user changed (see `save_terms`)
@@ -109,9 +116,18 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         """
         return any(term_field_name(concept, language, name) in self.changed_data for name in form_specs(language))
 
+    def _submitted(self, concept: Concept, language: str, name: str) -> str:
+        """
+        Return a form as submitted, without the spaces around it.
+
+        Only spaces: a line break or other control character must reach `validate_form_value`,
+        rather than make a form that consists of it look empty.
+        """
+        return (self.cleaned_data.get(term_field_name(concept, language, name)) or '').strip(' ')
+
     def _clean_term(self, concept: Concept, language: str) -> None:
         names = list(form_specs(language))
-        values = {name: self.cleaned_data.get(term_field_name(concept, language, name)) or '' for name in names}
+        values = {name: self._submitted(concept, language, name) for name in names}
         if not any(values.values()):
             return
         for name, value in values.items():
@@ -136,9 +152,7 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
             for concept in Concept:
                 if not self.term_changed(concept, language):
                     continue
-                values = {
-                    name: self.cleaned_data.get(term_field_name(concept, language, name)) or '' for name in form_specs(language)
-                }
+                values = {name: self._submitted(concept, language, name) for name in form_specs(language)}
                 row = existing.get((str(concept), normalize_language(language)))
                 if not any(values.values()):
                     if row is not None:

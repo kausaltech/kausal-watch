@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:02+0200\n"
+"POT-Creation-Date: 2026-12-11 21:08+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -4538,6 +4538,11 @@ msgstr "Muodossa voi olla enintään %(max)d merkkiä."
 #: src/content/models.py
 msgid "A form must not contain line breaks or other control characters."
 msgstr "Muoto ei voi sisältää rivinvaihtoja eikä muita ohjausmerkkejä."
+
+#: src/content/models.py
+#, python-format
+msgid "A form must not start with any of these characters: %(chars)s"
+msgstr "Muoto ei voi alkaa millään näistä merkeistä: %(chars)s"
 
 #: src/content/models.py
 #, python-format

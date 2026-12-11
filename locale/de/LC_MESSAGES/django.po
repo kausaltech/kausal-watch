@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:02+0200\n"
+"POT-Creation-Date: 2026-12-11 21:08+0200\n"
 "PO-Revision-Date: 2026-09-28 14:31+0000\n"
 "Last-Translator: Bernhard Bliem <bernhard.bliem@kausal.tech>\n"
 "Language-Team: German <https://weblate.kausal.tech/projects/watch/django/de/>\n"
@@ -4509,6 +4509,11 @@ msgstr "Eine Form darf höchstens %(max)d Zeichen haben."
 #: src/content/models.py
 msgid "A form must not contain line breaks or other control characters."
 msgstr "Eine Form darf keine Zeilenumbrüche oder anderen Steuerzeichen enthalten."
+
+#: src/content/models.py
+#, python-format
+msgid "A form must not start with any of these characters: %(chars)s"
+msgstr "Eine Form darf mit keinem dieser Zeichen beginnen: %(chars)s"
 
 #: src/content/models.py
 #, python-format
