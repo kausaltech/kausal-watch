@@ -175,7 +175,7 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         for name, value in values.items():
             field_name = term_field_name(concept, language, name)
             if not value:
-                self.add_error(field_name, gettext('Enter every form, or leave them all empty to use the preset.'))
+                self.add_error(field_name, gettext('Enter every form, or leave them all empty.'))
                 continue
             for error in validate_form_value(value):
                 self.add_error(field_name, error)
@@ -237,35 +237,20 @@ def _base_language_code(plan: Plan, language: str) -> str | None:
     return next((code for code in plan_languages(plan) if normalize_language(code) == base), None)
 
 
-def _stored_base_forms(plan: Plan, concept: Concept, language: str) -> dict[str, str]:
-    """Return the stored term of the base language of a regional variant ({} if none)."""
-    base = base_language(language)
-    if base == normalize_language(language):
-        return {}
-    row = next(
-        (row for row in plan.terms.all() if row.concept == concept and normalize_language(row.language) == base),
-        None,
-    )
-    return dict(row.forms) if row is not None else {}
-
-
 def _fallback_term(form: SiteGeneralContentForm, plan: Plan, concept: Concept, language: str) -> tuple[TermForms, str]:
     """
     Return the term that applies in `language` while it has no term of its own, and a label for it.
 
-    That is the base language's custom term ('de' for 'de-CH'), as entered on this page if the
-    base language is one of the plan's, otherwise as stored; failing that, the plan's preset. The
-    same order as `Plan.get_term()`. The page's script recomputes it as the fields change.
+    That is the base language's custom term ('de' for 'de-CH') as entered on this page, if the
+    base language is one of the plan's; failing that, the plan's preset. The same order as
+    `Plan.get_term()`. The page's script recomputes it as the fields change.
     """
     base_code = _base_language_code(plan, language)
-    if base_code is not None:
-        base_forms = form.entered_forms(concept, base_code)
-    else:
-        base_forms = _stored_base_forms(plan, concept, language)
-    if any(base_forms.values()):
+    base_forms = form.entered_forms(concept, base_code) if base_code is not None else {}
+    if base_code is not None and any(base_forms.values()):
         term = TermForms(concept=concept, language=normalize_language(language), forms=base_forms, is_custom=True)
         label = gettext('Term for %(language)s: %(forms)s') % {
-            'language': base_code or base_language(language),
+            'language': base_code,
             'forms': ' / '.join(term.all_forms().values()),
         }
         return term, label
@@ -292,7 +277,6 @@ def _script_data(form: SiteGeneralContentForm, plan: Plan) -> dict[str, Any]:
                 'concept': str(concept),
                 'language': language,
                 'base': _base_language_code(plan, language),
-                'storedBase': _stored_base_forms(plan, concept, language),
             }
             for language in languages
             for concept in Concept

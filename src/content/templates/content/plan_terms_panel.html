@@ -4,7 +4,8 @@
     {% blocktrans trimmed %}
       The words this plan uses instead of the presets above, in each of its languages. Enter them as they
       appear in the middle of a sentence (e.g. "action", "Maßnahme", "KPI"): the first letter is
-      capitalized automatically at the start of a sentence. Leave a concept empty to use the preset.
+      capitalized automatically at the start of a sentence. Leave a concept empty to use the term shown
+      below its name: the preset or, for a regional variant, the term of its base language.
     {% endblocktrans %}
   </p>
   {% for block in languages %}
@@ -101,11 +102,11 @@
     // The term a language uses while it has none of its own, in the order of Plan.get_term():
     // the base language's term ('de' for 'de-CH'), then the selected preset.
     function fallback(info) {
-      var baseForms = info.base ? entered(rowElement(info.concept, info.base)) : info.storedBase;
+      var baseForms = info.base ? entered(rowElement(info.concept, info.base)) : null;
       if (baseForms && hasForms(baseForms)) {
         return {
           forms: baseForms,
-          label: format(data.labels.term, { language: info.base || info.language.split('-')[0], forms: joinForms(baseForms) }),
+          label: format(data.labels.term, { language: info.base, forms: joinForms(baseForms) }),
         };
       }
       var select = form.querySelector('[name="' + data.presetFields[info.concept] + '"]');
