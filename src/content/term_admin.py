@@ -57,6 +57,13 @@ def language_name(language: str) -> str:
         return language
 
 
+def compound_warning() -> str:
+    return gettext(
+        '"%(value)s" has a lower-case word before the last word. Its ending may have to change '
+        'after an article ("alle …"), which a stored form cannot do. Prefer a compound noun.'
+    )
+
+
 def _without_line_breaks(value: str) -> str:
     return value.replace('\r', '').replace('\n', '')
 
@@ -281,6 +288,7 @@ def _script_data(form: SiteGeneralContentForm, plan: Plan) -> dict[str, Any]:
         'labels': {
             'term': gettext('Term for %(language)s: %(forms)s'),
             'preset': gettext('Preset: %(preset)s'),
+            'compound': compound_warning(),
         },
     }
 
@@ -315,11 +323,7 @@ class PlanTermsPanel(Panel):
                     {'template': sentence, 'text': render_term_tokens(sentence, term)} for sentence in preview_sentences(language)
                 ]
                 warnings = [
-                    gettext(
-                        '"%(value)s" has a lower-case word before the last word. Its ending may have to change '
-                        'after an article ("alle …"), which a stored form cannot do. Prefer a compound noun.'
-                    )
-                    % {'value': value}
+                    compound_warning() % {'value': value}
                     for value in entered.values()
                     if value and needs_compound_warning(language, value)
                 ]

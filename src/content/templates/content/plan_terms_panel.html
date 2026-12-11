@@ -45,7 +45,9 @@
                     <li data-term-preview="{{ preview.template }}">{{ preview.text }}</li>
                   {% endfor %}
                 </ul>
-                {% for warning in row.warnings %}<p class="help-block help-warning">{{ warning }}</p>{% endfor %}
+                <div data-term-warnings>
+                  {% for warning in row.warnings %}<p class="help-block help-warning">{{ warning }}</p>{% endfor %}
+                </div>
               </td>
             </tr>
           {% endfor %}
@@ -114,6 +116,29 @@
       }
       return { forms: forms, label: format(data.labels.preset, { preset: joinForms(forms) }) };
     }
+    // Mirrors content.terms.needs_compound_warning
+    function needsCompoundWarning(language, value) {
+      if (language.split('-')[0].toLowerCase() !== 'de') {
+        return false;
+      }
+      var words = value.split(/\s+/).filter(Boolean);
+      return words.length > 1 && words.slice(0, -1).some(function (word) {
+        var first = word.charAt(0);
+        return first !== first.toUpperCase() && first === first.toLowerCase();
+      });
+    }
+    function updateWarnings(row, info, own) {
+      var container = row.querySelector('[data-term-warnings]');
+      container.textContent = '';
+      Object.keys(own || {}).forEach(function (name) {
+        if (own[name] && needsCompoundWarning(info.language, own[name])) {
+          var p = document.createElement('p');
+          p.className = 'help-block help-warning';
+          p.textContent = format(data.labels.compound, { value: own[name] });
+          container.appendChild(p);
+        }
+      });
+    }
     function update() {
       data.rows.forEach(function (info) {
         var row = rowElement(info.concept, info.language);
@@ -121,6 +146,7 @@
           return;
         }
         var own = entered(row);
+        updateWarnings(row, info, own);
         var fb = fallback(info);
         if (fb) {
           row.querySelector('[data-fallback-label]').textContent = fb.label;
