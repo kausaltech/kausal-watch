@@ -629,6 +629,14 @@ class ExcelReport:
             ):
                 logger.error(f'Field has NoneType attribute_type in report type {self.report.type.name}.')
                 continue
+            if (
+                field is not None
+                and field.value is not None
+                and 'category_type' in field.value
+                and field.value['category_type'] is None
+            ):
+                logger.error(f'Field has NoneType category_type in report type {self.report.type.name}.')
+                continue
             # Generate a unique key for this field to detect duplicates
             field_key = get_field_unique_key(field)
             if field_key in seen_field_keys:
