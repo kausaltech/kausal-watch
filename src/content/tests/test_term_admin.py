@@ -108,7 +108,9 @@ def test_superuser_edit_page_shows_the_terms_panel(client, plan, superuser):
     assert response.status_code == 200
     html = response.content.decode()
     assert 'data-plan-terms' in html
-    assert 'name="initial-term__action__de__sg"' in html  # what the page showed, for save_terms
+    # Once each: a second copy after the panel would be submitted instead of the one edited
+    assert html.count('name="term__action__de__sg"') == 1
+    assert html.count('name="initial-term__action__de__sg"') == 1  # what the page showed, for save_terms
     assert 'Strategische Ziele' in html  # preview of a sentence that starts with the plural
     # The warning for an adjective + noun term (D3), in whichever admin language is active
     assert 'compound noun' in html or 'zusammengesetztes Substantiv' in html
@@ -222,3 +224,14 @@ def test_regional_language_names():
     from content.term_admin import language_name
 
     assert language_name('de-CH') != language_name('de')
+
+
+def test_concurrent_edits_of_different_forms_of_a_term_both_stay(plan, superuser):
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+    first = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): 'Vorhaben'})
+    second = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'pl'): 'Projektliste'})
+    assert first.is_valid(), first.errors
+    first.save()
+    assert second.is_valid(), second.errors
+    second.save()
+    assert PlanTerm.objects.get(plan=plan, concept='action').forms == {'sg': 'Vorhaben', 'pl': 'Projektliste'}
