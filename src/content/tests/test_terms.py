@@ -7,6 +7,7 @@ from django.utils import translation
 
 import pytest
 
+from actions.models import Plan
 from actions.tests.factories import PlanFactory
 from content.models import PlanTerm, SiteGeneralContent
 from content.terms import (
@@ -237,6 +238,25 @@ class TestCacheInvalidation:
             PlanTerm.objects.create(plan=child, concept='action', language='fi', forms={'sg': 'hanke'})
         parent.refresh_from_db()
         assert parent.cache_invalidated_at > before
+
+    def test_preset_change_invalidates_related_plans(self, django_capture_on_commit_callbacks):
+        parent = _plan()
+        child = PlanFactory.create(parent=parent)
+        parent.refresh_from_db()
+        before = parent.cache_invalidated_at
+        general_content = child.general_content
+        general_content.action_term = 'strategy'
+        with django_capture_on_commit_callbacks(execute=True):
+            general_content.save()
+        parent.refresh_from_db()
+        assert parent.cache_invalidated_at > before
+
+    def test_refresh_from_db_forgets_cached_terms(self):
+        plan = _plan()
+        assert not plan.get_term(Concept.ACTION, 'fi').is_custom
+        PlanTerm.objects.create(plan=Plan.objects.get(pk=plan.pk), concept='action', language='fi', forms={'sg': 'hanke'})
+        plan.refresh_from_db()
+        assert plan.get_term(Concept.ACTION, 'fi').singular == 'hanke'
 
 
 class TestPlanTermLanguage:
