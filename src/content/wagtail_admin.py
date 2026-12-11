@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 
 from django.utils.translation import gettext_lazy as _
 from modeltrans.translator import get_i18n_field
-from wagtail.admin.panels import FieldPanel, ObjectList
+from wagtail.admin.panels import FieldPanel
 from wagtail.snippets.models import register_snippet
 
 from kausal_common.i18n.panels import TranslatedFieldPanel
@@ -16,7 +16,7 @@ from admin_site.utils import admin_req
 from admin_site.viewsets import WatchEditView, WatchViewSet
 
 from .models import SiteGeneralContent
-from .term_admin import PlanTermsPanel, SiteGeneralContentForm
+from .term_admin import PlanTermsPanel, SiteGeneralContentForm, SiteSettingsObjectList
 
 if TYPE_CHECKING:
     from wagtail.admin.panels import Panel
@@ -82,7 +82,7 @@ class SiteGeneralContentViewSet(WatchViewSet[SiteGeneralContent]):
         return result
 
     def get_edit_handler(self):
-        return ObjectList(self.panels, base_form_class=SiteGeneralContentForm).bind_to_model(self.model)
+        return SiteSettingsObjectList(self.panels, base_form_class=SiteGeneralContentForm).bind_to_model(self.model)
 
     def get_queryset(self, request):
         qs = self.model.objects.get_queryset()

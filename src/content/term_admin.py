@@ -13,8 +13,9 @@ from typing import TYPE_CHECKING, Any
 from django import forms
 from django.conf import settings
 from django.db import transaction
+from django.utils.safestring import mark_safe
 from django.utils.translation import get_language_info, gettext
-from wagtail.admin.panels import Panel
+from wagtail.admin.panels import ObjectList, Panel
 
 from admin_site.forms import WatchAdminModelForm
 from content.models import PlanTerm, SiteGeneralContent, validate_form_value
@@ -166,16 +167,29 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
             self.save_terms()
         return instance
 
+    def _merged_forms(self, concept: Concept, language: str, row: PlanTerm | None) -> dict[str, str]:
+        """Return the forms changed on this page, and the stored ones for the forms it left as they were."""
+        values = {}
+        for name in form_specs(language):
+            stored = row.forms.get(name) if row is not None else None
+            if stored is not None and not self._form_changed(term_field_name(concept, language, name)):
+                values[name] = stored
+            else:
+                values[name] = self._submitted(concept, language, name)
+        return values
+
     @transaction.atomic
     def save_terms(self) -> None:
         assert self.plan is not None
-        existing = {(row.concept, normalize_language(row.language)): row for row in self.plan.terms.all()}
+        # Fresh and locked: someone else may have changed a term since the page was shown
+        rows = PlanTerm.objects.filter(plan=self.plan).select_for_update()
+        existing = {(row.concept, normalize_language(row.language)): row for row in rows}
         for language in plan_languages(self.plan):
             for concept in Concept:
                 if not self.term_changed(concept, language):
                     continue
-                values = {name: self._submitted(concept, language, name) for name in form_specs(language)}
                 row = existing.get((str(concept), normalize_language(language)))
+                values = self._merged_forms(concept, language, row)
                 if not any(values.values()):
                     if row is not None:
                         row.delete()
@@ -337,4 +351,25 @@ class PlanTermsPanel(Panel):
                 audited=is_audited_language(language),
                 form_labels=[str(spec.label) for spec in form_specs(language).values()],
                 rows=rows,
+            )
+
+
+class SiteSettingsObjectList(ObjectList):
+    """
+    The Site settings edit handler, leaving the term fields to `PlanTermsPanel`.
+
+    Wagtail renders every form field that no panel claims after the panels, and a panel can only
+    claim model fields. The term fields would be rendered a second time, and the browser would
+    submit the second copy's unchanged value, losing the edit made in the panel.
+    """
+
+    class BoundPanel(ObjectList.BoundPanel):
+        def render_missing_fields(self):
+            rendered_fields = self.panel.get_form_options().get('fields', [])
+            return mark_safe(  # noqa: S308 - bound fields render escaped HTML
+                ''.join(
+                    str(self.form[name])
+                    for name in self.form.fields
+                    if name not in rendered_fields and not name.startswith('term__')
+                )
             )
