@@ -13,6 +13,7 @@ from django.utils.translation import gettext as _
 from reversion.models import Revision, Version
 from reversion.revisions import add_to_revision, create_revision
 
+import polars as pl
 import pytest
 from openpyxl import load_workbook
 
@@ -286,3 +287,26 @@ def test_invalid_stored_task_term_is_reported(plan, superuser, report):
     with patch('reports.spreadsheets.excel_report.sentry_sdk.capture_message') as capture:
         report.get_xlsx_exporter(user=superuser).generate_xlsx()
     capture.assert_called_once()
+
+
+def test_summary_sheet_names_are_free_when_there_are_no_summaries(plan, superuser, report):
+    with translation.override(plan.primary_language):
+        name = _('Summary') + ' 1'
+    report.disable_summary_sheets = True
+    report.save()
+    _set_task_term(plan, name)
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    assert name in load_workbook(io.BytesIO(output), read_only=True).sheetnames
+
+
+def test_pivot_whose_index_is_named_like_one_of_its_columns(plan, superuser, report):
+    exporter = report.get_xlsx_exporter(user=superuser)
+    df = pl.DataFrame({
+        _('Identifier'): ['1', '2'],
+        'Work packages': ['A', 'B'],
+        'Phase': ['Work packages', 'Done'],
+    })
+    aggregated = exporter._get_aggregates(['Work packages', 'Phase'], df)
+    assert aggregated is not None
+    assert aggregated.columns[0] != 'Work packages'
+    assert set(aggregated.columns[1:]) == {'Work packages', 'Done'}

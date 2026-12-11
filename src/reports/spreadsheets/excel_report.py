@@ -412,12 +412,15 @@ class ExcelReport:
         name = ''.join(' ' if unicodedata.category(char).startswith('C') else char for char in name)
         # Excel refuses a sheet name that starts or ends with an apostrophe
         name = name.strip().strip("'").strip()[:EXCEL_SHEET_NAME_MAX_LENGTH].strip("'") or _('Tasks')
-        # The sheets added before and after this one
+        # The sheets added before this one, those `post_process` adds after it, and 'History',
+        # which Excel reserves
         taken = {sheet.get_name().casefold() for sheet in self.workbook.worksheets()}
-        # 'History' is reserved by Excel
-        taken.update((_('Profiles').casefold(), 'history'))
+        taken.add('history')
+        summaries = not self.report.disable_summary_sheets
+        if summaries and self.report.type.plan.features.output_report_action_print_layout:
+            taken.add(_('Profiles').casefold())
         summary_sheet = re.compile(re.escape(_('Summary').casefold()) + r' \d+')
-        if name.casefold() in taken or summary_sheet.fullmatch(name.casefold()):
+        if name.casefold() in taken or (summaries and summary_sheet.fullmatch(name.casefold())):
             name = _('Tasks')
         return name
 
@@ -770,12 +773,19 @@ class ExcelReport:
         action_df = action_df.fill_null('[' + _('Unknown') + ']')
         if len(labels) == 1:
             return action_df.group_by(labels).len().rename({'len': pgettext('Action model', 'Actions')})
+        index = labels[0]
+        # The pivot's columns are named by the values of `labels[1]`; one may be the index's name
+        values = {str(value) for value in action_df.get_column(labels[1]).unique().to_list()}
+        if index in values:
+            renamed = unique_label(index, values | set(action_df.columns))
+            action_df = action_df.rename({index: renamed})
+            index = renamed
         return action_df.pivot(
             values=_('Identifier'),
-            index=labels[0],
+            index=index,
             on=labels[1],
             aggregate_function='len',
-        ).sort(labels[0])
+        ).sort(index)
 
     def post_process(self, action_df: pl.DataFrame):  # noqa: C901
         if self.report.disable_summary_sheets:
