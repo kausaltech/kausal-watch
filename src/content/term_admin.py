@@ -20,6 +20,7 @@ from content.models import PlanTerm, SiteGeneralContent, validate_form_value
 from content.terms import (
     MAX_FORM_LENGTH,
     PRESET_FIELDS,
+    PRESETS,
     Concept,
     TermForms,
     base_language,
@@ -94,8 +95,19 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         assert self.plan is not None
         for language in plan_languages(self.plan):
             for concept in Concept:
-                self._clean_term(concept, language)
+                if self.term_changed(concept, language):
+                    self._clean_term(concept, language)
         return cleaned_data
+
+    def term_changed(self, concept: Concept, language: str) -> bool:
+        """
+        Tell whether a form of the term was changed on this page.
+
+        Unchanged terms are neither validated nor saved: a stored term the form would not accept
+        (one with only a singular, say) must not block an unrelated edit, and someone else may
+        have changed the term since the page was shown.
+        """
+        return any(term_field_name(concept, language, name) in self.changed_data for name in form_specs(language))
 
     def _clean_term(self, concept: Concept, language: str) -> None:
         names = list(form_specs(language))
@@ -122,9 +134,7 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         existing = {(row.concept, normalize_language(row.language)): row for row in self.plan.terms.all()}
         for language in plan_languages(self.plan):
             for concept in Concept:
-                names = [term_field_name(concept, language, name) for name in form_specs(language)]
-                if not any(name in self.changed_data for name in names):
-                    # Unchanged on this page; someone else may have changed it since it was shown
+                if not self.term_changed(concept, language):
                     continue
                 values = {
                     name: self.cleaned_data.get(term_field_name(concept, language, name)) or '' for name in form_specs(language)
@@ -163,35 +173,87 @@ class LanguageBlock:
     rows: list[TermRow]
 
 
+def _base_language_code(plan: Plan, language: str) -> str | None:
+    """Return the plan language a regional variant falls back to ('de' for 'de-CH'), if any."""
+    base = base_language(language)
+    if base == normalize_language(language):
+        return None
+    return next((code for code in plan_languages(plan) if normalize_language(code) == base), None)
+
+
+def _stored_base_forms(plan: Plan, concept: Concept, language: str) -> dict[str, str]:
+    """Return the stored term of the base language of a regional variant ({} if none)."""
+    base = base_language(language)
+    if base == normalize_language(language):
+        return {}
+    row = next(
+        (row for row in plan.terms.all() if row.concept == concept and normalize_language(row.language) == base),
+        None,
+    )
+    return dict(row.forms) if row is not None else {}
+
+
 def _fallback_term(form: SiteGeneralContentForm, plan: Plan, concept: Concept, language: str) -> tuple[TermForms, str]:
     """
     Return the term that applies in `language` while it has no term of its own, and a label for it.
 
     That is the base language's custom term ('de' for 'de-CH'), as entered on this page if the
-    base language is one of the plan's, otherwise the plan's preset; the same order as
-    `Plan.get_term()`.
+    base language is one of the plan's, otherwise as stored; failing that, the plan's preset. The
+    same order as `Plan.get_term()`. The page's script recomputes it as the fields change.
     """
-    base = base_language(language)
-    if base != normalize_language(language):
-        base_forms: dict[str, str] = {}
-        base_code = next((code for code in plan_languages(plan) if normalize_language(code) == base), None)
-        if base_code is not None:
-            base_forms = form.entered_forms(concept, base_code)
-        else:
-            row = next(
-                (row for row in plan.terms.all() if row.concept == concept and normalize_language(row.language) == base),
-                None,
-            )
-            base_forms = dict(row.forms) if row is not None else {}
-        if any(base_forms.values()):
-            term = TermForms(concept=concept, language=normalize_language(language), forms=base_forms, is_custom=True)
-            label = gettext('Term for %(language)s: %(forms)s') % {
-                'language': base_code or base,
-                'forms': ' / '.join(term.all_forms().values()),
-            }
-            return term, label
-    preset = preset_term(concept, getattr(plan.general_content, PRESET_FIELDS[concept]), language)
+    base_code = _base_language_code(plan, language)
+    if base_code is not None:
+        base_forms = form.entered_forms(concept, base_code)
+    else:
+        base_forms = _stored_base_forms(plan, concept, language)
+    if any(base_forms.values()):
+        term = TermForms(concept=concept, language=normalize_language(language), forms=base_forms, is_custom=True)
+        label = gettext('Term for %(language)s: %(forms)s') % {
+            'language': base_code or base_language(language),
+            'forms': ' / '.join(term.all_forms().values()),
+        }
+        return term, label
+    preset = preset_term(concept, _selected_preset(form, concept), language)
     return preset, gettext('Preset: %(preset)s') % {'preset': ' / '.join(preset.all_forms().values())}
+
+
+def _selected_preset(form: SiteGeneralContentForm, concept: Concept) -> str:
+    """Return the preset selected on the page (the stored one if the page has no valid choice)."""
+    field_name = PRESET_FIELDS[concept]
+    if field_name in form.fields:
+        value = form[field_name].value()
+        if value in PRESETS[concept]:
+            return value
+    return getattr(form.instance, field_name)
+
+
+def _script_data(form: SiteGeneralContentForm, plan: Plan) -> dict[str, Any]:
+    """Return what the page's script needs to recompute previews and fallbacks as fields change."""
+    languages = plan_languages(plan)
+    return {
+        'rows': [
+            {
+                'concept': str(concept),
+                'language': language,
+                'base': _base_language_code(plan, language),
+                'storedBase': _stored_base_forms(plan, concept, language),
+            }
+            for language in languages
+            for concept in Concept
+        ],
+        'presets': {
+            language: {
+                str(concept): {preset: preset_term(concept, preset, language).all_forms() for preset in PRESETS[concept]}
+                for concept in Concept
+            }
+            for language in languages
+        },
+        'presetFields': {str(concept): field_name for concept, field_name in PRESET_FIELDS.items()},
+        'labels': {
+            'term': gettext('Term for %(language)s: %(forms)s'),
+            'preset': gettext('Preset: %(preset)s'),
+        },
+    }
 
 
 class PlanTermsPanel(Panel):
@@ -208,6 +270,7 @@ class PlanTermsPanel(Panel):
             form: SiteGeneralContentForm = self.form
             assert form.plan is not None
             ctx['languages'] = [self._language_block(form, form.plan, language) for language in plan_languages(form.plan)]
+            ctx['script_data'] = _script_data(form, form.plan)
             return ctx
 
         def _language_block(self, form: SiteGeneralContentForm, plan: Plan, language: str) -> LanguageBlock:
@@ -220,12 +283,7 @@ class PlanTermsPanel(Panel):
                 else:
                     term = fallback
                 previews = [
-                    {
-                        'template': sentence,
-                        'text': render_term_tokens(sentence, term),
-                        'fallback_text': render_term_tokens(sentence, fallback),
-                    }
-                    for sentence in preview_sentences(language)
+                    {'template': sentence, 'text': render_term_tokens(sentence, term)} for sentence in preview_sentences(language)
                 ]
                 warnings = [
                     gettext(
