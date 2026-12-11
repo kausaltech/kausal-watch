@@ -168,6 +168,9 @@ class ExcelReport:
             self.output,
             {
                 'in_memory': True,
+                # Plan content (action names, a plan's own terms) is text, even when it starts
+                # with '='; it must not become a formula the spreadsheet evaluates.
+                'strings_to_formulas': False,
             },
         )
         self.formats = ExcelFormats(self.workbook)
