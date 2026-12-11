@@ -15,6 +15,7 @@ from django.utils.translation import gettext as _, pgettext
 from reversion.models import Version
 
 import polars as pl
+import sentry_sdk
 import xlsxwriter
 from loguru import logger
 
@@ -404,7 +405,12 @@ class ExcelReport:
         """Return the plan's term for tasks, made valid as a unique Excel sheet name."""
         name = self.plan.get_term(Concept.ACTION_TASK).label(PLURAL)
         name = re.sub(r'[\[\]:*?/\\]', ' ', name)
-        name = ''.join(' ' if unicodedata.category(char).startswith('C') else char for char in name)
+        if any(unicodedata.category(char).startswith('C') for char in name):
+            # The term form refuses them; this one was written some other way
+            sentry_sdk.capture_message(
+                'Control characters in a plan term used as a sheet name', level='warning', extras={'term': name}
+            )
+            name = ''.join(' ' if unicodedata.category(char).startswith('C') else char for char in name)
         # Excel refuses a sheet name that starts or ends with an apostrophe
         name = name.strip().strip("'").strip()[:EXCEL_SHEET_NAME_MAX_LENGTH].strip("'") or _('Tasks')
         # The sheets added before and after this one
@@ -780,7 +786,7 @@ class ExcelReport:
         # Look columns up by the field that made them: another field (e.g. the tasks, under a
         # plan's own term) may have asked for the same label and got it first
         phase = self.column_labels_by_block.get(('implementation_phase', _('Implementation phase')))
-        parent = self.column_labels_by_block.get(('responsible_party', pgettext('organization', 'Parent')))
+        parent = self.column_labels_by_block.get(('responsible_parties', pgettext('organization', 'Parent')))
         if phase is None:
             return
         pivot_specs: list[dict[str, Any]] = [

@@ -251,3 +251,23 @@ def test_control_characters_in_the_task_term_leave_the_sheet_name(plan, superuse
     _set_task_term(plan, 'Work\x0bpackages')
     output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
     assert 'Work packages' in load_workbook(io.BytesIO(output), read_only=True).sheetnames
+
+
+def test_summary_by_containing_organization(plan_with_pages, superuser):
+    from actions.tests.factories import ActionImplementationPhaseFactory, ActionResponsiblePartyFactory
+
+    plan = plan_with_pages
+    root = OrganizationFactory.create(name='City')
+    department = OrganizationFactory.create(name='Department of Heat', parent=root)
+    plan.related_organizations.add(root, department)
+    phase = ActionImplementationPhaseFactory.create(plan=plan, name='Planning')
+    action = ActionFactory.create(plan=plan, implementation_phase=phase)
+    ActionResponsiblePartyFactory.create(action=action, organization=department)
+    report_type = ReportTypeFactory.create(
+        plan=plan, fields__0='implementation_phase', fields__1__responsible_parties__target_ancestor_depth=1
+    )
+    report = ReportFactory.create(type=report_type)
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    with translation.override(plan.primary_language):
+        summary = _('Summary') + ' 2'
+    assert summary in load_workbook(io.BytesIO(output), read_only=True).sheetnames
