@@ -4714,7 +4714,7 @@ msgstr "Massnahme"
 #: src/content/terms.py
 msgctxt "term concept"
 msgid "Task"
-msgstr "Aufgabe"
+msgstr ""
 
 #: src/content/terms.py
 msgctxt "term concept"
@@ -4767,12 +4767,12 @@ msgstr ""
 #: src/content/terms.py
 msgctxt "term action_task sg"
 msgid "task"
-msgstr "Aufgabe"
+msgstr ""
 
 #: src/content/terms.py
 msgctxt "term action_task pl"
 msgid "tasks"
-msgstr "Aufgaben"
+msgstr ""
 
 #: src/content/terms.py
 msgctxt "term action_task sg"
