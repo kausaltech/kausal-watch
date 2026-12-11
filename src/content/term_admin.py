@@ -113,11 +113,30 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         if not self.term_fields_shown:
             return cleaned_data
         assert self.plan is not None
+        stored = {(row.concept, normalize_language(row.language)): row for row in PlanTerm.objects.filter(plan=self.plan)}
         for language in plan_languages(self.plan):
             for concept in Concept:
-                if self.term_changed(concept, language):
-                    self._clean_term(concept, language)
+                if not self.term_changed(concept, language):
+                    continue
+                if self.changed_since_shown(concept, language, stored.get((str(concept), normalize_language(language)))):
+                    field_name = term_field_name(concept, language, next(iter(form_specs(language))))
+                    self.add_error(
+                        field_name,
+                        gettext('Someone else has changed this term since you opened the page. Reload the page to see it.'),
+                    )
+                    continue
+                self._clean_term(concept, language)
         return cleaned_data
+
+    def changed_since_shown(self, concept: Concept, language: str, row: PlanTerm | None) -> bool:
+        """Tell whether the stored term differs from the one the page showed (its hidden initial values)."""
+        stored = row.forms if row is not None else {}
+        for name in form_specs(language):
+            bound = self[term_field_name(concept, language, name)]
+            shown = bound.field.widget.value_from_datadict(self.data, self.files, bound.html_initial_name) or ''
+            if shown != (stored.get(name) or ''):
+                return True
+        return False
 
     def term_changed(self, concept: Concept, language: str) -> bool:
         """
@@ -167,29 +186,16 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
             self.save_terms()
         return instance
 
-    def _merged_forms(self, concept: Concept, language: str, row: PlanTerm | None) -> dict[str, str]:
-        """Return the forms changed on this page, and the stored ones for the forms it left as they were."""
-        values = {}
-        for name in form_specs(language):
-            stored = row.forms.get(name) if row is not None else None
-            if stored is not None and not self._form_changed(term_field_name(concept, language, name)):
-                values[name] = stored
-            else:
-                values[name] = self._submitted(concept, language, name)
-        return values
-
     @transaction.atomic
     def save_terms(self) -> None:
         assert self.plan is not None
-        # Fresh and locked: someone else may have changed a term since the page was shown
-        rows = PlanTerm.objects.filter(plan=self.plan).select_for_update()
-        existing = {(row.concept, normalize_language(row.language)): row for row in rows}
+        existing = {(row.concept, normalize_language(row.language)): row for row in PlanTerm.objects.filter(plan=self.plan)}
         for language in plan_languages(self.plan):
             for concept in Concept:
                 if not self.term_changed(concept, language):
                     continue
                 row = existing.get((str(concept), normalize_language(language)))
-                values = self._merged_forms(concept, language, row)
+                values = {name: self._submitted(concept, language, name) for name in form_specs(language)}
                 if not any(values.values()):
                     if row is not None:
                         row.delete()

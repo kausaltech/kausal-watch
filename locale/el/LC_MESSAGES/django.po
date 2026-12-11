@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:08+0200\n"
+"POT-Creation-Date: 2026-12-11 21:42+0200\n"
 "PO-Revision-Date: 2026-09-28 07:51+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Greek <https://weblate.kausal.tech/projects/watch/django/el/>\n"
@@ -389,6 +389,7 @@ msgstr "%(attribute_type)s (κείμενο)"
 #: src/copying/views.py src/reports/action_reporting.py
 #: src/reports/spreadsheets/excel_report.py
 #: src/reports/templates/reports/panels/report_submissions_panel.html
+#: src/reports/tests/test_tasks_sheet.py
 msgid "Identifier"
 msgstr "Αναγνωριστικό"
 
@@ -4987,6 +4988,15 @@ msgid "Concept"
 msgstr ""
 
 #: src/content/term_admin.py
+#, python-format
+msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
+msgstr ""
+
+#: src/content/term_admin.py
+msgid "Someone else has changed this term since you opened the page. Reload the page to see it."
+msgstr ""
+
+#: src/content/term_admin.py
 msgid "Enter every form, or leave them all empty to use the preset."
 msgstr ""
 
@@ -4998,11 +5008,6 @@ msgstr ""
 #: src/content/term_admin.py
 #, python-format
 msgid "Preset: %(preset)s"
-msgstr ""
-
-#: src/content/term_admin.py
-#, python-format
-msgid "\"%(value)s\" has a lower-case word before the last word. Its ending may have to change after an article (\"alle …\"), which a stored form cannot do. Prefer a compound noun."
 msgstr ""
 
 #: src/content/terms.py

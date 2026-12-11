@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, cast
 
 from django.urls import reverse
 
@@ -226,15 +226,15 @@ def test_regional_language_names():
     assert language_name('de-CH') != language_name('de')
 
 
-def test_concurrent_edits_of_different_forms_of_a_term_both_stay(plan, superuser):
+def test_a_term_changed_since_the_page_was_shown_is_refused(plan, superuser):
     PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
-    first = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): 'Vorhaben'})
-    second = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'pl'): 'Projektliste'})
+    first = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): '', _field(Concept.ACTION, 'de', 'pl'): ''})
+    second = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): 'Vorhaben'})
     assert first.is_valid(), first.errors
-    first.save()
-    assert second.is_valid(), second.errors
-    second.save()
-    assert PlanTerm.objects.get(plan=plan, concept='action').forms == {'sg': 'Vorhaben', 'pl': 'Projektliste'}
+    first.save()  # Back to the preset
+    assert not second.is_valid()
+    assert _field(Concept.ACTION, 'de', 'sg') in second.errors
+    assert not PlanTerm.objects.filter(plan=plan, concept='action').exists()
 
 
 def test_editing_a_term_on_the_page_saves_it(client, plan, superuser):
@@ -246,7 +246,7 @@ def test_editing_a_term_on_the_page_saves_it(client, plan, superuser):
     client.force_login(superuser)
     PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
     url = reverse('wagtailsnippets_content_sitegeneralcontent:edit', args=[plan.general_content.pk])
-    page = lxml.html.fromstring(client.get(url).content)
+    page = cast('lxml.html.HtmlElement', lxml.html.fromstring(client.get(url).content))
     form = next(f for f in page.forms if f.get('action') == url or f.find('.//*[@data-plan-terms]') is not None)
     # The last of several fields with the same name wins, as in Django
     data: dict[str, Any] = dict(form.form_values())
