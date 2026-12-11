@@ -24,6 +24,7 @@ from aplans.utils import convert_html_to_text
 from actions.models.action import Action, ActionTask
 from actions.models.plan import Plan
 from admin_site.models import BuiltInFieldCustomization
+from content.models import validate_form_value
 from content.terms import PLURAL, Concept
 from indicators.models.indicator import Indicator
 from orgs.models import Organization
@@ -403,19 +404,18 @@ class ExcelReport:
 
     def _tasks_sheet_name(self) -> str:
         """Return the plan's term for tasks, made valid as a unique Excel sheet name."""
-        name = self.plan.get_term(Concept.ACTION_TASK).label(PLURAL)
-        name = re.sub(r'[\[\]:*?/\\]', ' ', name)
-        if any(unicodedata.category(char).startswith('C') for char in name):
-            # The term form refuses them; this one was written some other way
-            sentry_sdk.capture_message(
-                'Control characters in a plan term used as a sheet name', level='warning', extras={'term': name}
-            )
-            name = ''.join(' ' if unicodedata.category(char).startswith('C') else char for char in name)
+        term = self.plan.get_term(Concept.ACTION_TASK)
+        if term.is_custom and validate_form_value(term.plural):
+            # The term form refuses such a term; this one was written some other way
+            sentry_sdk.capture_message('Invalid plan term used as a sheet name', level='warning', extras={'term': term.plural})
+        name = re.sub(r'[\[\]:*?/\\]', ' ', term.label(PLURAL))
+        name = ''.join(' ' if unicodedata.category(char).startswith('C') else char for char in name)
         # Excel refuses a sheet name that starts or ends with an apostrophe
         name = name.strip().strip("'").strip()[:EXCEL_SHEET_NAME_MAX_LENGTH].strip("'") or _('Tasks')
         # The sheets added before and after this one
         taken = {sheet.get_name().casefold() for sheet in self.workbook.worksheets()}
-        taken.add(_('Profiles').casefold())
+        # 'History' is reserved by Excel
+        taken.update((_('Profiles').casefold(), 'history'))
         summary_sheet = re.compile(re.escape(_('Summary').casefold()) + r' \d+')
         if name.casefold() in taken or summary_sheet.fullmatch(name.casefold()):
             name = _('Tasks')

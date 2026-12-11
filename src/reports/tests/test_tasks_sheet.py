@@ -271,3 +271,18 @@ def test_summary_by_containing_organization(plan_with_pages, superuser):
     with translation.override(plan.primary_language):
         summary = _('Summary') + ' 2'
     assert summary in load_workbook(io.BytesIO(output), read_only=True).sheetnames
+
+
+def test_task_term_named_like_a_reserved_sheet(plan, superuser, report):
+    _set_task_term(plan, 'history')
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    assert not {'history', 'History'} & set(load_workbook(io.BytesIO(output), read_only=True).sheetnames)
+
+
+def test_invalid_stored_task_term_is_reported(plan, superuser, report):
+    from unittest.mock import patch
+
+    _set_task_term(plan, 'Work [packages]')
+    with patch('reports.spreadsheets.excel_report.sentry_sdk.capture_message') as capture:
+        report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    capture.assert_called_once()
