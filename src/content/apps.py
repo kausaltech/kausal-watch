@@ -39,8 +39,15 @@ def invalidate_plan_caches(sender, instance, **kwargs):
     if isinstance(instance, PlanTerm) and PlanTerm.plan.is_cached(instance):  # type: ignore[attr-defined]
         instance.plan.clear_term_cache()
     plan_id = instance.plan_id
+    # Once per plan and transaction, however many of its terms the transaction changes. A
+    # callback of a rolled-back savepoint is dropped from `run_on_commit`, so it is not counted.
+    connection = transaction.get_connection()
+    pending = (callback for _sids, callback, _robust in connection.run_on_commit if not getattr(callback, 'done', True))
+    if any(getattr(callback, 'invalidated_plan_id', None) == plan_id for callback in pending):
+        return
 
     def invalidate() -> None:
+        invalidate.done = True  # type: ignore[attr-defined]
         # The plan is gone if the row was deleted because the plan was
         plan = Plan.objects.qs.filter(pk=plan_id).first()
         if plan is None:
@@ -48,6 +55,8 @@ def invalidate_plan_caches(sender, instance, **kwargs):
         for related_plan in plan.get_all_related_plans(inclusive=True):
             related_plan.invalidate_cache()
 
+    invalidate.invalidated_plan_id = plan_id  # type: ignore[attr-defined]
+    invalidate.done = False  # type: ignore[attr-defined]
     transaction.on_commit(invalidate)
 
 
