@@ -6,7 +6,7 @@ import datetime
 
 import pytest
 
-from actions.tests.factories import ActionImplementationPhaseFactory, ActionTaskFactory
+from actions.tests.factories import ActionImplementationPhaseFactory, ActionTaskFactory, CategoryTypeFactory
 from admin_site.tests.factories import ClientPlanFactory
 from reports.action_reporting import REPORTS_PER_TEMPLATE, get_action_report_tables
 from reports.tests.factories import ReportFactory, ReportTypeFactory
@@ -107,6 +107,21 @@ def test_field_labels_start_with_a_capital_letter(plan_with_pages, plan_admin_us
     _report(report_type, 'Q3 2026', datetime.date(2026, 7, 1))
     [table] = get_action_report_tables(action, plan_admin_user)
     assert table.labels == ['Description', 'Primary organization']
+
+
+def test_field_of_a_deleted_category_type_is_left_out(plan_with_pages, plan_admin_user, action):
+    category_type = CategoryTypeFactory.create(plan=plan_with_pages)
+    report_type = ReportTypeFactory.create(
+        plan=plan_with_pages,
+        fields__0='implementation_phase',
+        fields__1__categories__category_type=category_type,
+    )
+    _report(report_type, 'Q3 2026', datetime.date(2026, 7, 1))
+    category_type.delete()
+    report_type.refresh_from_db()
+
+    [table] = get_action_report_tables(action, plan_admin_user)
+    assert table.labels == ['Implementation phase']
 
 
 def test_editor_without_permission_to_submit_sees_values_only(action_contact_person_user, action, report_type):
