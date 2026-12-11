@@ -21,6 +21,7 @@ from actions.models.attributes import (
 )
 from actions.tests.factories import ActionFactory, AttributeTypeFactory, CategoryFactory, CategoryTypeFactory, PlanFactory
 from orgs.tests.factories import OrganizationFactory
+from people.tests.factories import PersonFactory
 
 if TYPE_CHECKING:
     from orgs.models import Organization
@@ -235,8 +236,8 @@ class TestMutationPermissions:
         )
         assert 'errors' in response
 
-    def test_action_mutations_require_superuser(self, graphql_client_query, client, user: User):
-        client.force_login(user)
+    def test_action_mutations_require_permission(self, graphql_client_query, client):
+        client.force_login(PersonFactory.create().user)
         response = graphql_client_query(
             CREATE_ACTION,
             variables={'input': {'planId': '1', 'name': 'x', 'identifier': 'x'}},
@@ -1229,8 +1230,8 @@ class TestUpdateActions:
         )
         assert 'errors' in response
 
-    def test_update_requires_superuser(self, graphql_client_query, client, user: User, plan: Plan):
-        client.force_login(user)
+    def test_update_requires_permission(self, graphql_client_query, client, plan: Plan):
+        client.force_login(PersonFactory.create().user)
         action = self._create_action(plan, 'upd-perm', 'Action Perm')
         response = graphql_client_query(
             UPDATE_ACTIONS,
@@ -1241,7 +1242,9 @@ class TestUpdateActions:
                 ],
             },
         )
-        assert 'errors' in response
+        assert response['data']['action']['updateActions']['messages'][0]['kind'] == 'PERMISSION'
+        action.refresh_from_db()
+        assert action.description != 'should fail'
 
 
 # -- update_action (singular) --------------------------------------------------
@@ -1329,6 +1332,7 @@ class TestUpdateAction:
         plan.features.save()
         action = self._create_action(plan, 'ua-editable', 'Original Name')
         org = OrganizationFactory.create(name='Primary Org')
+        plan.related_organizations.add(org)
 
         data = graphql_client_query_data(
             UPDATE_ACTION,
@@ -1373,7 +1377,7 @@ class TestUpdateAction:
         data = response['data']['action']['updateAction']
         assert 'errors' not in response
         assert data['messages'][0]['kind'] == 'VALIDATION'
-        assert data['messages'][0]['message'] == 'Action primary organizations are not enabled for this plan.'
+        assert data['messages'][0]['message'] == 'The field "primary_org" cannot be changed here.'
 
         action.refresh_from_db()
         assert action.primary_org is None
@@ -1811,7 +1815,9 @@ class TestUpdateAction:
     def test_update_categories(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
         action = self._create_action(plan, 'ua-cat', 'Action Cat')
-        ct = CategoryTypeFactory.create(plan=plan, editable_for_actions=True, select_widget=CategoryType.SelectWidget.MULTIPLE)
+        ct = CategoryTypeFactory.create(
+            plan=plan, usable_for_actions=True, editable_for_actions=True, select_widget=CategoryType.SelectWidget.MULTIPLE
+        )
         cat1 = CategoryFactory.create(type=ct, identifier='cat-a', name='Cat A')
         cat2 = CategoryFactory.create(type=ct, identifier='cat-b', name='Cat B')
 
@@ -1912,7 +1918,7 @@ class TestUpdateAction:
         """Updating description, attributes, categories, and links in a single call."""
         client.force_login(superuser)
         action = self._create_action(plan, 'ua-multi', 'Action Multi')
-        ct = CategoryTypeFactory.create(plan=plan, editable_for_actions=True)
+        ct = CategoryTypeFactory.create(plan=plan, usable_for_actions=True, editable_for_actions=True)
         cat = CategoryFactory.create(type=ct, identifier='theme-x', name='Theme X')
         attr_type = AttributeTypeFactory.create(
             scope=plan,
@@ -1956,8 +1962,8 @@ class TestUpdateAction:
         )
         assert 'errors' in response
 
-    def test_update_requires_superuser(self, graphql_client_query, client, user: User, plan: Plan):
-        client.force_login(user)
+    def test_update_requires_permission(self, graphql_client_query, client, plan: Plan):
+        client.force_login(PersonFactory.create().user)
         action = self._create_action(plan, 'ua-perm', 'Action Perm')
         response = graphql_client_query(
             UPDATE_ACTION,
@@ -1966,7 +1972,9 @@ class TestUpdateAction:
                 'input': {'id': str(action.pk), 'description': 'should fail'},
             },
         )
-        assert 'errors' in response
+        assert response['data']['action']['updateAction']['messages'][0]['kind'] == 'PERMISSION'
+        action.refresh_from_db()
+        assert action.description != 'should fail'
 
     def test_no_change_returns_action(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         """Sending an update with no fields should still return the action."""

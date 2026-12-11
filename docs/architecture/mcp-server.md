@@ -310,6 +310,11 @@ All write tools require superuser access unless noted otherwise.
 | `create_organization` | Create a new organization |
 | `authorize_plan_edits` | Pre-authorize MCP write operations for a specific plan |
 
+`update_actions`, `update_action` and `update_action_attribute` save through the same draft layer as the
+action table (`actions/drafts.py`). On a plan with a moderation workflow their changes go into each action's
+draft, as edits in the action edit form do, and someone has to publish them; on other plans they are published
+at once. `update_action` returns the published action, so it does not show the draft it just saved.
+
 ### Timed Plan Write Authorization
 
 Plan-scoped write tools are additionally protected by an MCP authorization grant.
