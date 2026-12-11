@@ -57,6 +57,27 @@ if typing.TYPE_CHECKING:
 EXCEL_SHEET_NAME_MAX_LENGTH = 31
 
 
+def _write_formula_like_text(worksheet: xlsxwriter.worksheet.Worksheet, row: int, col: int, token: str, *args: Any) -> int | None:
+    """Write a string that XlsxWriter would take for a formula ('=…', '{=…}') as text; leave others to it."""
+    if token.startswith(('=', '{=')):
+        return worksheet.write_string(row, col, token, *args)
+    return None
+
+
+class TextWorkbook(xlsxwriter.Workbook):
+    """
+    A workbook whose sheets never turn a string into a formula.
+
+    Plan content (action and task names, a plan's own terms) is text, even when it looks like a
+    formula; it must not become one that the spreadsheet evaluates.
+    """
+
+    def add_worksheet(self, name=None, worksheet_class=None):
+        worksheet = super().add_worksheet(name, worksheet_class)
+        worksheet.add_write_handler(str, _write_formula_like_text)
+        return worksheet
+
+
 def clean(value: ReportCellValue) -> ReportCellValue:
     r"""Translate Windows linefeeds to \n for Excel."""
     if not isinstance(value, str):
@@ -84,6 +105,8 @@ class ExcelReport:
     formats: ExcelFormats
     plan_current_related_objects: PlanRelatedObjects
     field_to_column_labels: dict[str, set[str]]
+    # The column label a field of a block type got for each label it asked for (see `_resolve_field_labels`)
+    column_labels_by_block: dict[tuple[str, str], str]
     category_field_labels: list[list[str]]
     has_macros: bool
     plan: Plan
@@ -164,13 +187,10 @@ class ExcelReport:
         self.report = report
         self.is_dynamic = is_dynamic
         self.output = BytesIO()
-        self.workbook = xlsxwriter.Workbook(
+        self.workbook = TextWorkbook(
             self.output,
             {
                 'in_memory': True,
-                # Plan content (action names, a plan's own terms) is text, even when it starts
-                # with '='; it must not become a formula the spreadsheet evaluates.
-                'strings_to_formulas': False,
             },
         )
         self.formats = ExcelFormats(self.workbook)
@@ -200,6 +220,7 @@ class ExcelReport:
             self.plan_current_related_objects = self.PlanRelatedObjects(self.report)
         self.field_to_column_labels = dict()
         self.category_field_labels = []
+        self.column_labels_by_block = {}
 
     def get_filename(self, suffix: str | None = None) -> str:
         if suffix is None:
@@ -384,8 +405,11 @@ class ExcelReport:
         name = re.sub(r'[\[\]:*?/\\]', ' ', name)
         # Excel refuses a sheet name that starts or ends with an apostrophe
         name = name.strip().strip("'").strip()[:EXCEL_SHEET_NAME_MAX_LENGTH].strip("'") or _('Tasks')
+        # The sheets added before and after this one
         taken = {sheet.get_name().casefold() for sheet in self.workbook.worksheets()}
-        if name.casefold() in taken:
+        taken.add(_('Profiles').casefold())
+        summary_sheet = re.compile(re.escape(_('Summary').casefold()) + r' \d+')
+        if name.casefold() in taken or summary_sheet.fullmatch(name.casefold()):
             name = _('Tasks')
         return name
 
@@ -650,10 +674,10 @@ class ExcelReport:
         taken_labels = set(reserved_labels)
         field_labels: list[list[str]] = []
         for field in fields:
-            labels = [
-                unique_label(label, taken_labels)
-                for label in field.block.xlsx_column_labels(field.value, plan=self.report.type.plan)
-            ]
+            requested = field.block.xlsx_column_labels(field.value, plan=self.report.type.plan)
+            labels = [unique_label(label, taken_labels) for label in requested]
+            for label, column_label in zip(requested, labels, strict=True):
+                self.column_labels_by_block.setdefault((field.block_type, label), column_label)
             taken_labels.update(labels)
             field_labels.append(labels)
         return field_labels
@@ -751,29 +775,34 @@ class ExcelReport:
         if getattr(self.report.type.plan.features, 'output_report_action_print_layout', False):
             write_action_summaries(self, action_df)
 
-        pivot_specs = [
+        # Look columns up by the field that made them: another field (e.g. the tasks, under a
+        # plan's own term) may have asked for the same label and got it first
+        phase = self.column_labels_by_block.get(('implementation_phase', _('Implementation phase')))
+        parent = self.column_labels_by_block.get(('responsible_party', pgettext('organization', 'Parent')))
+        if phase is None:
+            return
+        pivot_specs: list[dict[str, Any]] = [
             # Pivot sheet: Implementation phase
             {
-                'group': (_('Implementation phase'),),
+                'group': (phase,),
                 'type': 'pie',
             },
-            # Pivot sheet: Organization parent x Implementation phase
-            {
-                'group': (pgettext('organization', 'Parent'), _('Implementation phase')),
-                'type': 'column',
-            },
         ]
+        if parent is not None:
+            # Pivot sheet: Organization parent x Implementation phase
+            pivot_specs.append({
+                'group': (parent, phase),
+                'type': 'column',
+            })
         # Pivot sheet: Category (level) x Implementation phase
         category_labels = self.category_field_labels
-        implementation_phase_fields = self.report.type.get_fields_for_type('implementation_phase')
-        if len(implementation_phase_fields) > 0:
-            for label in category_labels:
-                assert len(label) == 1
-                pivot_specs.append({
-                    'group': (label[0], _('Implementation phase')),
-                    'type': 'column',
-                    'subtype': 'stacked',
-                })
+        for label in category_labels:
+            assert len(label) == 1
+            pivot_specs.append({
+                'group': (label[0], phase),
+                'type': 'column',
+                'subtype': 'stacked',
+            })
         sheet_number = 1
 
         def is_column_data_missing(field_label: str) -> bool:

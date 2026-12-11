@@ -8,6 +8,7 @@ from typing import Any
 
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
+from django.utils import translation
 from django.utils.translation import gettext as _
 from reversion.models import Revision, Version
 from reversion.revisions import add_to_revision, create_revision
@@ -196,5 +197,51 @@ def test_text_starting_with_an_equals_sign_is_not_a_formula(plan, action, superu
     workbook = load_workbook(io.BytesIO(output))
     sheet = workbook[plan.get_term(Concept.ACTION_TASK).label(PLURAL)]
     cells = [cell for row in sheet.iter_rows() for cell in row if cell.value == '=1+1']
+    assert cells
+    assert all(cell.data_type == 's' for cell in cells)
+
+
+def _set_task_term(plan, plural: str) -> None:
+    from content.models import PlanTerm
+
+    PlanTerm.objects.create(plan=plan, concept='action_task', language=plan.primary_language, forms={'sg': plural, 'pl': plural})
+    plan.clear_term_cache()
+
+
+def _phase_report(plan, superuser):
+    from actions.tests.factories import ActionImplementationPhaseFactory
+
+    phase = ActionImplementationPhaseFactory.create(plan=plan, name='Planning')
+    action = ActionFactory.create(plan=plan, implementation_phase=phase)
+    ActionTaskFactory.create(action=action, name='Insulate the depot')
+    report_type = ReportTypeFactory.create(plan=plan, fields__0='tasks', fields__1='implementation_phase')
+    return ReportFactory.create(type=report_type)
+
+
+def test_task_term_named_like_a_summary_sheet(plan_with_pages, superuser):
+    report = _phase_report(plan_with_pages, superuser)
+    with translation.override(plan_with_pages.primary_language):
+        summary = _('Summary') + ' 1'
+    _set_task_term(plan_with_pages, summary)
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    assert summary in load_workbook(io.BytesIO(output), read_only=True).sheetnames
+
+
+def test_summary_groups_by_phase_when_the_task_term_takes_its_label(plan_with_pages, superuser):
+    report = _phase_report(plan_with_pages, superuser)
+    with translation.override(plan_with_pages.primary_language):
+        _set_task_term(plan_with_pages, _('Implementation phase'))
+        summary = _('Summary') + ' 1'
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    sheet = load_workbook(io.BytesIO(output))[summary]
+    groups = [row[0] for row in sheet.iter_rows(min_row=2, values_only=True)]
+    assert groups == ['Planning']
+
+
+def test_text_like_an_array_formula_is_not_a_formula(plan, action, superuser, report):
+    ActionTaskFactory.create(action=action, name='{=1+1}')
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    sheet = load_workbook(io.BytesIO(output))[plan.get_term(Concept.ACTION_TASK).label(PLURAL)]
+    cells = [cell for row in sheet.iter_rows() for cell in row if cell.value == '{=1+1}']
     assert cells
     assert all(cell.data_type == 's' for cell in cells)
