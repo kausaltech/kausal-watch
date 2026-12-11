@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from content.models import SiteGeneralContent
+from content.models import PlanTerm, SiteGeneralContent
 from content.tests.factories import SiteGeneralContentFactory
 
 pytestmark = pytest.mark.django_db
@@ -113,7 +113,6 @@ TERMS_QUERY = """
 
 
 def test_plan_terms(graphql_client_query_data):
-    from content.models import PlanTerm
 
     sgc = SiteGeneralContentFactory.create(action_term='strategy', plan__primary_language='fi')
     PlanTerm.objects.create(plan=sgc.plan, concept='indicator', language='fi', forms={'sg': 'KPI', 'pl': 'KPI:t'})
@@ -148,3 +147,17 @@ def test_plan_terms_reject_a_language_the_plan_does_not_have(graphql_client_quer
     sgc = SiteGeneralContentFactory.create(plan__primary_language='fi')
     response = graphql_client_query(TERMS_QUERY, variables=dict(plan=sgc.plan.identifier, language='english'))
     assert 'unsupported language' in response['errors'][0]['message']
+
+
+def test_plan_terms_in_a_request_language_the_plan_does_not_have(graphql_client_query_data):
+    sgc = SiteGeneralContentFactory.create(plan__primary_language='en', plan__other_languages=[])
+    # Left over from when the plan had German
+    PlanTerm.objects.create(plan=sgc.plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+    query = """
+        query($plan: ID!) @locale(lang: "de") {
+          plan(id: $plan) { terms { concept language isCustom } }
+        }
+    """
+    data = graphql_client_query_data(query, variables=dict(plan=sgc.plan.identifier))
+    action = next(term for term in data['plan']['terms'] if term['concept'] == 'ACTION')
+    assert action == {'concept': 'ACTION', 'language': 'en', 'isCustom': False}

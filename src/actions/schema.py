@@ -734,10 +734,14 @@ class PlanNode(DjangoNode[Plan]):
         from content.schema import PlanTermNode
         from content.terms import Concept, normalize_language
 
-        if language is not None:
-            plan_languages = {normalize_language(lang) for lang in [root.primary_language, *(root.other_languages or [])]}
+        plan_languages = {normalize_language(lang) for lang in [root.primary_language, *(root.other_languages or [])]}
+        if language is None:
+            # The request's language (`@locale`), if the plan has it
+            language = get_language() or root.primary_language
             if normalize_language(language) not in plan_languages:
-                raise GraphQLError('unsupported language: %s' % language)
+                language = root.primary_language
+        elif normalize_language(language) not in plan_languages:
+            raise GraphQLError('unsupported language: %s' % language)
         return [PlanTermNode.from_term(root.get_term(concept, language)) for concept in Concept]
 
     @staticmethod
