@@ -132,3 +132,19 @@ def test_stale_form_keeps_terms_it_did_not_change(plan, superuser):
     assert form.is_valid(), form.errors
     form.save()
     assert PlanTerm.objects.filter(plan=plan, concept='action', language='de').exists()
+
+
+def test_regional_variant_previews_the_base_language_term(plan, superuser):
+    from content.term_admin import PlanTermsPanel
+
+    plan.other_languages = ['de-CH']
+    plan.save()
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+    form = _form_class()(instance=plan.general_content, plan=plan, for_user=superuser)
+    panel = PlanTermsPanel().bind_to_model(SiteGeneralContent)
+    bound = panel.get_bound_panel(instance=plan.general_content, form=form, request=None)
+    blocks = {block.language: block for block in bound.get_context_data()['languages']}
+    action_row = blocks['de-CH'].rows[0]
+    assert 'Projekt / Projekte' in action_row.fallback_label
+    assert any('Projekte' in preview['text'] for preview in action_row.previews)
+    assert all(preview['text'] == preview['fallback_text'] for preview in action_row.previews)

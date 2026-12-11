@@ -22,6 +22,7 @@ from content.terms import (
     PRESET_FIELDS,
     Concept,
     TermForms,
+    base_language,
     form_specs,
     is_audited_language,
     needs_compound_warning,
@@ -149,7 +150,7 @@ class TermRow:
     concept: Concept
     fields: list[forms.BoundField]
     previews: list[dict[str, str]]
-    preset_label: str
+    fallback_label: str
     warnings: list[str] = field(default_factory=list)
 
 
@@ -160,6 +161,37 @@ class LanguageBlock:
     audited: bool
     form_labels: list[str]
     rows: list[TermRow]
+
+
+def _fallback_term(form: SiteGeneralContentForm, plan: Plan, concept: Concept, language: str) -> tuple[TermForms, str]:
+    """
+    Return the term that applies in `language` while it has no term of its own, and a label for it.
+
+    That is the base language's custom term ('de' for 'de-CH'), as entered on this page if the
+    base language is one of the plan's, otherwise the plan's preset; the same order as
+    `Plan.get_term()`.
+    """
+    base = base_language(language)
+    if base != normalize_language(language):
+        base_forms: dict[str, str] = {}
+        base_code = next((code for code in plan_languages(plan) if normalize_language(code) == base), None)
+        if base_code is not None:
+            base_forms = form.entered_forms(concept, base_code)
+        else:
+            row = next(
+                (row for row in plan.terms.all() if row.concept == concept and normalize_language(row.language) == base),
+                None,
+            )
+            base_forms = dict(row.forms) if row is not None else {}
+        if any(base_forms.values()):
+            term = TermForms(concept=concept, language=normalize_language(language), forms=base_forms, is_custom=True)
+            label = gettext('Term for %(language)s: %(forms)s') % {
+                'language': base_code or base,
+                'forms': ' / '.join(term.all_forms().values()),
+            }
+            return term, label
+    preset = preset_term(concept, getattr(plan.general_content, PRESET_FIELDS[concept]), language)
+    return preset, gettext('Preset: %(preset)s') % {'preset': ' / '.join(preset.all_forms().values())}
 
 
 class PlanTermsPanel(Panel):
@@ -182,16 +214,16 @@ class PlanTermsPanel(Panel):
             rows = []
             for concept in Concept:
                 entered = form.entered_forms(concept, language)
-                preset = preset_term(concept, getattr(plan.general_content, PRESET_FIELDS[concept]), language)
+                fallback, fallback_label = _fallback_term(form, plan, concept, language)
                 if any(entered.values()):
                     term = TermForms(concept=concept, language=normalize_language(language), forms=entered, is_custom=True)
                 else:
-                    term = preset
+                    term = fallback
                 previews = [
                     {
                         'template': sentence,
                         'text': render_term_tokens(sentence, term),
-                        'preset_text': render_term_tokens(sentence, preset),
+                        'fallback_text': render_term_tokens(sentence, fallback),
                     }
                     for sentence in preview_sentences(language)
                 ]
@@ -206,13 +238,7 @@ class PlanTermsPanel(Panel):
                 ]
                 fields = [form[term_field_name(concept, language, name)] for name in form_specs(language)]
                 rows.append(
-                    TermRow(
-                        concept=concept,
-                        fields=fields,
-                        previews=previews,
-                        preset_label=' / '.join(preset.all_forms().values()),
-                        warnings=warnings,
-                    )
+                    TermRow(concept=concept, fields=fields, previews=previews, fallback_label=fallback_label, warnings=warnings)
                 )
             return LanguageBlock(
                 language=language,

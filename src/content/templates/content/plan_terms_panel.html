@@ -31,7 +31,7 @@
             <tr data-term-row>
               <th scope="row">
                 {{ row.concept.label }}
-                <div class="help">{% blocktrans with preset=row.preset_label %}Preset: {{ preset }}{% endblocktrans %}</div>
+                <div class="help">{{ row.fallback_label }}</div>
               </th>
               {% for bound_field in row.fields %}
                 <td>
@@ -42,7 +42,7 @@
               <td>
                 <ul class="plan-terms__preview">
                   {% for preview in row.previews %}
-                    <li data-term-preview="{{ preview.template }}" data-preset-text="{{ preview.preset_text }}">{{ preview.text }}</li>
+                    <li data-term-preview="{{ preview.template }}" data-fallback-text="{{ preview.fallback_text }}">{{ preview.text }}</li>
                   {% endfor %}
                 </ul>
                 {% for warning in row.warnings %}<p class="help-block help-warning">{{ warning }}</p>{% endfor %}
@@ -58,7 +58,7 @@
   (function () {
     // Mirrors content.terms.render_term_tokens: fill in [[T]] / [[T:<form>]], capitalizing the first
     // character only at the start of a sentence. Forms without a value fall back to the singular;
-    // with every form empty, the preset applies.
+    // with every form empty, the term this language falls back to applies (see _fallback_term).
     var TOKEN = /\[\[T(?::([a-z.]+))?\]\]/g;
     var SENTENCE_START = /(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*$/;
     function render(template, forms) {
@@ -82,7 +82,7 @@
           any = any || forms[name] !== '';
         });
         previews.forEach(function (li) {
-          li.textContent = any ? render(li.dataset.termPreview, forms) : li.dataset.presetText;
+          li.textContent = any ? render(li.dataset.termPreview, forms) : li.dataset.fallbackText;
         });
       }
       inputs.forEach(function (input) { input.addEventListener('input', update); });
