@@ -23,24 +23,27 @@ def create_site_general_content(sender, **kwargs):
     obj.save()
 
 
-def invalidate_plan_cache_on_term_change(sender, instance, **kwargs):
+def invalidate_plan_caches(sender, instance, **kwargs):
     """
-    Make the GraphQL cache forget a plan whose terms changed, and the plans related to it.
+    Make the GraphQL cache forget a plan whose terms or site settings changed, and its related plans.
 
     Admin requests already invalidate the active plan after every write (`aplans.middleware`);
     this covers the other writers, such as Celery tasks and the shell, and the related plans, whose
-    cached responses can include this plan's terms (`allRelatedPlans`).
+    cached responses can include this plan's terms and settings (`allRelatedPlans`). `instance` is
+    a `PlanTerm` or the plan's `SiteGeneralContent`, which holds its term presets.
     """
     from actions.models import Plan
 
-    from .models import PlanTerm
+    from .models import PlanTerm, SiteGeneralContent
 
-    if PlanTerm.plan.is_cached(instance):  # type: ignore[attr-defined]
+    if isinstance(instance, SiteGeneralContent) and kwargs.get('created'):
+        return  # A new plan's settings; nothing can have been cached with them
+    if isinstance(instance, PlanTerm) and PlanTerm.plan.is_cached(instance):  # type: ignore[attr-defined]
         instance.plan.clear_term_cache()
     plan_id = instance.plan_id
 
     def invalidate() -> None:
-        # The plan is gone if the term was deleted because the plan was
+        # The plan is gone if the row was deleted because the plan was
         plan = Plan.objects.qs.filter(pk=plan_id).first()
         if plan is None:
             return
@@ -65,11 +68,16 @@ class ContentConfig(AppConfig):
             dispatch_uid='create_site_general_content',
         )
 
-        from .models import PlanTerm
+        from .models import PlanTerm, SiteGeneralContent
 
         for signal in (post_save, post_delete):
             signal.connect(
-                invalidate_plan_cache_on_term_change,
+                invalidate_plan_caches,
                 sender=PlanTerm,
                 dispatch_uid=f'invalidate_plan_cache_on_term_change_{signal is post_save}',
             )
+        post_save.connect(
+            invalidate_plan_caches,
+            sender=SiteGeneralContent,
+            dispatch_uid='invalidate_plan_cache_on_site_settings_change',
+        )

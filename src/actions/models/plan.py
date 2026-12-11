@@ -1165,6 +1165,10 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         if prefetched is not None:
             prefetched.pop('terms', None)
 
+    def refresh_from_db(self, using=None, fields=None, from_queryset=None) -> None:
+        super().refresh_from_db(using=using, fields=fields, from_queryset=from_queryset)
+        self.clear_term_cache()
+
     def invalidate_cache(self):
         from asgiref.sync import async_to_sync
         from channels.layers import get_channel_layer
