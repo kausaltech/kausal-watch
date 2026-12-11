@@ -1,7 +1,7 @@
 from __future__ import annotations  # noqa: I001
 
 from contextlib import contextmanager
-from typing import TYPE_CHECKING, ClassVar, Never, Self
+from typing import TYPE_CHECKING, Any, ClassVar, Never, Self
 
 import reversion
 from django.contrib.contenttypes.models import ContentType
@@ -37,7 +37,7 @@ from actions.models import AttributeType
 from indicators.models.indicator import Indicator
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Mapping, Sequence
 
     from wagtail.blocks.struct_block import StructValue
 
@@ -60,6 +60,20 @@ class ActionListPageNotFoundError(Exception):
     def __init__(self, plan: Plan):
         self.plan = plan
         super().__init__(f'Plan {plan.identifier!r} has no live, public ActionListPage')
+
+
+def _is_exportable_dashboard_column(block_type: str, value: Mapping[str, Any], plan: Plan) -> bool:
+    """Whether the dashboard export includes the column: all but the attribute columns that are not public."""
+    if block_type != 'attribute':
+        return True
+    attribute_type: AttributeType | None = value.get('attribute_type')
+    if attribute_type is None:
+        # The column's attribute type has been deleted
+        capture_message(
+            'Skipping dashboard column whose attribute type no longer exists', level='warning', extras={'plan_id': plan.pk}
+        )
+        return False
+    return attribute_type.instances_visible_for == 'public'
 
 
 @reversion.register()
@@ -106,12 +120,7 @@ class ReportType(PlanRelatedModelWithRevision):
         dashboard_blocks = (
             [(x.block_type, x.value) for x in action_list_page.dashboard_columns] if action_list_page.dashboard_columns else []
         )
-        dashboard_blocks = [
-            # filter out non-public attribute fields
-            (bt, val)
-            for bt, val in dashboard_blocks
-            if bt != 'attribute' or val['attribute_type'].instances_visible_for == 'public'
-        ]
+        dashboard_blocks = [(bt, val) for bt, val in dashboard_blocks if _is_exportable_dashboard_column(bt, val, plan)]
 
         def get_value(field_id: str, value: StructValue) -> StructValue | dict:
             if field_id == 'attribute':

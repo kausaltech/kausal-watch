@@ -15,6 +15,7 @@ from grapple.registry import registry as grapple_registry
 from sentry_sdk import capture_message
 
 from reports.blocks.choosers import ReportChooserBlock, ReportTypeChooserBlock, ReportTypeFieldChooserBlock
+from reports.utils import usable_report_fields
 
 if TYPE_CHECKING:
     from reports.models import ReportType
@@ -37,10 +38,10 @@ def comparable_fields(report_type: ReportType) -> list[tuple[str, str]]:
     The block is public, so only public action fields count, and only those whose values the public API returns.
     """
     fields: list[tuple[str, str]] = []
-    for child in report_type.fields or []:
+    for child in usable_report_fields(report_type):
         if child.block_type == 'attribute':
             attribute_type = child.value['attribute_type']
-            if attribute_type is None or attribute_type.instances_visible_for != attribute_type.VisibleFor.PUBLIC:
+            if attribute_type.instances_visible_for != attribute_type.VisibleFor.PUBLIC:
                 continue
             label = str(attribute_type.name_i18n)
         elif _has_snapshot_value(child.block):

@@ -16,6 +16,7 @@ from actions.models import Action
 from reports.blocks.action_content import ReportFieldBlock
 from reports.graphene_types import ReportValueInterface
 from reports.models import ActionSnapshot, Report, ReportType
+from reports.utils import usable_report_fields
 
 if TYPE_CHECKING:
     from aplans.graphql_types import GQLInfo
@@ -59,7 +60,7 @@ class ReportNode(DjangoNode[Report]):
         except ActionSnapshot.DoesNotExist:
             return None
         values = []
-        for field in root.type.fields:
+        for field in usable_report_fields(root.type):
             if not hasattr(field.block, 'graphql_value_for_action_snapshot'):
                 logger.warning(f'No functional graphql_value_for_action_snapshot method for {type(field.block)}')
                 continue

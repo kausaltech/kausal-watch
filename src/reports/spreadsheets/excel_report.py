@@ -31,6 +31,7 @@ from reports.utils import (
     get_related_model_instances_for_action,
     group_by_model,
     is_visible_in_full_export,
+    usable_report_fields,
 )
 
 from .action_print_layout import write_action_summaries
@@ -617,18 +618,10 @@ class ExcelReport:
         return self.field_to_column_labels.get(field_name, set())
 
     def _get_report_fields(self) -> list[Any]:
-        """Return the report type's fields, leaving out broken and duplicate ones."""
+        """Return the report type's fields, leaving out unusable and duplicate ones."""
         fields: list[Any] = []
         seen_field_keys: set[str] = set()
-        for field in self.report.type.fields:
-            if (
-                field is not None
-                and field.value is not None
-                and 'attribute_type' in field.value
-                and field.value['attribute_type'] is None
-            ):
-                logger.error(f'Field has NoneType attribute_type in report type {self.report.type.name}.')
-                continue
+        for field in usable_report_fields(self.report.type):
             # Generate a unique key for this field to detect duplicates
             field_key = get_field_unique_key(field)
             if field_key in seen_field_keys:
