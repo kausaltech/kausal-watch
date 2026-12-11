@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from functools import partial
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.contrib import messages
 from django.contrib.admin.utils import quote
+from django.db import transaction
 from django.db.models import Count, IntegerField, OuterRef, QuerySet, Subquery
 from django.db.models.functions import Cast, Coalesce
 from django.shortcuts import redirect
@@ -16,6 +18,8 @@ from wagtail.admin.ui.tables import Column, StatusTagColumn
 from wagtail.admin.widgets.button import HeaderButton, ListingButton
 from wagtail.snippets.models import register_snippet
 
+import sentry_sdk
+
 from kausal_common.users import user_or_bust
 
 from aplans.utils import append_query_parameter
@@ -25,6 +29,7 @@ from admin_site.forms import WatchAdminModelForm
 from admin_site.viewsets import WatchCreateView, WatchDeleteView, WatchEditView, WatchIndexView, WatchViewSet
 
 from .models import ActionSnapshot, Report, ReportType
+from .signals import remove_dangling_report_fields
 from .submissions import get_action_submissions
 from .template_editor import (
     CreateReportingFieldView,
@@ -33,7 +38,7 @@ from .template_editor import (
     report_template_editor_available,
 )
 from .usage import get_report_type_usage
-from .utils import get_field_unique_key
+from .utils import get_field_unique_key, remove_fields_with_missing_choosers, usable_report_fields
 from .views import DownloadReportView, MarkReportAsCompleteView, ReportFieldOptionsView
 
 if TYPE_CHECKING:
@@ -76,6 +81,22 @@ class ReportTypeForm(WatchAdminModelForm[ReportType]):
             # Data without the fields, e.g. from a form that doesn't show them, keeps the stored ones
             if self.is_bound and 'fields' not in self.data:
                 self.fields['fields'].disabled = True
+
+    def save(self, commit=True):
+        # One of the types the fields choose may have been deleted since they were read and validated. Leave out the
+        # fields of types that are gone by now; one deleted while this edit is being committed may have escaped the
+        # deletion's cleanup, which only sees committed templates, so check again once the edit has been committed.
+        removed = remove_fields_with_missing_choosers(self.instance)
+        if removed:
+            sentry_sdk.capture_message(
+                'Removed report template fields of types deleted while the template was edited',
+                level='warning',
+                extras={'report_type_id': self.instance.pk, 'removed': removed},
+            )
+        instance = super().save(commit=commit)
+        if commit:
+            transaction.on_commit(partial(remove_dangling_report_fields, instance.pk), robust=True)
+        return instance
 
 
 class ReportTypeViewSet(WatchViewSet[ReportType]):
@@ -336,10 +357,7 @@ def report_template_field_labels(report_type: ReportType) -> list[str]:
     """Name the fields of a report template as its spreadsheet export heads their columns, leaving out the same ones."""
     labels: list[str] = []
     seen_field_keys: set[str] = set()
-    for field in report_type.fields:
-        # A field whose attribute type has been deleted has nothing to name
-        if field is None or field.value is None or ('attribute_type' in field.value and field.value['attribute_type'] is None):
-            continue
+    for field in usable_report_fields(report_type):
         field_key = get_field_unique_key(field)
         if field_key in seen_field_keys:
             continue

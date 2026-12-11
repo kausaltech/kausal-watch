@@ -7,3 +7,8 @@ class ReportsConfig(AppConfig):
 
     name = 'reports'
     verbose_name = _('Reports')
+
+    def ready(self):
+        import reports.signals
+
+        reports.signals.register_signal_handlers()

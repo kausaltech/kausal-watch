@@ -6,6 +6,9 @@ from typing import Any
 
 from django.utils.translation import gettext as _
 
+import sentry_sdk
+from loguru import logger
+
 if typing.TYPE_CHECKING:
     from typing import Literal
 
@@ -17,7 +20,7 @@ if typing.TYPE_CHECKING:
 
     from actions.models.plan import Plan
 
-    from .models import Report
+    from .models import Report, ReportType
     from .types import AttributePath, SerializedAttributeVersion, SerializedVersion
 
 
@@ -88,6 +91,66 @@ def group_by_model(serialized_versions: list[SerializedVersion]) -> dict[str, li
 
 
 type ReportCellValue = str | datetime | date | float | None
+
+
+# Keys of the choosers in report fields that must point to an existing object
+REQUIRED_CHOOSER_KEYS = ('attribute_type', 'category_type')
+
+
+def usable_report_fields(report_type: ReportType) -> list[Any]:
+    """
+    Return the fields of the report type, leaving out those whose chosen attribute or category type has been deleted.
+
+    The stream field resolves the id of a deleted object to None, which the fields' formatters cannot handle. The
+    fields are stream children whose blocks are report field blocks, which `StreamChild` cannot express.
+    """
+    fields: list[Any] = []
+    for field in report_type.fields or []:
+        if field is None:
+            continue
+        value = field.value
+        missing_key = next(
+            (key for key in REQUIRED_CHOOSER_KEYS if value is not None and key in value and value[key] is None), None
+        )
+        if missing_key is None:
+            fields.append(field)
+            continue
+        logger.error(f'Field has NoneType {missing_key} in report type {report_type.name}.')
+        sentry_sdk.capture_message(
+            f'Skipping report type field whose {missing_key} no longer exists',
+            level='warning',
+            extras={'report_type_id': report_type.pk, 'field_id': field.id},
+        )
+    return fields
+
+
+def remove_fields_with_missing_choosers(report_type: ReportType) -> int:
+    """Remove the fields of the report type whose chosen attribute or category type no longer exists; return how many."""
+    from wagtail.blocks.stream_block import StreamValue
+
+    from actions.models import AttributeType, CategoryType
+
+    if not report_type.fields:
+        return 0
+    raw_data = list(report_type.fields.raw_data)
+    chooser_models: dict[str, type[AttributeType | CategoryType]] = {
+        'attribute_type': AttributeType,
+        'category_type': CategoryType,
+    }
+    existing: dict[str, set[int]] = {}
+    for key, model in chooser_models.items():
+        chosen = {value[key] for child in raw_data if (value := child.get('value') or {}).get(key) is not None}
+        existing[key] = set(model.objects.filter(pk__in=chosen).values_list('pk', flat=True)) if chosen else set()
+
+    def is_dangling(child: dict[str, Any]) -> bool:
+        value = child.get('value') or {}
+        return any(value.get(key) is not None and value[key] not in existing[key] for key in chooser_models)
+
+    kept = [child for child in raw_data if not is_dangling(child)]
+    removed = len(raw_data) - len(kept)
+    if removed:
+        report_type.fields = StreamValue(report_type.fields.stream_block, kept, is_lazy=True)
+    return removed
 
 
 def get_field_unique_key(field: Any) -> str:
