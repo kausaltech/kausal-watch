@@ -188,3 +188,13 @@ def test_sheet_name_from_a_term_with_apostrophes(plan, superuser, report):
     plan.clear_term_cache()
     output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
     assert 'Tasks' in load_workbook(io.BytesIO(output), read_only=True).sheetnames
+
+
+def test_text_starting_with_an_equals_sign_is_not_a_formula(plan, action, superuser, report):
+    ActionTaskFactory.create(action=action, name='=1+1')
+    output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
+    workbook = load_workbook(io.BytesIO(output))
+    sheet = workbook[plan.get_term(Concept.ACTION_TASK).label(PLURAL)]
+    cells = [cell for row in sheet.iter_rows() for cell in row if cell.value == '=1+1']
+    assert cells
+    assert all(cell.data_type == 's' for cell in cells)
