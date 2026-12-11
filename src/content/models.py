@@ -1,13 +1,19 @@
 from __future__ import annotations
 
+import contextlib
 from typing import TYPE_CHECKING, ClassVar, Self
 
 import reversion
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import F
+from django.db.models.functions import Lower
 from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
 from modeltrans.fields import TranslationField
 from wagtail.fields import RichTextField
+
+from kausal_common.i18n.helpers import convert_language_code
 
 from aplans.utils import PlanRelatedModelWithRevision
 
@@ -190,14 +196,27 @@ class PlanTerm(models.Model):
         verbose_name = _('plan term')
         verbose_name_plural = _('plan terms')
         constraints = [
-            models.UniqueConstraint(fields=['plan', 'concept', 'language'], name='unique_plan_term_per_language'),
+            # Case-insensitive, so that 'de-CH' and 'de-ch' cannot both have a row
+            models.UniqueConstraint(F('plan'), F('concept'), Lower('language'), name='unique_plan_term_per_language'),
         ]
 
     def __str__(self):
         return f'{self.plan_id} {self.concept} [{self.language}]: {self.forms.get(SINGULAR, "")}'
 
+    def save(self, *args, **kwargs):
+        # One spelling per language ('de-CH'), whatever the writer used
+        with contextlib.suppress(ValueError):
+            self.language = canonical_language(self.language)
+        super().save(*args, **kwargs)
+
     def clean(self):
         super().clean()
+        try:
+            self.language = canonical_language(self.language)
+        except ValueError:
+            raise ValidationError({
+                'language': gettext('Unsupported language: %(language)s') % {'language': self.language}
+            }) from None
         errors = validate_term_forms(self.language, self.forms) + validate_term_attributes(self.language, self.attributes)
         if errors:
             raise ValidationError({'forms': errors})
@@ -210,6 +229,15 @@ class PlanTerm(models.Model):
             attributes=dict(self.attributes),
             is_custom=True,
         )
+
+
+def canonical_language(language: str) -> str:
+    """Return a supported language code in ISO spelling ('de-CH'); raise `ValueError` for any other code."""
+    supported = {normalize_language(code): code for code, _name in settings.LANGUAGES}
+    code = supported.get(normalize_language(language))
+    if code is None:
+        raise ValueError(f'Unsupported language: {language}')
+    return convert_language_code(code, 'iso')
 
 
 def validate_form_value(value: object) -> list[str]:

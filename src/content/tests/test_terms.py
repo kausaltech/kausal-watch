@@ -237,3 +237,22 @@ class TestCacheInvalidation:
             PlanTerm.objects.create(plan=child, concept='action', language='fi', forms={'sg': 'hanke'})
         parent.refresh_from_db()
         assert parent.cache_invalidated_at > before
+
+
+class TestPlanTermLanguage:
+    def test_language_is_stored_in_iso_spelling(self):
+        row = PlanTerm.objects.create(plan=_plan(), concept='action', language='de-ch', forms={'sg': 'Projekt'})
+        row.refresh_from_db()
+        assert row.language == 'de-CH'
+
+    def test_one_row_per_language_whatever_the_spelling(self):
+        from django.db import IntegrityError, transaction
+
+        plan = _plan()
+        PlanTerm.objects.create(plan=plan, concept='action', language='de-CH', forms={'sg': 'Projekt'})
+        with pytest.raises(IntegrityError), transaction.atomic():
+            PlanTerm.objects.bulk_create([PlanTerm(plan=plan, concept='action', language='de-ch', forms={'sg': 'Vorhaben'})])
+
+    def test_unsupported_language_is_rejected(self):
+        with pytest.raises(ValidationError):
+            PlanTerm(plan=_plan(), concept='action', language='english', forms={'sg': 'project'}).full_clean()
