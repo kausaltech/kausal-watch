@@ -3571,6 +3571,26 @@ msgstr "Arrastrar"
 msgid "Item %(index)s of %(total)s"
 msgstr "Elemento %(index)s de %(total)s"
 
+#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#, python-format
+msgid "Submitted by %(name)s."
+msgstr "Enviada por %(name)s."
+
+#: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
+#, python-format
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+msgstr "Su %(model_name)s \"%(title)s\" ha sido enviada a moderación"
+
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#, python-format
+msgid "You can view the %(model_name)s here:"
+msgstr "Puede ver su %(model_name)s aquí:"
+
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#, python-format
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgstr "Su %(model_name)s \"%(title)s\" ha sido enviada para aprobación a la etapa de moderación \"%(task)s\". Recibirá una notificación cuando haya sido revisada."
+
 #: src/actions/templates/site_summary/actions.html
 #, python-format
 msgid ""

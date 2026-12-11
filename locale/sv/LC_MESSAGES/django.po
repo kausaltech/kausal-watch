@@ -3334,6 +3334,26 @@ msgstr "Dra"
 msgid "Item %(index)s of %(total)s"
 msgstr "Objekt %(index)s av %(total)s"
 
+#: src/actions/templates/actions/notifications/task_state_submitted.txt
+#, python-format
+msgid "Submitted by %(name)s."
+msgstr "Inskickad av %(name)s."
+
+#: src/actions/templates/actions/notifications/task_state_submission_received_subject.txt
+#, python-format
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+msgstr "Din %(model_name)s \"%(title)s\" har skickats in för moderering"
+
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#, python-format
+msgid "You can view the %(model_name)s here:"
+msgstr "Du kan se din %(model_name)s här:"
+
+#: src/actions/templates/actions/notifications/task_state_submission_received.txt
+#, python-format
+msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgstr "Din %(model_name)s \"%(title)s\" har skickats in för godkännande i moderationsstadiet \"%(task)s\". Du får ett meddelande när den har granskats."
+
 #: src/actions/templates/site_summary/actions.html
 #, python-format
 msgid ""
