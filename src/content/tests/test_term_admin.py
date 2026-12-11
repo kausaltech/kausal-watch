@@ -147,4 +147,32 @@ def test_regional_variant_previews_the_base_language_term(plan, superuser):
     action_row = blocks['de-CH'].rows[0]
     assert 'Projekt / Projekte' in action_row.fallback_label
     assert any('Projekte' in preview['text'] for preview in action_row.previews)
-    assert all(preview['text'] == preview['fallback_text'] for preview in action_row.previews)
+    data = bound.get_context_data()['script_data']
+    assert {'concept': 'action', 'language': 'de-CH', 'base': 'de', 'storedBase': {'sg': 'Projekt', 'pl': 'Projekte'}} in data[
+        'rows'
+    ]
+    assert data['presets']['de-CH']['action']['strategy'] == {'sg': 'Strategie', 'pl': 'Strategien'}
+    assert data['presetFields']['action'] == 'action_term'
+
+
+def test_preview_uses_the_preset_selected_on_the_page(plan, superuser):
+    from content.term_admin import PlanTermsPanel
+
+    data = {**_form(plan, superuser).data, 'action_term': 'strategy'}
+    form = _form_class()(data, instance=plan.general_content, plan=plan, for_user=superuser)
+    panel = PlanTermsPanel().bind_to_model(SiteGeneralContent)
+    bound = panel.get_bound_panel(instance=plan.general_content, form=form, request=None)
+    blocks = {block.language: block for block in bound.get_context_data()['languages']}
+    action_row = blocks[plan.primary_language].rows[0]
+    assert 'Preset:' in action_row.fallback_label or 'Vorlage' in action_row.fallback_label
+    assert any('trateg' in preview['text'] for preview in action_row.previews)
+
+
+def test_unchanged_singular_only_term_does_not_block_other_edits(plan, superuser):
+    """A stored term without a plural (it falls back to the singular) must not block saving the page."""
+    PlanTerm.objects.create(plan=plan, concept='indicator', language=plan.primary_language, forms={'sg': 'KPI'})
+    data = {**_form(plan, superuser).data, 'site_title': 'New title'}
+    form = _form_class()(data, instance=plan.general_content, plan=plan, for_user=superuser)
+    assert form.is_valid(), form.errors
+    form.save()
+    assert PlanTerm.objects.get(plan=plan, concept='indicator').forms == {'sg': 'KPI'}

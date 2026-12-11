@@ -28,10 +28,10 @@
         </thead>
         <tbody>
           {% for row in block.rows %}
-            <tr data-term-row>
+            <tr data-term-row data-concept="{{ row.concept }}" data-language="{{ block.language }}">
               <th scope="row">
                 {{ row.concept.label }}
-                <div class="help">{{ row.fallback_label }}</div>
+                <div class="help" data-fallback-label>{{ row.fallback_label }}</div>
               </th>
               {% for bound_field in row.fields %}
                 <td>
@@ -42,7 +42,7 @@
               <td>
                 <ul class="plan-terms__preview">
                   {% for preview in row.previews %}
-                    <li data-term-preview="{{ preview.template }}" data-fallback-text="{{ preview.fallback_text }}">{{ preview.text }}</li>
+                    <li data-term-preview="{{ preview.template }}">{{ preview.text }}</li>
                   {% endfor %}
                 </ul>
                 {% for warning in row.warnings %}<p class="help-block help-warning">{{ warning }}</p>{% endfor %}
@@ -54,13 +54,17 @@
     </section>
   {% endfor %}
 </div>
+{{ script_data|json_script:"plan-terms-data" }}
 <script>
   (function () {
     // Mirrors content.terms.render_term_tokens: fill in [[T]] / [[T:<form>]], capitalizing the first
-    // character only at the start of a sentence. Forms without a value fall back to the singular;
-    // with every form empty, the term this language falls back to applies (see _fallback_term).
+    // character only at the start of a sentence. Forms without a value fall back to the singular.
     var TOKEN = /\[\[T(?::([a-z.]+))?\]\]/g;
     var SENTENCE_START = /(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*$/;
+    var data = JSON.parse(document.getElementById('plan-terms-data').textContent);
+    var root = document.querySelector('[data-plan-terms]');
+    var form = root.closest('form') || document;
+
     function render(template, forms) {
       return template.replace(TOKEN, function (match, name, offset) {
         var value = forms[name || 'sg'] || forms.sg || '';
@@ -70,22 +74,67 @@
         return value;
       });
     }
-    document.querySelectorAll('[data-plan-terms] [data-term-row]').forEach(function (row) {
-      var inputs = row.querySelectorAll('input[name^="term__"]');
-      var previews = row.querySelectorAll('[data-term-preview]');
-      function update() {
-        var forms = {};
-        var any = false;
-        inputs.forEach(function (input) {
-          var name = input.name.split('__').pop();
-          forms[name] = input.value.trim();
-          any = any || forms[name] !== '';
-        });
-        previews.forEach(function (li) {
-          li.textContent = any ? render(li.dataset.termPreview, forms) : li.dataset.fallbackText;
-        });
+    function format(template, values) {
+      return template.replace(/%\((\w+)\)s/g, function (match, key) { return values[key]; });
+    }
+    function rowElement(concept, language) {
+      return root.querySelector('[data-term-row][data-concept="' + concept + '"][data-language="' + language + '"]');
+    }
+    function entered(row) {
+      var forms = {};
+      var any = false;
+      row.querySelectorAll('input[name^="term__"]').forEach(function (input) {
+        var name = input.name.split('__').pop();
+        forms[name] = input.value.trim();
+        any = any || forms[name] !== '';
+      });
+      return any ? forms : null;
+    }
+    function hasForms(forms) {
+      return Object.keys(forms).some(function (name) { return forms[name]; });
+    }
+    function joinForms(forms) {
+      return Object.keys(forms).map(function (name) { return forms[name] || forms.sg; }).join(' / ');
+    }
+    // The term a language uses while it has none of its own, in the order of Plan.get_term():
+    // the base language's term ('de' for 'de-CH'), then the selected preset.
+    function fallback(info) {
+      var baseForms = info.base ? entered(rowElement(info.concept, info.base)) : info.storedBase;
+      if (baseForms && hasForms(baseForms)) {
+        return {
+          forms: baseForms,
+          label: format(data.labels.term, { language: info.base || info.language.split('-')[0], forms: joinForms(baseForms) }),
+        };
       }
-      inputs.forEach(function (input) { input.addEventListener('input', update); });
-    });
+      var select = form.querySelector('[name="' + data.presetFields[info.concept] + '"]');
+      var presets = data.presets[info.language][info.concept];
+      var forms = (select && presets[select.value]) || null;
+      if (!forms) {
+        return null;  // No preset selected on the page: keep what the server rendered
+      }
+      return { forms: forms, label: format(data.labels.preset, { preset: joinForms(forms) }) };
+    }
+    function update() {
+      data.rows.forEach(function (info) {
+        var row = rowElement(info.concept, info.language);
+        if (!row) {
+          return;
+        }
+        var own = entered(row);
+        var fb = fallback(info);
+        if (fb) {
+          row.querySelector('[data-fallback-label]').textContent = fb.label;
+        }
+        var forms = own || (fb && fb.forms);
+        if (!forms) {
+          return;
+        }
+        row.querySelectorAll('[data-term-preview]').forEach(function (li) {
+          li.textContent = render(li.dataset.termPreview, forms);
+        });
+      });
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
   })();
 </script>
