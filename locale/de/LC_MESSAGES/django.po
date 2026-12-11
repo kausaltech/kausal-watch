@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 00:26+0200\n"
+"POT-Creation-Date: 2026-12-11 13:01+0200\n"
 "PO-Revision-Date: 2026-09-28 14:31+0000\n"
 "Last-Translator: Bernhard Bliem <bernhard.bliem@kausal.tech>\n"
 "Language-Team: German <https://weblate.kausal.tech/projects/watch/django/de/>\n"
@@ -4488,6 +4488,11 @@ msgid "plan terms"
 msgstr "Begriffe des Plans"
 
 #: src/content/models.py
+#, python-format
+msgid "Unsupported language: %(language)s"
+msgstr "Nicht unterstützte Sprache: %(language)s"
+
+#: src/content/models.py
 msgid "A form must not be empty."
 msgstr "Eine Form darf nicht leer sein."
 
@@ -4540,14 +4545,19 @@ msgstr "Die Texte dieser Sprache wurden nicht auf eigene Begriffe geprüft. Mit 
 msgid "Concept"
 msgstr "Konzept"
 
-#: src/content/templates/content/plan_terms_panel.html
-#, python-format
-msgid "Preset: %(preset)s"
-msgstr "Vorgabe: %(preset)s"
-
 #: src/content/term_admin.py
 msgid "Enter every form, or leave them all empty to use the preset."
 msgstr "Füllen Sie alle Formen aus oder lassen Sie alle leer, um die Vorgabe zu verwenden."
+
+#: src/content/term_admin.py
+#, python-format
+msgid "Term for %(language)s: %(forms)s"
+msgstr "Begriff für %(language)s: %(forms)s"
+
+#: src/content/term_admin.py
+#, python-format
+msgid "Preset: %(preset)s"
+msgstr "Vorgabe: %(preset)s"
 
 #: src/content/term_admin.py
 #, python-format
