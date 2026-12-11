@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 13:01+0200\n"
+"POT-Creation-Date: 2026-12-11 21:02+0200\n"
 "PO-Revision-Date: 2026-09-28 07:52+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Swedish <https://weblate.kausal.tech/projects/watch/django/sv_FI/>\n"
@@ -1042,6 +1042,7 @@ msgstr ""
 #: src/actions/blocks/category_page_layout.py src/actions/blocks/filters.py
 #: src/reports/blocks/action_content.py
 #: src/reports/spreadsheets/excel_report.py
+#: src/reports/tests/test_tasks_sheet.py
 msgid "Implementation phase"
 msgstr ""
 
@@ -4499,6 +4500,10 @@ msgid "A form may have at most %(max)d characters."
 msgstr ""
 
 #: src/content/models.py
+msgid "A form must not contain line breaks or other control characters."
+msgstr ""
+
+#: src/content/models.py
 #, python-format
 msgid "A form must not contain these characters: %(chars)s"
 msgstr ""
@@ -5374,6 +5379,7 @@ msgid "Pie chart"
 msgstr ""
 
 #: src/indicators/models/indicator.py src/reports/spreadsheets/excel_report.py
+#: src/reports/tests/test_tasks_sheet.py
 msgid "Summary"
 msgstr ""
 
@@ -7385,6 +7391,7 @@ msgid "Page"
 msgstr ""
 
 #: src/reports/spreadsheets/action_print_layout.py
+#: src/reports/spreadsheets/excel_report.py
 msgid "Profiles"
 msgstr ""
 

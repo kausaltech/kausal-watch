@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import contextlib
+import unicodedata
 from typing import TYPE_CHECKING, ClassVar, Self
 
 import reversion
@@ -12,6 +12,8 @@ from django.db.models.functions import Lower
 from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
 from modeltrans.fields import TranslationField
 from wagtail.fields import RichTextField
+
+import sentry_sdk
 
 from kausal_common.i18n.helpers import convert_language_code
 
@@ -205,8 +207,13 @@ class PlanTerm(models.Model):
 
     def save(self, *args, **kwargs):
         # One spelling per language ('de-CH'), whatever the writer used
-        with contextlib.suppress(ValueError):
+        try:
             self.language = canonical_language(self.language)
+        except ValueError:
+            # Only `clean()` can refuse it; a direct ORM write stores the row, which no lookup uses
+            sentry_sdk.capture_message(
+                'Plan term saved in an unsupported language', level='warning', extras={'language': self.language}
+            )
         super().save(*args, **kwargs)
 
     def clean(self):
@@ -249,6 +256,8 @@ def validate_form_value(value: object) -> list[str]:
         errors.append(gettext('A form must not start or end with a space.'))
     if len(value) > MAX_FORM_LENGTH:
         errors.append(gettext('A form may have at most %(max)d characters.') % {'max': MAX_FORM_LENGTH})
+    if any(unicodedata.category(char).startswith('C') for char in value):
+        errors.append(gettext('A form must not contain line breaks or other control characters.'))
     forbidden = sorted(set(value) & FORBIDDEN_FORM_CHARACTERS)
     if forbidden:
         errors.append(gettext('A form must not contain these characters: %(chars)s') % {'chars': ' '.join(forbidden)})

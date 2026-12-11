@@ -4,6 +4,7 @@ import datetime
 import pathlib
 import re
 import typing
+import unicodedata
 from io import BytesIO
 from typing import Any
 
@@ -403,6 +404,7 @@ class ExcelReport:
         """Return the plan's term for tasks, made valid as a unique Excel sheet name."""
         name = self.plan.get_term(Concept.ACTION_TASK).label(PLURAL)
         name = re.sub(r'[\[\]:*?/\\]', ' ', name)
+        name = ''.join(' ' if unicodedata.category(char).startswith('C') else char for char in name)
         # Excel refuses a sheet name that starts or ends with an apostrophe
         name = name.strip().strip("'").strip()[:EXCEL_SHEET_NAME_MAX_LENGTH].strip("'") or _('Tasks')
         # The sheets added before and after this one
