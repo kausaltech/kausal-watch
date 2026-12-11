@@ -209,11 +209,13 @@ class ActionPermissionPolicy(ModelPermissionPolicy['Action', 'Plan', 'ActionQuer
         lock = obj.get_lock()
         return isinstance(lock, WorkflowLock) and lock.for_user(user)
 
+    def user_can_change(self, user: UserOrAnon, obj: Action) -> bool:
+        """Tell whether the user may change the action outside the admin; in review only its reviewers may."""
+        return ModelPermissionPolicy.user_has_permission_for_instance(self, user, 'change', obj)
+
     def user_can_submit(self, user: UserOrAnon, obj: Action) -> bool:
         """Tell whether the user may send the action's draft for review, which nobody may while it is in review."""
-        if obj.workflow_in_progress:
-            return False
-        return ModelPermissionPolicy.user_has_permission_for_instance(self, user, 'change', obj)
+        return not obj.workflow_in_progress and self.user_can_change(user, obj)
 
     def user_can_publish(self, user: UserOrAnon, obj: Action) -> bool:
         """Tell whether the user may publish the action's draft, which nobody may while it is in review."""
