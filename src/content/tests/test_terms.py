@@ -288,6 +288,14 @@ class TestCacheInvalidation:
         plan.clear_term_cache()
         assert not plan.get_term(Concept.ACTION, 'de').is_custom
 
+    def test_one_invalidation_per_plan_and_transaction(self, django_capture_on_commit_callbacks):
+        plan = _plan(other_languages=['en'])
+        with django_capture_on_commit_callbacks() as callbacks:
+            for concept in ('action', 'indicator'):
+                for language in ('fi', 'en'):
+                    PlanTerm.objects.create(plan=plan, concept=concept, language=language, forms={'sg': 'x'})
+        assert len(callbacks) == 1
+
     def test_refresh_from_db_forgets_cached_terms(self):
         plan = _plan()
         assert not plan.get_term(Concept.ACTION, 'fi').is_custom
