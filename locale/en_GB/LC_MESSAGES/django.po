@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:42+0200\n"
+"POT-Creation-Date: 2026-12-11 21:48+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: English (United Kingdom) <https://weblate.kausal.tech/projects/watch/django/en_GB/>\n"
@@ -4694,7 +4694,7 @@ msgid "Unknown attribute \"%(name)s\" for language %(language)s."
 msgstr ""
 
 #: src/content/templates/content/plan_terms_panel.html
-msgid "The words this plan uses instead of the presets above, in each of its languages. Enter them as they appear in the middle of a sentence (e.g. \"action\", \"Maßnahme\", \"KPI\"): the first letter is capitalized automatically at the start of a sentence. Leave a concept empty to use the preset."
+msgid "The words this plan uses instead of the presets above, in each of its languages. Enter them as they appear in the middle of a sentence (e.g. \"action\", \"Maßnahme\", \"KPI\"): the first letter is capitalized automatically at the start of a sentence. Leave a concept empty to use the term shown below its name: the preset or, for a regional variant, the term of its base language."
 msgstr ""
 
 #: src/content/templates/content/plan_terms_panel.html
@@ -4715,7 +4715,7 @@ msgid "Someone else has changed this term since you opened the page. Reload the 
 msgstr ""
 
 #: src/content/term_admin.py
-msgid "Enter every form, or leave them all empty to use the preset."
+msgid "Enter every form, or leave them all empty."
 msgstr ""
 
 #: src/content/term_admin.py

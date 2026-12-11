@@ -142,7 +142,7 @@ class TestTermGettext:
             assert term_gettext(OF_THE_PLAN, plan, concept=Concept.ACTION_TASK) == 'Tasks of the plan'
 
     def test_ngettext(self):
-        plan = _plan()
+        plan = _plan(other_languages=['en'])
         PlanTerm.objects.create(plan=plan, concept='action', language='en', forms={'sg': 'project', 'pl': 'projects'})
         with translation.override('en'):
             assert term_ngettext(ONE, MANY, 2, plan) % {'n': 2} == '2 projects'
@@ -279,6 +279,14 @@ class TestCacheInvalidation:
             SiteGeneralContent.objects.filter(plan=plan).delete()
         plan.refresh_from_db()
         assert plan.cache_invalidated_at > before
+
+    def test_terms_of_a_language_the_plan_no_longer_has_are_ignored(self):
+        plan = _plan(other_languages=['de'])
+        PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+        plan.other_languages = []
+        plan.save()
+        plan.clear_term_cache()
+        assert not plan.get_term(Concept.ACTION, 'de').is_custom
 
     def test_refresh_from_db_forgets_cached_terms(self):
         plan = _plan()

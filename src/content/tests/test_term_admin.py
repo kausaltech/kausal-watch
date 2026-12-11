@@ -150,9 +150,7 @@ def test_regional_variant_previews_the_base_language_term(plan, superuser):
     assert 'Projekt / Projekte' in action_row.fallback_label
     assert any('Projekte' in preview['text'] for preview in action_row.previews)
     data = bound.get_context_data()['script_data']
-    assert {'concept': 'action', 'language': 'de-CH', 'base': 'de', 'storedBase': {'sg': 'Projekt', 'pl': 'Projekte'}} in data[
-        'rows'
-    ]
+    assert {'concept': 'action', 'language': 'de-CH', 'base': 'de'} in data['rows']
     assert data['presets']['de-CH']['action']['strategy'] == {'sg': 'Strategie', 'pl': 'Strategien'}
     assert data['presetFields']['action'] == 'action_term'
 

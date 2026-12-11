@@ -1134,14 +1134,23 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         Return the plan's term for `concept` in `language` (default: the active language).
 
         A `PlanTerm` row for the language (or for its base language, e.g. 'de' for 'de-CH') wins;
-        otherwise the plan's preset (`general_content.action_term` etc.) is used.
+        otherwise the plan's preset (`general_content.action_term` etc.) is used. Only rows for the
+        plan's languages count: one left from a language the plan no longer has cannot be edited.
         """
         from content.models import SiteGeneralContent
         from content.terms import PRESET_FIELDS, base_language, normalize_language, preset_term
 
         language = normalize_language(language or translation.get_language() or self.primary_language)
+        plan_languages = {normalize_language(lang) for lang in [self.primary_language, *(self.other_languages or [])]}
         rows = self._get_term_rows()
-        row = rows.get((str(concept), language)) or rows.get((str(concept), base_language(language)))
+        row = next(
+            (
+                rows[(str(concept), candidate)]
+                for candidate in (language, base_language(language))
+                if candidate in plan_languages and (str(concept), candidate) in rows
+            ),
+            None,
+        )
         if row is not None:
             return row.to_term_forms(language)
         try:
