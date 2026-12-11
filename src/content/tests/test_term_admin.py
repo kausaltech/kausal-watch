@@ -235,3 +235,22 @@ def test_concurrent_edits_of_different_forms_of_a_term_both_stay(plan, superuser
     assert second.is_valid(), second.errors
     second.save()
     assert PlanTerm.objects.get(plan=plan, concept='action').forms == {'sg': 'Vorhaben', 'pl': 'Projektliste'}
+
+
+def test_editing_a_term_on_the_page_saves_it(client, plan, superuser):
+    """Submit the edit page's form as a browser would, with one term changed."""
+    import lxml.html
+
+    superuser.selected_admin_plan = plan
+    superuser.save()
+    client.force_login(superuser)
+    PlanTerm.objects.create(plan=plan, concept='action', language='de', forms={'sg': 'Projekt', 'pl': 'Projekte'})
+    url = reverse('wagtailsnippets_content_sitegeneralcontent:edit', args=[plan.general_content.pk])
+    page = lxml.html.fromstring(client.get(url).content)
+    form = next(f for f in page.forms if f.get('action') == url or f.find('.//*[@data-plan-terms]') is not None)
+    # The last of several fields with the same name wins, as in Django
+    data: dict[str, Any] = dict(form.form_values())
+    data[_field(Concept.ACTION, 'de', 'pl')] = 'Projektliste'
+    response = client.post(url, data)
+    assert response.status_code in (200, 302)
+    assert PlanTerm.objects.get(plan=plan, concept='action').forms == {'sg': 'Projekt', 'pl': 'Projektliste'}
