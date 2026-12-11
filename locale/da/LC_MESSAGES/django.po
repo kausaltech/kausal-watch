@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:02+0200\n"
+"POT-Creation-Date: 2026-12-11 21:08+0200\n"
 "PO-Revision-Date: 2026-06-09 11:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Danish <https://weblate.kausal.tech/projects/watch/django/da/>\n"
@@ -4667,6 +4667,11 @@ msgstr ""
 
 #: src/content/models.py
 msgid "A form must not contain line breaks or other control characters."
+msgstr ""
+
+#: src/content/models.py
+#, python-format
+msgid "A form must not start with any of these characters: %(chars)s"
 msgstr ""
 
 #: src/content/models.py

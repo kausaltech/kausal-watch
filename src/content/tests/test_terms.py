@@ -176,6 +176,9 @@ class TestPlanTermModel:
             {'sg': 'x' * 61},
             {'sg': 'han\x0bke'},
             {'sg': 'han\nke'},
+            {'sg': 'han\u2028ke'},
+            {'sg': '=hanke'},
+            {'sg': '-hanke'},
             ['hanke'],
         ],
     )

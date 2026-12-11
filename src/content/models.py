@@ -247,6 +247,10 @@ def canonical_language(language: str) -> str:
     return convert_language_code(code, 'iso')
 
 
+# What makes spreadsheet software take a cell for a formula
+FORMULA_PREFIXES = ('=', '+', '-', '@')
+
+
 def validate_form_value(value: object) -> list[str]:
     """Return the problems with one form's value; an empty list if there are none."""
     if not isinstance(value, str) or not value.strip():
@@ -256,8 +260,13 @@ def validate_form_value(value: object) -> list[str]:
         errors.append(gettext('A form must not start or end with a space.'))
     if len(value) > MAX_FORM_LENGTH:
         errors.append(gettext('A form may have at most %(max)d characters.') % {'max': MAX_FORM_LENGTH})
-    if any(unicodedata.category(char).startswith('C') for char in value):
+    if any(unicodedata.category(char)[0] == 'C' or unicodedata.category(char) in ('Zl', 'Zp') for char in value):
         errors.append(gettext('A form must not contain line breaks or other control characters.'))
+    if value.startswith(FORMULA_PREFIXES):
+        # A spreadsheet would take a heading made of the term (in a CSV export, say) for a formula
+        errors.append(
+            gettext('A form must not start with any of these characters: %(chars)s') % {'chars': ' '.join(FORMULA_PREFIXES)}
+        )
     forbidden = sorted(set(value) & FORBIDDEN_FORM_CHARACTERS)
     if forbidden:
         errors.append(gettext('A form must not contain these characters: %(chars)s') % {'chars': ' '.join(forbidden)})
