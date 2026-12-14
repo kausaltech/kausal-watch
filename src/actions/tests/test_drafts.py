@@ -35,6 +35,7 @@ from actions.tests.factories import (
 from admin_site.models import BuiltInFieldCustomization
 from audit_logging.models import PlanScopedModelLogEntry
 from people.tests.factories import PersonFactory
+from reports.tests.factories import ReportFactory, ReportTypeFactory
 
 if TYPE_CHECKING:
     from actions.models import Plan
@@ -436,3 +437,19 @@ class TestAttributes:
 
         assert response.status_code == 200
         assert 'Drafted' in response.content.decode()
+
+
+def test_report_export_shows_a_table_draft_only_after_publishing(moderated_plan):
+    action = ActionFactory.create(plan=moderated_plan, name='Live')
+    admin = h.plan_admin_for(action)
+    report = ReportFactory.create(type=ReportTypeFactory.create(plan=moderated_plan))
+
+    def exported_name() -> str:
+        versions = report.get_live_versions(action_ids=[action.pk], user=admin).actions
+        return versions[0].field_dict['name']
+
+    save(admin, action, fields={'name': 'Draft'})
+    assert exported_name() == 'Live'
+
+    publish(action, admin)
+    assert exported_name() == 'Draft'

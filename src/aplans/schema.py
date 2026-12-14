@@ -39,7 +39,8 @@ if True:  # so that import re-ordering won't touch these
     from images import schema as images_schema  # noqa: F401
 
 from actions import schema as actions_schema
-from actions.graphql_admin_schema import AdminQuery
+from actions.action_table import TableVersion
+from actions.graphql_admin_schema import ActionTableRow, AdminQuery, resolve_action_table
 from actions.models.action import Action, ActionContactPerson, ActionResponsibleParty
 from content.models import SiteGeneralContent
 from datasets import schema as datasets_schema
@@ -126,6 +127,16 @@ class Query(
         if user is None or not user.is_superuser:
             raise PermissionError('Admin namespace requires authenticated access')
         return get_admin_query()()
+
+    @sb.field(description='The rows of the action table of a plan, for its editors')
+    @staticmethod
+    def action_table(
+        root,
+        info: gql.Info,
+        plan: sb.ID,
+        version: TableVersion = TableVersion.DRAFT,
+    ) -> list[Annotated[ActionTableRow, sb.lazy('actions.graphql_admin_schema')]]:
+        return resolve_action_table(info, plan, version)
 
     def resolve_plan_organizations(  # noqa: C901, PLR0912, PLR0915
         self,
