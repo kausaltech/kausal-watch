@@ -6,7 +6,10 @@ from typing import TYPE_CHECKING, Any, TypeIs, cast
 import strawberry as sb
 import strawberry_django
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import PermissionDenied
 from django.forms import ValidationError
+from wagtail.actions.publish_revision import PublishRevisionAction
+from wagtail.models import WorkflowState
 
 from kausal_common.strawberry.errors import NotFoundError, PermissionDeniedError
 from kausal_common.strawberry.helpers import get_or_error
@@ -15,6 +18,7 @@ from kausal_common.users import user_or_bust
 
 from aplans import gql
 
+from actions.action_table import TableVersion, load_action_rows
 from actions.drafts import (
     UNCHANGED,
     ActionChanges,
@@ -47,6 +51,30 @@ if TYPE_CHECKING:
 
     from actions.models import Plan
     from actions.models.category import CategoryType
+
+
+@sb.type(description='Actions sent for review')
+class SubmitActionsResult:
+    ids: list[sb.ID] = sb.field(description='IDs of the actions sent for review')
+
+
+@sb.type(description='Attribute values of an action that publishing left unpublished')
+class UnpublishedAttributes:
+    action_id: sb.ID
+    attribute_type_ids: list[sb.ID]
+
+
+@sb.type(description='Actions published')
+class PublishActionsResult:
+    ids: list[sb.ID] = sb.field(description='IDs of the published actions')
+    unpublished_attributes: list[UnpublishedAttributes] = sb.field(
+        description='Draft attribute values the user may not publish; they stay in the draft'
+    )
+
+
+@sb.type(description='Result of moving an action')
+class MoveActionResult:
+    id: sb.ID
 
 
 @sb.type(description='Result of deleting actions')
@@ -503,19 +531,106 @@ class ActionMutations:
 
     @gql.mutation(
         permission_classes=[AuthenticatedOnly],
+        description=(
+            'Send the drafts of actions for review, as the action edit form does. Every action must have unsent '
+            'changes that the user may send, or none are sent.'
+        ),
+    )
+    def submit_actions_for_review(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> SubmitActionsResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        workflow = plan.features.moderation_workflow
+        if workflow is None:
+            raise ValidationError('This plan has no moderation workflow.')
+        user = user_or_bust(info.context.user)
+        policy = Action.permission_policy()
+        actions = _lock_actions(info, plan, action_ids)
+        for action in actions:
+            if not policy.user_can_submit(user, action):
+                raise PermissionDenied(f'You may not send action {action.identifier} for review.')
+            if not action.has_unpublished_changes:
+                raise ValidationError(f'Action {action.identifier} has no changes to send.')
+        for action in actions:
+            workflow_state = action.current_workflow_state
+            if workflow_state is not None and workflow_state.status == WorkflowState.STATUS_NEEDS_CHANGES:
+                workflow_state.resume(user)
+            else:
+                workflow.start(action, user)
+        return SubmitActionsResult(ids=[sb.ID(str(a.pk)) for a in actions])
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
+        description=(
+            'Publish the drafts of actions, as the action edit form does. Every action must have unpublished '
+            'changes that the user may publish, or none are published.'
+        ),
+    )
+    def publish_actions(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> PublishActionsResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        user = user_or_bust(info.context.user)
+        policy = Action.permission_policy()
+        actions = _lock_actions(info, plan, action_ids)
+        for action in actions:
+            if not policy.user_can_publish(user, action):
+                raise PermissionDenied(f'You may not publish action {action.identifier}.')
+            if not action.has_unpublished_changes or action.latest_revision is None:
+                raise ValidationError(f'Action {action.identifier} has no changes to publish.')
+        rows = load_action_rows(user, plan, TableVersion.DRAFT, [a.pk for a in actions])
+        unpublished = [
+            UnpublishedAttributes(
+                action_id=sb.ID(str(row.id)),
+                attribute_type_ids=[sb.ID(str(pk)) for pk in row.unpublishable_attribute_type_ids],
+            )
+            for row in rows
+            if row.unpublishable_attribute_type_ids
+        ]
+        for action in actions:
+            assert action.latest_revision is not None
+            PublishRevisionAction(action.latest_revision, user=user, log_action=True).execute(skip_permission_checks=True)
+        return PublishActionsResult(ids=[sb.ID(str(a.pk)) for a in actions], unpublished_attributes=unpublished)
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
+        description=(
+            'Move an action right after another one, or first when `afterActionId` is null. The order changes in '
+            'the published data at once, also on plans with moderation.'
+        ),
+    )
+    def move_action(
+        self, info: gql.Info, plan_id: sb.ID, action_id: sb.ID, after_action_id: sb.ID | None = None
+    ) -> MoveActionResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        user = user_or_bust(info.context.user)
+        builder = _ActionChangesBuilder(info, plan)
+        action = builder.get_action(action_id)
+        if not Action.permission_policy().user_can_change(user, action):
+            raise PermissionDenied(f'You may not move action {action.identifier}.')
+        after = builder.get_action(after_action_id) if after_action_id is not None else None
+        siblings = [a for a in plan.actions.get_queryset().select_for_update().order_by('order', 'pk') if a.pk != action.pk]
+        position = 0 if after is None else next(i for i, a in enumerate(siblings) if a.pk == after.pk) + 1
+        siblings.insert(position, action)
+        changed = []
+        for order, sibling in enumerate(siblings):
+            if sibling.order != order:
+                sibling.order = order
+                changed.append(sibling)
+        Action.objects.bulk_update(changed, ['order'])
+        return MoveActionResult(id=sb.ID(str(action.pk)))
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
         description='Delete actions of a plan. Returns the IDs of the deleted actions.',
     )
     def delete_actions(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> DeleteActionsResult:
         plan = gql.get_plan_or_error(info, plan_id)
         if plan.actions_locked:
-            raise PermissionDeniedError(info, 'Actions are locked for this plan.')
+            raise PermissionDenied('Actions are locked for this plan.')
         user = user_or_bust(info.context.user)
         builder = _ActionChangesBuilder(info, plan)
         actions = [builder.get_action(ref) for ref in action_ids]
         policy = Action.permission_policy()
         for action in actions:
             if not policy.gql_action_allowed(info, 'delete', obj=action):
-                raise PermissionDeniedError(info, f'You may not delete action {action.identifier}.')
+                raise PermissionDenied(f'You may not delete action {action.identifier}.')
         deleted_ids: list[sb.ID] = []
         for action in actions:
             PlanScopedModelLogEntry.objects.log_action(action, 'wagtail.delete', user=user)
@@ -539,6 +654,12 @@ class ActionMutations:
         else:
             action_id = _ActionChangesBuilder(info, plan).get_action(input.id).pk
         return Action.objects.get(pk=action_id)
+
+
+def _lock_actions(info: gql.Info, plan: Plan, refs: list[sb.ID]) -> list[Action]:
+    actions = [_ActionChangesBuilder(info, plan).get_action(ref) for ref in refs]
+    locked = {a.pk: a for a in Action.objects.filter(pk__in=[a.pk for a in actions]).select_for_update()}
+    return [locked[a.pk] for a in actions]
 
 
 def _is_set[T](value: T | None) -> TypeIs[T]:

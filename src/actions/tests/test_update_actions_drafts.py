@@ -276,7 +276,7 @@ def test_only_plan_admins_delete_actions(graphql_client_query, client, plan):
 
     client.force_login(h.make_contact_person(action))
     response = graphql_client_query(DELETE_ACTIONS, variables=variables)
-    assert 'errors' in response
+    assert response['data']['action']['deleteActions']['messages'][0]['kind'] == 'PERMISSION'
     assert Action.objects.filter(pk=action.pk).exists()
 
     client.force_login(h.make_plan_admin(plan))
@@ -294,5 +294,5 @@ def test_actions_cannot_be_deleted_while_locked(graphql_client_query, client, pl
 
     response = graphql_client_query(DELETE_ACTIONS, variables={'planId': str(plan.pk), 'actionIds': [str(action.pk)]})
 
-    assert 'errors' in response
+    assert response['data']['action']['deleteActions']['messages'][0]['kind'] == 'PERMISSION'
     assert Action.objects.filter(pk=action.pk).exists()

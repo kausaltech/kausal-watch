@@ -113,12 +113,13 @@ class ActionRow:
     contact_persons: list[RoleRow]
     attributes: list[AttributeRow]
     editable_attribute_type_ids: list[int]
+    unpublishable_attribute_type_ids: list[int]
     tasks: list[TaskRow]
     warnings: list[str]
 
 
-def load_action_rows(user: User, plan: Plan, version: TableVersion) -> list[ActionRow]:
-    return _RowLoader(user, plan, version).load()
+def load_action_rows(user: User, plan: Plan, version: TableVersion, action_ids: Iterable[int] | None = None) -> list[ActionRow]:
+    return _RowLoader(user, plan, version).load(action_ids)
 
 
 class _RowLoader:
@@ -128,19 +129,18 @@ class _RowLoader:
         self.version = version
         self.is_admin = user.is_general_admin_for_plan(plan)
 
-    def load(self) -> list[ActionRow]:
+    def load(self, action_ids: Iterable[int] | None = None) -> list[ActionRow]:
+        qs = self.plan.actions.get_queryset().visible_for_user(self.user)
+        if action_ids is not None:
+            qs = qs.filter(pk__in=list(action_ids))
         actions = list(
-            self.plan.actions
-            .get_queryset()
-            .visible_for_user(self.user)
-            .prefetch_related(
+            qs.prefetch_related(
                 'categories',
                 'responsible_parties',
                 'contact_persons',
                 'tasks__responsible_parties',
                 'tasks__contact_persons',
-            )
-            .order_by('order', 'pk')
+            ).order_by('order', 'pk')
         )
         ids = [a.pk for a in actions]
         self.attribute_types = list(Action.get_attribute_types_for_plan(self.plan))
@@ -221,6 +221,7 @@ class _RowLoader:
             contact_persons=[],
             attributes=[],
             editable_attribute_type_ids=[],
+            unpublishable_attribute_type_ids=[],
             tasks=[],
             warnings=[],
         )
@@ -238,7 +239,20 @@ class _RowLoader:
         row.editable_attribute_type_ids = [
             at.instance.pk for at in self.attribute_types if at.instance.is_instance_editable_by(self.user, self.plan, action)
         ]
+        if revision is not None:
+            row.unpublishable_attribute_type_ids = self._unpublishable(
+                action.pk, revision.content, row.editable_attribute_type_ids
+            )
         return row
+
+    def _unpublishable(self, action_id: int, content: dict[str, Any], editable_ids: list[int]) -> list[int]:
+        draft = self._content_attributes(action_id, [], content.get('attributes') or {})
+        live = self.live_attributes.get(action_id, {})
+        return [
+            type_id
+            for type_id, attribute in draft.items()
+            if type_id not in editable_ids and _normalized(attribute) != _normalized(live.get(type_id))
+        ]
 
     def _fill_from_live(self, row: ActionRow, action: Action) -> None:
         row.values = {name: getattr(action, name) for name in ACTION_VALUE_FIELDS}
@@ -269,7 +283,7 @@ class _RowLoader:
         row.category_ids = self._group_categories(content.get('categories') or [])
         row.responsible_parties = _content_roles(content.get('responsible_parties'), 'organization')
         row.contact_persons = _content_roles(content.get('contact_persons'), 'person')
-        row.attributes = self._content_attributes(row, content.get('attributes') or {})
+        row.attributes = list(self._content_attributes(row.id, row.warnings, content.get('attributes') or {}).values())
         row.tasks = [
             TaskRow(
                 id=task.get('pk'),
@@ -292,29 +306,31 @@ class _RowLoader:
                 result.setdefault(type_id, []).append(pk)
         return result
 
-    def _content_attributes(self, row: ActionRow, data: dict[str, dict[str, Any]]) -> list[AttributeRow]:
+    def _content_attributes(
+        self, action_id: int, warnings: list[str], data: dict[str, dict[str, Any]]
+    ) -> dict[int, AttributeRow]:
         known = {at.instance.pk: at.instance for at in self.attribute_types}
-        result: dict[int, AttributeRow] = dict(self.live_attributes.get(row.id, {}))
+        result: dict[int, AttributeRow] = dict(self.live_attributes.get(action_id, {}))
         for format_name, values in data.items():
             for str_id, value in values.items():
                 type_id = int(str_id)
                 if type_id not in known:
-                    row.warnings.append(
+                    warnings.append(
                         _(
                             'A field used in this draft no longer exists. The field and its value have been removed '
                             'from the draft.'
                         )
                     )
                     continue
-                result[type_id] = self._content_attribute(row, type_id, Format(format_name), value)
-        return list(result.values())
+                result[type_id] = self._content_attribute(warnings, type_id, Format(format_name), value)
+        return result
 
-    def _content_attribute(self, row: ActionRow, type_id: int, fmt: Format, value: Any) -> AttributeRow:
+    def _content_attribute(self, warnings: list[str], type_id: int, fmt: Format, value: Any) -> AttributeRow:
         attribute = AttributeRow(type_id)
         if fmt in (Format.ORDERED_CHOICE, Format.UNORDERED_CHOICE):
-            attribute.choice_id = self._known_option(row, value)
+            attribute.choice_id = self._known_option(warnings, value)
         elif fmt == Format.OPTIONAL_CHOICE_WITH_TEXT:
-            attribute.choice_id = self._known_option(row, value.get('choice'))
+            attribute.choice_id = self._known_option(warnings, value.get('choice'))
             attribute.text = (value.get('text') or {}).get('text')
         elif fmt in (Format.TEXT, Format.RICH_TEXT):
             attribute.text = (value or {}).get('text')
@@ -324,10 +340,10 @@ class _RowLoader:
             attribute.category_ids = [pk for pk in value or [] if pk in self.category_type_of]
         return attribute
 
-    def _known_option(self, row: ActionRow, option_id: int | None) -> int | None:
+    def _known_option(self, warnings: list[str], option_id: int | None) -> int | None:
         if option_id is None or option_id in self.option_ids:
             return option_id
-        row.warnings.append(_('A choice option used in this draft no longer exists. The selection has been cleared.'))
+        warnings.append(_('A choice option used in this draft no longer exists. The selection has been cleared.'))
         return None
 
     def _load_live_attributes(self, action_ids: list[int]) -> dict[int, dict[int, AttributeRow]]:
@@ -357,3 +373,10 @@ class _RowLoader:
 def _content_roles(items: list[dict[str, Any]] | None, target: str) -> list[RoleRow]:
     ordered = sorted(items or [], key=lambda item: item.get('order') or 0)
     return [RoleRow(item[target], item.get('role')) for item in ordered]
+
+
+def _normalized(attribute: AttributeRow | None) -> tuple[Any, ...] | None:
+    if attribute is None:
+        return None
+    values = (attribute.choice_id, attribute.text or None, attribute.numeric_value, tuple(sorted(attribute.category_ids)))
+    return None if values == (None, None, None, ()) else values

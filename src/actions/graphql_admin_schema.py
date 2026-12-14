@@ -149,6 +149,9 @@ class ActionTableRow:
     contact_persons: list[ActionTableRole]
     attributes: list[ActionTableAttribute] = sb.field(description='The values of the attributes the user may see')
     editable_attribute_type_ids: list[sb.ID]
+    unpublishable_attribute_type_ids: list[sb.ID] = sb.field(
+        description='Attributes whose draft values the user may not publish; publishing leaves them unpublished'
+    )
     tasks: list[ActionTableTask]
     warnings: list[str] = sb.field(description='Values of the draft that were lost because their field or choice was deleted')
 
@@ -204,6 +207,7 @@ def _to_row(row: ActionRow) -> ActionTableRow:
             for a in row.attributes
         ],
         editable_attribute_type_ids=_ids(row.editable_attribute_type_ids),
+        unpublishable_attribute_type_ids=_ids(row.unpublishable_attribute_type_ids),
         tasks=[
             ActionTableTask(
                 id=_id(t.id),
