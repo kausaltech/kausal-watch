@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:48+0200\n"
+"POT-Creation-Date: 2026-12-14 16:03+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -2728,6 +2728,10 @@ msgstr "toimenpideohjelmat"
 #: src/actions/models/plan.py
 msgid "Primary language must not be selected"
 msgstr "Ensisijainen kieli ei voi olla valittuna"
+
+#: src/actions/models/plan.py
+msgid "A plan cannot be superseded by itself or by a plan that it supersedes."
+msgstr "Ohjelmaa ei voi korvata sillä itsellään eikä ohjelmalla, jonka se korvaa."
 
 #: src/actions/models/plan.py src/actions/wagtail_admin.py
 msgid "Only one client can be marked as primary."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 21:48+0200\n"
+"POT-Creation-Date: 2026-12-14 16:03+0200\n"
 "PO-Revision-Date: 2026-09-28 07:48+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Hmong Daw <https://weblate.kausal.tech/projects/watch/django/mww/>\n"
@@ -2705,6 +2705,10 @@ msgstr ""
 
 #: src/actions/models/plan.py
 msgid "Primary language must not be selected"
+msgstr ""
+
+#: src/actions/models/plan.py
+msgid "A plan cannot be superseded by itself or by a plan that it supersedes."
 msgstr ""
 
 #: src/actions/models/plan.py src/actions/wagtail_admin.py
