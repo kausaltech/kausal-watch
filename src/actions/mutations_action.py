@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import nullcontext
 from datetime import date
 from typing import TYPE_CHECKING, Any, TypeIs, cast
 
@@ -29,6 +30,7 @@ from actions.drafts import (
     TaskChanges,
     save_action_changes,
 )
+from actions.mail import notify_batch_submission, submitting_in_batch
 from actions.models import (
     Action,
     ActionContactPerson,
@@ -549,12 +551,16 @@ class ActionMutations:
                 raise PermissionDenied(f'You may not send action {action.identifier} for review.')
             if not action.has_unpublished_changes:
                 raise ValidationError(f'Action {action.identifier} has no changes to send.')
-        for action in actions:
-            workflow_state = action.current_workflow_state
-            if workflow_state is not None and workflow_state.status == WorkflowState.STATUS_NEEDS_CHANGES:
-                workflow_state.resume(user)
-            else:
-                workflow.start(action, user)
+        batch = len(actions) > 1
+        with submitting_in_batch() if batch else nullcontext():
+            for action in actions:
+                workflow_state = action.current_workflow_state
+                if workflow_state is not None and workflow_state.status == WorkflowState.STATUS_NEEDS_CHANGES:
+                    workflow_state.resume(user)
+                else:
+                    workflow.start(action, user)
+        if batch:
+            notify_batch_submission(plan, actions, user)
         return SubmitActionsResult(ids=[sb.ID(str(a.pk)) for a in actions])
 
     @gql.mutation(

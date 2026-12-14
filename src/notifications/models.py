@@ -667,6 +667,8 @@ class InboxNotification(models.Model):
     content_object = GenericForeignKey('content_type', 'object_id')
     # The object's title when the notification was created, for when the object no longer exists
     object_title = models.CharField(max_length=1000, blank=True)
+    # For a notification about several objects of the content type: each one's ID and title, as `object_title`
+    items = models.JSONField(default=list, blank=True, verbose_name=_('items'))
     actor: FK[User | None] = models.ForeignKey(
         'users.User', on_delete=models.SET_NULL, null=True, blank=True, related_name='+', verbose_name=_('actor')
     )

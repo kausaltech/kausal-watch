@@ -20,6 +20,7 @@ from notifications.inbox import inbox_enabled
 from notifications.models import InboxNotification, InboxNotificationQuerySet
 
 if TYPE_CHECKING:
+    from django.db.models import Model
     from django.http import HttpRequest, HttpResponse, HttpResponseBase
     from django.utils.functional import Promise
 
@@ -79,7 +80,43 @@ NAMELESS_MESSAGES: dict[tuple[InboxNotification.Type, bool], Promise] = {
 }
 
 
+def _batch_message(notification: InboxNotification) -> str | None:
+    others = len(notification.items) - 1
+    params = {'title': notification.object_title, 'count': others, 'submitter': _name(notification.submitter)}
+    kind = _T(notification.type)
+    if kind == _T.ACTION_SUBMITTED and notification.submitter is not None:
+        return (
+            ngettext(
+                '"%(title)s" and %(count)d other, submitted by %(submitter)s, are waiting for your review.',
+                '"%(title)s" and %(count)d others, submitted by %(submitter)s, are waiting for your review.',
+                others,
+            )
+            % params
+        )
+    if kind == _T.ACTION_SUBMITTED:
+        return (
+            ngettext(
+                '"%(title)s" and %(count)d other are waiting for your review.',
+                '"%(title)s" and %(count)d others are waiting for your review.',
+                others,
+            )
+            % params
+        )
+    if kind == _T.ACTION_SUBMISSION_RECEIVED:
+        return (
+            ngettext(
+                '"%(title)s" and %(count)d other were received and are waiting for review.',
+                '"%(title)s" and %(count)d others were received and are waiting for review.',
+                others,
+            )
+            % params
+        )
+    return None
+
+
 def notification_message(notification: InboxNotification) -> str:
+    if notification.items and (message := _batch_message(notification)) is not None:
+        return message
     params = {
         'actor': _name(notification.actor),
         'submitter': _name(notification.submitter),
@@ -141,12 +178,27 @@ def open_view(request: HttpRequest, pk: int) -> HttpResponse:
     if notification.read_at is None:
         notification.read_at = timezone.now()
         notification.save(update_fields=['read_at'])
-    obj = notification.content_object
+    if notification.items:
+        item = next((i for i in notification.items if str(i['id']) == request.GET.get('item')), None)
+        if item is None:
+            raise Http404
+        obj, title = _item_object(notification, item['id']), item['title']
+    else:
+        obj, title = notification.content_object, notification.object_title
     url = AdminURLFinder(user).get_edit_url(obj) if obj is not None else None
     if url is None:
-        messages.warning(request, _('"%(title)s" is no longer available.') % {'title': notification.object_title})
+        messages.warning(request, _('"%(title)s" is no longer available.') % {'title': title})
         return redirect('notifications_inbox')
     return redirect(url)
+
+
+def _item_object(notification: InboxNotification, pk: int) -> Model | None:
+    if notification.content_type is None:
+        return None
+    model = notification.content_type.model_class()
+    if model is None:
+        return None
+    return model._default_manager.filter(pk=pk).first()
 
 
 def _back_to_inbox(request: HttpRequest) -> HttpResponse:

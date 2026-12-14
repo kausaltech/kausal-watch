@@ -1,0 +1,13 @@
+{% extends 'wagtailadmin/notifications/base.txt' %}
+{% load wagtailadmin_tags i18n %}
+{% base_url_setting default="" as base_url %}
+
+{% block content %}
+{% blocktrans trimmed count count=actions|length %}
+    Your {{ count }} action has been submitted for moderation. You will be notified when it has been reviewed:
+{% plural %}
+    Your {{ count }} actions have been submitted for moderation. You will be notified when they have been reviewed:
+{% endblocktrans %}
+{% for action in actions %}{% admin_edit_url action user as edit_url %}
+- {{ action|safe }}{% if edit_url %}: {{ base_url }}{{ edit_url }}{% endif %}{% endfor %}
+{% endblock %}

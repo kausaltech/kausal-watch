@@ -1,0 +1,5 @@
+{% load i18n %}{% blocktrans trimmed count count=actions|length with task=step_name|safe %}
+    {{ count }} action has been submitted for approval in moderation stage "{{ task }}"
+{% plural %}
+    {{ count }} actions have been submitted for approval in moderation stage "{{ task }}"
+{% endblocktrans %}
