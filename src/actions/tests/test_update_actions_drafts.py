@@ -296,3 +296,55 @@ def test_actions_cannot_be_deleted_while_locked(graphql_client_query, client, pl
 
     assert response['data']['action']['deleteActions']['messages'][0]['kind'] == 'PERMISSION'
     assert Action.objects.filter(pk=action.pk).exists()
+
+
+CREATE_ACTIONS = (
+    """
+    mutation($planId: ID!, $actions: [NewActionInput!]!) {
+        action {
+            createActions(planId: $planId, actions: $actions) {
+                ... on CreateActionsResult { ids }
+                ... OpInfo
+            }
+        }
+    }
+"""
+    + OP_INFO_FRAGMENT
+)
+
+
+def test_create_actions_publishes_them_with_their_values_in_place(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    first, second = ActionFactory.create(plan=plan), ActionFactory.create(plan=plan)
+    status = ActionStatusFactory.create(plan=plan)
+    client.force_login(h.make_plan_admin(plan))
+
+    response = graphql_client_query(
+        CREATE_ACTIONS,
+        variables={
+            'planId': str(plan.pk),
+            'actions': [
+                {'name': 'A', 'identifier': 'a', 'afterActionId': str(first.pk), 'statusId': str(status.pk)},
+                {'name': 'B', 'identifier': 'b', 'afterActionId': str(first.pk)},
+                {'name': 'C', 'identifier': 'c'},
+            ],
+        },
+    )
+
+    ids = [int(pk) for pk in response['data']['action']['createActions']['ids']]
+    a, b, c = (Action.objects.get(pk=pk) for pk in ids)
+    assert list(plan.actions.order_by('order').values_list('pk', flat=True)) == [c.pk, first.pk, a.pk, b.pk, second.pk]
+    assert a.status == status
+    assert not a.has_unpublished_changes
+
+
+def test_only_plan_admins_create_actions_in_a_batch(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    client.force_login(h.make_contact_person(ActionFactory.create(plan=plan)))
+
+    response = graphql_client_query(
+        CREATE_ACTIONS, variables={'planId': str(plan.pk), 'actions': [{'name': 'New', 'identifier': 'new'}]}
+    )
+
+    assert response['data']['action']['createActions']['messages'][0]['kind'] == 'PERMISSION'
+    assert not plan.actions.filter(identifier='new').exists()

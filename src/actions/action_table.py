@@ -94,6 +94,7 @@ class TaskRow:
 @dataclass
 class ActionRow:
     id: int
+    uuid: str
     latest_revision_id: int | None
     has_unsent_changes: bool
     in_review: bool
@@ -202,6 +203,7 @@ class _RowLoader:
             can_publish = False
         row = ActionRow(
             id=action.pk,
+            uuid=str(action.uuid),
             latest_revision_id=action.latest_revision_id,
             has_unsent_changes=action.has_unpublished_changes and not in_review,
             in_review=in_review,

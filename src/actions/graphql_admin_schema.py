@@ -10,6 +10,7 @@ from kausal_common.strawberry.errors import PermissionDeniedError
 from kausal_common.users import user_or_bust, user_or_none
 
 from aplans import gql
+from aplans.utils import RestrictedVisibilityModel
 
 from actions.action_table import ActionRow, ReadOnlyReason, TableVersion, load_action_rows
 from actions.models import Action, Plan
@@ -122,6 +123,7 @@ class ActionTableTask:
 @sb.type(description='An action in the action table, with its draft or published values and its draft state')
 class ActionTableRow:
     id: sb.ID
+    uuid: str
     latest_revision_id: sb.ID | None = sb.field(description='Send this back as the base revision when saving')
     has_unsent_changes: bool = sb.field(description='The action has a draft that has not been sent for review')
     in_review: bool
@@ -139,6 +141,7 @@ class ActionTableRow:
     description: str | None
     manual_status_reason: str | None
     visibility: str | None
+    visibility_display: str | None = sb.field(description='The visibility in the language of the request')
     internal_notes: str | None = sb.field(description='Only for plan admins')
     internal_admin_notes: str | None = sb.field(description='Only for plan admins')
     status_id: sb.ID | None
@@ -164,10 +167,17 @@ def _ids(values: list[int]) -> list[sb.ID]:
     return [sb.ID(str(v)) for v in values]
 
 
+def _visibility_display(value: str | None) -> str | None:
+    if value is None:
+        return None
+    return str(dict(RestrictedVisibilityModel.VisibilityState.choices).get(value, value))
+
+
 def _to_row(row: ActionRow) -> ActionTableRow:
     v = row.values
     return ActionTableRow(
         id=sb.ID(str(row.id)),
+        uuid=row.uuid,
         latest_revision_id=_id(row.latest_revision_id),
         has_unsent_changes=row.has_unsent_changes,
         in_review=row.in_review,
@@ -185,6 +195,7 @@ def _to_row(row: ActionRow) -> ActionTableRow:
         description=v.get('description'),
         manual_status_reason=v.get('manual_status_reason'),
         visibility=v.get('visibility'),
+        visibility_display=_visibility_display(v.get('visibility')),
         internal_notes=v.get('internal_notes'),
         internal_admin_notes=v.get('internal_admin_notes'),
         status_id=_id(row.status_id),
