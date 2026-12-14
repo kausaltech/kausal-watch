@@ -39,7 +39,8 @@ if True:  # so that import re-ordering won't touch these
     from images import schema as images_schema  # noqa: F401
 
 from actions import schema as actions_schema
-from actions.graphql_admin_schema import AdminQuery
+from actions.action_table import TableVersion
+from actions.graphql_admin_schema import ActionTableRow, AdminQuery, resolve_action_table, resolve_new_action_attribute_type_ids
 from actions.models.action import Action, ActionContactPerson, ActionResponsibleParty
 from content import schema as content_schema  # noqa: F401 (registers the Strawberry types)
 from content.models import SiteGeneralContent
@@ -127,6 +128,21 @@ class Query(
         if user is None or not user.is_superuser:
             raise PermissionError('Admin namespace requires authenticated access')
         return get_admin_query()()
+
+    @sb.field(description='The rows of the action table of a plan, for its editors')
+    @staticmethod
+    def action_table(
+        root,
+        info: gql.Info,
+        plan: sb.ID,
+        version: TableVersion = TableVersion.DRAFT,
+    ) -> list[Annotated[ActionTableRow, sb.lazy('actions.graphql_admin_schema')]]:
+        return resolve_action_table(info, plan, version)
+
+    @sb.field(description='The custom fields of actions that the user may fill in on an action they add in the action table')
+    @staticmethod
+    def action_table_new_action_attribute_type_ids(root, info: gql.Info, plan: sb.ID) -> list[sb.ID]:
+        return resolve_new_action_attribute_type_ids(info, plan)
 
     def resolve_plan_organizations(  # noqa: C901, PLR0912, PLR0915
         self,

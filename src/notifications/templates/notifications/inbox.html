@@ -30,10 +30,22 @@
                 {% for notification, message in rows %}
                     <li class="inbox__item {% if notification.read_at %}inbox__item--read{% else %}inbox__item--unread{% endif %}">
                         <div class="inbox__body">
-                            <a href="{% url 'notifications_inbox_open' notification.pk %}" class="inbox__link" id="inbox-message-{{ notification.pk }}">
-                                {% if not notification.read_at %}<span class="visuallyhidden">{% trans "Unread:" %}</span>{% endif %}
-                                {{ message }}
-                            </a>
+                            {% if notification.items %}
+                                <p class="inbox__link" id="inbox-message-{{ notification.pk }}">
+                                    {% if not notification.read_at %}<span class="visuallyhidden">{% trans "Unread:" %}</span>{% endif %}
+                                    {{ message }}
+                                </p>
+                                <ul class="inbox__items">
+                                    {% for item in notification.items %}
+                                        <li><a href="{% url 'notifications_inbox_open' notification.pk %}?item={{ item.id }}">{{ item.title }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <a href="{% url 'notifications_inbox_open' notification.pk %}" class="inbox__link" id="inbox-message-{{ notification.pk }}">
+                                    {% if not notification.read_at %}<span class="visuallyhidden">{% trans "Unread:" %}</span>{% endif %}
+                                    {{ message }}
+                                </a>
+                            {% endif %}
                             {% if notification.comment %}
                                 <blockquote class="inbox__comment">{{ notification.comment|linebreaksbr }}</blockquote>
                             {% endif %}

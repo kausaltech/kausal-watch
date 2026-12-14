@@ -26,6 +26,7 @@
 .inbox__item--read { background: var(--w-color-surface-header); }
 .inbox__item--read .inbox__link { font-weight: normal; color: var(--w-color-text-label); }
 .inbox__body { min-width: 0; }
+.inbox__items { margin: 0.25rem 0 0.5rem; padding-left: 1.25rem; list-style: disc; }
 .inbox__comment { margin: 0.5rem 0; padding-left: 0.75rem; border-left: 2px solid var(--w-color-border-furniture); }
 .inbox__meta { font-size: 0.85em; color: var(--w-color-grey-600); }
 .inbox .pagination { margin-top: 1rem; }
