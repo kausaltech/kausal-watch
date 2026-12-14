@@ -8,13 +8,17 @@ as edits in the action edit form do; on other plans `Action.save_revision()` pub
 from __future__ import annotations
 
 import math
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from enum import Enum
+from functools import cache
 from typing import TYPE_CHECKING, Any, Literal, cast
 
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import NON_FIELD_ERRORS, PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
+from wagtail.admin.rich_text import get_rich_text_editor_widget
+from wagtail.fields import RichTextField
 
 from kausal_common.i18n.helpers import convert_language_code
 from kausal_common.models.rich_text import make_editor_compatible
@@ -45,14 +49,14 @@ from orgs.models import Organization
 from people.models import Person
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Iterable, Iterator, Sequence
 
     from django.db.models import Model
-    from wagtail.fields import RichTextField
+    from wagtail.admin.rich_text.converters.contentstate import ContentstateConverter
     from wagtail.models import Revision
 
     from actions.attributes import AttributeType, AttributeValue
-    from actions.models import Plan
+    from actions.models import CategoryType, Plan
     from users.models import User
 
 
@@ -117,11 +121,33 @@ class LinkChange:
     title: str = ''
 
 
+# A task saved to the database has its primary key; a task that exists only in the draft has none, so it is
+# known by its position among the draft's new tasks, which the draft keeps in a fixed order
+type TaskKey = int | str
+
+
+def draft_task_key(index: int) -> str:
+    return f'draft-{index}'
+
+
+def keyed_tasks[T](tasks: Iterable[T]) -> dict[TaskKey, T]:
+    result: dict[TaskKey, T] = {}
+    new_count = 0
+    for task in tasks:
+        pk = task.get('pk') if isinstance(task, dict) else getattr(task, 'pk', None)
+        if pk is None:
+            result[draft_task_key(new_count)] = task
+            new_count += 1
+        else:
+            result[pk] = task
+    return result
+
+
 @dataclass
 class TaskChanges:
     """Changes to one task; a `task_id` of None creates a task."""
 
-    task_id: int | None = None
+    task_id: TaskKey | None = None
     fields: dict[str, Any] = field(default_factory=dict)
     responsible_party_ids: list[int] | None = None
     contact_person_ids: list[int] | None = None
@@ -132,14 +158,14 @@ class ActionChanges:
     """
     Changes to one action and its tasks, saved as one revision.
 
-    `base_revision_id` is the latest revision the client loaded the action at; `UNCHANGED` skips the conflict check
-    for clients that do not track revisions. `fields` maps names in `ACTION_FIELDS` to values; `status`,
-    `implementation_phase` and `primary_org` take a primary key. `category_ids` maps a category type's primary key to
-    the categories of that type. A relation left as None is unchanged.
+    `base_version` is the action's `version` when the client loaded it; `UNCHANGED` skips the conflict check.
+    `fields` maps names in `ACTION_FIELDS` to values; `status`, `implementation_phase` and `primary_org` take a primary
+    key. `category_ids` maps a category type's primary key to the categories of that type. A relation left as None is
+    unchanged.
     """
 
     action_id: int
-    base_revision_id: int | None | _Unchanged
+    base_version: int | _Unchanged
     fields: dict[str, Any] = field(default_factory=dict)
     category_ids: dict[int, list[int]] | None = None
     responsible_parties: list[ResponsiblePartyChange] | None = None
@@ -147,7 +173,7 @@ class ActionChanges:
     links: list[LinkChange] | None = None
     attributes: list[AttributeChange] = field(default_factory=list)
     tasks: list[TaskChanges] = field(default_factory=list)
-    deleted_task_ids: list[int] = field(default_factory=list)
+    deleted_task_ids: list[TaskKey] = field(default_factory=list)
 
 
 @dataclass
@@ -156,31 +182,52 @@ class SaveResult:
     outdated_action_ids: list[int]
 
 
-def save_action_changes(user: User, plan: Plan, changes: Sequence[ActionChanges]) -> SaveResult:
+def save_action_changes(
+    user: User, plan: Plan, changes: Sequence[ActionChanges], error_keys: Sequence[str] | None = None
+) -> SaveResult:
     """
     Save the changes of each action as a new revision of it.
 
-    An action whose latest revision is no longer the one the client loaded is not saved but returned as outdated,
+    An action that has changed since the client loaded it is not saved but returned as outdated,
     and the others are saved. Any other error rejects the whole batch.
+
+    Validation errors are keyed by the action's entry in `error_keys`, or by its ID, then by the field.
     """
     writer = _DraftWriter(user, plan)
     result = SaveResult(revisions=[], outdated_action_ids=[])
     with transaction.atomic():
         actions = Action.objects.filter(plan=plan, pk__in=[c.action_id for c in changes]).select_for_update().order_by('pk')
         actions_by_id = {action.pk: action for action in actions}
-        for action_changes in changes:
+        for index, action_changes in enumerate(changes):
             action = actions_by_id.get(action_changes.action_id)
             if action is None:
                 raise ValidationError(
                     # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
                     term_gettext('[[T]] %(id)d does not exist in this plan.', plan) % {'id': action_changes.action_id}
                 )
-            base_revision_id = action_changes.base_revision_id
-            if base_revision_id is not UNCHANGED and action.latest_revision_id != base_revision_id:
+            if action_changes.base_version is not UNCHANGED and action.version != action_changes.base_version:
                 result.outdated_action_ids.append(action.pk)
                 continue
-            result.revisions.append(writer.save(action, action_changes))
+            with errors_under(error_keys[index] if error_keys is not None else str(action.pk)):
+                result.revisions.append(writer.save(action, action_changes))
     return result
+
+
+def keyed_errors(key: str, error: ValidationError) -> ValidationError:
+    """Put the errors under `key`, e.g. `12.identifier` for a field error of the action with `key` 12."""
+    if not hasattr(error, 'error_dict'):
+        return ValidationError({key: error.messages})
+    return ValidationError({
+        key if field == NON_FIELD_ERRORS else f'{key}.{field}': messages for field, messages in error.message_dict.items()
+    })
+
+
+@contextmanager
+def errors_under(key: str) -> Iterator[None]:
+    try:
+        yield
+    except ValidationError as error:
+        raise keyed_errors(key, error) from error
 
 
 class _DraftWriter:
@@ -194,30 +241,41 @@ class _DraftWriter:
     def save(self, action: Action, changes: ActionChanges) -> Revision[Action]:
         if not Action.permission_policy().user_can_change(self.user, action):
             raise PermissionDenied(_('You may not change "%(action)s".') % {'action': action})
-        draft = action.get_latest_revision_as_object()
+        draft = self._base_of(action)
         if draft.draft_attributes is None:
             draft.draft_attributes = DraftAttributes()
         self._apply_fields(action, draft, changes.fields)
         if changes.category_ids is not None:
             self._apply_categories(draft, changes.category_ids)
         if changes.responsible_parties is not None:
-            self._apply_responsible_parties(action, draft, changes.responsible_parties)
+            with errors_under('responsible_parties'):
+                self._apply_responsible_parties(action, draft, changes.responsible_parties)
         if changes.contact_persons is not None:
-            self._apply_contact_persons(action, draft, changes.contact_persons)
+            with errors_under('contact_persons'):
+                self._apply_contact_persons(action, draft, changes.contact_persons)
         if changes.links is not None:
-            self._apply_links(action, draft, changes.links)
+            with errors_under('links'):
+                self._apply_links(action, draft, changes.links)
         for attribute_change in changes.attributes:
-            self._apply_attribute(action, draft, attribute_change)
+            with errors_under(f'attribute.{attribute_change.attribute_type_id}'):
+                self._apply_attribute(action, draft, attribute_change)
         if changes.tasks or changes.deleted_task_ids:
-            self._apply_tasks(action, draft, changes.tasks, changes.deleted_task_ids)
+            with errors_under('tasks'):
+                self._apply_tasks(action, draft, changes.tasks, changes.deleted_task_ids)
         return draft.save_revision(user=self.user, log_action=True)
+
+    def _base_of(self, action: Action) -> Action:
+        # As the edit form: without moderation, a draft left from when the plan had it is ignored and replaced
+        if self.plan.features.enable_moderation_workflow or not action.has_unpublished_changes:
+            return action.get_latest_revision_as_object()
+        return Action.objects.get(pk=action.pk)
 
     def _check_field(self, model: type[Model], field_name: str, action: Action) -> None:
         user, plan = self.user, self.plan
         visible = BuiltInFieldCustomization.is_field_visible_for(user, plan, model, field_name, action, self.customizations)
         editable = BuiltInFieldCustomization.is_field_editable_by(user, plan, model, field_name, action, self.customizations)
         if not (visible and editable):
-            raise PermissionDenied(_('You may not change the field "%(field)s".') % {'field': field_name})
+            raise ValidationError(_('You may not change this field.'))
 
     def _apply_fields(self, action: Action, draft: Action, fields: dict[str, Any]) -> None:
         features = self.plan.features
@@ -228,23 +286,27 @@ class _DraftWriter:
             'primary_org': not features.has_action_primary_orgs and fields.get('primary_org') is not None,
         }
         for field_name, value in fields.items():
-            if field_name not in ACTION_FIELDS or unavailable.get(field_name, False):
-                raise ValidationError(_('The field "%(field)s" cannot be changed here.') % {'field': field_name})
-            if field_name in ADMIN_ONLY_ACTION_FIELDS and not self.user.is_general_admin_for_plan(self.plan):
-                raise PermissionDenied(_('You may not change the field "%(field)s".') % {'field': field_name})
-            self._check_field(Action, field_name, action)
-            if field_name == 'status':
-                draft.status = None if value is None else self._get_plan_object(self.plan.action_statuses.all(), value)
-            elif field_name == 'implementation_phase':
-                draft.implementation_phase = (
-                    None if value is None else self._get_plan_object(self.plan.action_implementation_phases.all(), value)
-                )
-            elif field_name == 'primary_org':
-                self._apply_primary_org(draft, value)
-            else:
-                setattr(draft, field_name, value)
-            if field_name == 'identifier':
-                self._check_identifier_unique(str(value))
+            with errors_under(field_name):
+                self._apply_field(action, draft, field_name, value, unavailable=unavailable.get(field_name, False))
+
+    def _apply_field(self, action: Action, draft: Action, field_name: str, value: Any, unavailable: bool) -> None:
+        if field_name not in ACTION_FIELDS or unavailable:
+            raise ValidationError(_('The field "%(field)s" cannot be changed here.') % {'field': field_name})
+        if field_name in ADMIN_ONLY_ACTION_FIELDS and not self.user.is_general_admin_for_plan(self.plan):
+            raise PermissionDenied(_('You may not change the field "%(field)s".') % {'field': field_name})
+        self._check_field(Action, field_name, action)
+        if field_name == 'status':
+            draft.status = None if value is None else self._get_plan_object(self.plan.action_statuses.all(), value)
+        elif field_name == 'implementation_phase':
+            draft.implementation_phase = (
+                None if value is None else self._get_plan_object(self.plan.action_implementation_phases.all(), value)
+            )
+        elif field_name == 'primary_org':
+            self._apply_primary_org(draft, value)
+        else:
+            setattr(draft, field_name, clean_if_rich_text(Action, field_name, value))
+        if field_name == 'identifier':
+            self._check_identifier_unique(str(value), action)
 
     def _apply_primary_org(self, draft: Action, pk: int | None) -> None:
         if pk is not None and pk != draft.primary_org_id and pk not in self._get_available_ids('organizations'):
@@ -266,25 +328,29 @@ class _DraftWriter:
             raise ValidationError(_('%(pk)s is not available in this plan.') % {'pk': pk})
         return obj
 
-    def _check_identifier_unique(self, identifier: str) -> None:
-        if identifier in self.seen_identifiers:
-            raise ValidationError({'identifier': _('Identifier already exists')})
+    def _check_identifier_unique(self, identifier: str, action: Action) -> None:
+        taken = self.plan.actions.filter(identifier=identifier).exclude(pk=action.pk).exists()
+        if taken or identifier in self.seen_identifiers:
+            raise ValidationError(_('Identifier already exists'))
         self.seen_identifiers.add(identifier)
 
     def _apply_categories(self, draft: Action, category_ids: dict[int, list[int]]) -> None:
         category_types = {ct.pk: ct for ct in self.plan.category_types.all()}
         for type_id, ids in category_ids.items():
-            ct = category_types.get(type_id)
-            if ct is None or not ct.usable_for_actions or not ct.editable_for_actions:
-                raise ValidationError(_('Category type %(id)d cannot be changed here.') % {'id': type_id})
-            if not ct.is_instance_editable_by(self.user, self.plan, None):
-                raise PermissionDenied(_('You may not change the categories of type "%(type)s".') % {'type': ct})
-            if ct.select_widget == ct.SelectWidget.SINGLE and len(ids) > 1:
-                raise ValidationError(_('Only one category of type "%(type)s" can be chosen.') % {'type': ct})
-            categories = list(ct.categories.filter(pk__in=ids))
-            if len(categories) != len(set(ids)):
-                raise ValidationError(_('A category does not belong to the type "%(type)s".') % {'type': ct})
-            draft.set_categories(ct, list[Category | int](categories), save=False)
+            with errors_under(f'category_type.{type_id}'):
+                self._apply_category_type(draft, category_types.get(type_id), type_id, ids)
+
+    def _apply_category_type(self, draft: Action, ct: CategoryType | None, type_id: int, ids: list[int]) -> None:
+        if ct is None or not ct.usable_for_actions or not ct.editable_for_actions:
+            raise ValidationError(_('Category type %(id)d cannot be changed here.') % {'id': type_id})
+        if not ct.is_instance_editable_by(self.user, self.plan, None):
+            raise PermissionDenied(_('You may not change the categories of type "%(type)s".') % {'type': ct})
+        if ct.select_widget == ct.SelectWidget.SINGLE and len(ids) > 1:
+            raise ValidationError(_('Only one category of type "%(type)s" can be chosen.') % {'type': ct})
+        categories = list(ct.categories.filter(pk__in=ids))
+        if len(categories) != len(set(ids)):
+            raise ValidationError(_('A category does not belong to the type "%(type)s".') % {'type': ct})
+        draft.set_categories(ct, list[Category | int](categories), save=False)
 
     def _apply_responsible_parties(self, action: Action, draft: Action, parties: list[ResponsiblePartyChange]) -> None:
         self._check_field(Action, 'responsible_parties', action)
@@ -377,7 +443,7 @@ class _DraftWriter:
         )
         if attribute_type is None:
             if any(at.instance.pk == change.attribute_type_id for at in Action.get_attribute_types_for_plan(self.plan)):
-                raise PermissionDenied(_('You may not change this field.'))
+                raise ValidationError(_('You may not change this field.'))
             raise ValidationError(_('Attribute type %(id)d does not exist in this plan.') % {'id': change.attribute_type_id})
         assert draft.draft_attributes is not None
         current = attribute_type.get_draft_value(draft.draft_attributes)
@@ -385,14 +451,14 @@ class _DraftWriter:
         value = _build_attribute_value(attribute_type, change, current, committed)
         draft.draft_attributes.update(attribute_type, value)
 
-    def _apply_tasks(self, action: Action, draft: Action, changes: list[TaskChanges], deleted_ids: list[int]) -> None:
+    def _apply_tasks(self, action: Action, draft: Action, changes: list[TaskChanges], deleted_ids: list[TaskKey]) -> None:
         self._check_field(Action, 'tasks', action)
-        tasks_by_id = {task.pk: task for task in draft.tasks.all()}
+        tasks_by_id = keyed_tasks(draft.tasks.all())
         for task_id in deleted_ids:
             if tasks_by_id.pop(task_id, None) is None:
-                raise ValidationError(_('Task %(id)d does not belong to "%(action)s".') % {'id': task_id, 'action': action})
+                raise ValidationError(_('Task %(id)s does not belong to "%(action)s".') % {'id': task_id, 'action': action})
         tasks = list(tasks_by_id.values())
-        for task_changes in changes:
+        for index, task_changes in enumerate(changes):
             if task_changes.task_id is None:
                 task = ActionTask(action=draft)
                 tasks.append(task)
@@ -400,10 +466,11 @@ class _DraftWriter:
                 existing_task = tasks_by_id.get(task_changes.task_id)
                 if existing_task is None:
                     raise ValidationError(
-                        _('Task %(id)d does not belong to "%(action)s".') % {'id': task_changes.task_id, 'action': action}
+                        _('Task %(id)s does not belong to "%(action)s".') % {'id': task_changes.task_id, 'action': action}
                     )
                 task = existing_task
-            self._apply_task_changes(action, task, task_changes)
+            with errors_under(str(index)):
+                self._apply_task_changes(action, task, task_changes)
         draft.tasks.set(tasks)
 
     def _apply_task_changes(self, action: Action, task: ActionTask, changes: TaskChanges) -> None:
@@ -411,8 +478,9 @@ class _DraftWriter:
         for field_name, value in changes.fields.items():
             if field_name not in TASK_FIELDS:
                 raise ValidationError(_('The field "%(field)s" cannot be changed here.') % {'field': field_name})
-            self._check_field(ActionTask, field_name, action)
-            setattr(task, field_name, value)
+            with errors_under(field_name):
+                self._check_field(ActionTask, field_name, action)
+            setattr(task, field_name, clean_if_rich_text(ActionTask, field_name, value))
         if changes.responsible_party_ids is not None:
             self._apply_task_assignments(action, task, 'responsible_parties', changes.responsible_party_ids)
         if changes.contact_person_ids is not None:
@@ -439,7 +507,8 @@ class _DraftWriter:
             return
         if not self.plan.features.has_action_task_assignees:
             raise ValidationError(_('Tasks have no assignees in this plan.'))
-        self._check_field(ActionTask, relation_name, action)
+        with errors_under(relation_name):
+            self._check_field(ActionTask, relation_name, action)
         unavailable = [pk for pk in ids if pk not in available and pk not in existing]
         if unavailable:
             raise ValidationError(_('%(id)d is not available in this plan.') % {'id': unavailable[0]})
@@ -485,7 +554,7 @@ def _build_choice_with_text_value(
     option = _get_choice_option(instance, option_id, current_choice)
     text_vals = _current_text_vals(instance, current, committed)
     if change.text is not UNCHANGED:
-        text_vals['text'] = _clean_rich_text(change.text or '')
+        text_vals['text'] = clean_rich_text(change.text or '')
     return OptionalChoiceWithTextAttributeValue(option, text_vals)
 
 
@@ -497,7 +566,7 @@ def _build_text_value(
     text = change.text or ''
     text_vals = _current_text_vals(instance, current, committed)
     is_rich_text = instance.format == AttributeTypeModel.AttributeFormat.RICH_TEXT
-    text_vals['text'] = _clean_rich_text(text) if is_rich_text else text
+    text_vals['text'] = clean_rich_text(text) if is_rich_text else text
     return GenericTextAttributeAttributeValue(text_vals)
 
 
@@ -556,6 +625,24 @@ def _current_text_vals(instance: AttributeTypeModel, current: AttributeValue | N
     return {key: getattr(committed, key, None) or '' for key in keys}
 
 
-def _clean_rich_text(text: str) -> str:
-    rich_text_field = cast('RichTextField[Any, Any]', AttributeRichText._meta.get_field('text'))
-    return make_editor_compatible(text, rich_text_field) or ''
+def clean_rich_text(text: str, rich_text_field: RichTextField[Any, Any] | None = None) -> str:
+    if rich_text_field is None:
+        rich_text_field = cast('RichTextField[Any, Any]', AttributeRichText._meta.get_field('text'))
+    compatible = make_editor_compatible(text, rich_text_field) or ''
+    if '<' not in compatible:
+        return compatible
+    # As the editor would save it, which drops the markup it does not support, such as scripts and event handlers
+    converter = _rich_text_converter(rich_text_field)
+    return converter.to_database_format(converter.from_database_format(compatible))
+
+
+@cache
+def _rich_text_converter(rich_text_field: RichTextField[Any, Any]) -> ContentstateConverter:
+    return get_rich_text_editor_widget(rich_text_field.editor, features=rich_text_field.features).converter
+
+
+def clean_if_rich_text(model: type[Model], field_name: str, value: Any) -> Any:
+    model_field = model._meta.get_field(field_name)
+    if value is None or not isinstance(model_field, RichTextField):
+        return value
+    return clean_rich_text(value, model_field)
