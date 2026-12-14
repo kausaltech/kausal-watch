@@ -19,7 +19,7 @@ from elasticsearch import dsl as es_dsl
 from elasticsearch.dsl.types import LikeDocument
 from modelsearch import index
 from modelsearch.backends.base import FilterFieldError
-from modelsearch.backends.database.postgres.postgres import PostgresSearchBackend
+from modelsearch.backends.database.postgres.postgres import PostgresSearchAtomicRebuilder, PostgresSearchBackend
 from modelsearch.backends.elasticsearch8 import Elasticsearch8Mapping
 from modelsearch.backends.elasticsearchbase import ElasticsearchAtomicIndexRebuilder, ElasticsearchIndexRebuilder
 
@@ -29,8 +29,10 @@ from search.context import set_index_language
 
 if TYPE_CHECKING:
     from collections.abc import Generator
+    from types import TracebackType
 
     from django.db.models import Model, QuerySet
+    from django.db.transaction import Atomic
 
     from elasticsearch.dsl.response.hit import Hit
 
@@ -269,7 +271,60 @@ class TranslatedAutocompleteField(index.AutocompleteField):
         return get_modeltrans_field(self, cls)
 
 
-class WatchDefaultSearchBackend(PostgresSearchBackend):
+class WatchPostgresAtomicRebuilder(PostgresSearchAtomicRebuilder):
+    """
+    Atomic rebuilder whose transaction can be closed when the rebuild fails.
+
+    The upstream rebuilder enters its transaction in `start()` and leaves it only in
+    `finish()`, which the `update_index` command does not call when indexing raises. The
+    only other way out is `__del__`, which does not run while the failed task's exception
+    is still referenced, and which runs a query that fails if the connection was lost. A
+    Celery worker is then stuck inside the transaction and every later task fails with
+    "Cannot open a new connection in an atomic block". Call `abort_open_rebuilds()` when
+    the rebuild fails to roll the transaction back instead.
+    """
+
+    transaction: Atomic
+    transaction_opened: bool
+
+    def start(self):
+        # Before entering the transaction, so that a failure while starting is covered too
+        _open_rebuilders.append(self)
+        return super().start()
+
+    def finish(self):
+        super().finish()
+        _open_rebuilders.remove(self)
+
+    def abort(
+        self, exc_type: type[BaseException] | None, exc_value: BaseException | None, traceback: TracebackType | None
+    ) -> None:
+        """Roll back the rebuild after it failed with the given exception."""
+        # The signature follows `sys.exc_info()`, so that a command that calls `abort()`
+        # on failure can use this rebuilder as well.
+        if self in _open_rebuilders:
+            _open_rebuilders.remove(self)
+        if not self.transaction_opened:
+            return
+        # Also keeps `__del__` from trying to finish the rebuild later on
+        self.transaction_opened = False
+        self.transaction.__exit__(exc_type, exc_value, traceback)
+
+
+_open_rebuilders: list[WatchPostgresAtomicRebuilder] = []
+
+
+def abort_open_rebuilds(exc: BaseException) -> None:
+    """Roll back the transactions of the index rebuilds that `exc` interrupted."""
+    while _open_rebuilders:
+        _open_rebuilders[-1].abort(type(exc), exc, exc.__traceback__)
+
+
+class WatchPostgresSearchBackend(PostgresSearchBackend):
+    atomic_rebuilder_class = WatchPostgresAtomicRebuilder
+
+
+class WatchDefaultSearchBackend(WatchPostgresSearchBackend):
     """Search backend that forwards requests to the appropriate language backend."""
 
     def _get_admin_plan(self) -> Plan | None:

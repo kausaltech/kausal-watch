@@ -820,7 +820,7 @@ WAGTAILADMIN_USER_LOGIN_FORM = 'admin_site.forms.LoginForm'
 WAGTAILSEARCH_BACKENDS: dict[str, dict[str, Any]] = {
     # Will be overridden below if ELASTICSEARCH_URL is specified
     'default': {
-        'BACKEND': 'wagtail.search.backends.database',
+        'BACKEND': 'search.backends.WatchPostgresSearchBackend',
     },
 }
 
