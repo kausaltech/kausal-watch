@@ -848,6 +848,11 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         if self.primary_language in self.other_languages:
             raise ValidationError({'other_languages': _('Primary language must not be selected')})
 
+        if self.pk is not None and self.supersession_makes_a_cycle():
+            raise ValidationError({
+                'superseded_by': _('A plan cannot be superseded by itself or by a plan that it supersedes.'),
+            })
+
         if sum(1 for cp in self.clients.all() if cp.is_primary) > 1:
             raise ValidationError({'clients': _('Only one client can be marked as primary.')})
 
@@ -1637,22 +1642,40 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         qs: PlanQuerySet = Plan.objects.qs.filter(Q(id=self.id) | Q(parent_id=self.id))
         return qs
 
-    def get_superseded_plans(self, recursive=False) -> PlanQuerySet:
+    def get_superseded_plans(self, recursive=False, _seen: set[int] | None = None) -> PlanQuerySet:
         result = cast('PlanQuerySet', self.superseded_plans.all())
         if recursive:
+            # `_seen` stops at a cycle (which `clean()` refuses, but older data may have)
+            seen = _seen if _seen is not None else {self.pk}
             # To optimize, use recursive queries as in https://stackoverflow.com/a/39933958/14595546
             for child in list(result):
-                result |= child.get_superseded_plans(recursive=True)
+                if child.pk in seen:
+                    continue
+                seen.add(child.pk)
+                result |= child.get_superseded_plans(recursive=True, _seen=seen)
         return result
 
-    def get_superseding_plans(self, recursive=False, user=None):
-        if self.superseded_by is None:
+    def get_superseding_plans(self, recursive=False, user=None, _seen: set[int] | None = None):
+        seen = _seen if _seen is not None else {self.pk}
+        if self.superseded_by is None or self.superseded_by.pk in seen:
             return []
+        seen.add(self.superseded_by.pk)
         result = [self.superseded_by] if self.superseded_by.is_visible_for_user(user) else []
         if recursive:
             # To optimize, use recursive queries as in https://stackoverflow.com/a/39933958/14595546
-            result += self.superseded_by.get_superseding_plans(recursive=True, user=user)
+            result += self.superseded_by.get_superseding_plans(recursive=True, user=user, _seen=seen)
         return result
+
+    def supersession_makes_a_cycle(self) -> bool:
+        """Tell whether this plan is superseded by itself, directly or through the plans that supersede it."""
+        seen: set[int] = set()
+        plan = self.superseded_by
+        while plan is not None and plan.pk not in seen:
+            if plan.pk == self.pk:
+                return True
+            seen.add(plan.pk)
+            plan = plan.superseded_by
+        return False
 
     def get_action_days_until_considered_stale(self):
         days = self.action_days_until_considered_stale
