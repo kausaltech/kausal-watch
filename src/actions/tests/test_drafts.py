@@ -38,6 +38,7 @@ from admin_site.models import BuiltInFieldCustomization
 from audit_logging.models import PlanScopedModelLogEntry
 from orgs.tests.factories import OrganizationFactory
 from people.tests.factories import PersonFactory
+from reports.tests.factories import ReportFactory, ReportTypeFactory
 
 if TYPE_CHECKING:
     from actions.models import Plan
@@ -46,6 +47,7 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.django_db
 
 Format = AttributeType.AttributeFormat
+WHY = '<p data-block-key="why01">Why</p>'
 
 
 @pytest.fixture
@@ -396,12 +398,12 @@ class TestAttributes:
         action = ActionFactory.create(plan=moderated_plan)
         user = h.plan_admin_for(action)
 
-        save(user, action, attributes=[AttributeChange(attribute_type.pk, choice_id=first.pk, text='<p>Why</p>')])
+        save(user, action, attributes=[AttributeChange(attribute_type.pk, choice_id=first.pk, text=WHY)])
         save(user, action, attributes=[AttributeChange(attribute_type.pk, choice_id=second.pk)])
         publish(action, user)
 
         attribute = stored(attribute_type, action).get()
-        assert (attribute.choice, attribute.text) == (second, '<p>Why</p>')
+        assert (attribute.choice, attribute.text) == (second, WHY)
 
     def test_category_choice_is_published(self, moderated_plan):
         category_type = CategoryTypeFactory.create(plan=moderated_plan)
@@ -463,3 +465,55 @@ class TestAttributes:
 
         assert response.status_code == 200
         assert 'Drafted' in response.content.decode()
+
+
+def test_report_export_shows_a_table_draft_only_after_publishing(moderated_plan):
+    action = ActionFactory.create(plan=moderated_plan, name='Live')
+    admin = h.plan_admin_for(action)
+    report = ReportFactory.create(type=ReportTypeFactory.create(plan=moderated_plan))
+
+    def exported_name() -> str:
+        versions = report.get_live_versions(action_ids=[action.pk], user=admin).actions
+        return versions[0].field_dict['name']
+
+    save(admin, action, fields={'name': 'Draft'})
+    assert exported_name() == 'Live'
+
+    publish(action, admin)
+    assert exported_name() == 'Draft'
+
+
+class TestRichText:
+    UNSAFE = '<p>Kept<img src="x" onerror="alert(1)"/> <a href="javascript:alert(2)">link</a></p>'
+
+    def assert_cleaned(self, html: str | None) -> None:
+        assert html is not None
+        assert 'Kept' in html
+        assert 'onerror' not in html
+        assert 'javascript:' not in html
+
+    def test_the_description_is_saved_as_the_editor_would_save_it(self, moderated_plan):
+        action = ActionFactory.create(plan=moderated_plan)
+
+        save(h.plan_admin_for(action), action, fields={'description': self.UNSAFE})
+
+        self.assert_cleaned(draft(action).description)
+
+    def test_task_details_are_saved_as_the_editor_would_save_them(self, moderated_plan):
+        action = ActionFactory.create(plan=moderated_plan)
+        task = ActionTaskFactory.create(action=action)
+
+        save(h.plan_admin_for(action), action, tasks=[TaskChanges(task_id=task.pk, fields={'details': self.UNSAFE})])
+
+        [saved] = draft(action).tasks.all()
+        self.assert_cleaned(saved.details)
+
+    def test_rich_text_attributes_are_saved_as_the_editor_would_save_them(self, moderated_plan):
+        attribute_type = action_attribute_type(moderated_plan, Format.RICH_TEXT)
+        action = ActionFactory.create(plan=moderated_plan)
+        user = h.plan_admin_for(action)
+
+        save(user, action, attributes=[AttributeChange(attribute_type.pk, text=self.UNSAFE)])
+        publish(action, user)
+
+        self.assert_cleaned(stored(attribute_type, action).get().text)

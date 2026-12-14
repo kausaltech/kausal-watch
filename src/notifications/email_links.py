@@ -48,7 +48,10 @@ def with_notification_param(url: str, user: User | None, obj: Model) -> str:
     if not notifications or user is None:
         return url
     notification = notifications.get(user.pk)
-    if notification is None or notification.object_id != str(obj.pk):
+    if notification is None:
+        return url
+    in_items = any(item['id'] == obj.pk for item in notification.items)
+    if notification.object_id != str(obj.pk) and not in_items:
         return url
     if notification.content_type_id != ContentType.objects.get_for_model(obj).pk:
         return url

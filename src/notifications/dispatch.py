@@ -24,7 +24,7 @@ def dispatch(
     recipients: Iterable[User],
     *,
     send_email: Callable[[Sequence[User]], object],
-    obj: Model,
+    obj: Model | Sequence[Model],
     plan: Plan | None = None,
     actor: User | None = None,
     comment: str = '',
