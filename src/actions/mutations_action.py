@@ -28,6 +28,7 @@ from actions.drafts import (
     LinkChange,
     ResponsiblePartyChange,
     TaskChanges,
+    TaskKey,
     save_action_changes,
 )
 from actions.mail import notify_batch_submission, submitting_in_batch
@@ -750,6 +751,18 @@ def _lock_actions(info: gql.Info, plan: Plan, refs: list[sb.ID]) -> list[Action]
     return [locked[a.pk] for a in actions]
 
 
+def _task_key(value: Any) -> TaskKey | None:
+    if value is None:
+        return None
+    return _task_key_or_bust(value)
+
+
+def _task_key_or_bust(value: Any) -> TaskKey:
+    if isinstance(value, str) and value.startswith('draft-'):
+        return value
+    return _to_int(value)
+
+
 def _is_set[T](value: T | None) -> TypeIs[T]:
     return value is not sb.UNSET and value is not None
 
@@ -802,7 +815,7 @@ class _ActionChangesBuilder:
         if _is_set(input.tasks):
             changes.tasks = [self._task(t) for t in input.tasks]
         if _is_set(input.deleted_task_ids):
-            changes.deleted_task_ids = [_to_int(pk) for pk in input.deleted_task_ids]
+            changes.deleted_task_ids = [_task_key_or_bust(pk) for pk in input.deleted_task_ids]
         if not (
             changes.fields
             or changes.category_ids is not None
@@ -889,7 +902,7 @@ class _ActionChangesBuilder:
             if maybe is not None:
                 fields[name] = maybe.value
         return TaskChanges(
-            task_id=_maybe_int(input.id),
+            task_id=_task_key(input.id),
             fields=fields,
             responsible_party_ids=None
             if input.responsible_party_ids is None

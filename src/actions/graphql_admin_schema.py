@@ -108,7 +108,7 @@ class ActionTableAttribute:
 
 @sb.type(description='A task of an action in the action table')
 class ActionTableTask:
-    id: sb.ID | None
+    id: sb.ID = sb.field(description='The ID, or for a task that exists only in the draft, a key to address it by')
     name: str | None
     state: str | None
     details: str | None
@@ -221,7 +221,7 @@ def _to_row(row: ActionRow) -> ActionTableRow:
         unpublishable_attribute_type_ids=_ids(row.unpublishable_attribute_type_ids),
         tasks=[
             ActionTableTask(
-                id=_id(t.id),
+                id=sb.ID(str(t.id)),
                 name=t.values.get('name'),
                 state=t.values.get('state'),
                 details=t.values.get('details'),

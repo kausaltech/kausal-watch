@@ -18,6 +18,7 @@ from django.utils.translation import gettext as _
 from wagtail.admin.utils import get_user_display_name
 from wagtail.models import Revision, WorkflowState
 
+from actions.drafts import keyed_tasks
 from actions.models import (
     Action,
     AttributeCategoryChoice,
@@ -35,6 +36,7 @@ if TYPE_CHECKING:
 
     from django.db.models import QuerySet
 
+    from actions.drafts import TaskKey
     from actions.models import Plan
     from users.models import User
 
@@ -83,7 +85,7 @@ class AttributeRow:
 
 @dataclass
 class TaskRow:
-    id: int | None
+    id: TaskKey
     values: dict[str, Any]
     due_at: date | None
     completed_at: date | None
@@ -288,14 +290,14 @@ class _RowLoader:
         row.attributes = list(self._content_attributes(row.id, row.warnings, content.get('attributes') or {}).values())
         row.tasks = [
             TaskRow(
-                id=task.get('pk'),
+                id=key,
                 values={name: task.get(name) for name in TASK_VALUE_FIELDS},
                 due_at=parse_date(task['due_at']) if task.get('due_at') else None,
                 completed_at=parse_date(task['completed_at']) if task.get('completed_at') else None,
                 responsible_party_ids=[p['organization'] for p in task.get('responsible_parties') or []],
                 contact_person_ids=[p['person'] for p in task.get('contact_persons') or []],
             )
-            for task in content.get('tasks') or []
+            for key, task in keyed_tasks(content.get('tasks') or []).items()
         ]
         if content.get('updated_at'):
             row.updated_at = parse_datetime(content['updated_at'])

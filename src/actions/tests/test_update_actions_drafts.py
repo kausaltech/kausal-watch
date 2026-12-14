@@ -348,3 +348,29 @@ def test_only_plan_admins_create_actions_in_a_batch(graphql_client_query, client
 
     assert response['data']['action']['createActions']['messages'][0]['kind'] == 'PERMISSION'
     assert not plan.actions.filter(identifier='new').exists()
+
+
+def test_a_task_that_exists_only_in_the_draft_is_changed_by_its_key(graphql_client_query_data, plan, superuser):
+    h.enable_moderation(plan)
+    action = ActionFactory.create(plan=plan)
+    due = timezone.localdate() + timedelta(days=30)
+    update(graphql_client_query_data, plan, {'id': str(action.pk), 'tasks': [{'name': 'First', 'dueAt': due.isoformat()}]})
+    update(graphql_client_query_data, plan, {'id': str(action.pk), 'tasks': [{'name': 'Second', 'dueAt': due.isoformat()}]})
+    rows = graphql_client_query_data(
+        'query($plan: ID!) { actionTable(plan: $plan, version: DRAFT) { id tasks { id name } } }',
+        variables={'plan': str(plan.pk)},
+    )['actionTable']
+    keys = {task['name']: task['id'] for task in rows[0]['tasks']}
+    assert set(keys.values()) == {'draft-0', 'draft-1'}
+
+    update(
+        graphql_client_query_data,
+        plan,
+        {
+            'id': str(action.pk),
+            'tasks': [{'id': keys['First'], 'name': 'First renamed'}],
+            'deletedTaskIds': [keys['Second']],
+        },
+    )
+
+    assert [task.name for task in draft(action).tasks.all()] == ['First renamed']

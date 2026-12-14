@@ -44,7 +44,7 @@ from orgs.models import Organization
 from people.models import Person
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
+    from collections.abc import Iterable, Sequence
 
     from django.db.models import Model
     from wagtail.fields import RichTextField
@@ -116,11 +116,33 @@ class LinkChange:
     title: str = ''
 
 
+# A task saved to the database has its primary key; a task that exists only in the draft has none, so it is
+# known by its position among the draft's new tasks, which the draft keeps in a fixed order
+type TaskKey = int | str
+
+
+def draft_task_key(index: int) -> str:
+    return f'draft-{index}'
+
+
+def keyed_tasks[T](tasks: Iterable[T]) -> dict[TaskKey, T]:
+    result: dict[TaskKey, T] = {}
+    new_count = 0
+    for task in tasks:
+        pk = task.get('pk') if isinstance(task, dict) else getattr(task, 'pk', None)
+        if pk is None:
+            result[draft_task_key(new_count)] = task
+            new_count += 1
+        else:
+            result[pk] = task
+    return result
+
+
 @dataclass
 class TaskChanges:
     """Changes to one task; a `task_id` of None creates a task."""
 
-    task_id: int | None = None
+    task_id: TaskKey | None = None
     fields: dict[str, Any] = field(default_factory=dict)
     responsible_party_ids: list[int] | None = None
     contact_person_ids: list[int] | None = None
@@ -146,7 +168,7 @@ class ActionChanges:
     links: list[LinkChange] | None = None
     attributes: list[AttributeChange] = field(default_factory=list)
     tasks: list[TaskChanges] = field(default_factory=list)
-    deleted_task_ids: list[int] = field(default_factory=list)
+    deleted_task_ids: list[TaskKey] = field(default_factory=list)
 
 
 @dataclass
@@ -381,13 +403,13 @@ class _DraftWriter:
         value = _build_attribute_value(attribute_type, change, current, committed)
         draft.draft_attributes.update(attribute_type, value)
 
-    def _apply_tasks(self, action: Action, draft: Action, changes: list[TaskChanges], deleted_ids: list[int]) -> None:
+    def _apply_tasks(self, action: Action, draft: Action, changes: list[TaskChanges], deleted_ids: list[TaskKey]) -> None:
         self._check_field(Action, 'tasks', action)
-        tasks_by_id = {task.pk: task for task in draft.tasks.all()}
+        tasks_by_id = keyed_tasks(draft.tasks.all())
         for task_id in deleted_ids:
             if tasks_by_id.pop(task_id, None) is None:
                 raise ValidationError(
-                    _('Task %(id)d does not belong to action "%(action)s".') % {'id': task_id, 'action': action}
+                    _('Task %(id)s does not belong to action "%(action)s".') % {'id': task_id, 'action': action}
                 )
         tasks = list(tasks_by_id.values())
         for task_changes in changes:
@@ -398,7 +420,7 @@ class _DraftWriter:
                 existing_task = tasks_by_id.get(task_changes.task_id)
                 if existing_task is None:
                     raise ValidationError(
-                        _('Task %(id)d does not belong to action "%(action)s".') % {'id': task_changes.task_id, 'action': action}
+                        _('Task %(id)s does not belong to action "%(action)s".') % {'id': task_changes.task_id, 'action': action}
                     )
                 task = existing_task
             self._apply_task_changes(action, task, task_changes)
