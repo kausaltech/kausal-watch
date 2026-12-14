@@ -25,6 +25,7 @@ from actions.tests.factories import (
     CategoryTypeFactory,
     PlanFactory,
 )
+from audit_logging.models import PlanScopedModelLogEntry
 from people.tests.factories import PersonFactory
 
 if TYPE_CHECKING:
@@ -198,3 +199,100 @@ def test_an_invalid_action_rejects_the_whole_batch(graphql_client_query, plan):
     assert response['data']['action']['updateActions']['messages'][0]['kind'] == 'VALIDATION'
     valid.refresh_from_db()
     assert valid.name == 'Valid'
+
+
+CREATE_ACTION = (
+    """
+    mutation($input: ActionInput!) {
+        action {
+            createAction(input: $input) {
+                ... on Action { id }
+                ... OpInfo
+            }
+        }
+    }
+"""
+    + OP_INFO_FRAGMENT
+)
+
+DELETE_ACTIONS = (
+    """
+    mutation($planId: ID!, $actionIds: [ID!]!) {
+        action {
+            deleteActions(planId: $planId, actionIds: $actionIds) {
+                ... on DeleteActionsResult { ids }
+                ... OpInfo
+            }
+        }
+    }
+"""
+    + OP_INFO_FRAGMENT
+)
+
+
+def test_contact_person_saves_a_draft_of_their_own_action_only(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    own = ActionFactory.create(plan=plan, name='Own')
+    other = ActionFactory.create(plan=plan, name='Other')
+    client.force_login(h.make_contact_person(own))
+
+    response = graphql_client_query(
+        UPDATE_ACTIONS, variables={'planId': str(plan.pk), 'actions': [{'id': str(own.pk), 'name': 'Changed'}]}
+    )
+    assert response['data']['action']['updateActions']['ids'] == [str(own.pk)]
+    assert draft(own).name == 'Changed'
+    own.refresh_from_db()
+    assert own.name == 'Own'
+
+    response = graphql_client_query(
+        UPDATE_ACTIONS, variables={'planId': str(plan.pk), 'actions': [{'id': str(other.pk), 'name': 'Changed'}]}
+    )
+    assert response['data']['action']['updateActions']['messages'][0]['kind'] == 'PERMISSION'
+    assert draft(other).name == 'Other'
+
+
+def test_only_plan_admins_create_actions(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    variables = {'input': {'planId': str(plan.pk), 'name': 'New', 'identifier': 'new'}}
+
+    client.force_login(h.make_contact_person(ActionFactory.create(plan=plan)))
+    response = graphql_client_query(CREATE_ACTION, variables=variables)
+    assert 'errors' in response
+    assert not plan.actions.filter(identifier='new').exists()
+
+    plan_admin = h.make_plan_admin(plan)
+    client.force_login(plan_admin)
+    response = graphql_client_query(CREATE_ACTION, variables=variables)
+    action = plan.actions.get(identifier='new')
+    assert response['data']['action']['createAction']['id'] == str(action.pk)
+    assert not action.has_unpublished_changes
+    assert PlanScopedModelLogEntry.objects.filter(object_id=str(action.pk), action='wagtail.create').exists()
+
+
+def test_only_plan_admins_delete_actions(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    action = ActionFactory.create(plan=plan)
+    variables = {'planId': str(plan.pk), 'actionIds': [str(action.pk)]}
+
+    client.force_login(h.make_contact_person(action))
+    response = graphql_client_query(DELETE_ACTIONS, variables=variables)
+    assert 'errors' in response
+    assert Action.objects.filter(pk=action.pk).exists()
+
+    client.force_login(h.make_plan_admin(plan))
+    response = graphql_client_query(DELETE_ACTIONS, variables=variables)
+    assert response['data']['action']['deleteActions']['ids'] == [str(action.pk)]
+    assert not Action.objects.filter(pk=action.pk).exists()
+    assert PlanScopedModelLogEntry.objects.filter(object_id=str(action.pk), action='wagtail.delete').exists()
+
+
+def test_actions_cannot_be_deleted_while_locked(graphql_client_query, client, plan):
+    plan.actions_locked = True
+    plan.save()
+    action = ActionFactory.create(plan=plan)
+    client.force_login(h.make_plan_admin(plan))
+
+    response = graphql_client_query(DELETE_ACTIONS, variables={'planId': str(plan.pk), 'actionIds': [str(action.pk)]})
+
+    assert 'errors' in response
+    assert Action.objects.filter(pk=action.pk).exists()

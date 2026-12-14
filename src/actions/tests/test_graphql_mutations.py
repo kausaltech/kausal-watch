@@ -21,6 +21,7 @@ from actions.models.attributes import (
 )
 from actions.tests.factories import ActionFactory, AttributeTypeFactory, CategoryFactory, CategoryTypeFactory, PlanFactory
 from orgs.tests.factories import OrganizationFactory
+from people.tests.factories import PersonFactory
 
 if TYPE_CHECKING:
     from orgs.models import Organization
@@ -235,8 +236,8 @@ class TestMutationPermissions:
         )
         assert 'errors' in response
 
-    def test_action_mutations_require_superuser(self, graphql_client_query, client, user: User):
-        client.force_login(user)
+    def test_action_mutations_require_permission(self, graphql_client_query, client):
+        client.force_login(PersonFactory.create().user)
         response = graphql_client_query(
             CREATE_ACTION,
             variables={'input': {'planId': '1', 'name': 'x', 'identifier': 'x'}},
@@ -1229,8 +1230,8 @@ class TestUpdateActions:
         )
         assert 'errors' in response
 
-    def test_update_requires_superuser(self, graphql_client_query, client, user: User, plan: Plan):
-        client.force_login(user)
+    def test_update_requires_permission(self, graphql_client_query, client, plan: Plan):
+        client.force_login(PersonFactory.create().user)
         action = self._create_action(plan, 'upd-perm', 'Action Perm')
         response = graphql_client_query(
             UPDATE_ACTIONS,
@@ -1241,7 +1242,9 @@ class TestUpdateActions:
                 ],
             },
         )
-        assert 'errors' in response
+        assert response['data']['action']['updateActions']['messages'][0]['kind'] == 'PERMISSION'
+        action.refresh_from_db()
+        assert action.description != 'should fail'
 
 
 # -- update_action (singular) --------------------------------------------------
@@ -1959,8 +1962,8 @@ class TestUpdateAction:
         )
         assert 'errors' in response
 
-    def test_update_requires_superuser(self, graphql_client_query, client, user: User, plan: Plan):
-        client.force_login(user)
+    def test_update_requires_permission(self, graphql_client_query, client, plan: Plan):
+        client.force_login(PersonFactory.create().user)
         action = self._create_action(plan, 'ua-perm', 'Action Perm')
         response = graphql_client_query(
             UPDATE_ACTION,
@@ -1969,7 +1972,9 @@ class TestUpdateAction:
                 'input': {'id': str(action.pk), 'description': 'should fail'},
             },
         )
-        assert 'errors' in response
+        assert response['data']['action']['updateAction']['messages'][0]['kind'] == 'PERMISSION'
+        action.refresh_from_db()
+        assert action.description != 'should fail'
 
     def test_no_change_returns_action(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         """Sending an update with no fields should still return the action."""

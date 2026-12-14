@@ -10,7 +10,7 @@ from django.forms import ValidationError
 
 from kausal_common.strawberry.errors import NotFoundError, PermissionDeniedError
 from kausal_common.strawberry.helpers import get_or_error
-from kausal_common.strawberry.permissions import SuperuserOnly
+from kausal_common.strawberry.permissions import AuthenticatedOnly
 from kausal_common.users import user_or_bust
 
 from aplans import gql
@@ -39,6 +39,7 @@ from actions.models.category import Category
 from actions.schema import (
     ActionNode,
 )
+from audit_logging.models import PlanScopedModelLogEntry
 from orgs.models import Organization
 
 if TYPE_CHECKING:
@@ -46,6 +47,11 @@ if TYPE_CHECKING:
 
     from actions.models import Plan
     from actions.models.category import CategoryType
+
+
+@sb.type(description='Result of deleting actions')
+class DeleteActionsResult:
+    ids: list[sb.ID] = sb.field(description='IDs of the deleted actions')
 
 
 @sb.type(description='The revision an update saved for an action')
@@ -429,17 +435,13 @@ class ActionMutations:
         if input.links is not sb.UNSET and input.links is not None:
             self._set_action_links(info, action, input.links)
 
-    @gql.mutation(permission_classes=[SuperuserOnly])
+    @gql.mutation(permission_classes=[AuthenticatedOnly])
     def create_action(self, info: gql.Info, input: ActionInput) -> ActionNode:
-        from actions.models import Action
-        from orgs.models import Organization
-
-        # Get the plan
         plan = gql.get_plan_or_error(info, input.plan_id)
-        # FIXME: Check permissions after Action gets a PermissionPolicy
-
         if plan.actions_locked:
             raise PermissionDeniedError(info, 'Actions are locked for this plan.')
+        if not Action.permission_policy().gql_action_allowed(info, 'add', context=plan):
+            raise PermissionDeniedError(info, 'You may not create actions in this plan.')
 
         # Get primary org if provided
         primary_org: Organization | None = None
@@ -471,12 +473,13 @@ class ActionMutations:
         action.save()
 
         self._create_action_m2m(info, action, input)
+        PlanScopedModelLogEntry.objects.log_action(action, 'wagtail.create', user=user_or_bust(info.context.user))
 
         action = Action.objects.get(pk=action.pk)
         return cast('ActionNode', action)  # pyright: ignore[reportInvalidCast]
 
     @gql.mutation(
-        permission_classes=[SuperuserOnly],
+        permission_classes=[AuthenticatedOnly],
         description=(
             "Bulk update multiple actions. On a plan with moderation the changes go into the actions' drafts. "
             'Returns the count and IDs of updated actions.'
@@ -499,7 +502,29 @@ class ActionMutations:
         )
 
     @gql.mutation(
-        permission_classes=[SuperuserOnly],
+        permission_classes=[AuthenticatedOnly],
+        description='Delete actions of a plan. Returns the IDs of the deleted actions.',
+    )
+    def delete_actions(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> DeleteActionsResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        if plan.actions_locked:
+            raise PermissionDeniedError(info, 'Actions are locked for this plan.')
+        user = user_or_bust(info.context.user)
+        builder = _ActionChangesBuilder(info, plan)
+        actions = [builder.get_action(ref) for ref in action_ids]
+        policy = Action.permission_policy()
+        for action in actions:
+            if not policy.gql_action_allowed(info, 'delete', obj=action):
+                raise PermissionDeniedError(info, f'You may not delete action {action.identifier}.')
+        deleted_ids: list[sb.ID] = []
+        for action in actions:
+            PlanScopedModelLogEntry.objects.log_action(action, 'wagtail.delete', user=user)
+            deleted_ids.append(sb.ID(str(action.pk)))
+            action.delete()
+        return DeleteActionsResult(ids=deleted_ids)
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
         description=('Update one action. On a plan with moderation the changes go into its draft. Returns the published action.'),
         graphql_type=ActionNode,
     )
