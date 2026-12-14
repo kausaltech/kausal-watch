@@ -1329,6 +1329,7 @@ class TestUpdateAction:
         plan.features.save()
         action = self._create_action(plan, 'ua-editable', 'Original Name')
         org = OrganizationFactory.create(name='Primary Org')
+        plan.related_organizations.add(org)
 
         data = graphql_client_query_data(
             UPDATE_ACTION,
@@ -1373,7 +1374,7 @@ class TestUpdateAction:
         data = response['data']['action']['updateAction']
         assert 'errors' not in response
         assert data['messages'][0]['kind'] == 'VALIDATION'
-        assert data['messages'][0]['message'] == 'Action primary organizations are not enabled for this plan.'
+        assert data['messages'][0]['message'] == 'The field "primary_org" cannot be changed here.'
 
         action.refresh_from_db()
         assert action.primary_org is None
@@ -1811,7 +1812,9 @@ class TestUpdateAction:
     def test_update_categories(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
         action = self._create_action(plan, 'ua-cat', 'Action Cat')
-        ct = CategoryTypeFactory.create(plan=plan, editable_for_actions=True, select_widget=CategoryType.SelectWidget.MULTIPLE)
+        ct = CategoryTypeFactory.create(
+            plan=plan, usable_for_actions=True, editable_for_actions=True, select_widget=CategoryType.SelectWidget.MULTIPLE
+        )
         cat1 = CategoryFactory.create(type=ct, identifier='cat-a', name='Cat A')
         cat2 = CategoryFactory.create(type=ct, identifier='cat-b', name='Cat B')
 
@@ -1912,7 +1915,7 @@ class TestUpdateAction:
         """Updating description, attributes, categories, and links in a single call."""
         client.force_login(superuser)
         action = self._create_action(plan, 'ua-multi', 'Action Multi')
-        ct = CategoryTypeFactory.create(plan=plan, editable_for_actions=True)
+        ct = CategoryTypeFactory.create(plan=plan, usable_for_actions=True, editable_for_actions=True)
         cat = CategoryFactory.create(type=ct, identifier='theme-x', name='Theme X')
         attr_type = AttributeTypeFactory.create(
             scope=plan,

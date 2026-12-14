@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from datetime import date
+from typing import TYPE_CHECKING, Any, TypeIs, cast
 
 import strawberry as sb
 import strawberry_django
@@ -10,11 +11,23 @@ from django.forms import ValidationError
 from kausal_common.strawberry.errors import NotFoundError, PermissionDeniedError
 from kausal_common.strawberry.helpers import get_or_error
 from kausal_common.strawberry.permissions import SuperuserOnly
+from kausal_common.users import user_or_bust
 
 from aplans import gql
 
+from actions.drafts import (
+    UNCHANGED,
+    ActionChanges,
+    AttributeChange,
+    ContactPersonChange,
+    LinkChange,
+    ResponsiblePartyChange,
+    TaskChanges,
+    save_action_changes,
+)
 from actions.models import (
     Action,
+    ActionContactPerson,
     ActionLink,
     ActionResponsibleParty,
     AttributeCategoryChoice,
@@ -31,19 +44,37 @@ from orgs.models import Organization
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from actions.models import Plan
     from actions.models.category import CategoryType
+
+
+@sb.type(description='The revision an update saved for an action')
+class SavedActionRevision:
+    action_id: sb.ID
+    revision_id: sb.ID
 
 
 @sb.type(description='Result of a bulk action update')
 class BulkUpdateActionsResult:
     count: int = sb.field(description='Number of actions updated')
     ids: list[sb.ID] = sb.field(description='IDs of updated actions')
+    revisions: list[SavedActionRevision] = sb.field(
+        description='The new latest revision of each updated action', default_factory=list
+    )
+    outdated_ids: list[sb.ID] = sb.field(
+        description='IDs of actions not saved because they changed after the given base revision', default_factory=list
+    )
 
 
 @sb.input
 class AttributeValueChoiceInput:
     choice_id: sb.ID | None
     text: sb.Maybe[str] = None
+
+
+@sb.input
+class AttributeValueNumericInput:
+    value: float | None = sb.field(description='The number, or null to clear the value')
 
 
 @sb.input(one_of=True, description='Value for an attribute (choose one based on attribute type format)')
@@ -54,6 +85,7 @@ class ActionAttributeValueInput:
     rich_text: sb.Maybe[str] = sb.field(description='HTML rich text value for an attribute', default=None)
     text: sb.Maybe[str] = sb.field(description='Plain text value for an attribute', default=None)
     category_choices: sb.Maybe[list[sb.ID]] = sb.field(description='Category choice values (pks) for an attribute', default=None)
+    numeric: sb.Maybe[AttributeValueNumericInput] = sb.field(description='Numeric value for an attribute', default=None)
 
 
 @sb.input
@@ -75,6 +107,32 @@ class ActionResponsiblePartyInput:
         default=ActionResponsibleParty.Role.PRIMARY,
         description='Role of this organization in implementing the action.',
     )
+
+
+@sb.input(description='Contact person of an action')
+class ActionContactPersonInput:
+    person_id: sb.ID = sb.field(description='ID of the person')
+    role: str = sb.field(default=ActionContactPerson.Role.EDITOR.value, description='Role of the contact person')
+
+
+@sb.input(description="The categories of one category type for an action; replaces the action's categories of that type")
+class ActionCategoriesInput:
+    category_type_id: sb.ID
+    category_ids: list[sb.ID]
+
+
+@sb.input(description='Changes to one task of an action; a task without an ID is created')
+class ActionTaskChangeInput:
+    id: sb.ID | None = None
+    name: sb.Maybe[str] = None
+    state: sb.Maybe[str] = None
+    details: sb.Maybe[str] = None
+    is_continuous: sb.Maybe[bool] = None
+    due_at: sb.Maybe[date | None] = None
+    date_format: sb.Maybe[str | None] = None
+    completed_at: sb.Maybe[date | None] = None
+    responsible_party_ids: list[sb.ID] | None = sb.field(default=None, description='Organizations assigned to the task')
+    contact_person_ids: list[sb.ID] | None = sb.field(default=None, description='Persons assigned to the task')
 
 
 @sb.input(description='Link to associate with an action')
@@ -100,15 +158,34 @@ class ActionInput:
 @strawberry_django.input(Action, description='Update input for a single action in a bulk update', partial=True)
 class ActionUpdateInput:
     id: sb.ID = sb.field(description='The action ID (pk)')
+    base_revision_id: sb.Maybe[sb.ID | None] = sb.field(
+        default=None,
+        description=(
+            'The latest revision of the action when the client loaded it; if the action has changed since, it is not '
+            'saved. Leave out to skip the check.'
+        ),
+    )
     name: sb.auto
     identifier: sb.auto
+    official_name: sb.auto
     description: sb.auto
     lead_paragraph: sb.auto
+    manual_status_reason: sb.auto
+    internal_notes: sb.auto
+    internal_admin_notes: sb.auto
     primary_org_id: sb.auto
-    category_ids: list[sb.ID] | None
+    status_id: sb.Maybe[sb.ID | None] = None
+    implementation_phase_id: sb.Maybe[sb.ID | None] = None
+    category_ids: list[sb.ID] | None = sb.field(
+        description="Categories to set; replaces the action's categories of each category type they belong to"
+    )
+    categories: list[ActionCategoriesInput] | None
     responsible_parties: list[ActionResponsiblePartyInput] | None
+    contact_persons: list[ActionContactPersonInput] | None
     links: list[ActionLinkInput] | None
     attribute_values: list[ActionAttributeUpdateInput] | None
+    tasks: list[ActionTaskChangeInput] | None
+    deleted_task_ids: list[sb.ID] | None
 
 
 @sb.type
@@ -398,87 +475,187 @@ class ActionMutations:
         action = Action.objects.get(pk=action.pk)
         return cast('ActionNode', action)  # pyright: ignore[reportInvalidCast]
 
-    def _update_action(self, info: gql.Info, action: Action, input: ActionUpdateInput) -> bool:  # noqa: C901, PLR0912
-        updated = False
-        if input.name is not sb.UNSET:
-            action.name = input.name
-            updated = True
-        if input.identifier is not sb.UNSET:
-            if not action.plan.features.has_action_identifiers:
-                raise ValidationError('Action identifiers are not enabled for this plan.')
-            action.identifier = input.identifier
-            updated = True
-        if input.description is not sb.UNSET:
-            action.description = input.description
-            updated = True
-        if input.lead_paragraph is not sb.UNSET:
-            if input.lead_paragraph and not action.plan.features.has_action_lead_paragraph:
-                raise ValidationError('Action lead paragraphs are not enabled for this plan.')
-            action.lead_paragraph = input.lead_paragraph
-            updated = True
-        if input.primary_org_id is not sb.UNSET:
-            if input.primary_org_id is None:
-                action.primary_org = None
-            else:
-                if not action.plan.features.has_action_primary_orgs:
-                    raise ValidationError('Action primary organizations are not enabled for this plan.')
-                action.primary_org = get_or_error(info, Organization, pk=input.primary_org_id)
-            updated = True
-
-        # Update m2m
-        if input.category_ids is not sb.UNSET and input.category_ids is not None:
-            self._set_action_categories(info, action, input.category_ids)
-            updated = True
-        if input.attribute_values is not sb.UNSET and input.attribute_values is not None:
-            self._set_action_attributes(info, action, input.attribute_values)
-            updated = True
-        if input.responsible_parties is not sb.UNSET and input.responsible_parties is not None:
-            self._set_action_responsible_parties(info, action, input.responsible_parties)
-            updated = True
-        if input.links is not sb.UNSET and input.links is not None:
-            self._set_action_links(info, action, input.links)
-            updated = True
-
-        if updated:
-            action.full_clean()
-            action.save()
-
-        return updated
-
     @gql.mutation(
         permission_classes=[SuperuserOnly],
-        description='Bulk update multiple actions. Returns the count and IDs of updated actions.',
+        description=(
+            "Bulk update multiple actions. On a plan with moderation the changes go into the actions' drafts. "
+            'Returns the count and IDs of updated actions.'
+        ),
     )
     def update_actions(self, info: gql.Info, plan_id: sb.ID, actions: list[ActionUpdateInput]) -> BulkUpdateActionsResult:
         plan = gql.get_plan_or_error(info, plan_id)
-
-        plan_actions_by_id = {str(action.id): action for action in plan.actions.all()}
-        plan_actions_by_identifier = {action.identifier: action for action in plan.actions.all()}
-
-        updated_ids: list[sb.ID] = []
-        for update in actions:
-            action_ref = str(update.id)
-            action = plan_actions_by_id.get(action_ref) or plan_actions_by_identifier.get(action_ref)
-            if action is None:
-                raise NotFoundError(info, f'Action with ID {action_ref} not found.')
-
-            updated = self._update_action(info, action, update)
-            if not updated:
-                continue
-            updated_ids.append(sb.ID(str(action.pk)))
-
-        return BulkUpdateActionsResult(count=len(updated_ids), ids=updated_ids)
+        builder = _ActionChangesBuilder(info, plan)
+        changes = [c for c in (builder.build(update) for update in actions) if c is not None]
+        result = save_action_changes(user_or_bust(info.context.user), plan, changes)
+        revisions = [
+            SavedActionRevision(action_id=sb.ID(str(revision.object_id)), revision_id=sb.ID(str(revision.pk)))
+            for revision in result.revisions
+        ]
+        return BulkUpdateActionsResult(
+            count=len(revisions),
+            ids=[r.action_id for r in revisions],
+            revisions=revisions,
+            outdated_ids=[sb.ID(str(pk)) for pk in result.outdated_action_ids],
+        )
 
     @gql.mutation(
         permission_classes=[SuperuserOnly],
-        description='Update one action. Returns the action.',
+        description=('Update one action. On a plan with moderation the changes go into its draft. Returns the published action.'),
         graphql_type=ActionNode,
     )
     def update_action(self, info: gql.Info, plan_id: sb.ID, input: ActionUpdateInput) -> Action:
         plan = gql.get_plan_or_error(info, plan_id)
-        action = plan.actions.get_queryset().by_id_or_identifier(input.id).first()
+        changes = _ActionChangesBuilder(info, plan).build(input)
+        if changes is not None:
+            result = save_action_changes(user_or_bust(info.context.user), plan, [changes])
+            if result.outdated_action_ids:
+                raise ValidationError('The action has changed after the given base revision.')
+            action_id = changes.action_id
+        else:
+            action_id = _ActionChangesBuilder(info, plan).get_action(input.id).pk
+        return Action.objects.get(pk=action_id)
+
+
+def _is_set[T](value: T | None) -> TypeIs[T]:
+    return value is not sb.UNSET and value is not None
+
+
+def _to_int(value: Any) -> int:
+    try:
+        return int(value)
+    except TypeError, ValueError:
+        raise ValidationError(f'{value} is not a valid ID.') from None
+
+
+def _maybe_int(value: Any) -> int | None:
+    return None if value is None else _to_int(value)
+
+
+class _ActionChangesBuilder:
+    """Turn `ActionUpdateInput` into changes for the draft layer, resolving IDs and identifiers in the plan."""
+
+    def __init__(self, info: gql.Info, plan: Plan):
+        self.info = info
+        self.plan = plan
+        self._attribute_types: list[AttributeType] | None = None
+
+    def get_action(self, ref: Any) -> Action:
+        action = self.plan.actions.get_queryset().by_id_or_identifier(str(ref)).first()
         if action is None:
-            raise NotFoundError(info, f'Action with ID {input.id} not found.')
-        _ = self._update_action(info, action, input)
-        action.refresh_from_db()
+            raise NotFoundError(self.info, f'Action with ID {ref} not found.')
         return action
+
+    def build(self, input: ActionUpdateInput) -> ActionChanges | None:
+        action = self.get_action(input.id)
+        base_revision_id: int | None | Any = UNCHANGED
+        if input.base_revision_id is not None:
+            base_revision_id = _maybe_int(input.base_revision_id.value)
+        changes = ActionChanges(action.pk, base_revision_id, fields=self._fields(input))
+        changes.category_ids = self._categories(input)
+        if _is_set(input.responsible_parties):
+            changes.responsible_parties = [
+                ResponsiblePartyChange(_to_int(p.organization_id), p.role) for p in input.responsible_parties
+            ]
+        if _is_set(input.contact_persons):
+            changes.contact_persons = [ContactPersonChange(_to_int(p.person_id), p.role) for p in input.contact_persons]
+        if _is_set(input.links):
+            changes.links = [LinkChange(link.url, link.title) for link in input.links]
+        if _is_set(input.attribute_values):
+            changes.attributes = [self._attribute(a) for a in input.attribute_values]
+        if _is_set(input.tasks):
+            changes.tasks = [self._task(t) for t in input.tasks]
+        if _is_set(input.deleted_task_ids):
+            changes.deleted_task_ids = [_to_int(pk) for pk in input.deleted_task_ids]
+        if not (
+            changes.fields
+            or changes.category_ids is not None
+            or changes.responsible_parties is not None
+            or changes.contact_persons is not None
+            or changes.links is not None
+            or changes.attributes
+            or changes.tasks
+            or changes.deleted_task_ids
+        ):
+            return None
+        return changes
+
+    def _fields(self, input: ActionUpdateInput) -> dict[str, Any]:
+        fields: dict[str, Any] = {}
+        for name in (
+            'name',
+            'identifier',
+            'official_name',
+            'description',
+            'lead_paragraph',
+            'manual_status_reason',
+            'internal_notes',
+            'internal_admin_notes',
+        ):
+            value = getattr(input, name)
+            if value is not sb.UNSET:
+                fields[name] = value
+        if input.primary_org_id is not sb.UNSET:
+            fields['primary_org'] = _maybe_int(input.primary_org_id)
+        if input.status_id is not None:
+            fields['status'] = _maybe_int(input.status_id.value)
+        if input.implementation_phase_id is not None:
+            fields['implementation_phase'] = _maybe_int(input.implementation_phase_id.value)
+        return fields
+
+    def _categories(self, input: ActionUpdateInput) -> dict[int, list[int]] | None:
+        category_ids: dict[int, list[int]] = {}
+        if _is_set(input.category_ids):
+            ids = [_to_int(pk) for pk in input.category_ids]
+            type_by_category = dict(Category.objects.filter(type__plan=self.plan, pk__in=ids).values_list('pk', 'type_id'))
+            for pk in ids:
+                type_id = type_by_category.get(pk)
+                if type_id is None:
+                    raise NotFoundError(self.info, f'Category {pk} does not belong to plan {self.plan.identifier}.')
+                category_ids.setdefault(type_id, []).append(pk)
+        if _is_set(input.categories):
+            for categories in input.categories:
+                category_ids[_to_int(categories.category_type_id)] = [_to_int(pk) for pk in categories.category_ids]
+        if not _is_set(input.category_ids) and not _is_set(input.categories):
+            return None
+        return category_ids
+
+    def _attribute_type(self, ref: Any) -> AttributeType:
+        if self._attribute_types is None:
+            self._attribute_types = list(AttributeType.objects.for_actions(self.plan))
+        ref = str(ref)
+        for attribute_type in self._attribute_types:
+            if str(attribute_type.pk) == ref or attribute_type.identifier == ref:
+                return attribute_type
+        raise NotFoundError(self.info, f'Attribute type {ref} does not exist in plan {self.plan.identifier}.')
+
+    def _attribute(self, input: ActionAttributeUpdateInput) -> AttributeChange:
+        change = AttributeChange(self._attribute_type(input.attribute_type_id).pk)
+        value = input.value
+        if value.choice is not None:
+            change.choice_id = _maybe_int(value.choice.value.choice_id)
+            if value.choice.value.text is not None:
+                change.text = value.choice.value.text.value
+        elif value.rich_text is not None:
+            change.text = value.rich_text.value
+        elif value.text is not None:
+            change.text = value.text.value
+        elif value.category_choices is not None:
+            change.category_ids = [_to_int(pk) for pk in value.category_choices.value]
+        elif value.numeric is not None:
+            change.value = value.numeric.value.value
+        return change
+
+    def _task(self, input: ActionTaskChangeInput) -> TaskChanges:
+        fields: dict[str, Any] = {}
+        for name in ('name', 'state', 'details', 'is_continuous', 'due_at', 'date_format', 'completed_at'):
+            maybe = getattr(input, name)
+            if maybe is not None:
+                fields[name] = maybe.value
+        return TaskChanges(
+            task_id=_maybe_int(input.id),
+            fields=fields,
+            responsible_party_ids=None
+            if input.responsible_party_ids is None
+            else [_to_int(pk) for pk in input.responsible_party_ids],
+            contact_person_ids=None if input.contact_person_ids is None else [_to_int(pk) for pk in input.contact_person_ids],
+        )

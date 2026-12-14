@@ -30,6 +30,7 @@ from actions.attributes import (
 from actions.models import (
     Action,
     ActionContactPerson,
+    ActionLink,
     ActionResponsibleParty,
     ActionTask,
     ActionTaskContactPerson,
@@ -72,6 +73,7 @@ ACTION_FIELDS = frozenset({
     'manual_status_reason',
     'status',
     'implementation_phase',
+    'primary_org',
 })
 ADMIN_ONLY_ACTION_FIELDS = frozenset({'internal_notes', 'internal_admin_notes'})
 TASK_FIELDS = frozenset({'name', 'state', 'details', 'is_continuous', 'due_at', 'date_format', 'completed_at'})
@@ -109,6 +111,12 @@ class ContactPersonChange:
 
 
 @dataclass
+class LinkChange:
+    url: str
+    title: str = ''
+
+
+@dataclass
 class TaskChanges:
     """Changes to one task; a `task_id` of None creates a task."""
 
@@ -123,17 +131,19 @@ class ActionChanges:
     """
     Changes to one action and its tasks, saved as one revision.
 
-    `base_revision_id` is the latest revision the client loaded the action at. `fields` maps names in
-    `ACTION_FIELDS` to values; `status` and `implementation_phase` take a primary key. `category_ids` maps a category
-    type's primary key to the categories of that type. A relation left as None is unchanged.
+    `base_revision_id` is the latest revision the client loaded the action at; `UNCHANGED` skips the conflict check
+    for clients that do not track revisions. `fields` maps names in `ACTION_FIELDS` to values; `status`,
+    `implementation_phase` and `primary_org` take a primary key. `category_ids` maps a category type's primary key to
+    the categories of that type. A relation left as None is unchanged.
     """
 
     action_id: int
-    base_revision_id: int | None
+    base_revision_id: int | None | _Unchanged
     fields: dict[str, Any] = field(default_factory=dict)
     category_ids: dict[int, list[int]] | None = None
     responsible_parties: list[ResponsiblePartyChange] | None = None
     contact_persons: list[ContactPersonChange] | None = None
+    links: list[LinkChange] | None = None
     attributes: list[AttributeChange] = field(default_factory=list)
     tasks: list[TaskChanges] = field(default_factory=list)
     deleted_task_ids: list[int] = field(default_factory=list)
@@ -161,7 +171,8 @@ def save_action_changes(user: User, plan: Plan, changes: Sequence[ActionChanges]
             action = actions_by_id.get(action_changes.action_id)
             if action is None:
                 raise ValidationError(_('Action %(id)d does not exist in this plan.') % {'id': action_changes.action_id})
-            if action.latest_revision_id != action_changes.base_revision_id:
+            base_revision_id = action_changes.base_revision_id
+            if base_revision_id is not UNCHANGED and action.latest_revision_id != base_revision_id:
                 result.outdated_action_ids.append(action.pk)
                 continue
             result.revisions.append(writer.save(action, action_changes))
@@ -189,6 +200,8 @@ class _DraftWriter:
             self._apply_responsible_parties(action, draft, changes.responsible_parties)
         if changes.contact_persons is not None:
             self._apply_contact_persons(action, draft, changes.contact_persons)
+        if changes.links is not None:
+            self._apply_links(action, draft, changes.links)
         for attribute_change in changes.attributes:
             self._apply_attribute(action, draft, attribute_change)
         if changes.tasks or changes.deleted_task_ids:
@@ -208,6 +221,7 @@ class _DraftWriter:
             'identifier': not features.has_action_identifiers or self.plan.actions_locked,
             'official_name': not features.has_action_official_name or self.plan.actions_locked,
             'lead_paragraph': not features.has_action_lead_paragraph,
+            'primary_org': not features.has_action_primary_orgs and fields.get('primary_org') is not None,
         }
         for field_name, value in fields.items():
             if field_name not in ACTION_FIELDS or unavailable.get(field_name, False):
@@ -221,10 +235,26 @@ class _DraftWriter:
                 draft.implementation_phase = (
                     None if value is None else self._get_plan_object(self.plan.action_implementation_phases.all(), value)
                 )
+            elif field_name == 'primary_org':
+                self._apply_primary_org(draft, value)
             else:
                 setattr(draft, field_name, value)
             if field_name == 'identifier':
                 self._check_identifier_unique(str(value))
+
+    def _apply_primary_org(self, draft: Action, pk: int | None) -> None:
+        if pk is not None and pk != draft.primary_org_id and pk not in self._get_available_ids('organizations'):
+            raise ValidationError(_('%(id)d is not available in this plan.') % {'id': pk})
+        draft.primary_org_id = pk
+
+    def _apply_links(self, action: Action, draft: Action, links: list[LinkChange]) -> None:
+        self._check_field(Action, 'links', action)
+        rows = []
+        for order, link in enumerate(links):
+            row = ActionLink(action=draft, url=link.url, title=link.title, order=order)
+            row.clean_fields(exclude=['action', 'i18n'])
+            rows.append(row)
+        draft.links.set(rows)
 
     def _get_plan_object(self, qs: Any, pk: int) -> Any:
         obj = qs.filter(pk=pk).first()
