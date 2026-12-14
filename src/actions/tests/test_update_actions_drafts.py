@@ -96,6 +96,33 @@ def test_moderated_plan_saves_into_the_draft(graphql_client_query_data, plan):
 
 
 @pytest.mark.usefixtures('superuser')
+@pytest.mark.parametrize('published_before', [False, True], ids=['never published', 'published'])
+def test_without_moderation_a_leftover_draft_is_ignored_and_replaced(graphql_client_query_data, plan, published_before):
+    action = ActionFactory.create(plan=plan, name='Live', official_name='Live official')
+    if published_before:
+        action.save_revision()
+    h.enable_moderation(plan)
+    draft_version = Action.objects.get(pk=action.pk)
+    draft_version.name = 'Draft'
+    draft_version.official_name = 'Draft official'
+    draft_version.save_revision()
+    plan.features.moderation_workflow = None
+    plan.features.save()
+
+    table = graphql_client_query_data(
+        'query($plan: ID!) { actionTable(plan: $plan, version: DRAFT) { id name hasUnsentChanges } }',
+        variables={'plan': plan.identifier},
+    )['actionTable']
+    assert table == [{'id': str(action.pk), 'name': 'Live', 'hasUnsentChanges': False}]
+
+    update(graphql_client_query_data, plan, {'id': str(action.pk), 'baseRevisionId': base(action), 'name': 'Mine'})
+
+    action.refresh_from_db()
+    assert (action.name, action.official_name) == ('Mine', 'Live official')
+    assert not action.has_unpublished_changes
+
+
+@pytest.mark.usefixtures('superuser')
 def test_outdated_action_is_not_saved_and_the_others_are(graphql_client_query_data, plan):
     h.enable_moderation(plan)
     stale = ActionFactory.create(plan=plan, name='Stale')
@@ -201,6 +228,19 @@ def test_an_invalid_action_rejects_the_whole_batch(graphql_client_query, plan):
     assert valid.name == 'Valid'
 
 
+@pytest.mark.usefixtures('superuser')
+def test_errors_name_the_action_and_the_field(graphql_client_query, plan):
+    action, other = ActionFactory.create(plan=plan), ActionFactory.create(plan=plan)
+
+    response = graphql_client_query(
+        UPDATE_ACTIONS,
+        variables={'planId': str(plan.pk), 'actions': [{'id': str(action.pk), 'identifier': other.identifier}]},
+    )
+
+    message = response['data']['action']['updateActions']['messages'][0]
+    assert message['field'] == f'{action.pk}.identifier'
+
+
 CREATE_ACTION = (
     """
     mutation($input: ActionInput!) {
@@ -276,7 +316,7 @@ def test_only_plan_admins_delete_actions(graphql_client_query, client, plan):
 
     client.force_login(h.make_contact_person(action))
     response = graphql_client_query(DELETE_ACTIONS, variables=variables)
-    assert 'errors' in response
+    assert response['data']['action']['deleteActions']['messages'][0]['kind'] == 'PERMISSION'
     assert Action.objects.filter(pk=action.pk).exists()
 
     client.force_login(h.make_plan_admin(plan))
@@ -294,5 +334,98 @@ def test_actions_cannot_be_deleted_while_locked(graphql_client_query, client, pl
 
     response = graphql_client_query(DELETE_ACTIONS, variables={'planId': str(plan.pk), 'actionIds': [str(action.pk)]})
 
-    assert 'errors' in response
+    assert response['data']['action']['deleteActions']['messages'][0]['kind'] == 'PERMISSION'
     assert Action.objects.filter(pk=action.pk).exists()
+
+
+CREATE_ACTIONS = (
+    """
+    mutation($planId: ID!, $actions: [NewActionInput!]!) {
+        action {
+            createActions(planId: $planId, actions: $actions) {
+                ... on CreateActionsResult { ids }
+                ... OpInfo
+            }
+        }
+    }
+"""
+    + OP_INFO_FRAGMENT
+)
+
+
+@pytest.mark.usefixtures('superuser')
+def test_errors_of_new_actions_name_their_place_and_the_field(graphql_client_query, plan):
+    existing = ActionFactory.create(plan=plan)
+
+    response = graphql_client_query(
+        CREATE_ACTIONS,
+        variables={
+            'planId': str(plan.pk),
+            'actions': [{'name': 'First', 'identifier': 'new-1'}, {'name': 'Second', 'identifier': existing.identifier}],
+        },
+    )
+
+    assert response['data']['action']['createActions']['messages'][0]['field'] == 'new.1.identifier'
+
+
+def test_create_actions_publishes_them_with_their_values_in_place(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    first, second = ActionFactory.create(plan=plan), ActionFactory.create(plan=plan)
+    status = ActionStatusFactory.create(plan=plan)
+    client.force_login(h.make_plan_admin(plan))
+
+    response = graphql_client_query(
+        CREATE_ACTIONS,
+        variables={
+            'planId': str(plan.pk),
+            'actions': [
+                {'name': 'A', 'identifier': 'a', 'afterActionId': str(first.pk), 'statusId': str(status.pk)},
+                {'name': 'B', 'identifier': 'b', 'afterActionId': str(first.pk)},
+                {'name': 'C', 'identifier': 'c'},
+            ],
+        },
+    )
+
+    ids = [int(pk) for pk in response['data']['action']['createActions']['ids']]
+    a, b, c = (Action.objects.get(pk=pk) for pk in ids)
+    assert list(plan.actions.order_by('order').values_list('pk', flat=True)) == [c.pk, first.pk, a.pk, b.pk, second.pk]
+    assert a.status == status
+    assert not a.has_unpublished_changes
+
+
+def test_only_plan_admins_create_actions_in_a_batch(graphql_client_query, client, plan):
+    h.enable_moderation(plan)
+    client.force_login(h.make_contact_person(ActionFactory.create(plan=plan)))
+
+    response = graphql_client_query(
+        CREATE_ACTIONS, variables={'planId': str(plan.pk), 'actions': [{'name': 'New', 'identifier': 'new'}]}
+    )
+
+    assert response['data']['action']['createActions']['messages'][0]['kind'] == 'PERMISSION'
+    assert not plan.actions.filter(identifier='new').exists()
+
+
+def test_a_task_that_exists_only_in_the_draft_is_changed_by_its_key(graphql_client_query_data, plan, superuser):
+    h.enable_moderation(plan)
+    action = ActionFactory.create(plan=plan)
+    due = timezone.localdate() + timedelta(days=30)
+    update(graphql_client_query_data, plan, {'id': str(action.pk), 'tasks': [{'name': 'First', 'dueAt': due.isoformat()}]})
+    update(graphql_client_query_data, plan, {'id': str(action.pk), 'tasks': [{'name': 'Second', 'dueAt': due.isoformat()}]})
+    rows = graphql_client_query_data(
+        'query($plan: ID!) { actionTable(plan: $plan, version: DRAFT) { id tasks { id name } } }',
+        variables={'plan': str(plan.pk)},
+    )['actionTable']
+    keys = {task['name']: task['id'] for task in rows[0]['tasks']}
+    assert set(keys.values()) == {'draft-0', 'draft-1'}
+
+    update(
+        graphql_client_query_data,
+        plan,
+        {
+            'id': str(action.pk),
+            'tasks': [{'id': keys['First'], 'name': 'First renamed'}],
+            'deletedTaskIds': [keys['Second']],
+        },
+    )
+
+    assert [task.name for task in draft(action).tasks.all()] == ['First renamed']

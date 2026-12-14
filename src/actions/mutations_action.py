@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+from contextlib import nullcontext
 from datetime import date
 from typing import TYPE_CHECKING, Any, TypeIs, cast
 
 import strawberry as sb
 import strawberry_django
 from django.contrib.contenttypes.models import ContentType
+from django.core.exceptions import PermissionDenied
 from django.forms import ValidationError
+from wagtail.actions.publish_revision import PublishRevisionAction
+from wagtail.models import WorkflowState
 
 from kausal_common.strawberry.errors import NotFoundError, PermissionDeniedError
 from kausal_common.strawberry.helpers import get_or_error
@@ -15,6 +19,7 @@ from kausal_common.users import user_or_bust
 
 from aplans import gql
 
+from actions.action_table import TableVersion, load_action_rows
 from actions.drafts import (
     UNCHANGED,
     ActionChanges,
@@ -23,8 +28,11 @@ from actions.drafts import (
     LinkChange,
     ResponsiblePartyChange,
     TaskChanges,
+    TaskKey,
+    errors_under,
     save_action_changes,
 )
+from actions.mail import notify_batch_submission, submitting_in_batch
 from actions.models import (
     Action,
     ActionContactPerson,
@@ -47,6 +55,30 @@ if TYPE_CHECKING:
 
     from actions.models import Plan
     from actions.models.category import CategoryType
+
+
+@sb.type(description='Actions sent for review')
+class SubmitActionsResult:
+    ids: list[sb.ID] = sb.field(description='IDs of the actions sent for review')
+
+
+@sb.type(description='Attribute values of an action that publishing left unpublished')
+class UnpublishedAttributes:
+    action_id: sb.ID
+    attribute_type_ids: list[sb.ID]
+
+
+@sb.type(description='Actions published')
+class PublishActionsResult:
+    ids: list[sb.ID] = sb.field(description='IDs of the published actions')
+    unpublished_attributes: list[UnpublishedAttributes] = sb.field(
+        description='Draft attribute values the user may not publish; they stay in the draft'
+    )
+
+
+@sb.type(description='Result of moving an action')
+class MoveActionResult:
+    id: sb.ID
 
 
 @sb.type(description='Result of deleting actions')
@@ -161,16 +193,8 @@ class ActionInput:
     attribute_values: list[ActionAttributeUpdateInput] | None
 
 
-@strawberry_django.input(Action, description='Update input for a single action in a bulk update', partial=True)
-class ActionUpdateInput:
-    id: sb.ID = sb.field(description='The action ID (pk)')
-    base_revision_id: sb.Maybe[sb.ID | None] = sb.field(
-        default=None,
-        description=(
-            'The latest revision of the action when the client loaded it; if the action has changed since, it is not '
-            'saved. Leave out to skip the check.'
-        ),
-    )
+@strawberry_django.input(Action, description='The values of an action to set', partial=True)
+class ActionValuesInput:
     name: sb.auto
     identifier: sb.auto
     official_name: sb.auto
@@ -192,6 +216,34 @@ class ActionUpdateInput:
     attribute_values: list[ActionAttributeUpdateInput] | None
     tasks: list[ActionTaskChangeInput] | None
     deleted_task_ids: list[sb.ID] | None
+
+
+@strawberry_django.input(Action, description='Update input for a single action in a bulk update', partial=True)
+class ActionUpdateInput(ActionValuesInput):
+    id: sb.ID = sb.field(description='The action ID (pk)')
+    base_revision_id: sb.Maybe[sb.ID | None] = sb.field(
+        default=None,
+        description=(
+            'The latest revision of the action when the client loaded it; if the action has changed since, it is not '
+            'saved. Leave out to skip the check.'
+        ),
+    )
+
+
+@strawberry_django.input(Action, description='A new action and its values', partial=True)
+class NewActionInput(ActionValuesInput):
+    after_action_id: sb.ID | None = sb.field(
+        default=None,
+        description=(
+            'Place the action after this existing action, or first if not given. New actions placed after the same '
+            'action keep their order in the list.'
+        ),
+    )
+
+
+@sb.type(description='Result of creating actions')
+class CreateActionsResult:
+    ids: list[sb.ID] = sb.field(description='IDs of the created actions, in the order they were given')
 
 
 @sb.type
@@ -503,19 +555,175 @@ class ActionMutations:
 
     @gql.mutation(
         permission_classes=[AuthenticatedOnly],
+        description=(
+            'Send the drafts of actions for review, as the action edit form does. Every action must have unsent '
+            'changes that the user may send, or none are sent.'
+        ),
+    )
+    def submit_actions_for_review(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> SubmitActionsResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        workflow = plan.features.moderation_workflow
+        if workflow is None:
+            raise ValidationError('This plan has no moderation workflow.')
+        user = user_or_bust(info.context.user)
+        policy = Action.permission_policy()
+        actions = _lock_actions(info, plan, action_ids)
+        for action in actions:
+            if not policy.user_can_submit(user, action):
+                raise PermissionDenied(f'You may not send action {action.identifier} for review.')
+            if not action.has_unpublished_changes:
+                raise ValidationError(f'Action {action.identifier} has no changes to send.')
+        batch = len(actions) > 1
+        with submitting_in_batch() if batch else nullcontext():
+            for action in actions:
+                workflow_state = action.current_workflow_state
+                if workflow_state is not None and workflow_state.status == WorkflowState.STATUS_NEEDS_CHANGES:
+                    workflow_state.resume(user)
+                else:
+                    workflow.start(action, user)
+        if batch:
+            notify_batch_submission(plan, actions, user)
+        return SubmitActionsResult(ids=[sb.ID(str(a.pk)) for a in actions])
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
+        description=(
+            'Publish the drafts of actions, as the action edit form does. Every action must have unpublished '
+            'changes that the user may publish, or none are published.'
+        ),
+    )
+    def publish_actions(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> PublishActionsResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        user = user_or_bust(info.context.user)
+        policy = Action.permission_policy()
+        actions = _lock_actions(info, plan, action_ids)
+        for action in actions:
+            if not policy.user_can_publish(user, action):
+                raise PermissionDenied(f'You may not publish action {action.identifier}.')
+            if not action.has_unpublished_changes or action.latest_revision is None:
+                raise ValidationError(f'Action {action.identifier} has no changes to publish.')
+        rows = load_action_rows(user, plan, TableVersion.DRAFT, [a.pk for a in actions])
+        unpublished = [
+            UnpublishedAttributes(
+                action_id=sb.ID(str(row.id)),
+                attribute_type_ids=[sb.ID(str(pk)) for pk in row.unpublishable_attribute_type_ids],
+            )
+            for row in rows
+            if row.unpublishable_attribute_type_ids
+        ]
+        for action in actions:
+            assert action.latest_revision is not None
+            PublishRevisionAction(action.latest_revision, user=user, log_action=True).execute(skip_permission_checks=True)
+        return PublishActionsResult(ids=[sb.ID(str(a.pk)) for a in actions], unpublished_attributes=unpublished)
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
+        description=(
+            'Move an action right after another one, or first when `afterActionId` is null. The order changes in '
+            'the published data at once, also on plans with moderation.'
+        ),
+    )
+    def move_action(
+        self, info: gql.Info, plan_id: sb.ID, action_id: sb.ID, after_action_id: sb.ID | None = None
+    ) -> MoveActionResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        user = user_or_bust(info.context.user)
+        builder = _ActionChangesBuilder(info, plan)
+        action = builder.get_action(action_id)
+        if not Action.permission_policy().user_can_change(user, action):
+            raise PermissionDenied(f'You may not move action {action.identifier}.')
+        after = builder.get_action(after_action_id) if after_action_id is not None else None
+        siblings = [a for a in plan.actions.get_queryset().select_for_update().order_by('order', 'pk') if a.pk != action.pk]
+        position = 0 if after is None else next(i for i, a in enumerate(siblings) if a.pk == after.pk) + 1
+        siblings.insert(position, action)
+        changed = []
+        for order, sibling in enumerate(siblings):
+            if sibling.order != order:
+                sibling.order = order
+                changed.append(sibling)
+        Action.objects.bulk_update(changed, ['order'])
+        return MoveActionResult(id=sb.ID(str(action.pk)))
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
+        description=(
+            'Create actions with their values. They are published at once, also on a plan with moderation, so only '
+            'users who may publish may create them.'
+        ),
+    )
+    def create_actions(self, info: gql.Info, plan_id: sb.ID, actions: list[NewActionInput]) -> CreateActionsResult:
+        plan = gql.get_plan_or_error(info, plan_id)
+        if plan.actions_locked:
+            raise PermissionDenied('Actions are locked for this plan.')
+        if not Action.permission_policy().gql_action_allowed(info, 'add', context=plan):
+            raise PermissionDenied('You may not create actions in this plan.')
+        user = user_or_bust(info.context.user)
+        builder = _ActionChangesBuilder(info, plan)
+        ordered = list(plan.actions.get_queryset().select_for_update().order_by('order', 'pk'))
+        last_placed: dict[int | None, Action] = {}
+        created: list[Action] = []
+        for index, new in enumerate(actions):
+            with errors_under(f'new.{index}'):
+                action = self._new_action(plan, new)
+            anchor = builder.get_action(new.after_action_id).pk if new.after_action_id is not None else None
+            previous = last_placed.get(anchor)
+            after_pk = previous.pk if previous is not None else anchor
+            position = 0 if after_pk is None else next(i for i, a in enumerate(ordered) if a.pk == after_pk) + 1
+            ordered.insert(position, action)
+            last_placed[anchor] = action
+            created.append(action)
+            PlanScopedModelLogEntry.objects.log_action(action, 'wagtail.create', user=user)
+            changes = builder.build_values(action.pk, UNCHANGED, new)
+            if changes is None:
+                continue
+            changes.fields.pop('name', None)
+            changes.fields.pop('identifier', None)
+            revision = save_action_changes(user, plan, [changes], error_keys=[f'new.{index}']).revisions[0]
+            action.refresh_from_db()
+            if action.has_unpublished_changes:
+                PublishRevisionAction(revision, user, log_action=True).execute(skip_permission_checks=True)
+        changed = []
+        for order, sibling in enumerate(ordered):
+            if sibling.order != order:
+                sibling.order = order
+                changed.append(sibling)
+        Action.objects.bulk_update(changed, ['order'])
+        return CreateActionsResult(ids=[sb.ID(str(action.pk)) for action in created])
+
+    @staticmethod
+    def _new_action(plan: Plan, new: NewActionInput) -> Action:
+        if not _is_set(new.name) or not new.name.strip():
+            raise ValidationError({'name': 'A new action needs a name.'})
+        action = Action(plan=plan, name=new.name)
+        if _is_set(new.identifier) and new.identifier:
+            if not plan.features.has_action_identifiers:
+                raise ValidationError({'identifier': 'Action identifiers are not enabled for this plan.'})
+            if plan.actions.filter(identifier=new.identifier).exists():
+                raise ValidationError({'identifier': 'Identifier already exists'})
+            action.identifier = new.identifier
+        elif plan.features.has_action_identifiers:
+            raise ValidationError({'identifier': 'Action identifier required for this plan.'})
+        else:
+            action.generate_identifier()
+        action.full_clean()
+        action.save()
+        return action
+
+    @gql.mutation(
+        permission_classes=[AuthenticatedOnly],
         description='Delete actions of a plan. Returns the IDs of the deleted actions.',
     )
     def delete_actions(self, info: gql.Info, plan_id: sb.ID, action_ids: list[sb.ID]) -> DeleteActionsResult:
         plan = gql.get_plan_or_error(info, plan_id)
         if plan.actions_locked:
-            raise PermissionDeniedError(info, 'Actions are locked for this plan.')
+            raise PermissionDenied('Actions are locked for this plan.')
         user = user_or_bust(info.context.user)
         builder = _ActionChangesBuilder(info, plan)
         actions = [builder.get_action(ref) for ref in action_ids]
         policy = Action.permission_policy()
         for action in actions:
             if not policy.gql_action_allowed(info, 'delete', obj=action):
-                raise PermissionDeniedError(info, f'You may not delete action {action.identifier}.')
+                raise PermissionDenied(f'You may not delete action {action.identifier}.')
         deleted_ids: list[sb.ID] = []
         for action in actions:
             PlanScopedModelLogEntry.objects.log_action(action, 'wagtail.delete', user=user)
@@ -539,6 +747,24 @@ class ActionMutations:
         else:
             action_id = _ActionChangesBuilder(info, plan).get_action(input.id).pk
         return Action.objects.get(pk=action_id)
+
+
+def _lock_actions(info: gql.Info, plan: Plan, refs: list[sb.ID]) -> list[Action]:
+    actions = [_ActionChangesBuilder(info, plan).get_action(ref) for ref in refs]
+    locked = {a.pk: a for a in Action.objects.filter(pk__in=[a.pk for a in actions]).select_for_update()}
+    return [locked[a.pk] for a in actions]
+
+
+def _task_key(value: Any) -> TaskKey | None:
+    if value is None:
+        return None
+    return _task_key_or_bust(value)
+
+
+def _task_key_or_bust(value: Any) -> TaskKey:
+    if isinstance(value, str) and value.startswith('draft-'):
+        return value
+    return _to_int(value)
 
 
 def _is_set[T](value: T | None) -> TypeIs[T]:
@@ -575,7 +801,10 @@ class _ActionChangesBuilder:
         base_revision_id: int | None | Any = UNCHANGED
         if input.base_revision_id is not None:
             base_revision_id = _maybe_int(input.base_revision_id.value)
-        changes = ActionChanges(action.pk, base_revision_id, fields=self._fields(input))
+        return self.build_values(action.pk, base_revision_id, input)
+
+    def build_values(self, action_id: int, base_revision_id: Any, input: ActionValuesInput) -> ActionChanges | None:
+        changes = ActionChanges(action_id, base_revision_id, fields=self._fields(input))
         changes.category_ids = self._categories(input)
         if _is_set(input.responsible_parties):
             changes.responsible_parties = [
@@ -590,7 +819,7 @@ class _ActionChangesBuilder:
         if _is_set(input.tasks):
             changes.tasks = [self._task(t) for t in input.tasks]
         if _is_set(input.deleted_task_ids):
-            changes.deleted_task_ids = [_to_int(pk) for pk in input.deleted_task_ids]
+            changes.deleted_task_ids = [_task_key_or_bust(pk) for pk in input.deleted_task_ids]
         if not (
             changes.fields
             or changes.category_ids is not None
@@ -604,7 +833,7 @@ class _ActionChangesBuilder:
             return None
         return changes
 
-    def _fields(self, input: ActionUpdateInput) -> dict[str, Any]:
+    def _fields(self, input: ActionValuesInput) -> dict[str, Any]:
         fields: dict[str, Any] = {}
         for name in (
             'name',
@@ -627,7 +856,7 @@ class _ActionChangesBuilder:
             fields['implementation_phase'] = _maybe_int(input.implementation_phase_id.value)
         return fields
 
-    def _categories(self, input: ActionUpdateInput) -> dict[int, list[int]] | None:
+    def _categories(self, input: ActionValuesInput) -> dict[int, list[int]] | None:
         category_ids: dict[int, list[int]] = {}
         if _is_set(input.category_ids):
             ids = [_to_int(pk) for pk in input.category_ids]
@@ -677,7 +906,7 @@ class _ActionChangesBuilder:
             if maybe is not None:
                 fields[name] = maybe.value
         return TaskChanges(
-            task_id=_maybe_int(input.id),
+            task_id=_task_key(input.id),
             fields=fields,
             responsible_party_ids=None
             if input.responsible_party_ids is None

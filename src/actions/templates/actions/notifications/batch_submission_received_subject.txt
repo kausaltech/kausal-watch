@@ -1,0 +1,5 @@
+{% load i18n %}{% blocktrans trimmed count count=actions|length %}
+    Your {{ count }} action has been submitted for moderation
+{% plural %}
+    Your {{ count }} actions have been submitted for moderation
+{% endblocktrans %}
