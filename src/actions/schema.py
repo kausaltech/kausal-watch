@@ -106,6 +106,7 @@ from actions.models.action_deps import ActionDependencyRelationship, ActionDepen
 from actions.models.attributes import ModelWithAttributes
 from actions.models.category import IndicatorCategoryRelationshipType
 from admin_site.models import BuiltInFieldCustomization
+from images.schema import prefetch_selected_renditions
 from orgs.models import Organization
 from pages import schema as pages_schema
 from pages.models import ActionListPage, AplansPage, CategoryPage, PageChangeLogMessage
@@ -147,7 +148,6 @@ if TYPE_CHECKING:
     from aplans.cache import PlanSpecificCache
     from aplans.graphql_types import GQLInfo
 
-    from actions.models.action import ActionQuerySet
     from actions.models.attributes import Attribute
     from actions.models.plan import PlanQuerySet
     from admin_site.models import BaseChangeLogMessage
@@ -718,6 +718,8 @@ class PlanNode(DjangoNode[Plan]):
     def resolve_action_attribute_types(root: Plan, info: GQLInfo):
         user = info.context.user
         attribute_types = AttributeType.objects.for_actions(root).order_by('pk')
+        # Visibility also reads fields that the client may have omitted.
+        attribute_types = gql_optimizer.query(attribute_types, info).defer(None)
         return [at for at in attribute_types if at.is_instance_visible_for(user, root, None)]
 
     @staticmethod
@@ -774,8 +776,11 @@ class PlanNode(DjangoNode[Plan]):
         select_related=('image',),
         only=('image',),
     )
-    def resolve_image(root: Plan, _info: GQLInfo):
-        return root.image
+    def resolve_image(root: Plan, info: GQLInfo):
+        image = root.image
+        if image is not None:
+            prefetch_selected_renditions(image, info)
+        return image
 
     @staticmethod
     @gql_optimizer.resolver_hints(
@@ -1049,6 +1054,7 @@ class AttributeTypeNode(DjangoNode[AttributeType]):
         fields = public_fields(AttributeType)
 
     @staticmethod
+    @gql_optimizer.resolver_hints(prefetch_related='choice_options')
     def resolve_choice_options(root: AttributeType, info: GQLInfo) -> list[AttributeTypeChoiceOption]:
         if 'choice_options' in getattr(root, '_prefetched_objects_cache', {}):
             return list(root.choice_options.all())
@@ -1349,8 +1355,11 @@ class CategoryNode(ResolveShortDescriptionFromLeadParagraphShim, AttributesMixin
         return getattr(root.common, field_name)
 
     @staticmethod
-    def resolve_image(root: Category, _info: GQLInfo):
-        return CategoryNode._resolve_field_with_fallback_to_common(root, 'image')
+    def resolve_image(root: Category, info: GQLInfo):
+        image = CategoryNode._resolve_field_with_fallback_to_common(root, 'image')
+        if image is not None:
+            prefetch_selected_renditions(image, info)
+        return image
 
     @staticmethod
     def resolve_level(root: Category, info: GQLInfo):
@@ -2104,7 +2113,10 @@ class ActionNode(AdminButtonsMixin, AttributesMixin, DjangoNode[Action]):
 
     @staticmethod
     def resolve_related_actions(root: Action, info: GQLInfo):
-        return _get_visible_actions(root, 'related_actions', user_or_none(info.context.user))
+        actions = _get_visible_actions(root, 'related_actions', user_or_none(info.context.user))
+        if isinstance(actions, ActionQuerySet):
+            return gql_optimizer.query(actions, info)
+        return actions
 
     @staticmethod
     def resolve_next_action(root: Action, info: GQLInfo):

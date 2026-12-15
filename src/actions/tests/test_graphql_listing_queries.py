@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from django.contrib.contenttypes.models import ContentType
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
 import pytest
 
-from actions.models import AttributeType
+from aplans.utils import RestrictedVisibilityModel
+
+from actions.models import Action, AttributeType
 from actions.models.features import OrderBy
 from actions.tests.factories import (
     ActionFactory,
@@ -132,3 +135,54 @@ def test_related_indicators_follow_plan_ordering(graphql_client_query_data):
     for action in data['planActions']:
         names = [ri['indicator']['name'] for ri in action['relatedIndicators']]
         assert names == sorted(names)
+
+
+def test_related_actions_prefetch_visible_actions_categories(graphql_client_query_data):
+    plan = PlanFactory.create()
+    category_type = CategoryTypeFactory.create(plan=plan)
+    action = ActionFactory.create(plan=plan)
+    hidden = ActionFactory.create(plan=plan, visibility=RestrictedVisibilityModel.VisibilityState.INTERNAL)
+    action.related_actions.add(hidden)
+    query = """
+        query($id: ID!) {
+            action(id: $id) { relatedActions { id categories { id name } } }
+        }
+    """
+
+    visible_ids = set()
+    for _i in range(3):
+        category = CategoryFactory.create(type=category_type)
+        related = ActionFactory.create(plan=plan, categories=[category])
+        action.related_actions.add(related)
+        action.save()
+        visible_ids.add(str(related.pk))
+        with CaptureQueriesContext(connection) as ctx:
+            data = graphql_client_query_data(query, variables={'id': action.pk})
+        rows = data['action']['relatedActions']
+        assert {row['id'] for row in rows} == visible_ids
+        assert all(len(row['categories']) == 1 for row in rows)
+        category_queries = [q for q in ctx if 'FROM "actions_category"' in q['sql']]
+        assert len(category_queries) == 1
+
+
+def test_plan_action_attribute_types_batch_choice_options_when_selected(graphql_client_query_data):
+    plan = PlanFactory.create()
+    content_type = ContentType.objects.get_for_model(Action)
+    options = {}
+    for _i in range(3):
+        attribute_type = AttributeTypeFactory.create(
+            scope=plan, object_content_type=content_type, format=AttributeType.AttributeFormat.ORDERED_CHOICE
+        )
+        option = AttributeTypeChoiceOptionFactory.create(type=attribute_type)
+        options[str(attribute_type.pk)] = option.name
+
+    for selection, expected_queries in [('id', 0), ('id choiceOptions { name }', 1)]:
+        query = 'query($id: ID!) { plan(id: $id) { actionAttributeTypes { %s } } }' % selection
+        with CaptureQueriesContext(connection) as ctx:
+            data = graphql_client_query_data(query, variables={'id': plan.identifier})
+        types = data['plan']['actionAttributeTypes']
+        assert {row['id'] for row in types} == options.keys()
+        option_queries = [q for q in ctx if 'FROM "actions_attributetypechoiceoption"' in q['sql']]
+        assert len(option_queries) == expected_queries
+        if expected_queries:
+            assert {row['id']: row['choiceOptions'][0]['name'] for row in types} == options

@@ -5,7 +5,8 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from django.contrib.contenttypes.models import ContentType
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
+from django.db.models.functions import Left, Length
 from wagtail.models import Revision
 
 import sentry_sdk
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
 
     from django.db.models.base import Model
     from wagtail.models import Page
+    from wagtail.query import PageQuerySet
 
     from kausal_common.datasets.models import DatasetSchemaQuerySet, DatasetScopeType
 
@@ -40,6 +42,7 @@ if TYPE_CHECKING:
     )
     from actions.models.action import ActionQuerySet
     from admin_site.models import BuiltInFieldCustomization
+    from images.models import AplansRendition
     from orgs.models import Organization, OrganizationQuerySet
     from pages.models import AplansPage
     from people.models import Person, PersonQuerySet
@@ -140,10 +143,20 @@ class PlanSpecificCache:
 
     @cached_property
     def action_list_page(self) -> ActionListPage | None:
-        for page in self.visible_pages:
-            if isinstance(page, ActionListPage):
-                return page
-        return None
+        cached_pages: list[AplansPage] | None = self.__dict__.get('visible_pages')
+        if cached_pages is not None:
+            return next((page for page in cached_pages if isinstance(page, ActionListPage)), None)
+
+        root = self.translated_root_page
+        pages = self._live_public_pages
+        if root is None or pages is None:
+            return None
+        # Match visible_pages: a descendant is eligible only if its immediate parent
+        # is also live and public within this translated tree.
+        parent_path = Left(OuterRef('path'), Length(OuterRef('path')) - root.steplen)
+        has_visible_parent = Exists(pages.filter(path=parent_path))
+        page = pages.type(ActionListPage).filter(Q(pk=root.pk) | Q(has_visible_parent)).specific().first()
+        return cast('ActionListPage | None', page)
 
     @cached_property
     def indicator_list_page(self) -> IndicatorListPage | None:
@@ -153,10 +166,17 @@ class PlanSpecificCache:
         return None
 
     @cached_property
+    def _live_public_pages(self) -> PageQuerySet[Page] | None:
+        root = self.translated_root_page
+        if root is None:
+            return None
+        return root.get_descendants(inclusive=True).live().public()
+
+    @cached_property
     def visible_pages(self) -> list[AplansPage]:
-        if self.translated_root_page is None:
+        if self._live_public_pages is None:
             return []
-        pages = self.translated_root_page.get_descendants(inclusive=True).live().public().specific()
+        pages = self._live_public_pages.specific()
 
         # We store the parent object in the page object itself to avoid extra DB hits.
         # MP_Node.get_parent() will use this cached parent object if it exists.
@@ -399,6 +419,7 @@ class WatchObjectCache:
     # hundreds of times (e.g. an organization's logo on each of its actions), and the rendition's
     # URL can cost a storage call, such as an S3 URL signature.
     image_rendition_attrs: dict[tuple[int, str], dict[str, Any]]
+    image_renditions: dict[tuple[int, str], AplansRendition]
     # Choice options by attribute type id. Every attribute of a listing has its own instance of its
     # attribute type, and clients ask for the options of each.
     attribute_type_choice_options: dict[int, list[AttributeTypeChoiceOption]]
@@ -414,6 +435,7 @@ class WatchObjectCache:
         self.plans_with_task_contact_persons_loaded = set()
         self.plans_with_task_responsible_parties_loaded = set()
         self.image_rendition_attrs = {}
+        self.image_renditions = {}
         self.attribute_type_choice_options = {}
 
     def get_attribute_type_choice_options(self, attribute_type: AttributeType) -> list[AttributeTypeChoiceOption]:
