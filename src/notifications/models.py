@@ -17,6 +17,7 @@ from django.db.models.query import QuerySet
 from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
+from modelcluster.queryset import FakeQuerySet
 from wagtail.fields import RichTextField
 from wagtail.models import RevisionMixin
 
@@ -234,6 +235,46 @@ class BaseTemplate(ClusterableModel, PlanRelatedModelWithRevision):
 
     def natural_key(self):
         return (self.plan.identifier,)
+
+    def save(self, *args, **kwargs):
+        update_fields = kwargs.get('update_fields')
+        if update_fields is not None:
+            # Membership checks would consume a one-shot iterable before modelcluster sees it
+            update_fields = kwargs['update_fields'] = list(update_fields)
+        if self.pk is None:
+            return super().save(*args, **kwargs)
+        if update_fields is None or {'templates', 'content_blocks'} <= set(update_fields):
+            self._drop_content_blocks_of_removed_templates()
+        return super().save(*args, **kwargs)
+
+    def _drop_content_blocks_of_removed_templates(self) -> None:
+        """
+        Drop the unsaved content blocks whose template is not among the unsaved templates.
+
+        Saving commits the templates before the content blocks, and committing the templates deletes
+        every template of this base that is not among them. The database cascade deletes the content
+        blocks of a deleted template, but they would then be saved again with a dangling template, and
+        the whole save would fail. Blocks that the admin form did not include, e.g., ones that someone
+        else added after the form was loaded, are among the unsaved ones too.
+
+        Only relations with unsaved changes are committed, so there is nothing to do otherwise.
+        """
+        templates = self.templates.all()
+        blocks = self.content_blocks.all()
+        if not isinstance(templates, FakeQuerySet) or not isinstance(blocks, FakeQuerySet):
+            return
+        kept_template_pks = {template.pk for template in templates}
+        orphans = [block for block in blocks if block.template_id is not None and block.template_id not in kept_template_pks]
+        if not orphans:
+            return
+        # Leave blocks pointing to another base's template for `ContentBlock.save()` to reject
+        foreign_template_pks = set(
+            AutomaticNotificationTemplate.objects
+            .filter(pk__in={block.template_id for block in orphans})
+            .exclude(base=self)
+            .values_list('pk', flat=True)
+        )
+        self.content_blocks.remove(*(block for block in orphans if block.template_id not in foreign_template_pks))
 
     def _get_font_family_with_fallback(self) -> str:
         font_family = self._get_font_family()
@@ -556,6 +597,7 @@ class ContentBlock(RichTextEditorCompatibleMixin, models.Model):
 
     base_id: int
     base: FK[BaseTemplate] = ParentalKey(BaseTemplate, on_delete=models.CASCADE, related_name='content_blocks', editable=False)
+    template_id: int | None
     template: FK[AutomaticNotificationTemplate | None] = models.ForeignKey(
         AutomaticNotificationTemplate,
         null=True,
