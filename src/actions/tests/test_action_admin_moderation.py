@@ -95,6 +95,12 @@ class TestButtons:
     def test_editor_can_save_and_submit(self, client, action, editor):
         assert menu(client, editor, action) == ['action-save', 'action-submit']
 
+    def test_submit_says_for_moderation_without_the_workflow_name(self, client, action, editor):
+        client.force_login(editor)
+        page = client.get(h.edit_url(action)).content.decode()
+        assert 'Submit for moderation' in page
+        assert 'Submit to' not in page
+
     def test_organization_admin_can_save_and_submit(self, client, action):
         assert menu(client, h.make_organization_admin(action), action) == ['action-save', 'action-submit']
 
