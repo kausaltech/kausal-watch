@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 from django.contrib.contenttypes.models import ContentType
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
+from wagtail.admin.utils import get_user_display_name
 
 import pytest
 
@@ -35,7 +36,8 @@ QUERY = """
 query($plan: ID!, $version: ActionTableVersion!) {
     actionTable(plan: $plan, version: $version) {
         id latestRevisionId hasUnsentChanges inReview readOnlyReason canChange canSubmit canPublish
-        draftEditedBy draftEditedAt name internalNotes statusId
+        draftEditedBy draftEditedAt lastEditedBy lastEditedByMe lastEditedAt
+        submittedBy submittedByMe submittedAt name internalNotes statusId
         categories { categoryTypeId categoryIds }
         contactPersons { id role }
         attributes { attributeTypeId choiceId text numericValue categoryIds }
@@ -178,6 +180,27 @@ def test_action_in_review(plan, query):
     assert for_moderator['readOnlyReason'] is None
     assert not for_moderator['canSubmit']
     assert not for_moderator['canPublish']
+    assert for_editor['submittedBy'] == for_moderator['submittedBy'] == get_user_display_name(editor)
+    assert for_editor['submittedByMe']
+    assert not for_moderator['submittedByMe']
+    assert for_editor['submittedAt'] is not None
+
+
+def test_last_edited_names_the_latest_revision_with_or_without_a_draft(plan, query):
+    edited = ActionFactory.create(plan=plan)
+    untouched = ActionFactory.create(plan=plan)
+    editor = h.make_contact_person(edited)
+    admin = h.make_plan_admin(plan)
+    save(editor, edited, fields={'name': 'Draft'})
+
+    rows = query(admin, plan)
+
+    assert rows[str(edited.pk)]['lastEditedBy'] == get_user_display_name(editor)
+    assert not rows[str(edited.pk)]['lastEditedByMe']
+    assert query(editor, plan)[str(edited.pk)]['lastEditedByMe']
+    assert rows[str(untouched.pk)]['lastEditedBy'] is None
+    assert rows[str(untouched.pk)]['lastEditedAt'] is not None
+    assert rows[str(untouched.pk)]['submittedBy'] is None
 
 
 def test_attributes_follow_visibility_and_editability(plan, query):

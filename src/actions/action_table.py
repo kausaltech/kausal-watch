@@ -106,6 +106,12 @@ class ActionRow:
     can_publish: bool
     draft_edited_by: str | None
     draft_edited_at: datetime | None
+    last_edited_by: str | None
+    last_edited_by_me: bool
+    last_edited_at: datetime | None
+    submitted_by: str | None
+    submitted_by_me: bool
+    submitted_at: datetime | None
     updated_at: datetime | None
     values: dict[str, Any]
     status_id: int | None
@@ -156,15 +162,16 @@ class _RowLoader:
         self.revisions = {
             r.pk: r
             for r in Revision.objects.filter(
-                pk__in=[a.latest_revision_id for a in actions if a.has_unpublished_changes]
+                pk__in=[a.latest_revision_id for a in actions if a.latest_revision_id is not None]
             ).select_related('user')
         }
-        self.in_review = set(
-            WorkflowState.objects
+        self.in_review = {
+            state.object_id: state
+            for state in WorkflowState.objects
             .filter(status=WorkflowState.STATUS_IN_PROGRESS)
             .filter(base_content_type=ContentType.objects.get_for_model(Action), object_id__in=[str(pk) for pk in ids])
-            .values_list('object_id', flat=True)
-        )
+            .select_related('requested_by')
+        }
         modifiable = set(
             self.plan.actions
             .get_queryset()
@@ -199,7 +206,10 @@ class _RowLoader:
             read_only_reason = ReadOnlyReason.NOT_PERMITTED
         elif not can_change:
             read_only_reason = ReadOnlyReason.IN_REVIEW
-        revision = self.revisions.get(action.latest_revision_id) if action.has_unpublished_changes else None
+        latest = self.revisions.get(action.latest_revision_id) if action.latest_revision_id is not None else None
+        revision = latest if action.has_unpublished_changes else None
+        workflow_state = self.in_review.get(str(action.pk))
+        submitter = workflow_state.requested_by if workflow_state is not None else None
         can_publish = not in_review and (action.pk in self.publishable or self.user.is_superuser)
         if not self.plan.features.enable_moderation_workflow:
             can_publish = False
@@ -215,6 +225,12 @@ class _RowLoader:
             can_publish=can_publish,
             draft_edited_by=get_user_display_name(revision.user) if revision and revision.user else None,
             draft_edited_at=revision.created_at if revision else None,
+            last_edited_by=get_user_display_name(latest.user) if latest and latest.user else None,
+            last_edited_by_me=latest is not None and latest.user is not None and latest.user.pk == self.user.pk,
+            last_edited_at=latest.created_at if latest else action.updated_at,
+            submitted_by=get_user_display_name(submitter) if submitter else None,
+            submitted_by_me=submitter is not None and submitter.pk == self.user.pk,
+            submitted_at=workflow_state.created_at if workflow_state else None,
             updated_at=action.updated_at,
             values={},
             status_id=None,

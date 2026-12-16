@@ -133,6 +133,12 @@ class ActionTableRow:
     can_publish: bool
     draft_edited_by: str | None = sb.field(description='Who last saved the draft')
     draft_edited_at: datetime | None
+    last_edited_by: str | None = sb.field(description='Who saved the latest revision, draft or published')
+    last_edited_by_me: bool
+    last_edited_at: datetime | None
+    submitted_by: str | None = sb.field(description='Who submitted the action for moderation, while it is in review')
+    submitted_by_me: bool
+    submitted_at: datetime | None
     updated_at: datetime | None
     identifier: str | None
     name: str | None
@@ -187,6 +193,12 @@ def _to_row(row: ActionRow) -> ActionTableRow:
         can_publish=row.can_publish,
         draft_edited_by=row.draft_edited_by,
         draft_edited_at=row.draft_edited_at,
+        last_edited_by=row.last_edited_by,
+        last_edited_by_me=row.last_edited_by_me,
+        last_edited_at=row.last_edited_at,
+        submitted_by=row.submitted_by,
+        submitted_by_me=row.submitted_by_me,
+        submitted_at=row.submitted_at,
         updated_at=row.updated_at,
         identifier=v.get('identifier'),
         name=v.get('name'),
