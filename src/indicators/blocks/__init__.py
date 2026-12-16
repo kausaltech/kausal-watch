@@ -165,7 +165,11 @@ def _get_dashboard_indicator_chart_series_class() -> type[DashboardIndicatorChar
 class DashboardIndicatorChartBaseBlock(StructBlock):
     """Base class for dashboard indicator chart blocks with common fields and validation."""
 
-    help_text = CharBlock(required=False, help_text=_('Help text for the field to be shown in the UI'))
+    help_text = RichTextBlock(
+        required=False,
+        features=['bold', 'italic', 'link'],
+        help_text=_('Help text for the field to be shown in the UI'),
+    )
     indicator = IndicatorChooserBlock(help_text=_('Choose the indicator for data visualization'))
     dimension = DimensionChooserBlock(
         help_text=_('Choose the indicator dimension that will be used for categories in the visualization'), required=False
