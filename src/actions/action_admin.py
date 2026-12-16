@@ -1928,6 +1928,14 @@ def construct_snippet_action_menu(menu_items: list[ActionMenuItem], request: Htt
             )  # If a workflow is in progress, use "approve" instead
 
     class SubmitForModerationMenuItem(action_menu.SubmitForModerationMenuItem):
+        def get_context_data(self, parent_context) -> dict[str, Any]:
+            context = super().get_context_data(parent_context)
+            instance = parent_context.get('instance')
+            workflow_state = instance.current_workflow_state if instance else None
+            if not (workflow_state and workflow_state.status == workflow_state.STATUS_NEEDS_CHANGES):
+                context['label'] = self.label
+            return context
+
         def is_shown(self, context) -> bool:
             if not super().is_shown(context):
                 return False
