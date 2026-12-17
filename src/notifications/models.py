@@ -4,7 +4,7 @@ import datetime
 import logging
 import typing
 from email.utils import formataddr
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Self, cast
 
 import reversion
 from django.conf import settings
@@ -118,7 +118,7 @@ class NotificationSettings(ClusterableModel, PlanRelatedModelWithRevision):
 
 
 class SentNotificationQuerySet(QuerySet['SentNotification']):
-    def recipient(self, recipient: NotificationRecipient):
+    def recipient(self, recipient: NotificationRecipient) -> Self:
         return recipient.filter_sent_notifications(self)
 
 
@@ -211,7 +211,7 @@ class BaseTemplate(ClusterableModel, PlanRelatedModelWithRevision):
         help_text=_('Leave empty unless custom font required by customer'),
     )
 
-    objects = BaseTemplateManager()
+    objects: ClassVar = BaseTemplateManager()
 
     verbose_name_partitive = pgettext_lazy('partitive', 'base templates')
 
@@ -331,7 +331,7 @@ class NotificationTemplate(IndirectPlanRelatedModel, RevisionMixin):
     send_to_plan_admins = models.BooleanField(verbose_name=_('send to plan admins'), default=True)
     send_to_custom_email = models.BooleanField(verbose_name=_('send to custom email address'), default=False)
 
-    objects = NotificationTemplateManager()
+    objects: ClassVar = NotificationTemplateManager()
 
     class Meta:
         abstract = True
@@ -526,7 +526,9 @@ class ManuallyScheduledNotificationTemplate(RichTextEditorCompatibleMixin, Notif
     date = models.DateField(null=False, blank=False)  # Must be interpreted as local to the plan timezone
     content = RichTextField(verbose_name=_('content'), help_text=_('The content of the notification'))
 
-    sent_notifications = GenericRelation('notifications.SentNotification', related_query_name='manually_scheduled_notifications')
+    sent_notifications = GenericRelation[SentNotification](
+        'notifications.SentNotification', related_query_name='manually_scheduled_notifications'
+    )
 
     send_to_action_contact_persons = models.BooleanField(verbose_name=_('send to action contact persons'), default=True)
     send_to_indicator_contact_persons = models.BooleanField(verbose_name=_('send to indicator contact persons'), default=True)

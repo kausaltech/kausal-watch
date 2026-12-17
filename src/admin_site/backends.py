@@ -1,12 +1,14 @@
 from __future__ import annotations
 
-from typing import override
+from typing import Any, override
 
 from django.conf import settings
 
-from jwt import DecodeError, ExpiredSignatureError, PyJWK, decode as jwt_decode
+from jwt import ExpiredSignatureError, PyJWK, PyJWTError, decode as jwt_decode
+from social_core.backends.base import ResponseT_co
 from social_core.backends.open_id_connect import OpenIdConnectAuth
-from social_core.exceptions import AuthTokenError
+from social_core.backends.utils import jwt_error
+from social_core.exceptions import AuthResponseError
 
 from kausal_common.auth.backends import AzureADAuth
 
@@ -26,7 +28,7 @@ class SingleTenantSpecificEntraAuth(AzureADAuth):
         return (settings.SINGLE_TENANT_SPECIFIC_ENTRA_KEY, settings.SINGLE_TENANT_SPECIFIC_ENTRA_SECRET)
 
     @override
-    def user_data(self, access_token, *args, **kwargs):
+    def user_data(self, access_token: str, *args, **kwargs) -> dict[str, Any]:
         response = kwargs.get('response')
         assert response is not None
         id_token = response.get('id_token')
@@ -43,11 +45,18 @@ class SingleTenantSpecificEntraAuth(AzureADAuth):
                 algorithms=['RS256'],
                 audience=settings.SINGLE_TENANT_SPECIFIC_ENTRA_KEY,
             )
-        except (DecodeError, ExpiredSignatureError) as error:
-            raise AuthTokenError(self) from error
+        except ExpiredSignatureError as error:
+            raise AuthResponseError(
+                self,
+                'Signature has expired',
+                code='response_expired',
+                stage='token_validation',
+            ) from error
+        except PyJWTError as error:
+            raise jwt_error(self, error) from error
 
 
-class ADFSOpenIDConnectAuth(OpenIdConnectAuth):
+class ADFSOpenIDConnectAuth(OpenIdConnectAuth[ResponseT_co]):
     """Integrate with an on-premises Microsoft ADFS implementation."""
 
     name = 'adfs-openidconnect'

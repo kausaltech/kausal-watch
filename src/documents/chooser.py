@@ -27,7 +27,7 @@ _wagtail_get_chooser_context: object | None = None
 
 
 def chooser(request: HttpRequest):
-    Document = cast('DocumentModel', get_document_model())
+    Document = cast('type[DocumentModel]', get_document_model())
 
     if permission_policy.user_has_permission(request.user, 'add'):
         DocumentForm = get_document_form(Document)
@@ -35,7 +35,7 @@ def chooser(request: HttpRequest):
     else:
         uploadform = None
 
-    documents = Document.objects.get_queryset().all()
+    documents = Document._default_manager.get_queryset().all()
 
     # allow hooks to modify the queryset
     for hook in hooks.get_hooks('construct_document_chooser_queryset'):

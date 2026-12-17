@@ -26,4 +26,3 @@ def _render_base_header(site: dict) -> str:
 def test_base_links_site_title_to_view_url():
     out = _render_base_header({'title': 'Plan site', 'view_url': 'https://plan.example.com'})
     assert '<a href="https://plan.example.com"><strong' in out
-

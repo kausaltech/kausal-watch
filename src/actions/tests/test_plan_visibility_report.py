@@ -40,7 +40,8 @@ def _plan(plan_factory, visibility, *, launched):
 
 
 class TestPlanSurfaces:
-    @pytest.mark.parametrize(*parse_table("""
+    @pytest.mark.parametrize(
+        *parse_table("""
         environment  visibility  launched  availability
         production   public      +         AVAILABLE
         production   public      -         UNAVAILABLE
@@ -48,9 +49,16 @@ class TestPlanSurfaces:
         production   internal    -         UNAVAILABLE
         preview      public      -         AVAILABLE
         preview      internal    -         SIGN_IN_REQUIRED
-    """))
+    """)
+    )
     def test_it_reports_what_each_hostname_serves_anonymously(
-        self, plan_factory, plan_domain_factory, environment, visibility, launched, availability,
+        self,
+        plan_factory,
+        plan_domain_factory,
+        environment,
+        visibility,
+        launched,
+        availability,
     ):
         plan = _plan(plan_factory, visibility, launched=launched)
         environments = {'production': PRODUCTION, 'preview': PREVIEW}
@@ -82,7 +90,9 @@ class TestPlanSurfaces:
         assert privileged.availability == PlanDomainAvailability.AVAILABLE
 
     def test_it_carries_the_base_path_so_multi_plan_hostnames_stay_distinct(
-        self, plan_factory, plan_domain_factory,
+        self,
+        plan_factory,
+        plan_domain_factory,
     ):
         """One hostname can serve several plans, so a report keyed on hostname alone would collide."""
         hostname = 'shared.example.org'
@@ -94,7 +104,9 @@ class TestPlanSurfaces:
         assert keys == {f'{hostname}/one', f'{hostname}/two'}
 
     def test_it_carries_the_visibility_so_a_consumer_can_tell_the_two_dark_states_apart(
-        self, plan_factory, plan_domain_factory,
+        self,
+        plan_factory,
+        plan_domain_factory,
     ):
         """
         `UNAVAILABLE` does not imply the data is private.
@@ -106,9 +118,7 @@ class TestPlanSurfaces:
         unlaunched = plan_domain_factory(plan=_plan(plan_factory, PUBLIC, launched=False))
         internal = plan_domain_factory(plan=_plan(plan_factory, INTERNAL, launched=False))
 
-        surfaces = {
-            d.hostname: plan_surfaces(d.plan, AnonymousUser())[0] for d in (unlaunched, internal)
-        }
+        surfaces = {d.hostname: plan_surfaces(d.plan, AnonymousUser())[0] for d in (unlaunched, internal)}
 
         assert surfaces[unlaunched.hostname].availability == PlanDomainAvailability.UNAVAILABLE
         assert surfaces[unlaunched.hostname].visibility == PUBLIC

@@ -2258,10 +2258,12 @@ class ActionNode(AdminButtonsMixin, AttributesMixin, DjangoNode[Action]):
             base_url = plan.get_view_url(request=info.context)
         except ValueError:
             return None
+        locale = get_language()
+        assert locale is not None
         return {
             'url': '%s/api/export-pdf' % base_url.rstrip('/'),
             'path': '/actions/%s' % root.identifier,
-            'locale': get_language(),
+            'locale': locale,
         }
 
     @staticmethod

@@ -11,7 +11,7 @@ from django.contrib.admin import display
 from django.contrib.contenttypes.fields import GenericRelation
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
-from django.db.models import OneToOneField, Q
+from django.db.models import Manager, OneToOneField, Q
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.translation import gettext_lazy as _, pgettext_lazy
@@ -144,6 +144,12 @@ class IndicatorQuerySet(SearchableQuerySetMixin, MultilingualQuerySet['Indicator
 
     def visible_for_public(self) -> Self:
         return self.visible_for_user(None)
+
+    if TYPE_CHECKING:
+
+        @classmethod
+        def as_manager(cls) -> Manager[Indicator]:  # type: ignore[override]
+            return super().as_manager()
 
 
 if TYPE_CHECKING:

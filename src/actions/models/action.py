@@ -18,7 +18,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import FieldDoesNotExist, ValidationError
 from django.core.validators import URLValidator
 from django.db import models, transaction
-from django.db.models import Count, Exists, F, IntegerField, Max, OuterRef, Q
+from django.db.models import Count, Exists, F, IntegerField, Manager, Max, OuterRef, Q
 from django.db.models.functions import Cast
 from django.urls import reverse
 from django.utils import timezone, translation
@@ -287,6 +287,11 @@ class ActionQuerySet(SearchableQuerySetMixin, MultilingualQuerySet['Action'], Pl
         if id_or_identifier.isnumeric():
             return self.filter(pk=id_or_identifier)
         return self.filter(identifier=id_or_identifier)
+
+    if TYPE_CHECKING:
+
+        @classmethod
+        def as_manager(cls) -> Manager[Action]: ...  # type: ignore[override]
 
 
 if TYPE_CHECKING:

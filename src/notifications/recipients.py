@@ -20,7 +20,7 @@ if typing.TYPE_CHECKING:
 
 class NotificationRecipient(ABC):
     @abstractmethod
-    def filter_sent_notifications(self, qs: models.QuerySet):
+    def filter_sent_notifications[QS: models.QuerySet[Any]](self, qs: QS) -> QS:
         pass
 
     @abstractmethod
@@ -48,7 +48,7 @@ class NotificationRecipient(ABC):
 class PersonRecipient(NotificationRecipient):
     person: Person
 
-    def filter_sent_notifications(self, qs: models.QuerySet):
+    def filter_sent_notifications[QS: models.QuerySet[Any]](self, qs: QS) -> QS:
         return qs.filter(person=self.person)
 
     def create_sent_notification(self, obj, **kwargs) -> SentNotification:

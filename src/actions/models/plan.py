@@ -37,7 +37,6 @@ import sentry_sdk
 from django_countries.fields import CountryField
 from modelsearch import index
 from wagtail_color_panel.fields import ColorField
-from wagtail_localize.operations import TranslationCreator
 
 from kausal_common.i18n.helpers import convert_language_code, get_default_language, get_supported_languages
 from kausal_common.models.language import ModelWithPrimaryLanguage
@@ -952,6 +951,7 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         If `fallback` is true, falls back to to the plan's primary language or, if this fails, to any language.
         """
         activated_language = translation.get_language()
+        assert activated_language is not None
         root_pages = {page.locale.language_code: page for page in self.documentation_root_pages.all()}
         try:
             return root_pages[activated_language]
@@ -1208,6 +1208,8 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
 
         Return root page in primary language.
         """
+        from wagtail_localize.operations import TranslationCreator
+
         from pages.models import (
             AccessibilityStatementPage,
             ActionListPage,

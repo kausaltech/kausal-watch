@@ -300,7 +300,7 @@ class WatchViewSet[ModelT: Model, FormT: ModelForm[Any] = WagtailAdminModelForm[
 
     def get_form_class(self, for_update: bool = False):
         if self._edit_handler and not self._edit_handler.base_form_class:
-            self._edit_handler.base_form_class = WatchAdminModelForm[ModelT]  # type: ignore[assignment]
+            self._edit_handler.base_form_class = WatchAdminModelForm
         return super().get_form_class(for_update)
 
 

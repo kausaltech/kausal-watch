@@ -8,7 +8,7 @@ from actions.models.public_user import PublicUser
 class Command(BaseCommand):
     help = (
         "Bind legacy anonymous PublicUsers to a client based on their commitments' "
-        "pledge.plan primary ClientPlan. Idempotent; re-run after marking a "
+        'pledge.plan primary ClientPlan. Idempotent; re-run after marking a '
         'ClientPlan as primary on plans that were unconfigured when migration 0187 ran.'
     )
 
@@ -27,7 +27,8 @@ class Command(BaseCommand):
         for user in candidates.iterator():
             client_ids = set(
                 user.commitments.filter(pledge__plan__clients__is_primary=True).values_list(
-                    'pledge__plan__clients__client_id', flat=True,
+                    'pledge__plan__clients__client_id',
+                    flat=True,
                 )
             )
             if len(client_ids) == 1:
@@ -41,9 +42,7 @@ class Command(BaseCommand):
             else:
                 skipped_ambiguous += 1
                 self.stdout.write(
-                    self.style.WARNING(
-                        f'Anon {user.uuid} has commitments across {len(client_ids)} clients; skipped.'
-                    )
+                    self.style.WARNING(f'Anon {user.uuid} has commitments across {len(client_ids)} clients; skipped.')
                 )
 
         prefix = '[dry-run] would bind' if dry_run else 'Bound'

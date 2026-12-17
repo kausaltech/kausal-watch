@@ -207,11 +207,16 @@ def test_prune_unused_common_indicators_keeps_indirect_dependencies():
     # a surviving indicator, so they are only reachable through the kept indicator's metadata.
     normalizer = CommonIndicatorFactory.create()
     normalization = CommonIndicatorNormalizator.objects.create(
-        normalizable=used, normalizer=normalizer, unit=used.unit, unit_multiplier=1.0,
+        normalizable=used,
+        normalizer=normalizer,
+        unit=used.unit,
+        unit_multiplier=1.0,
     )
     related = CommonIndicatorFactory.create()
     relation = RelatedCommonIndicator.objects.create(
-        causal_indicator=used, effect_indicator=related, effect_type=RelatedCommonIndicator.INCREASES,
+        causal_indicator=used,
+        effect_indicator=related,
+        effect_type=RelatedCommonIndicator.INCREASES,
     )
 
     Command().prune_unused_common_indicators()

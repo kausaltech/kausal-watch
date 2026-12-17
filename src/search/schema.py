@@ -214,6 +214,7 @@ class Query:
             querysets.append(Indicator.objects.get_queryset().visible_for_user(info.context.user).filter(plans__in=plan_ids))
 
         lang = get_language()
+        assert lang is not None
         # For now just string the region from the language as we don't have separate backends for regions at the moment
         lang = lang.split('-')[0]
         backend = 'default-%s' % lang

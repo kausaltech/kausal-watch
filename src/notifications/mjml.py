@@ -44,6 +44,7 @@ def make_jinja_environment(plan: Plan | None = None, concept: Concept = Concept.
     message's variables, so a placeholder in an action name, say, stays as it is.
     """
     language = get_language()
+    assert language is not None
     term: TermForms = plan.get_term(concept, language) if plan is not None else default_term(concept, language)
     loader = FileSystemLoader(Path(__file__).parent / 'mjml-templates')
     env = SandboxedEnvironment(

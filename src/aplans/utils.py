@@ -46,7 +46,7 @@ if typing.TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
     from datetime import datetime, timedelta
 
-    from django.db.models import Manager, Model
+    from django.db.models import Model
     from django.http import HttpRequest
     from django.utils.choices import _Choices
     from modeltrans.fields import TranslationField
@@ -98,14 +98,16 @@ def hyphenate_fi(s):
 
 
 def naturaltime(dt: datetime | timedelta) -> str:
-    lang: str | None = get_language().split('-')[0]
+    lang: str | None = get_language()
+    if lang is not None:
+        lang = lang.split('-')[0]
     if lang == 'en':
         # Default locale
         lang = None
 
     try:
         # This should be fast
-        humanize.activate(lang)  # type: ignore
+        humanize.activate(lang)
     except FileNotFoundError as e:
         logger.warning(e)
 
@@ -363,10 +365,10 @@ class PlanRelatedModelQuerySet[M: Model](QuerySet[M]):
     def in_plan(self, plan: Plan) -> Self:
         return self.filter(plan=plan)
 
-    if TYPE_CHECKING:
+    # if TYPE_CHECKING:
 
-        @classmethod
-        def as_manager(cls) -> Manager[Any]: ...
+    #     @classmethod
+    #     def as_manager(cls) -> Manager[Any]: ...
 
 
 class PlanRelatedModel(models.Model):

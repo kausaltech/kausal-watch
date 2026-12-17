@@ -339,6 +339,7 @@ class WatchDefaultSearchBackend(WatchPostgresSearchBackend):
 
     def _get_current_language_backend(self) -> WatchSearchBackend | None:
         lang = translation.get_language()
+        assert lang is not None
         lang = lang.split('-')[0]
         return get_search_backend(lang)
 

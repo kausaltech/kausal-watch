@@ -14,6 +14,7 @@ contact-person redaction, and what serving them costs in queries.
 from __future__ import annotations
 
 import datetime
+from typing import TYPE_CHECKING
 
 from django.contrib.contenttypes.models import ContentType
 from django.db import connection
@@ -47,6 +48,9 @@ from orgs.tests.factories import OrganizationFactory
 from people.models import Person
 from people.tests.factories import PersonFactory
 from users.tests.factories import UserFactory
+
+if TYPE_CHECKING:
+    from users.models import User
 
 pytestmark = pytest.mark.django_db
 
@@ -413,7 +417,7 @@ def test_contact_person_permissions_cover_the_assignment_models():
             assert f'{op}_{model}' in codenames
 
 
-def test_deleting_an_assignment_repairs_the_draft(action, plan_admin_user):
+def test_deleting_an_assignment_repairs_the_draft(action: Action, plan_admin_user: User):
     """A draft referencing a deleted grandchild pk must not block publishing."""
     from wagtail.models import Revision
 
@@ -425,7 +429,7 @@ def test_deleting_an_assignment_repairs_the_draft(action, plan_admin_user):
     content = action.serializable_data()
     content.setdefault('attributes', {})
     base_revision = action.save_revision(user=plan_admin_user)
-    revision: Revision = Revision(
+    revision: Revision[Action] = Revision(
         content_type=base_revision.content_type,
         base_content_type=base_revision.base_content_type,
         object_id=str(action.pk),
@@ -434,6 +438,7 @@ def test_deleting_an_assignment_repairs_the_draft(action, plan_admin_user):
     revision.save()
     action.latest_revision = revision
     action.save(update_fields=['latest_revision'])
+    assert isinstance(revision.content, dict)
     assert [rp['pk'] for rp in revision.content['tasks'][0]['responsible_parties']] == [assignment.pk]
 
     assignment.delete()

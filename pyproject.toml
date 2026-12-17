@@ -94,6 +94,7 @@ dependencies = [
   "loguru",
   "lxml",
   "markdown",
+  "meteorjson>=3.13.0",
   "nanoid",
   "networkx",
   "opentelemetry-exporter-otlp-proto-http",
@@ -104,7 +105,6 @@ dependencies = [
   "opentelemetry-instrumentation-redis",
   "opentelemetry-instrumentation-threading",
   "opentelemetry-sdk",
-  "orjson",
   "pillow",
   "pint",
   "polars[xlsx2csv]",
@@ -180,6 +180,7 @@ lint = [
   "mypy[faster-cache]>2",
   "ondivi",
   "ruff",
+  "ty>=1.4.0",
   "types-factory-boy>=0.4.1",
   "types-jsonschema>=4.26.0.20261006",
   "types-jwcrypto>=1.5.0.20251102",
@@ -203,8 +204,8 @@ prod = [
 sources.django-modeltrans = { git = "https://github.com/kausaltech/django-modeltrans", rev = "37ed924498fa0e6a431e0b6fc1e6982a3f3b3a84" }
 sources.graphene-django-optimizer = { git = "https://github.com/kausaltech/graphene-django-optimizer", rev = "f18d827d0d58c1148288b6b886c167dd2fc1931a" }
 environments = [
-  "python_full_version >= '3.14' and sys_platform == 'darwin' and platform_machine == 'arm64'",
-  "python_full_version >= '3.14' and sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "platform_python_implementation == 'CPython' and sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "platform_python_implementation == 'CPython' and sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 
 [tool.ruff]

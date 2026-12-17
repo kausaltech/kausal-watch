@@ -115,9 +115,7 @@ def test_domain_availability_names_the_page_to_render(
         client,
         settings,
     )
-    domain_data = graphql_client_query_data(
-        AVAILABILITY_QUERY, variables={'hostname': hostname}
-    )['plansForHostname'][0]['domain']
+    domain_data = graphql_client_query_data(AVAILABILITY_QUERY, variables={'hostname': hostname})['plansForHostname'][0]['domain']
     assert domain_data['availability'] == availability
     # The UI deploys separately, so the name it still reads has to give the same answer.
     assert domain_data['status'] == availability

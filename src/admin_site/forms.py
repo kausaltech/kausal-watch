@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, override
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm
 from django.utils.translation import gettext_lazy
+from wagtail.admin.forms import WagtailAdminModelFormMetaclass
 
 from kausal_common.i18n.forms import LanguageAwareAdminModelForm
 from kausal_common.i18n.helpers import convert_language_code
@@ -40,7 +41,7 @@ class LoginForm(AuthenticationForm):
         return self.cleaned_data['username'].lower()
 
 
-class WatchAdminModelForm[ModelT: Model](LanguageAwareAdminModelForm[ModelT]):
+class WatchAdminModelForm[ModelT: Model = Model](LanguageAwareAdminModelForm[ModelT], metaclass=WagtailAdminModelFormMetaclass):
     plan: Plan | None = None
 
     @override

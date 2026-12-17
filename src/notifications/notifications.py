@@ -4,6 +4,7 @@ import datetime
 import typing
 from abc import ABC, abstractmethod
 from enum import Enum
+from typing import cast
 
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.db.models import Q
@@ -22,6 +23,7 @@ if typing.TYPE_CHECKING:
     from actions.models.public_user import PublicUser
     from feedback.models import UserFeedback
     from indicators.models import Indicator
+    from notifications.models import SentNotificationQuerySet
 
     from . import NotificationObject
     from .engine import NotificationEngine
@@ -53,7 +55,7 @@ class Notification(ABC):
         recipient.create_sent_notification(self.obj, sent_at=now, type=self.type.identifier)
 
     def notification_last_sent_datetime(self, recipient: NotificationRecipient | None = None) -> datetime.datetime | None:
-        notifications = self.obj.sent_notifications.filter(type=self.type.identifier)
+        notifications = cast('SentNotificationQuerySet', self.obj.sent_notifications.filter(type=self.type.identifier))
         if recipient:
             notifications = notifications.recipient(recipient)
         last_notification = notifications.order_by('-sent_at').first()

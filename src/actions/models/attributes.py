@@ -217,7 +217,7 @@ class AttributeType(  # type: ignore[django-manager-missing]
         'choice_options',
     ]
 
-    objects: AttributeTypeManager = AttributeTypeManager()
+    objects: ClassVar = AttributeTypeManager()
 
     id: int
     choice_options: RevMany[AttributeTypeChoiceOption]

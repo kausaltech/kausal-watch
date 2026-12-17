@@ -120,7 +120,7 @@ env = environ.FileAwareEnv(
 
 BASE_DIR = root()
 
-ENV_FILE = cast('str | None', env.str('ENV_FILE', None))  # pyright: ignore[reportArgumentType]
+ENV_FILE = env.str('ENV_FILE') or None
 if ENV_FILE:
     if not Path(ENV_FILE).exists():
         raise ImproperlyConfigured(f'File {ENV_FILE} specified in ENV_FILE does not exist')
@@ -464,6 +464,13 @@ SOCIAL_AUTH_OKTA_OPENIDCONNECT_API_URL = env.str('OKTA_API_URL')
 SOCIAL_AUTH_ADFS_OPENIDCONNECT_KEY = env.str('ADFS_CLIENT_ID')
 SOCIAL_AUTH_ADFS_OPENIDCONNECT_SECRET = env.str('ADFS_CLIENT_SECRET')
 SOCIAL_AUTH_ADFS_OPENIDCONNECT_API_URL = env.str('ADFS_API_URL')
+
+# social_django migration 0020 needs the historical identifiers for our custom backends.
+SOCIAL_AUTH_OLD_ID_KEYS = {
+    'azure_ad': 'oid',
+    SINGLE_TENANT_SPECIFIC_ENTRA_BACKEND_NAME: 'oid',
+    'adfs-openidconnect': 'sub',
+}
 
 SOCIAL_AUTH_PIPELINE = (
     'kausal_common.auth.pipeline.log_login_attempt',

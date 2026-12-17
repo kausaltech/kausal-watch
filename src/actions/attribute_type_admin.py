@@ -20,7 +20,7 @@ from django.views.decorators.http import require_POST
 from wagtail import hooks
 from wagtail.admin.menu import MenuItem
 from wagtail.admin.panels import FieldPanel, ObjectList, Panel
-from wagtail.models import DraftStateMixin
+from wagtail.models import DraftStateMixin, RevisionMixin
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views import snippets as snippet_views
 
@@ -331,7 +331,7 @@ def _collect_drafts_for_attribute_type(attribute_type: AttributeType) -> list[st
     object_model = attribute_type.object_content_type.model_class()
     assert object_model is not None
 
-    if not issubclass(object_model, DraftStateMixin):
+    if not issubclass(object_model, DraftStateMixin) or not issubclass(object_model, RevisionMixin):
         return []
 
     plan = attribute_type._get_plan()
