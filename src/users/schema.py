@@ -31,10 +31,17 @@ class TestUserRoleKind(Enum):
     ACTION_CONTACT = 'action_contact'
 
 
+@sb.enum
+class TestContactPersonRole(Enum):
+    EDITOR = ActionContactPerson.Role.EDITOR.value
+    MODERATOR = ActionContactPerson.Role.MODERATOR.value
+
+
 @sb.input
 class TestUserRoleInput:
     kind: TestUserRoleKind
     target_id: sb.ID
+    contact_role: TestContactPersonRole | None = None
 
 
 @sb.input
@@ -76,7 +83,10 @@ class TestMode(TestModeMutation):
                     active_plan = plan
             elif role.kind == TestUserRoleKind.ACTION_CONTACT:
                 action = Action.objects.qs.get(id=role.target_id)
-                acp = ActionContactPerson.objects.create(person=person, action=action)
+                acp = ActionContactPerson(person=person, action=action)
+                if role.contact_role is not None:
+                    acp.role = role.contact_role.value
+                acp.save()
                 action.contact_persons.add(acp)
                 action.save()
                 if active_plan is None:
