@@ -49,7 +49,8 @@ test.describe('Test admin after customizing Action term', () => {
     await page.getByRole('link', { name: 'Site settings', exact: true }).click();
     await page.locator('#id_action_term').selectOption('strategy');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await page.getByRole('link', { name: 'Actions', exact: true }).click();
+    // The menu item uses the plan's term; the list's filter box (extensions client) does not yet
+    await page.getByRole('link', { name: 'Strategies', exact: true }).click();
     await expect(page.getByLabel('Filter actions')).toBeVisible();
   });
 })
