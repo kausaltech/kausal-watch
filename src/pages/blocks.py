@@ -30,6 +30,7 @@ from kausal_common.graphene.grapple import grapple_field, make_grapple_field
 
 from actions.blocks.choosers import CategoryChooserBlock
 from actions.models.category import Category
+from content.terms import admin_term_gettext_lazy
 
 if TYPE_CHECKING:
     from wagtail.embeds.models import Embed
@@ -359,7 +360,8 @@ class ActionCategoryFilterCardBlock(blocks.StructBlock):
 
     class Meta:
         # FIXME: The label (and class name) is probably misleading
-        label = _('Action category filter card')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        label = _('Category filter card')
 
     graphql_fields = [
         GraphQLString('heading'),
@@ -374,7 +376,8 @@ class ActionCategoryFilterCardsBlock(blocks.StructBlock):
 
     class Meta:
         # FIXME: The label (and class name) is probably misleading
-        label = _('Action category filter cards')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        label = _('Category filter cards')
 
     graphql_fields = [
         make_grapple_field('cards', ActionCategoryFilterCardBlock, is_list=True, required=True),
@@ -422,7 +425,8 @@ class AccessibilityStatementContactFormBlock(blocks.StaticBlock):
 @register_streamfield_block
 class ActionStatusGraphsBlock(blocks.StaticBlock):
     class Meta:
-        label = _('Action status pie charts')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext_lazy('Status pie charts ([[T:pl]])')
 
 
 @register_streamfield_block

@@ -14,6 +14,7 @@ from actions.blocks.choosers import (
 )
 from actions.models.attributes import AttributeType
 from actions.models.category import Category, CategoryLevel, CategoryType
+from content.terms import admin_term_gettext_lazy
 
 
 @register_streamfield_block
@@ -85,8 +86,10 @@ class CategoryTypeLevelListBlock(blocks.StructBlock):
         max_length=200,
         required=False,
         verbose_name=_('Kausal Paths target node ID'),
-        help_text=_(
-            'Kausal Paths target node ID used to calculate action impacts. If not set, the default outcome node will be used.'
+        help_text=admin_term_gettext_lazy(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Kausal Paths target node used to calculate how the [[T:pl]] contribute. If not set, the default outcome '
+            'node will be used.'
         ),
     )
 

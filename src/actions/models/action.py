@@ -22,7 +22,7 @@ from django.db.models import Count, Exists, F, IntegerField, Max, OuterRef, Q
 from django.db.models.functions import Cast
 from django.urls import reverse
 from django.utils import timezone, translation
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext_lazy as _
 from modelcluster.fields import ParentalKey, ParentalManyToManyField
 from modelcluster.models import ClusterableModel, model_from_serializable_data
 from modeltrans.fields import TranslatedVirtualField, TranslationField
@@ -64,6 +64,7 @@ from aplans.utils import (
 from actions.models.category import Category
 from actions.permission_policy import ActionPermissionPolicy
 from admin_site.models import BaseChangeLogMessage
+from content.terms import admin_term_gettext_lazy, admin_term_pgettext_lazy, term_gettext
 from indicators.models import Indicator
 from orgs.models import Organization
 from search.backends import TranslatedAutocompleteField, TranslatedSearchField
@@ -444,7 +445,8 @@ class Action(
         help_text=_('The name as approved by an official party'),
     )
     identifier = IdentifierField(
-        help_text=_('The identifier for this action (e.g. number)'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Identifier (e.g. number)'),
     )
     image = models.ForeignKey(
         'images.AplansImage',
@@ -456,7 +458,12 @@ class Action(
     )
     lead_paragraph = models.TextField(blank=True, verbose_name=_('Lead paragraph'))
     description: RichTextField[str | None, str | None] = RichTextField(
-        null=True, blank=True, verbose_name=_('description'), help_text=_('What does this action involve in more detail?')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        null=True,
+        blank=True,
+        verbose_name=_('description'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('What does this involve in more detail?'),
     )
     impact = models.ForeignKey(
         'ActionImpact',
@@ -465,7 +472,8 @@ class Action(
         related_name='actions',
         on_delete=models.SET_NULL,
         verbose_name=_('impact'),
-        help_text=_('The impact of this action'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('The expected impact'),
     )
     internal_priority = models.PositiveIntegerField(
         blank=True,
@@ -500,14 +508,17 @@ class Action(
     implementation_phase_id: int | None
     manual_status = models.BooleanField(
         default=False,
+        # Translators: no word for "action" on purpose, as plans use their own word.
         verbose_name=_('override status manually'),
-        help_text=_('Set if you want to prevent the action status from being determined automatically'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Set if you want to prevent the status from being determined automatically'),
     )
     manual_status_reason = models.TextField(
         blank=True,
         null=True,
         verbose_name=_('specifier for status'),
-        help_text=_('Describe the reason why this action has this status'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Describe the reason for the current status'),
     )
 
     merged_with: FK[Action | None] = models.ForeignKey(
@@ -515,8 +526,10 @@ class Action(
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
-        verbose_name=_('merged with action'),
-        help_text=_('Set if this action is merged with another action'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('merged into'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if this item has been merged into another one'),
         related_name='merged_actions',
     )
     completion = models.PositiveIntegerField(
@@ -524,7 +537,8 @@ class Action(
         blank=True,
         verbose_name=_('completion'),
         editable=False,
-        help_text=_('The completion percentage for this action'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Completion percentage'),
     )
     schedule = models.ManyToManyField(
         'actions.ActionSchedule',
@@ -534,8 +548,10 @@ class Action(
     )
     schedule_continuous = models.BooleanField(
         default=False,
-        verbose_name=_('continuous action'),
-        help_text=_('Set if the action does not have a start or an end date'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('continuous'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Set if there is no start or end date'),
     )
     decision_level = models.ForeignKey(
         'ActionDecisionLevel',
@@ -562,7 +578,8 @@ class Action(
     related_actions: ParentalManyToManyField[Self, Self] = ParentalManyToManyField(
         'self',
         blank=True,
-        verbose_name=_('related actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('related [[T:pl]]'),
         through='actions.RelatedActionsThrough',
     )
 
@@ -606,21 +623,24 @@ class Action(
     )
     start_date = models.DateField(
         verbose_name=_('start date'),
-        help_text=_('The date when implementation of this action starts'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('The date when implementation starts'),
         blank=True,
         null=True,
     )
     end_date = models.DateField(
         verbose_name=_('end date'),
-        help_text=_('The date when implementation of this action ends'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('The date when implementation ends'),
         blank=True,
         null=True,
     )
     date_format = DateFormatField[str | None](
         verbose_name=_('Date format'),
-        help_text=_(
-            'Format of action start and end dates shown in the public UI. \
-            The default for all actions can be specified on the actions page.',
+        help_text=admin_term_gettext_lazy(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Format of the start and end dates shown in the public UI. '
+            'A common default can be set on the page that lists the [[T:pl]].',
         ),
         blank=True,
         null=True,
@@ -628,21 +648,25 @@ class Action(
     )
     superseded_by: FK[Action | None] = models.ForeignKey(
         'self',
-        verbose_name=pgettext_lazy('action', 'superseded by'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('action', 'superseded by'),
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
         related_name='superseded_actions',
-        help_text=_('Set if this action is superseded by another action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if another item has replaced this one'),
     )
     copy_of: FK[Action | None] = models.ForeignKey(
         'self',
-        verbose_name=pgettext_lazy('action', 'copy of'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('action', 'copy of'),
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
         related_name='copies',
-        help_text=_('Set if this action has been created by copying another action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if this item has been created by copying another one'),
     )
     dependency_role: FK[ActionDependencyRole | None] = models.ForeignKey(
         'actions.ActionDependencyRole',
@@ -651,7 +675,8 @@ class Action(
         blank=True,
         related_name='actions',
         verbose_name=_('Role in dependencies'),
-        help_text=_('Set if this action has the same role in all its dependency relationships with other actions'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Set if the role is the same in all dependency relationships'),
     )
     sent_notifications = GenericRelation('notifications.SentNotification', related_query_name='action')
 
@@ -945,16 +970,16 @@ class Action(
     responsible_parties: RevMany[ActionResponsibleParty]
     pledges: RevMany[Pledge]
 
-    verbose_name_partitive = pgettext_lazy('partitive', 'action')
-
     class Meta:
-        verbose_name = pgettext_lazy('Action model', 'action')
-        verbose_name_plural = pgettext_lazy('Action model', 'actions')
+        verbose_name = admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False)
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_pgettext_lazy('Action model', '[[T:pl]]', capitalize=False)
         ordering = ('plan', 'order')
         indexes = [
             models.Index(fields=['plan', 'order']),
         ]
         unique_together = (('plan', 'identifier'),)
+        # Permission names are stored in English when the permission is created, so they cannot show a plan's term
         permissions = (('admin_action', _('Can administrate all actions')),)  # type: ignore[assignment]
 
     VIEWSET_CLASS = 'actions.action_admin.ActionViewSet'  # for AdminButtonsMixin
@@ -982,7 +1007,10 @@ class Action(
         if self.merged_with is not None:
             other = self.merged_with
             if other.merged_with == self:
-                raise ValidationError({'merged_with': _('Other action is merged with this one')})
+                raise ValidationError({
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'merged_with': term_gettext('Another item has already been merged into this one', self.plan)
+                })
         # FIXME: Make sure FKs and M2Ms point to objects that are within the
         # same action plan.
 
@@ -1415,7 +1443,8 @@ class Action(
 
     def _check_report_open_for_action(self, report) -> None:
         if report.type.plan_id != self.plan_id:
-            raise ValueError(_('The report %s does not belong to the plan of this action.') % report)
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            raise ValueError(_('The report %s does not belong to this plan.') % report)
         if report.is_complete:
             raise ValueError(_('The report %s is already marked as complete.') % report)
 
@@ -1446,16 +1475,26 @@ class Action(
     def mark_as_complete_for_report(self, report, user):
         self._check_report_open_for_action(report)
         if self.is_complete_for_report(report):
-            raise ValueError(_('The action has already been submitted to the report %s.') % report)
-        comment = _("Submitted action '%(action)s' to report '%(report)s'") % {'action': self, 'report': report}
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            raise ValueError(_('Already submitted to the report %s.') % report)
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        comment = term_gettext("Submitted [[T]] '%(action)s' to report '%(report)s'", self.plan) % {
+            'action': self,
+            'report': report,
+        }
         self._snapshot_for_report(report, user, comment)
 
     def resubmit_for_report(self, report, user):
         """Replace the action's submission to `report` with its current data."""
         self._check_report_open_for_action(report)
         if not self.is_complete_for_report(report):
-            raise ValueError(_('The action has not been submitted to the report %s yet.') % report)
-        comment = _("Resubmitted action '%(action)s' to report '%(report)s'") % {'action': self, 'report': report}
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            raise ValueError(_('Not yet submitted to the report %s.') % report)
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        comment = term_gettext("Resubmitted [[T]] '%(action)s' to report '%(report)s'", self.plan) % {
+            'action': self,
+            'report': report,
+        }
         with transaction.atomic():
             self.get_snapshots(report).delete()
             report.unfreeze_indicators_of_action(self)
@@ -1471,11 +1510,14 @@ class Action(
         )
         num_snapshots = snapshots.count()
         if num_snapshots != 1:
-            raise ValueError(_('Cannot undo the submission as the action has %s snapshots for the report') % num_snapshots)
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            raise ValueError(_('Cannot undo the submission as there are %s snapshots for the report') % num_snapshots)
         with reversion.create_revision():
             reversion.add_to_revision(self)
             reversion.set_comment(
-                _("Undid submitting action '%(action)s' to report '%(report)s'") % {'action': self, 'report': report}
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                term_gettext("[[T]] '%(action)s': undid submission to report '%(report)s'", self.plan)
+                % {'action': self, 'report': report}
             )
             reversion.set_user(user)
         snapshots.delete()
@@ -1750,7 +1792,8 @@ class ActionResponsibleParty(OrderedModel, ModelWithRole['ActionResponsibleParty
         'actions.Action',
         on_delete=models.CASCADE,
         related_name='responsible_parties',
-        verbose_name=pgettext_lazy('Action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
     )
     organization: FK[Organization] = models.ForeignKey(
         Organization,
@@ -1787,8 +1830,10 @@ class ActionResponsibleParty(OrderedModel, ModelWithRole['ActionResponsibleParty
             models.Index(fields=['action', 'order']),
         ]
         unique_together = (('action', 'organization'),)
-        verbose_name = _('action responsible party')
-        verbose_name_plural = _('action responsible parties')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('responsible party ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('responsible parties ([[T]])')
 
     get_role_display: GetDisplayMethod
 
@@ -1844,7 +1889,8 @@ class ActionContactPerson(OrderedModel, ModelWithRole['ActionContactPerson.Role'
     action = ParentalKey(
         Action,
         on_delete=models.CASCADE,
-        verbose_name=pgettext_lazy('Action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
         related_name='contact_persons',
     )
     action_id: int
@@ -1858,7 +1904,8 @@ class ActionContactPerson(OrderedModel, ModelWithRole['ActionContactPerson.Role'
     primary_contact = models.BooleanField(
         default=False,
         verbose_name=_('primary contact person'),
-        help_text=_('Is this person the primary contact person for the action?'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Is this person the primary contact person?'),
     )
 
     public_fields: ClassVar = [
@@ -1878,8 +1925,10 @@ class ActionContactPerson(OrderedModel, ModelWithRole['ActionContactPerson.Role'
             models.Index(fields=['action', 'order']),
         ]
         unique_together = (('action', 'person'),)
-        verbose_name = _('action contact person')
-        verbose_name_plural = _('action contact persons')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('contact person ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('contact persons ([[T]])')
 
     def __str__(self):
         return f'{self.person!s}: {self.action!s}'
@@ -1955,8 +2004,10 @@ class ActionSchedule(PlanRelatedModelWithRevision):
 
     class Meta:
         ordering = ('plan', 'begins_at')
-        verbose_name = _('action schedule')
-        verbose_name_plural = _('action schedules')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('schedule ([[T:pl]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('schedules ([[T:pl]])')
 
     def __str__(self):
         return self.name
@@ -1994,8 +2045,10 @@ class ActionStatus(PlanRelatedModelWithRevision):
 
     class Meta:
         unique_together = (('plan', 'identifier'),)
-        verbose_name = _('action status')
-        verbose_name_plural = _('action statuses')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('status ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('statuses ([[T]])')
 
     def get_color(self, cache: WatchObjectCache | None = None):
         if self.color:
@@ -2038,8 +2091,10 @@ class ActionImplementationPhase(PlanRelatedOrderedModel):
     class Meta:
         ordering = ('plan', 'order')
         unique_together = (('plan', 'identifier'),)
-        verbose_name = _('action implementation phase')
-        verbose_name_plural = _('action implementation phases')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('implementation phase ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('implementation phases ([[T]])')
 
     def __str__(self):
         return self.name
@@ -2146,13 +2201,15 @@ class ActionTask(RichTextEditorCompatibleMixin, ActionRelatedModelTransModelMixi
         Action,
         on_delete=models.CASCADE,
         related_name='tasks',
-        verbose_name=pgettext_lazy('Action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
     )
     name = models.CharField(max_length=500, verbose_name=_('name'))
     state = models.CharField(max_length=20, choices=STATES, default=NOT_STARTED, verbose_name=_('state'))
     details = RichTextField[str | None, str | None](null=True, blank=True, verbose_name=_('details'))
     is_continuous = models.BooleanField(
         default=False,
+        # Translators: no word for "action" on purpose, as plans use their own word.
         verbose_name=_('continuous task'),
         help_text=_('Set if the task is ongoing or repeating. Continuous tasks do not need a due date.'),
     )
@@ -2164,9 +2221,9 @@ class ActionTask(RichTextEditorCompatibleMixin, ActionRelatedModelTransModelMixi
     )
     date_format = DateFormatField[str | None](
         verbose_name=_('Due date format'),
-        help_text=_(
-            'Format of action task due dates shown in the public UI. \
-            The default for all actions can be specified on the actions page.',
+        help_text=admin_term_gettext_lazy(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Format of task due dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]].',
         ),
         blank=True,
         null=True,
@@ -2198,8 +2255,6 @@ class ActionTask(RichTextEditorCompatibleMixin, ActionRelatedModelTransModelMixi
 
     objects = ActionTaskManager()
 
-    verbose_name_partitive = pgettext_lazy('partitive', 'action task')
-
     public_fields: ClassVar = [
         'id',
         'action',
@@ -2218,8 +2273,9 @@ class ActionTask(RichTextEditorCompatibleMixin, ActionRelatedModelTransModelMixi
 
     class Meta:
         ordering = ('action', '-due_at')
-        verbose_name = _('action task')
-        verbose_name_plural = _('action tasks')
+        verbose_name = _('task')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name_plural = _('tasks')
         constraints = [
             # Ensure a task is completed if and only if it has completed_at
             models.CheckConstraint(
@@ -2363,7 +2419,8 @@ class ActionTaskResponsibleParty(models.Model):
         ActionTask,
         on_delete=models.CASCADE,
         related_name='responsible_parties',
-        verbose_name=_('action task'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('task'),
     )
     organization: FK[Organization] = models.ForeignKey(
         Organization,
@@ -2383,8 +2440,10 @@ class ActionTaskResponsibleParty(models.Model):
 
     class Meta:
         unique_together = (('task', 'organization'),)
-        verbose_name = _('action task responsible party')
-        verbose_name_plural = _('action task responsible parties')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name = _('task responsible party')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name_plural = _('task responsible parties')
 
     def __str__(self):
         return str(self.organization)
@@ -2404,7 +2463,8 @@ class ActionTaskContactPerson(models.Model):
         ActionTask,
         on_delete=models.CASCADE,
         related_name='contact_persons',
-        verbose_name=_('action task'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('task'),
     )
     person: FK[Person] = models.ForeignKey(
         'people.Person',
@@ -2424,8 +2484,10 @@ class ActionTaskContactPerson(models.Model):
 
     class Meta:
         unique_together = (('task', 'person'),)
-        verbose_name = _('action task contact person')
-        verbose_name_plural = _('action task contact persons')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name = _('task contact person')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name_plural = _('task contact persons')
 
     def __str__(self):
         return str(self.person)
@@ -2462,8 +2524,10 @@ class ActionImpact(PlanRelatedModelWithRevision, OrderedModel):
     class Meta:
         unique_together = (('plan', 'identifier'),)
         ordering = ('plan', 'order')
-        verbose_name = _('action impact class')
-        verbose_name_plural = _('action impact classes')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('impact class ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('impact classes ([[T]])')
 
     def __str__(self):
         return '%s (%s)' % (self.name, self.identifier)
@@ -2478,7 +2542,8 @@ class ActionLink(ActionRelatedModelTransModelMixin, OrderedModel):
     action = ParentalKey(
         Action,
         on_delete=models.CASCADE,
-        verbose_name=pgettext_lazy('action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
         related_name='links',
     )
     url = models.URLField(max_length=400, verbose_name=_('URL'), validators=[URLValidator(('http', 'https'))])
@@ -2504,8 +2569,10 @@ class ActionLink(ActionRelatedModelTransModelMixin, OrderedModel):
         indexes = [
             models.Index(fields=['action', 'order']),
         ]
-        verbose_name = _('action link')
-        verbose_name_plural = _('action links')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name = _('external link')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name_plural = _('external links')
 
     def __str__(self):
         if self.title:
@@ -2518,7 +2585,8 @@ class ActionChangeLogMessage(BaseChangeLogMessage):
         Action,
         on_delete=models.CASCADE,
         related_name='change_log_messages',
-        verbose_name=pgettext_lazy('Action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
     )
     revision = models.ForeignKey(
         Revision,
@@ -2535,8 +2603,10 @@ class ActionChangeLogMessage(BaseChangeLogMessage):
     ]
 
     class Meta:
-        verbose_name = pgettext_lazy('verbose name of model', 'action change history message')
-        verbose_name_plural = pgettext_lazy('verbose name plural of model', 'action change history messages')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_pgettext_lazy('verbose name of model', 'change history message ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_pgettext_lazy('verbose name plural of model', 'change history messages ([[T]])')
 
     def get_instance(self):
         return self.action
@@ -2587,7 +2657,8 @@ class ActionStatusUpdate(models.Model):
         Action,
         on_delete=models.CASCADE,
         related_name='status_updates',
-        verbose_name=pgettext_lazy('Action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
     )
 
     title = models.CharField(max_length=200, verbose_name=_('title'))
@@ -2625,8 +2696,10 @@ class ActionStatusUpdate(models.Model):
     ]
 
     class Meta:
-        verbose_name = _('action status update')
-        verbose_name_plural = _('action status updates')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('status update ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('status updates ([[T]])')
         ordering = ('-date',)
 
     def __str__(self):
@@ -2653,7 +2726,8 @@ class ImpactGroupAction(models.Model):
     )
     action = models.ForeignKey(
         Action,
-        verbose_name=pgettext_lazy('Action model', 'action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_pgettext_lazy('Action model', '[[T]]', capitalize=False),
         on_delete=models.CASCADE,
         related_name='impact_groups',
     )
@@ -2673,8 +2747,10 @@ class ImpactGroupAction(models.Model):
 
     class Meta:
         unique_together = (('group', 'action'),)
-        verbose_name = _('impact group action')
-        verbose_name_plural = _('impact group actions')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('impact group [[T]]')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('impact group [[T:pl]]')
 
     def __str__(self):
         return '%s ➜ %s' % (self.action, self.group)

@@ -50,6 +50,10 @@ class TestRenderTermTokens:
             ('<strong>[[T]]</strong>: 3', '<strong>Hanke</strong>: 3'),
             ('Luokittelu: [[T:pl]] ja mittarit', 'Luokittelu: hankkeet ja mittarit'),
             ('Ei paikkamerkkiä', 'Ei paikkamerkkiä'),
+            # A quoted placeholder names a label or page title
+            ('Oletuksen voi asettaa sivulla "[[T:pl]]".', 'Oletuksen voi asettaa sivulla "Hankkeet".'),
+            ("Sivu '[[T:pl]]'", "Sivu 'Hankkeet'"),
+            ("Hankkeen '%(action)s' [[T]]", "Hankkeen '%(action)s' hanke"),
             ('Merkit [[X]] ja [[T:pl', 'Merkit [[X]] ja [[T:pl'),
         ],
     )
@@ -214,6 +218,13 @@ class TestEmailTemplates:
                 name='[[T]] in a name stays'
             )
         assert rendered == 'Strategy [[T]] in a name stays: all strategies'
+
+    def test_term_is_escaped_for_the_markup(self):
+        plan = _plan(other_languages=['en'])
+        PlanTerm.objects.create(plan=plan, concept='action', language='en', forms={'sg': 'R&D &copy;', 'pl': 'R&Ds'})
+        with translation.override('en'):
+            env = make_jinja_environment(plan)
+            assert env.from_string('{% trans %}All [[T:pl]]: [[T]]{% endtrans %}').render() == 'All R&amp;Ds: R&amp;D &amp;copy;'
 
     def test_without_plan_the_default_term_is_used(self):
         with translation.override('en'):

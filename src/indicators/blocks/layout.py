@@ -33,6 +33,7 @@ from aplans.context_vars import ctx_request, get_admin_cache, has_admin_cache
 from actions.blocks.choosers import CategoryLevelChooserBlock, CategoryTypeChooserBlock
 from actions.blocks.filters import CategoryTypeFilterBlock
 from actions.models.category import CategoryLevel, CategoryType
+from content.terms import admin_term_gettext_lazy
 from indicators.models import Indicator
 
 from . import generated
@@ -222,7 +223,8 @@ def initialize():
         ),
         Field(
             field_name='connected_actions',
-            custom_label=_('Connected actions'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            custom_label=admin_term_gettext_lazy('Connected [[T:pl]]'),
             has_details_block=True,
             has_report_block=False,
             has_list_filters_block=False,

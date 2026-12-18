@@ -1,10 +1,12 @@
-{% load i18n wagtailadmin_tags %}
+{% load i18n plan_terms wagtailadmin_tags %}
 <p class="help">
-    {% blocktranslate trimmed count counter=submissions|length %}
-        {{ counter }} action
+    {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+    {% blocktranslate trimmed count counter=submissions|length asvar count_label %}
+        [[T]]: {{ counter }}
     {% plural %}
-        {{ counter }} actions
+        [[T:pl]]: {{ counter }}
     {% endblocktranslate %}
+    {{ count_label|plan_terms }}
     ·
     {% blocktranslate trimmed %}{{ submitted_count }} submitted{% endblocktranslate %}
     ·
@@ -15,7 +17,9 @@
         <thead>
             <tr>
                 <th>{% translate "Identifier" %}</th>
-                <th>{% translate "Action" %}</th>
+                {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                {% translate "[[T]]" context "Action model" as action_label %}
+                <th>{{ action_label|plan_terms }}</th>
                 <th>{% translate "Submitted" %}</th>
                 <th>{% translate "Contact person" %}</th>
                 <th><span class="w-sr-only">{% translate "Undo" %}</span></th>

@@ -13,6 +13,7 @@ from kausal_common.models.types import ModelManager
 from aplans import utils
 from aplans.utils import RestrictedVisibilityModel
 
+from content.terms import admin_term_gettext_lazy
 from indicators.models.relationships import IndicatorRelationship
 
 if TYPE_CHECKING:
@@ -72,7 +73,8 @@ class ActionIndicator(models.Model):
         'actions.Action',
         related_name='related_indicators',
         on_delete=models.CASCADE,
-        verbose_name=_('action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T]]', capitalize=False),
     )
     indicator: ParentalKey[Indicator, Indicator] = ParentalKey(
         'indicators.Indicator',
@@ -85,12 +87,15 @@ class ActionIndicator(models.Model):
         max_length=40,
         choices=[(val, name) for val, name in IndicatorRelationship.EFFECT_TYPES if val != 'part_of'],
         verbose_name=_('effect type'),
-        help_text=_('What type of effect should the action cause?'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('What type of effect is the [[T]] meant to cause?'),
     )
     indicates_action_progress = models.BooleanField(
         default=False,
-        verbose_name=_('indicates action progress'),
-        help_text=_('Set if the indicator should be used to determine action progress'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('indicates progress'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if the indicator should be used to measure how the [[T]] progresses'),
     )
 
     public_fields: ClassVar = ['id', 'action', 'indicator', 'effect_type', 'indicates_action_progress']
@@ -99,8 +104,10 @@ class ActionIndicator(models.Model):
 
     class Meta:
         unique_together = (('action', 'indicator'),)
-        verbose_name = _('action indicator')
-        verbose_name_plural = _('action indicators')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('indicator ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('indicators ([[T]])')
         ordering = ['indicator']
 
     get_effect_type_display: Callable[[], str]

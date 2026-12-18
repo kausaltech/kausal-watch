@@ -1,8 +1,21 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django import forms
 from django.utils.translation import gettext_lazy as _
 from wagtail.admin.widgets import SwitchInput
 
+from content.terms import term_gettext
+
 from .models import ActionContactPersonNotificationPreferences, GeneralPlanAdminNotificationPreferences
+
+if TYPE_CHECKING:
+    from actions.models import Action, Plan
+
+
+def _action(obj: ActionContactPersonNotificationPreferences) -> Action:
+    return obj.action_contact_person.action
 
 
 class NotificationPreferencesForm(forms.Form):
@@ -18,13 +31,17 @@ class NotificationPreferencesForm(forms.Form):
         ActionContactPersonNotificationPreferences: [
             (
                 'receive_general_action_notifications',
-                lambda obj: _("General notifications for action '%s'") % obj.action_contact_person.action,
-                _('These are sent when there are news about this action such as reminders for deadlines.'),
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                lambda obj: term_gettext("[[T]] '%s': general notifications", _action(obj).plan) % _action(obj),
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                _('These are sent when there is news, such as reminders for deadlines.'),
             ),
             (
                 'receive_action_feedback_notifications',
-                lambda obj: _("Feedback notifications for action '%s'") % obj.action_contact_person.action,
-                _('These are sent when a visitor has left feedback for this action.'),
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                lambda obj: term_gettext("[[T]] '%s': feedback notifications", _action(obj).plan) % _action(obj),
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                _('These are sent when a visitor has left feedback.'),
             ),
         ],
         GeneralPlanAdminNotificationPreferences: [
@@ -39,9 +56,15 @@ class NotificationPreferencesForm(forms.Form):
     def __init__(self, *args, **kwargs):
         self.person = kwargs.pop('person')
         super().__init__(*args, **kwargs)
+        # A person may be a contact for actions of several plans, each with its own term. The actions
+        # of one plan share its instance, so that its terms are loaded once.
+        plans: dict[int, Plan] = {}
         for model, model_id in self.MODEL_ID.items():
             qs = self.get_qs_for_model(model)
             for instance in qs:
+                if isinstance(instance, ActionContactPersonNotificationPreferences):
+                    action = _action(instance)
+                    action.plan = plans.setdefault(action.plan_id, action.plan)
                 for model_field, label, help_text in self.MODEL_FIELDS[model]:
                     initial = getattr(instance, model_field)
                     field_name = f'{model_id}:{instance.pk}:{model_field}'
@@ -60,7 +83,7 @@ class NotificationPreferencesForm(forms.Form):
         if model is ActionContactPersonNotificationPreferences:
             return model.objects.filter(
                 pk__in=self.person.actioncontactperson_set.values_list('notification_preferences'),
-            )
+            ).select_related('action_contact_person__action__plan')
         if model is GeneralPlanAdminNotificationPreferences:
             return model.objects.filter(
                 pk__in=self.person.general_admin_plans_ordered.values_list('notification_preferences'),

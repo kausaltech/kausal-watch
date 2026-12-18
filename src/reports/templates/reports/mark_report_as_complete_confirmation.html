@@ -1,25 +1,27 @@
 {% extends "aplans/confirmation.html" %}
-{% load i18n %}
+{% load i18n plan_terms %}
 
 {% block content_main %}
     <div class="nice-padding">
         {% if view.complete %}
             <p>
-                {% blocktranslate trimmed with report=view.report %}
-                    Marking the report <i>{{ report }}</i> as complete freezes the data of its actions and indicators
-                    and closes it to submissions. It does not change the status of any action.
+                {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                {% blocktranslate trimmed with report=view.report asvar message %}
+                    Marking the report <i>{{ report }}</i> as complete freezes the data it holds for [[T:pl]] and
+                    indicators and closes it to submissions. All [[T:pl]] keep their current status.
                 {% endblocktranslate %}
+                {{ message|plan_terms:view.report.type.plan }}
             </p>
 
             {% if unsubmitted %}
                 <div class="help-block help-warning">
                     <p>
                         <strong>
-                            {% blocktranslate trimmed with total=action_count count counter=unsubmitted|length %}
-                                {{ counter }} of {{ total }} actions has not been submitted
-                            {% plural %}
-                                {{ counter }} of {{ total }} actions have not been submitted
+                            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                            {% blocktranslate trimmed with total=action_count counter=unsubmitted|length asvar message %}
+                                Unsubmitted [[T:pl]]: {{ counter }} of {{ total }}
                             {% endblocktranslate %}
+                            {{ message|plan_terms:view.report.type.plan }}
                         </strong>
                     </p>
                     <p>
@@ -30,18 +32,22 @@
                         {% endif %}
                     </p>
                 </div>
-                <h3>{% translate "Unsubmitted actions" %}</h3>
+                {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                {% translate "Unsubmitted [[T:pl]]" as message %}
+                <h3>{{ message|plan_terms:view.report.type.plan }}</h3>
                 {% include "reports/includes/report_action_list.html" with submissions=unsubmitted classname="report-unsubmitted-actions" %}
             {% endif %}
 
             {% if submitted_with_pending_changes %}
                 <div class="help-block help-info">
                     <p>
-                        {% blocktranslate trimmed %}
-                            These submitted actions have changes waiting for approval. The report keeps their submitted
-                            versions, without the changes; resubmit an action after its changes are published to include
-                            them.
+                        {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                        {% blocktranslate trimmed asvar message %}
+                            These submitted [[T:pl]] have changes waiting for approval. The report keeps their submitted
+                            versions, without the changes; resubmit the [[T:pl]] once their changes are published to
+                            include them.
                         {% endblocktranslate %}
+                        {{ message|plan_terms:view.report.type.plan }}
                     </p>
                 </div>
                 {% include "reports/includes/report_action_list.html" with submissions=submitted_with_pending_changes classname="report-actions-with-pending-changes" %}
@@ -50,11 +56,13 @@
             {% if submitted_count %}
                 <p>
                     <em>
-                        {% blocktranslate trimmed count counter=submitted_count %}
-                            The submitted action will use its submitted values.
+                        {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                        {% blocktranslate trimmed count counter=submitted_count asvar message %}
+                            Already submitted: the submitted values will be used.
                         {% plural %}
-                            The {{ counter }} submitted actions will use their submitted values.
+                            The {{ counter }} submitted [[T:pl]] will use their submitted values.
                         {% endblocktranslate %}
+                        {{ message|plan_terms:view.report.type.plan }}
                     </em>
                 </p>
             {% endif %}
@@ -65,7 +73,9 @@
                 {% endblocktranslate %}
             </p>
             {% if affected_actions %}
-                <p>{% translate "This also undoes the submissions that completing the report made for these actions:" %}</p>
+                {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                {% translate "This also undoes the submissions that completing the report made. The [[T:pl]] concerned:" as message %}
+                <p>{{ message|plan_terms:view.report.type.plan }}</p>
                 <ul>
                     {% for action in affected_actions %}
                         <li>{{ action }}</li>
@@ -79,7 +89,9 @@
             {% if not view.complete %}
                 <input type="submit" value="{% translate 'Undo marking as complete' %}" class="button button-primary" />
             {% elif unsubmitted %}
-                <input type="submit" value="{% translate 'Submit actions and mark as complete' %}" class="button button-primary" />
+                {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                {% translate 'Submit [[T:pl]] and mark as complete' as message %}
+                <input type="submit" value="{{ message|plan_terms:view.report.type.plan }}" class="button button-primary" />
             {% else %}
                 <input type="submit" value="{% translate 'Mark as complete' %}" class="button button-primary" />
             {% endif %}

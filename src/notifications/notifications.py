@@ -13,6 +13,8 @@ from django.utils.translation import gettext_lazy as _, pgettext
 
 from markupsafe import Markup
 
+from content.terms import admin_term_gettext_lazy, admin_term_pgettext
+
 if typing.TYPE_CHECKING:
     from django_stubs_ext import StrPromise
 
@@ -150,13 +152,12 @@ class TaskLateNotification(DeadlinePassedNotification):
 
     @classmethod
     def get_default_intro_text(cls) -> str:
-        return pgettext(
+        return admin_term_pgettext(
             'task_late',
-            'This is an automatic reminder about updating '
-            'the task information of your action in the action plan. '
-            'There is an action whose deadline has passed. The action '
-            'is shown to be late until you mark it as done and fill in '
-            'some details.',
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline '
+            'has passed. Affected [[T:pl]] are shown as late until you mark the task as done and fill in some '
+            'details.',
         )
 
     @classmethod
@@ -230,15 +231,13 @@ class TaskDueSoonNotification(DeadlineSoonNotification):
 
     @classmethod
     def get_default_intro_text(cls) -> str:
-        return pgettext(
+        return admin_term_pgettext(
             'task_due_soon',
-            'This is an automatic reminder about '
-            'updating the task information of your action in the action '
-            'plan.  There is an action in the action plan with a '
-            'deadline approaching. Please remember to mark the task as '
-            'done as soon as it has been completed. After the deadline '
-            'has gone, the action will be marked as late. You can edit '
-            'the task details from the link below.',
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline '
+            'approaching. Please remember to mark the task as done as soon as it has been completed. After the '
+            'deadline has passed, the affected [[T:pl]] will be marked as late. You can edit the task details from '
+            'the link below.',
         )
 
 
@@ -289,20 +288,18 @@ class NotEnoughTasksNotification(Notification):
 
     @classmethod
     def get_verbose_name(cls) -> StrPromise:
-        return _("Action doesn't have enough in-progress tasks")
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        return admin_term_gettext_lazy('[[T]]: not enough in-progress tasks')
 
     @classmethod
     def get_default_intro_text(cls) -> str:
-        return pgettext(
+        return admin_term_pgettext(
             'not_enough_tasks',
-            'This is an automatic reminder about '
-            'updating the action details in the action plan.  You can '
-            'see on the action plan watch site what has already been '
-            'done to further the actions and what has been planned for '
-            'the future.  This means that it would be preferrable for '
-            'each action to have at least one upcoming task within the '
-            'next year. Please go and add tasks for the action which '
-            'show what the next planned steps for the action are.',
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'This is an automatic reminder about updating the details in the plan. You can see on the plan watch '
+            'site what has already been done to further the [[T:pl]] and what has been planned for the future. '
+            'This means that all [[T:pl]] should preferably have at least one upcoming task within the next year. '
+            'Please add tasks that show what the next planned steps are.',
         )
 
 
@@ -328,20 +325,18 @@ class ActionNotUpdatedNotification(Notification):
 
     @classmethod
     def get_verbose_name(cls) -> StrPromise:
-        return _('Action metadata has not been updated recently')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        return admin_term_gettext_lazy('[[T]]: metadata has not been updated recently')
 
     @classmethod
     def get_default_intro_text(cls) -> str:
-        return pgettext(
+        return admin_term_pgettext(
             'action_not_updated',
-            'This is an automatic reminder about '
-            'updating the action details in the action plan.  You can '
-            'see on the action plan watch site what has already been done '
-            'to further the actions and what has been planned for the '
-            "future.  It's already six months since you last updated an "
-            'action. Please go and update the action with the latest '
-            'information. You can add an upcoming task to the action at '
-            'the same time.',
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'This is an automatic reminder about updating the details in the plan. You can see on the plan watch '
+            'site what has already been done to further the [[T:pl]] and what has been planned for the future. '
+            'It is already six months since the [[T]] was last updated. Please go and update it with the latest '
+            'information. You can add an upcoming task at the same time.',
         )
 
 

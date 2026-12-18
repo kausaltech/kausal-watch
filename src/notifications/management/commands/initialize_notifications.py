@@ -4,9 +4,11 @@ from random import randrange
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import translation
+from django.utils.html import escape
 from django.utils.translation import pgettext
 
 from actions.models import Plan
+from content.terms import admin_term_pgettext, admin_terms_for
 from notifications.models import AutomaticNotificationTemplate, BaseTemplate, ContentBlock, NotificationType
 
 ALPHANUM = 'abcdefghijklmnopqrstuvwxyz0123456789'
@@ -18,7 +20,7 @@ def generate_draftail_block_key():
 
 def split_into_draftail_paragraphs(s):
     return '\n'.join(
-        f'<p data-block-key="{generate_draftail_block_key()}">{x.strip()}</p>' for x in re.split(r'\n\n+', s.strip())
+        f'<p data-block-key="{generate_draftail_block_key()}">{escape(x.strip())}</p>' for x in re.split(r'\n\n+', s.strip())
     )
 
 
@@ -27,7 +29,8 @@ def seed_template_for_type(base_template, notification_type: NotificationType) -
     if notification_type == NotificationType.MANUALLY_SCHEDULED:
         return
 
-    with translation.override(base_template.plan.primary_language):
+    # The texts are copied into the plan's templates, so they get the plan's term
+    with translation.override(base_template.plan.primary_language), admin_terms_for(base_template.plan):
         defaults = {'subject': notification_type.default_subject}
         template, _created = AutomaticNotificationTemplate.objects.get_or_create(
             base=base_template, type=notification_type.identifier, defaults=defaults
@@ -58,11 +61,11 @@ def _create_templates_for_plan(plan) -> None:
         seed_template_for_type(base_template, notification_type)
 
     default_shared_texts = {
-        'motivation': pgettext(
+        'motivation': admin_term_pgettext(
             'motivation',
-            'Thank you for keeping the action plan updated. '
-            'Up-to-date information about the actions is essential '
-            'for us to achieve our goals.',
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Thank you for keeping the plan updated. Up-to-date information about how the [[T:pl]] are progressing '
+            'is essential for us to achieve our goals.',
         ),
         'outro': pgettext(
             'outro',
@@ -88,7 +91,7 @@ def initialize_notification_templates(
 ):
     plan = Plan.objects.get(identifier=plan_identifier)
     locale = plan.primary_language
-    with translation.override(locale):
+    with translation.override(locale), admin_terms_for(plan):
         _create_templates_for_plan(plan)
 
 

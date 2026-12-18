@@ -361,6 +361,7 @@ class ActionTasksFormatter(ActionManyToOneFieldFormatter):
             else:
                 # Versions saved before tasks could be continuous lack the field
                 if data.get('is_continuous'):
+                    # Translators: no word for "action" on purpose, as plans use their own word.
                     state += f', {_("continuous")}'
                 due_date = data['due_at']
                 if due_date is not None:
@@ -683,7 +684,8 @@ class ActionImplementationPhaseReportFieldFormatter(ReportFieldFormatter):
         except ActionImplementationPhase.DoesNotExist:
             return gettext('Unknown')
         if snapshot.action_version.field_dict.get('schedule_continuous') and implementation_phase.is_completed():
-            return gettext('Continuous Action')
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            return gettext('Continuous')
         return implementation_phase
 
     def extract_action_values(
@@ -701,7 +703,8 @@ class ActionImplementationPhaseReportFieldFormatter(ReportFieldFormatter):
         if not implementation_phase:
             result = '[%s]' % gettext('empty')
         elif action.get('schedule_continuous') and implementation_phase.is_completed():
-            result = gettext('Continuous Action')
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            result = gettext('Continuous')
         else:
             result = str(implementation_phase)
         return [result]

@@ -25,6 +25,7 @@ from aplans.utils import (
 )
 
 from admin_site.field_customization import get_content_type_label, get_field_label, humanize_field_name
+from content.terms import admin_term_gettext_lazy
 from users.models import User
 
 if TYPE_CHECKING:
@@ -346,9 +347,15 @@ class BuiltInFieldCustomization(
             return
         errors: dict[str, ValidationError] = {}
         if self.instance_visibility_is_action_specific:
-            errors['instances_visible_for'] = ValidationError(_('This value is only allowed for action fields.'))
+            errors['instances_visible_for'] = ValidationError(
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                admin_term_gettext_lazy('This value is only allowed for fields whose object type is [[T]].')
+            )
         if self.instance_editability_is_action_specific:
-            errors['instances_editable_by'] = ValidationError(_('This value is only allowed for action fields.'))
+            errors['instances_editable_by'] = ValidationError(
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                admin_term_gettext_lazy('This value is only allowed for fields whose object type is [[T]].')
+            )
         if errors:
             raise ValidationError(errors)
 

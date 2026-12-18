@@ -16,7 +16,7 @@ from django.urls import reverse
 from django.utils.functional import cached_property, lazy
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext_lazy as _, ngettext_lazy, pgettext_lazy
+from django.utils.translation import gettext_lazy as _, ngettext_lazy
 from wagtail import hooks
 from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.panels import (
@@ -75,6 +75,7 @@ from admin_site.wagtail import (
     get_default_language_tab_heading,
     get_translation_tabs,
 )
+from content.terms import admin_term_gettext_lazy, admin_term_pgettext_lazy
 from indicators.chooser import DimensionChooser, IndicatorValueChooser
 from indicators.normalization import get_normalization_warnings
 from indicators.panels import IndicatorMetricsInlinePanel
@@ -1061,7 +1062,8 @@ def _get_relationships_tab(instance: Indicator | None = None) -> ObjectList:
                 CustomizableBuiltInFieldPanel('effect_type'),
                 CustomizableBuiltInFieldPanel('indicates_action_progress'),
             ],
-            heading=_('Indicator for actions'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            heading=admin_term_gettext_lazy('Indicator for [[T:pl]]'),
         ),
     ]
 
@@ -1088,7 +1090,8 @@ def _get_relationships_tab(instance: Indicator | None = None) -> ObjectList:
 
     panels: list[Panel] = [
         FieldPanel('common', widget=autocomplete.ModelSelect2(url='common-indicator-autocomplete')),
-        MultiFieldPanel(actions_panels, heading=pgettext_lazy('Action model', 'Actions')),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        MultiFieldPanel(actions_panels, heading=admin_term_pgettext_lazy('Action model', '[[T:pl]]')),
         MultiFieldPanel(other_indicators_panels, heading=_('Other indicators')),
     ]
 

@@ -40,6 +40,7 @@ from admin_site.wagtail import (
     CondensedInlinePanel,
     insert_model_translation_panels,
 )
+from content.terms import admin_term_gettext
 
 from .attributes import AttributeType as AttributeTypeWrapper
 from .models import Action, AttributeType, AttributeTypeChoiceOption, Category, Pledge
@@ -365,11 +366,8 @@ def _collect_drafts_for_attribute_type(attribute_type: AttributeType) -> list[st
 def _published_label(model: type[ModelWithAttributes], count: int) -> str:
     """Return a translatable label for the number of published objects of a given model."""
     if model is Action:
-        label = ngettext_lazy(
-            '%(count)d published action',
-            '%(count)d published actions',
-            count,
-        )
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext('Published [[T:pl]]: %(count)d')
     elif model is Category:
         label = ngettext_lazy(
             '%(count)d category',
@@ -392,11 +390,8 @@ def _published_label(model: type[ModelWithAttributes], count: int) -> str:
 def _draft_label(model: type[ModelWithAttributes], count: int) -> str:
     """Return a translatable label for the number of unpublished draft objects of a given model."""
     if model is Action:
-        label = ngettext_lazy(
-            '%(count)d action draft',
-            '%(count)d action drafts',
-            count,
-        )
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext('Drafts ([[T:pl]]): %(count)d')
     else:
         # So far the models above are the only ones that support attributes and drafts. Here we catch the issue of
         # forgetting to update this function if at some point we create a new model that supports attributes and drafts.

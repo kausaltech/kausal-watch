@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from django.contrib.messages import get_messages
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.formats import date_format
 
 import pytest
@@ -17,11 +17,14 @@ from aplans.cache import PlanSpecificCache
 
 from actions.schema import ActionNode
 from actions.tests import action_admin_helpers as h
-from actions.tests.factories import WorkflowFactory
+from actions.tests.factories import PlanFactory, WorkflowFactory
 from admin_site.tests.factories import ClientPlanFactory
+from content.models import PlanTerm
+from content.terms import admin_terms_for
 from indicators.tests.factories import ActionIndicatorFactory, IndicatorFactory, IndicatorValueFactory
 from reports.models import ActionSnapshot, IndicatorSnapshot
 from reports.tests.factories import ReportFactory, ReportTypeFactory
+from reports.views import MarkActionAsCompleteView
 
 if TYPE_CHECKING:
     from kausal_common.graphene import GQLInfo
@@ -168,7 +171,7 @@ def test_submitting_and_undoing_confirm_in_the_new_words(admin_client, action, r
     response = admin_client.post(h.undo_marking_as_complete_url(action, report.pk))
     # The first message is still queued: no page has shown it in between
     assert _messages(response)[-1] == (
-        f"The submission of action '{action}' to the report 'Quarterly report • Q3 2026' has been undone."
+        f"Action '{action}': the submission to the report 'Quarterly report • Q3 2026' has been undone."
     )
     assert not ActionSnapshot.objects.filter(report=report).exists()
 
@@ -191,7 +194,7 @@ def test_resubmission_replaces_the_submission_with_the_current_data(plan_admin_u
 
 
 def test_resubmitting_needs_an_earlier_submission(plan_admin_user, action, report):
-    with pytest.raises(ValueError, match='has not been submitted'):
+    with pytest.raises(ValueError, match='Not yet submitted'):
         action.resubmit_for_report(report, plan_admin_user)
     assert not ActionSnapshot.objects.filter(report=report).exists()
 
@@ -210,7 +213,7 @@ def test_resubmit_confirmation_names_the_submission_it_replaces(admin_client, pl
     action.mark_as_complete_for_report(report, plan_admin_user)
     submitted_on = date_format(timezone.localtime(action.submitted_at_for_report(report)), 'DATE_FORMAT')
     content = admin_client.get(_resubmit_url(action, report.pk)).content.decode()
-    assert f'This replaces its submission from {submitted_on} with the current data of the action.' in content
+    assert f'This replaces the submission from {submitted_on} with the current data.' in content
     assert 'value="Resubmit"' in content
 
 
@@ -219,3 +222,30 @@ def test_resubmitting_confirms_in_a_message(admin_client, plan_admin_user, actio
     response = admin_client.post(_resubmit_url(action, report.pk))
     assert _messages(response) == [f"Action '{action}' has been resubmitted to the report 'Quarterly report • Q3 2026'."]
     assert ActionSnapshot.objects.filter(report=report).count() == 1
+
+
+def test_messages_use_the_actions_plan(admin_client, action, report):
+    # Another active admin plan, e.g. switched to in another tab, must not lend its term
+    other = PlanFactory.create(primary_language=action.plan.primary_language)
+    PlanTerm.objects.create(
+        plan=other, concept='action', language=other.primary_language, forms={'sg': 'project', 'pl': 'projects'}
+    )
+    with admin_terms_for(other):
+        response = admin_client.post(h.mark_as_complete_url(action, report.pk))
+    assert _messages(response) == [f"Action '{action}' has been submitted to the report 'Quarterly report • Q3 2026'."]
+
+
+def test_confirmation_uses_the_actions_plan(admin_client, action, report, monkeypatch):
+    other = PlanFactory.create(primary_language=action.plan.primary_language)
+    project = {'sg': 'project', 'pl': 'projects'}
+    PlanTerm.objects.create(plan=other, concept='action', language=other.primary_language, forms=project)
+    monkeypatch.setattr(MarkActionAsCompleteView, 'has_unpublished_changes', lambda _self: True)
+    with admin_terms_for(other):
+        content = admin_client.get(h.mark_as_complete_url(action, report.pk)).content.decode()
+    assert 'This action has changes that have not been published yet' in content
+    assert 'This project' not in content
+
+
+def test_finnish_page_title_has_the_term(action):
+    with translation.override('fi'):
+        assert MarkActionAsCompleteView(action=action).get_page_title() == 'Lähetä toimenpide raporttiin'

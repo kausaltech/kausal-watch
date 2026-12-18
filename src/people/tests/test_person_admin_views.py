@@ -121,8 +121,8 @@ def test_listing_can_be_filtered_by_role(admin_client, plan_with_pages, plan_adm
 
 def test_contact_columns_are_shown_when_filtering_by_contact_person(admin_client, plan_with_pages):
     _contact_person(plan_with_pages)
-    assert 'contact for actions' not in _listing(admin_client).lower()
-    assert 'contact for actions' in _listing(admin_client, '?role=contact_person').lower()
+    assert 'contact for: actions' not in _listing(admin_client).lower()
+    assert 'contact for: actions' in _listing(admin_client, '?role=contact_person').lower()
 
 
 def test_last_login_and_training_columns_are_for_plan_admins(client, admin_client, plan_with_pages):

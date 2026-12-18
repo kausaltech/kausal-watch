@@ -10,6 +10,7 @@ from django.db import models, transaction
 from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from content.terms import admin_term_gettext_lazy
 from modelcluster.fields import ParentalManyToManyDescriptor
 from reversion.models import Version
 from reversion.revisions import _current_frame, add_to_revision, create_revision  # type: ignore
@@ -88,10 +89,12 @@ class ReportType(PlanRelatedModelWithRevision):
     fields: StreamField[StreamValue] = StreamField(block_types=ReportFieldBlock(), null=True, blank=True)  # type: ignore[misc, assignment]  # FIXME: Should not be nullable?
     only_plan_admins_can_mark_actions_as_complete = models.BooleanField(
         default=False,
-        verbose_name=_('Only plan admins can submit actions for reporting'),
-        help_text=_(
-            'Submitting an action ensures the action data at that point in time is used in the final report. When on, '
-            'only plan administrators can submit individual actions for a report. Other users can still edit actions.'
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Only plan admins can submit [[T:pl]] for reporting'),
+        help_text=admin_term_gettext_lazy(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Submitting ensures the data at that point in time is used in the final report. When on, only plan '
+            'administrators can submit individual [[T:pl]] for a report. Other users can still edit [[T:pl]].'
         ),
     )
     public_fields: ClassVar[list[str]] = [
@@ -247,8 +250,10 @@ class Report(PlanRelatedModelWithRevision):
     )
     show_in_reporting_tab = models.BooleanField(
         default=True,
-        verbose_name=_('Show in action reporting tab'),
-        help_text=_("Show this report to editors on each action's Reporting tab."),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('Show in the reporting tab'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Show this report to editors on the Reporting tab (all [[T:pl]]).'),
     )
 
     # The fields are copied from the report type when this report is completed.
@@ -536,8 +541,10 @@ class ActionSnapshot(models.Model):
     created_explicitly = models.BooleanField(default=True)
 
     class Meta:
-        verbose_name = _('action snapshot')
-        verbose_name_plural = _('action snapshots')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('snapshot ([[T]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('snapshots ([[T:pl]])')
         get_latest_by = 'action_version__revision__date_created'
         unique_together = (('report', 'action_version'),)
 

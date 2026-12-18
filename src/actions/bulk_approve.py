@@ -28,6 +28,7 @@ from kausal_common.users import user_or_bust
 
 from actions.models.action import Action
 from actions.notification_suppress import suppress_workflow_notifications
+from content.terms import admin_term_gettext_lazy
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
@@ -44,7 +45,8 @@ SKIP_LOG_ACTION = 'actions.workflow.skip'
 class BulkApproveView(WagtailAdminTemplateMixin, TemplateView):
     template_name = 'actions/bulk_approve.html'
     header_icon = 'kausal-action'
-    page_title = _('Release actions from moderation')
+    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+    page_title = admin_term_gettext_lazy('Release [[T:pl]] from moderation')
     model: type[Action] = Action
 
     def get_page_title(self):
@@ -191,7 +193,8 @@ class BulkApproveView(WagtailAdminTemplateMixin, TemplateView):
         )
 
         if not candidates:
-            messages.warning(request, _('No releasable actions were selected.'))
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            messages.warning(request, _('No releasable items were selected.'))
             return redirect(request.path)
 
         action_ids = [int(c.object_id) for c in candidates]
@@ -224,17 +227,20 @@ class BulkApproveView(WagtailAdminTemplateMixin, TemplateView):
         if released:
             messages.success(
                 request,
-                _('Released %(count)d actions.') % {'count': len(released)},
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                admin_term_gettext_lazy('Released [[T:pl]]: %(count)d') % {'count': len(released)},
             )
         if skipped:
             messages.warning(
                 request,
-                _('%(count)d actions skipped (no permission).') % {'count': len(skipped)},
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                admin_term_gettext_lazy('Skipped [[T:pl]] (no permission): %(count)d') % {'count': len(skipped)},
             )
         if errors:
             messages.error(
                 request,
-                _('%(count)d actions failed to release; see logs for details.') % {'count': len(errors)},
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                admin_term_gettext_lazy('Release failed: %(count)d; see logs for details.') % {'count': len(errors)},
             )
 
         return redirect(self.get_index_url())

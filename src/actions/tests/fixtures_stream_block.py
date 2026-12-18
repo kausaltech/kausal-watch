@@ -111,7 +111,7 @@ def populated_action_registry():
         has_report_block=False,
         has_dashboard_column_block=False,
         has_details_block=True,
-        custom_label=_('Action dependencies'),
+        custom_label=_('Dependencies'),
     )
     register(
         'attribute',
@@ -147,7 +147,7 @@ def populated_action_registry():
     register(
         'merged_actions',
         field_type='many',
-        custom_label=_('Merged actions'),
+        custom_label=_('Merged [[T:pl]]'),
         has_dashboard_column_block=False,
         has_report_block=False,
     )

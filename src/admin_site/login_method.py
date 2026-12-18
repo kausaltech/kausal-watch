@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 from django.urls import Resolver404, resolve
 from django.utils.translation import gettext as _
 
+from content.terms import admin_term_gettext
 from users.models import User
 
 
@@ -52,9 +53,11 @@ def resolve_login_method(email: str, next_url: str | None) -> LoginMethod:
         if not user.can_access_public_site(plan=None):
             raise LoginMethodError('no_site_access', _('You do not have access to the public site.'))
     elif not user.can_access_admin(plan=None):
-        msg = _(
-            'You do not have admin access. Your administrator may need to assign you an action or indicator, or grant '
-            'you plan admin status.',
+        # The user has no plan to take the term from, so this uses the default term.
+        msg = admin_term_gettext(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'You do not have admin access. Your administrator may need to make you a contact person for [[T:pl]] or '
+            'indicators, or grant you plan admin status.',
         )
         raise LoginMethodError('no_admin_access', msg)
 

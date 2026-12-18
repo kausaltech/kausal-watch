@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-30 08:50+0000\n"
+"POT-Creation-Date: 2026-12-18 14:40+0100\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language: lv\n"
@@ -49,10 +49,11 @@ msgstr ""
 msgid "You are receiving this because you can approve access requests for %(plan_name)s."
 msgstr ""
 
+#. [[T]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/action_not_updated.mjml
 #: src/notifications/mjml-templates/not_enough_tasks.mjml
-#, python-format
-msgid "Action %(identifier)s. %(name)s"
+#, fuzzy, python-format
+msgid "[[T]] %(identifier)s. %(name)s"
 msgstr "Rīcība %(identifier)s. %(name)s"
 
 #: src/notifications/mjml-templates/action_not_updated.mjml
@@ -116,10 +117,11 @@ msgstr ""
 msgid "If you didn't request this code, you can ignore this email."
 msgstr ""
 
+#. [[T]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/task_due_soon.mjml
 #: src/notifications/mjml-templates/task_late.mjml
-#, python-format
-msgid "Action %(identifier)s"
+#, fuzzy, python-format
+msgid "[[T]] %(identifier)s"
 msgstr "Rīcība %(identifier)s"
 
 #: src/notifications/mjml-templates/task_due_soon.mjml
@@ -176,13 +178,12 @@ msgid "Anonymous feedback"
 msgstr "Anonīmās atsauksmes"
 
 #: src/notifications/mjml-templates/includes/modify_action_button.mjml
-msgid "Edit action"
-msgstr "Rediģēšanas rīcība"
+msgid "Edit"
+msgstr "Rediģēt"
 
 #: src/notifications/mjml-templates/includes/modify_indicator_button.mjml
 msgid "Edit indicator data"
 msgstr "Rediģēt rādītāju datus"
 
-#~ msgid "Here is your sign-in code for the %(plan_name)s:"
-#~ msgstr ""
-
+#~ msgid "Edit action"
+#~ msgstr "Rediģēšanas rīcība"

@@ -27,6 +27,7 @@ from aplans.utils import append_query_parameter
 from actions.models import Action
 from admin_site.forms import WatchAdminModelForm
 from admin_site.viewsets import WatchCreateView, WatchDeleteView, WatchEditView, WatchIndexView, WatchViewSet
+from content.terms import admin_term_gettext_lazy
 
 from .models import ActionSnapshot, Report, ReportType
 from .signals import remove_dangling_report_fields
@@ -65,7 +66,11 @@ class ReportTypeDeleteView(WatchDeleteView[ReportType]):
         if get_report_type_usage(self.object).blocks_deletion:
             messages.error(
                 request,
-                _('The report template is still used on action pages. Remove the report comparison blocks first.'),
+                admin_term_gettext_lazy(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'The report template is still used on the pages that show the [[T:pl]]. Remove the report comparison '
+                    'blocks first.'
+                ),
             )
             return self.get(request, *args, **kwargs)
         return super().post(request, *args, **kwargs)
@@ -425,7 +430,8 @@ class ReportViewSet(WatchViewSet[Report]):
             accessor=lambda report: _('Complete') if report.is_complete else _('Open'),
             primary=lambda report: report.is_complete,
         ),
-        Column('submitted_actions', label=_('Actions submitted'), accessor=report_submission_count),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        Column('submitted_actions', label=admin_term_gettext_lazy('Submitted [[T:pl]]'), accessor=report_submission_count),
     ]
     index_view_class = ReportIndexView
     add_view_class = ReportCreateView
@@ -444,13 +450,15 @@ class ReportViewSet(WatchViewSet[Report]):
                 FieldRowPanel(
                     [FieldPanel('start_date'), FieldPanel('end_date')],
                     heading=_('Date range'),
-                    help_text=_('The period during which action data for this report is collected.'),
+                    # Translators: no word for "action" on purpose, as plans use their own word.
+                    help_text=_('The period during which data for this report is collected.'),
                 ),
             ],
             heading=_('Report details'),
         ),
         MultiFieldPanel([FieldPanel('show_in_reporting_tab')], heading=_('Visibility')),
-        ReportSubmissionsPanel(heading=_('Action submissions')),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        ReportSubmissionsPanel(heading=admin_term_gettext_lazy('Submitted [[T:pl]]')),
     ]
 
     def get_queryset(self, request: HttpRequest):

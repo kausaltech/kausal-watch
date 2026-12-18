@@ -22,7 +22,7 @@ from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.formats import date_format
 from django.utils.text import capfirst
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext_lazy as _
 from modelcluster.forms import childformset_factory
 from wagtail import hooks
 from wagtail.admin import messages
@@ -89,7 +89,7 @@ from admin_site.wagtail import (
     get_translation_tabs,
     insert_model_translation_panels,
 )
-from content.terms import PLURAL, Concept
+from content.terms import PLURAL, Concept, admin_term_gettext_lazy, admin_term_pgettext_lazy, term_gettext
 from orgs.models import Organization
 from people.chooser import TaskPersonChooser
 from people.models import Person
@@ -205,7 +205,8 @@ class ActionAdminForm(CustomizedFieldAccessMixin[Action], WagtailAdminModelForm[
         identifier = self.cleaned_data['identifier']
         plan = self.instance.plan
         if Action.objects.filter(plan=plan, identifier=identifier).exclude(pk=self.instance.pk).exists():
-            raise ValidationError(_('There is already an action with this identifier.'))
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            raise ValidationError(_('This identifier is already in use.'))
         return identifier
 
     def _get_formsets_for_relation(self, _cls: type[ModelWithRole[Any]], relation_name: str) -> list[BaseModelFormSet[Any, Any]]:
@@ -243,7 +244,8 @@ class ActionAdminForm(CustomizedFieldAccessMixin[Action], WagtailAdminModelForm[
                 if obj is None or form in deleted_forms:
                     continue
                 if obj.pk in seen_wrapped_ids:
-                    raise ValidationError(_('%s is listed multiple times in the action.') % obj)
+                    # Translators: no word for "action" on purpose, as plans use their own word.
+                    raise ValidationError(_('%s is listed multiple times.') % obj)
                 seen_wrapped_ids.add(obj.pk)
 
         for item in getattr(self.instance, relation_name).all():
@@ -252,7 +254,8 @@ class ActionAdminForm(CustomizedFieldAccessMixin[Action], WagtailAdminModelForm[
                 continue
             if getattr(item, f'{wrapped_object_attr}_id') in seen_wrapped_ids:
                 raise ValidationError(
-                    _('%s has been added to the action in the meantime. Please reload the page and try again.')
+                    # Translators: no word for "action" on purpose, as plans use their own word.
+                    _('%s has been added in the meantime. Please reload the page and try again.')
                     % getattr(item, wrapped_object_attr)
                 )
 
@@ -317,9 +320,10 @@ class ActionAdminForm(CustomizedFieldAccessMixin[Action], WagtailAdminModelForm[
             django_messages.add_message(
                 request,
                 django_messages.WARNING,
-                _(
-                    'While editing this action you have switched to a different plan. '
-                    'This action was still saved with the original plan "%s".'
+                term_gettext(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'While editing, you switched to a different plan. This [[T]] was still saved with the original plan "%s".',
+                    initial_plan,
                 )
                 % initial_plan.name,
             )
@@ -595,6 +599,7 @@ class ModelWithRoleReadOnlyInlinePanel(Panel):
 
 class ResponsiblePartiesInlinePanel(ModelWithRoleInlinePanel):
     def get_heading(self):
+        # Translators: no word for "action" on purpose, as plans use their own word.
         return _('Responsible parties')
 
     def get_base_relation_name(self):
@@ -1314,7 +1319,10 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
     url_prefix = 'actions/action'
     icon = 'kausal-action'
     menu_order = 10
-    menu_label = pgettext_lazy('Action model', 'Actions')
+    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+    menu_label = admin_term_pgettext_lazy('Action model', '[[T:pl]]')
+    # The label depends on the plan, so it must not name the menu item
+    menu_name = 'actions'
     add_to_admin_menu = True
     search_fields = ['identifier', 'name']
     # Search the database like the ModelAdmin did, as the search index cannot filter by plan
@@ -1383,6 +1391,7 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
         TaskAssignmentInlinePanel(
             'responsible_parties',
             panels=[FieldPanel('organization', widget=autocomplete.ModelSelect2(url='organization-autocomplete'))],
+            # Translators: no word for "action" on purpose, as plans use their own word.
             heading=_('Responsible parties'),
         ),
         TaskAssignmentInlinePanel(
@@ -1533,7 +1542,10 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
         responsible_parties_panels = self.get_responsible_parties_panels(request, instance)
         all_tabs.append(
             ObjectList(
-                responsible_parties_panels, help_text=render_field_label('', public=True), heading=_('Responsible parties')
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                responsible_parties_panels,
+                help_text=render_field_label('', public=True),
+                heading=_('Responsible parties'),
             )
         )
 
@@ -1592,7 +1604,8 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
                     panels=[
                         FieldPanel('dependent', widget=ActionChooser),
                     ],
-                    heading=_('Dependent actions'),
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    heading=admin_term_gettext_lazy('Dependent [[T:pl]]'),
                 ),
             ]
             all_tabs.append(ObjectList(dependency_panels, heading=_('Dependencies')))
@@ -1677,7 +1690,8 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
                         _('Submit for %s') % report_label(report),
                         url=reverse(self.get_url_name('mark_action_as_complete'), args=args),
                         icon_name='upload',
-                        attrs={'title': _('Submit this action to the report %s') % report_label(report)},
+                        # Translators: no word for "action" on purpose, as plans use their own word.
+                        attrs={'title': _('Submit to the report %s') % report_label(report)},
                     ),
                 ]
             else:
@@ -1690,8 +1704,8 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
                         url=reverse(self.get_url_name('resubmit_action_for_report'), args=args),
                         icon_name='resubmit',
                         attrs={
-                            'title': _('Replace the submission of this action to the report %s with its current data')
-                            % report_label(report),
+                            # Translators: no word for "action" on purpose, as plans use their own word.
+                            'title': _('Replace the submission to the report %s with the current data') % report_label(report),
                         },
                     ),
                 ]

@@ -4,7 +4,7 @@
 <mj-section mj-class="intro-section">
     <mj-column vertical-align="top" width="100%">
         <mj-text align="left">
-            <h1>{{ title }}</h1>
+            <h1>{{ title|e }}</h1>
             <p>
                 {% if person is defined and person.first_name %}
                     {% trans first_name=person.first_name %}Hi {{ first_name }},{% endtrans %}
