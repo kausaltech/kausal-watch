@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 16:03+0200\n"
+"POT-Creation-Date: 2026-12-18 15:40+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -306,33 +306,38 @@ msgstr "Osoitteesta %(email)s tehty pääsypyyntö hylätty. Henkilölle on ilmo
 msgid "Access request from %(email)s rejected, but the email to them could not be sent."
 msgstr "Osoitteesta %(email)s tehty pääsypyyntö hylätty, mutta sähköpostiviestiä ei voitu lähettää."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
-msgid "There is already an action with this identifier."
-msgstr "Tällä tunnisteella on jo toimenpide."
+msgid "This identifier is already in use."
+msgstr "Tämä tunniste on jo käytössä."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "%s is listed multiple times in the action."
-msgstr "%s toistuu toimenpiteen tiedoissa"
+msgid "%s is listed multiple times."
+msgstr "%s on listattu useammin kuin kerran."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "%s has been added to the action in the meantime. Please reload the page and try again."
-msgstr ""
+msgid "%s has been added in the meantime. Please reload the page and try again."
+msgstr "%s on lisätty tällä välin. Lataa sivu uudelleen ja yritä uudelleen."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/action_admin.py
 #, python-format
-msgid "While editing this action you have switched to a different plan. This action was still saved with the original plan \"%s\"."
-msgstr "Muokatessasi tätä toimenpidettä vaihdoit toiseen toimenpideohjelmaan. Tämä toimenpide tallennettiin alkuperäiseen ohjelmaan \"%s\"."
+msgid "While editing, you switched to a different plan. This [[T]] was still saved with the original plan \"%s\"."
+msgstr "Vaihdoit muokkauksen aikana toiseen suunnitelmaan. Tämä [[T]] tallennettiin silti alkuperäiseen suunnitelmaan \"%s\"."
 
 #: src/actions/action_admin.py src/actions/models/action.py
 msgid "Unspecified"
 msgstr "Määrittelemätön"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
 #: src/actions/blocks/action_content_blocks.py
 msgid "Responsible parties"
-msgstr "Toimenpiteen vastuutahot"
+msgstr "Vastuutahot"
 
 #: src/actions/action_admin.py src/actions/api.py src/aplans/utils.py
 #: src/indicators/api.py src/indicators/wagtail_admin.py
@@ -372,14 +377,12 @@ msgstr "Pääorganisaatio"
 msgid "Last updated"
 msgstr "Viimeksi päivitetty"
 
-#: src/actions/action_admin.py src/actions/apps.py src/actions/models/plan.py
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/action_admin.py src/actions/models/action.py
 #: src/actions/wagtail_hooks.py src/indicators/wagtail_admin.py
-#: src/reports/spreadsheets/excel_report.py
-#: src/reports/tests/test_excel_roundtrip.py
-#: src/reports/tests/test_indicators_sheet.py
 msgctxt "Action model"
-msgid "Actions"
-msgstr "Toimenpiteet"
+msgid "[[T:pl]]"
+msgstr "[[T:pl]]"
 
 #: src/actions/action_admin.py src/actions/category_admin.py
 #: src/admin_site/wagtail_hooks.py src/indicators/wagtail_admin.py
@@ -418,11 +421,14 @@ msgstr "Raportit"
 msgid "Reporting"
 msgstr "Raportointi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/action_admin.py
-msgid "Dependent actions"
-msgstr "Riippuvat toimenpiteet"
+msgid "Dependent [[T:pl]]"
+msgstr "Riippuvat [[T:pl]]"
 
-#: src/actions/action_admin.py
+#. Translators: no word for "action" on purpose, as plans use their own word.
+#: src/actions/action_admin.py src/actions/action_fields.py
+#: src/actions/tests/fixtures_stream_block.py
 msgid "Dependencies"
 msgstr "Riippuvuudet"
 
@@ -431,20 +437,22 @@ msgstr "Riippuvuudet"
 msgid "Submit for %s"
 msgstr "Lähetä raporttiin %s"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "Submit this action to the report %s"
-msgstr "Lähetä tämä toimenpide raporttiin %s"
+msgid "Submit to the report %s"
+msgstr "Lähetä raporttiin %s"
 
 #: src/actions/action_admin.py
 #, python-format
 msgid "Resubmit for %(report)s (submitted %(date)s)"
 msgstr "Lähetä uudelleen raporttiin %(report)s (lähetetty %(date)s)"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "Replace the submission of this action to the report %s with its current data"
-msgstr "Korvaa tämän toimenpiteen lähetys raporttiin %s sen nykyisillä tiedoilla"
+msgid "Replace the submission to the report %s with the current data"
+msgstr "Korvaa raporttiin %s lähetetyt tiedot nykyisillä tiedoilla"
 
 #: src/actions/action_admin.py
 #: src/admin_site/templates/admin_site/own_indicators_panel.html
@@ -483,13 +491,10 @@ msgstr "Lähetä uudelleen moderointiin"
 msgid "Cancel moderation"
 msgstr "Peruuta moderointi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/action_fields.py src/actions/tests/fixtures_stream_block.py
-msgid "Action dependencies"
-msgstr "Toimenpiteen riippuvuudet"
-
-#: src/actions/action_fields.py src/actions/tests/fixtures_stream_block.py
-msgid "Merged actions"
-msgstr "Yhdistetyt toimenpiteet"
+msgid "Merged [[T:pl]]"
+msgstr "Yhdistetyt [[T:pl]]"
 
 #: src/actions/action_status_summary.py
 #: src/actions/blocks/action_content_blocks.py src/actions/defaults.py
@@ -565,9 +570,10 @@ msgstr "ominaisuustyyppi"
 msgid "This choice option is archived and cannot be selected as a new value."
 msgstr "Tämä valintavaihtoehto on arkistoitu, eikä sitä voi valita uudeksi arvoksi."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/api.py
-msgid "Some of these actions were modified by someone else. Please reload the latest version and try again."
-msgstr ""
+msgid "Some of the edited items were modified by someone else. Please reload the latest version and try again."
+msgstr "Toinen käyttäjä on sillä välin muokannut osaa muokatuista kohteista. Lataa uusin versio ja yritä uudelleen."
 
 #: src/actions/api.py
 msgid "Identifier must be set"
@@ -577,15 +583,17 @@ msgstr "Tunniste pitää asettaa"
 msgid "Identifier already exists"
 msgstr "Tunniste on jo olemassa"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/api.py
 #, python-format
-msgid "You do not have permission to change contact persons with role \"%(role)s\" on action \"%(action)s\"."
-msgstr "Sinulla ei ole oikeutta muuttaa roolissa \"%(role)s\" toimivia yhteyshenkilöitä toimenpiteessä \"%(action)s\"."
+msgid "You do not have permission to change contact persons with role \"%(role)s\" on \"%(action)s\"."
+msgstr "Sinulla ei ole oikeutta muuttaa roolin \"%(role)s\" yhteyshenkilöitä kohteessa \"%(action)s\"."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/api.py
 #, python-format
-msgid "You do not have permission to change responsible parties with role \"%(role)s\" on action \"%(action)s\"."
-msgstr "Sinulla ei ole oikeutta muuttaa roolissa \"%(role)s\" toimivia vastuutahoja toimenpiteessä \"%(action)s\"."
+msgid "You do not have permission to change responsible parties with role \"%(role)s\" on \"%(action)s\"."
+msgstr "Sinulla ei ole oikeutta muuttaa roolin \"%(role)s\" vastuutahoja kohteessa \"%(action)s\"."
 
 #: src/actions/api.py
 #, fuzzy
@@ -628,6 +636,14 @@ msgstr "Keskeneräisillä tehtävillä ei voi olla valmistumispäivämäärää"
 msgid "Completed tasks must have a completion date"
 msgstr "Valmistuneilla tehtävillä pitää olla valmistumispäivämäärä"
 
+#: src/actions/apps.py src/reports/spreadsheets/excel_report.py
+#: src/reports/tests/test_deleted_field_targets.py
+#: src/reports/tests/test_excel_roundtrip.py
+#: src/reports/tests/test_indicators_sheet.py
+msgctxt "Action model"
+msgid "Actions"
+msgstr "Toimenpiteet"
+
 #: src/actions/attribute_type_admin.py
 #, python-format
 msgid "%(count)d report"
@@ -635,12 +651,11 @@ msgid_plural "%(count)d reports"
 msgstr[0] "%(count)d raportti"
 msgstr[1] "%(count)d raporttia"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/attribute_type_admin.py
 #, python-format
-msgid "%(count)d published action"
-msgid_plural "%(count)d published actions"
-msgstr[0] "%(count)d julkaistu toimenpide"
-msgstr[1] "%(count)d julkaistua toimenpidettä"
+msgid "Published [[T:pl]]: %(count)d"
+msgstr "Julkaistut [[T:pl]]: %(count)d"
 
 #: src/actions/attribute_type_admin.py
 #, python-format
@@ -656,12 +671,11 @@ msgid_plural "%(count)d pledges"
 msgstr[0] "%(count)d sitoumus"
 msgstr[1] "%(count)d sitoumusta"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/attribute_type_admin.py
 #, python-format
-msgid "%(count)d action draft"
-msgid_plural "%(count)d action drafts"
-msgstr[0] "%(count)d toimenpideluonnos"
-msgstr[1] "%(count)d toimenpideluonnosta"
+msgid "Drafts ([[T:pl]]): %(count)d"
+msgstr "Luonnokset ([[T:pl]]): %(count)d"
 
 #: src/actions/attribute_type_admin.py
 #, python-format
@@ -807,9 +821,10 @@ msgstr "Merkitse tehtävät, joiden tavoitepäivämäärä on ohitettu."
 msgid "Sections"
 msgstr "Osiot"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/blocks/action_content_blocks.py
-msgid "The task sections shown on the action page, in this order. Sections not listed are not shown."
-msgstr "Toimenpiteen sivulla näytettävät tehtäväosiot tässä järjestyksessä. Osioita, joita ei ole listassa, ei näytetä."
+msgid "The task sections shown on the page, in this order. Sections not listed are not shown."
+msgstr "Sivulla näytettävät tehtäväosiot tässä järjestyksessä. Osioita, joita ei ole listassa, ei näytetä."
 
 #: src/actions/blocks/action_content_blocks.py
 msgid "Label"
@@ -922,9 +937,10 @@ msgstr "Sähköpostikenttä ei voi olla pakollinen jos se ei ole näkyvissä."
 msgid "Contact form"
 msgstr "Yhteydenottolomake"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/blocks/action_content_blocks.py
 msgid "Indicator Causal Chain"
-msgstr "Toimenpiteen kausaaliketju"
+msgstr "Mittareiden syy-seurausketju"
 
 #: src/actions/blocks/action_content_blocks.py
 msgid "What heading should be used in the public UI for the dataset?"
@@ -958,17 +974,20 @@ msgstr "Kuvateksti"
 msgid "Official name"
 msgstr "Virallinen nimi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/blocks/action_list.py
-msgid "Action highlights"
-msgstr "Toimenpidenostot"
+msgid "Highlights ([[T:pl]])"
+msgstr "Nostot ([[T:pl]])"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/blocks/action_list.py
-msgid "What heading should be used in the public UI for the Action list?"
-msgstr "Mitä otsikkoa julkisella sivustolla käytään toimenpideluettelosivulla?"
+msgid "What heading should be used in the public UI for this list?"
+msgstr "Mitä otsikkoa julkisella sivustolla käytetään tälle listalle?"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/blocks/action_list.py
-msgid "Help text for the Action list to be shown in the public UI"
-msgstr "Käyttöliittymässä näytettävä  ohjeteksti toimenpideluettelolle"
+msgid "Help text for this list to be shown in the public UI"
+msgstr "Julkisella sivustolla listan yhteydessä näytettävä ohjeteksti"
 
 #: src/actions/blocks/action_list.py
 msgid "Filter on category"
@@ -982,9 +1001,10 @@ msgstr "Ryhmittele tason perusteella"
 msgid "Use category level for tabbed grouping in the public UI"
 msgstr "Käytä kategorian tasoa ryhmittelemään kategoriat välilehtiin julkisella sivustolla"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/blocks/action_list.py
-msgid "Action list"
-msgstr "Toimenpideluettelo"
+msgid "List: [[T:pl]]"
+msgstr "Luettelo: [[T:pl]]"
 
 #: src/actions/blocks/category_list.py src/pages/blocks.py
 #: src/reports/spreadsheets/excel_report.py
@@ -1033,10 +1053,11 @@ msgstr "Suodata tason mukaan"
 msgid "Kausal Paths target node ID"
 msgstr "Kausal Paths -kohdesolmun tunniste"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/blocks/category_list.py
 #: src/actions/blocks/category_page_layout.py
-msgid "Kausal Paths target node ID used to calculate action impacts. If not set, the default outcome node will be used."
-msgstr "Kausal Paths -kohdesolmun tunniste, jonka avulla toimenpiteiden vaikutukset lasketaan. Jos tätä ei ole asetettu, käytetään oletusarvoista lopputulossolmua."
+msgid "Kausal Paths target node used to calculate how the [[T:pl]] contribute. If not set, the default outcome node will be used."
+msgstr "Kausal Paths -kohdesolmun tunniste, jonka perusteella lasketaan, miten [[T:pl]] vaikuttavat. Jos tätä ei ole asetettu, käytetään oletusarvoista lopputulossolmua."
 
 #: src/actions/blocks/category_list.py
 msgid "Category level list"
@@ -1107,9 +1128,12 @@ msgstr "Toimenpideohjelma"
 msgid "Schedule"
 msgstr "Aikataulu"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/blocks/filters.py src/reports/report_formatters.py
-msgid "Continuous Action"
-msgstr "Jatkuva toimenpide"
+#: src/reports/spreadsheets/excel_report.py
+#: src/reports/tests/test_tasks_sheet.py
+msgid "Continuous"
+msgstr "Jatkuva"
 
 #: src/actions/blocks/mixins.py
 msgid "[not included]"
@@ -1159,28 +1183,33 @@ msgstr "Käytettävä Kausal Paths -lopputulossolmu"
 msgid "Paths outcome"
 msgstr "Paths-lopputulos"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/bulk_approve.py src/actions/wagtail_hooks.py
-msgid "Release actions from moderation"
-msgstr "Vapauta toimenpiteet moderoinnista"
+msgid "Release [[T:pl]] from moderation"
+msgstr "Vapauta [[T:pl]] moderoinnista"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
-msgid "No releasable actions were selected."
-msgstr "Yhtään vapautettavaa toimenpidettä ei valittu."
+msgid "No releasable items were selected."
+msgstr "Yhtään vapautettavaa kohdetta ei valittu."
 
-#: src/actions/bulk_approve.py
-#, python-format
-msgid "Released %(count)d actions."
-msgstr "Vapautettiin %(count)d toimenpidettä."
-
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/bulk_approve.py
 #, python-format
-msgid "%(count)d actions skipped (no permission)."
-msgstr "%(count)d toimenpidettä ohitettiin (ei oikeutta)."
+msgid "Released [[T:pl]]: %(count)d"
+msgstr "Vapautetut [[T:pl]]: %(count)d"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/bulk_approve.py
 #, python-format
-msgid "%(count)d actions failed to release; see logs for details."
-msgstr "%(count)d toimenpiteen vapauttaminen epäonnistui; katso lisätiedot lokeista."
+msgid "Skipped [[T:pl]] (no permission): %(count)d"
+msgstr "Ohitetut [[T:pl]] (ei oikeutta): %(count)d"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/bulk_approve.py
+#, python-format
+msgid "Release failed: %(count)d; see logs for details."
+msgstr "Vapauttaminen epäonnistui: %(count)d; katso lisätiedot lokeista."
 
 #: src/actions/category_admin.py
 msgid "There is already a category type with this identifier."
@@ -1191,9 +1220,10 @@ msgstr "Tällä tunnisteella on jo luokan tyyppi."
 msgid "While editing this category type you have switched to a different plan. This category type was still saved with the original plan \"%s\"."
 msgstr "Olet vaihtanut toiseen toimenpideohjelmaan tämän luokan tyypin muokkaamisen aikana. Luokan tyyppi tallennettiin edelleen alkuperäiseen toimenpideohjelmaan \"%s\"."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/category_admin.py
-msgid "Action and indicator categorization"
-msgstr "Toimenpiteiden ja mittareiden luokittelu"
+msgid "Categorization: [[T:pl]] and indicators"
+msgstr "Luokittelu: [[T:pl]] ja mittarit"
 
 #: src/actions/category_admin.py
 msgid "Category levels"
@@ -1251,13 +1281,15 @@ msgstr "Valitse toinen luokan tyyppi"
 msgid "Choose a category level"
 msgstr "Valitse luokan taso"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/chooser.py
-msgid "Choose an action"
-msgstr "Valitse toimenpide"
+msgid "Choose [[T]]"
+msgstr "Valitse [[T]]"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/chooser.py
-msgid "Choose another action"
-msgstr "Valitse toinen toimenpide"
+msgid "Change selection"
+msgstr "Vaihda valinta"
 
 #: src/actions/chooser.py
 msgid "Choose a plan"
@@ -1316,9 +1348,10 @@ msgstr "virallinen nimi"
 msgid "The name as approved by an official party"
 msgstr "Virallisen tahon hyväksymä nimi"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "The identifier for this action (e.g. number)"
-msgstr "Toimenpiteen tunniste (esim. numero)"
+msgid "Identifier (e.g. number)"
+msgstr "Tunniste (esim. numero)"
 
 #: src/actions/models/action.py src/admin_site/draftail_rich_text_area.py
 #: src/pages/blocks.py
@@ -1335,17 +1368,19 @@ msgstr "Ingressi"
 msgid "description"
 msgstr "kuvaus"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "What does this action involve in more detail?"
-msgstr "Mitä toimenpiteeseen tarkemmin liittyy?"
+msgid "What does this involve in more detail?"
+msgstr "Mitä tähän tarkemmin sisältyy?"
 
 #: src/actions/models/action.py
 msgid "impact"
 msgstr "vaikuttavuus"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "The impact of this action"
-msgstr "Toimenpiteen vaikuttavuus"
+msgid "The expected impact"
+msgstr "Vaikuttavuus"
 
 #: src/actions/models/action.py
 msgid "internal priority"
@@ -1363,49 +1398,58 @@ msgstr "sisäiset muistiinpanot"
 msgid "implementation phase"
 msgstr "toteutusvaihe"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
 msgid "override status manually"
-msgstr "määritä toimenpiteen tila käsin"
+msgstr "määritä tila käsin"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "Set if you want to prevent the action status from being determined automatically"
-msgstr "Aseta jos haluat estää toimenpiteen tilan automaattisen päivityksen"
+msgid "Set if you want to prevent the status from being determined automatically"
+msgstr "Aseta, jos haluat estää tilan automaattisen päivityksen"
 
 #: src/actions/models/action.py
 msgid "specifier for status"
 msgstr "tilan tarkenne"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "Describe the reason why this action has this status"
-msgstr "Kuvaa, minkä takia toimenpiteellä on tämä tila"
+msgid "Describe the reason for the current status"
+msgstr "Kuvaa syy nykyiseen tilaan"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "merged with action"
-msgstr "yhdistetty toimenpiteeseen"
+msgid "merged into"
+msgstr "yhdistetty kohteeseen"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "Set if this action is merged with another action"
-msgstr "Aseta jos toimenpide on yhdistetty toiseen toimenpiteeseen"
+msgid "Set if this item has been merged into another one"
+msgstr "Aseta, jos tämä [[T]] on yhdistetty toiseen"
 
 #: src/actions/models/action.py
 msgid "completion"
 msgstr "toteutumisaste"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "The completion percentage for this action"
-msgstr "Toimenpiteen toteutumisaste prosenteissa"
+msgid "Completion percentage"
+msgstr "Toteutumisaste prosenteissa"
 
 #: src/actions/models/action.py
 msgid "schedule"
 msgstr "aikajänne"
 
-#: src/actions/models/action.py
-msgid "continuous action"
-msgstr "jatkuva toimenpide"
+#. Translators: no word for "action" on purpose, as plans use their own word.
+#: src/actions/models/action.py src/reports/report_formatters.py
+#: src/reports/tests/test_task_assignees_export.py
+msgid "continuous"
+msgstr "jatkuva"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "Set if the action does not have a start or an end date"
-msgstr "Aseta jos toimenpiteellä ei ole alku- tai loppupäivämäärää"
+msgid "Set if there is no start or end date"
+msgstr "Aseta, jos alku- tai loppupäivämäärää ei ole"
 
 #: src/actions/models/action.py
 msgid "decision-making level"
@@ -1420,9 +1464,10 @@ msgstr "luokat"
 msgid "indicators"
 msgstr "mittarit"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "related actions"
-msgstr "liittyvät toimenpiteet"
+msgid "related [[T:pl]]"
+msgstr "liittyvät [[T:pl]]"
 
 #: src/actions/models/action.py
 msgid "responsible organizations"
@@ -1452,74 +1497,76 @@ msgstr ""
 msgid "start date"
 msgstr "alkupäivämäärä"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "The date when implementation of this action starts"
-msgstr "Päivämäärä jona toimenpiteen toteutus käynnistyy/käynnistyi"
+msgid "The date when implementation starts"
+msgstr "Toteutuksen alkamispäivä"
 
 #: src/actions/models/action.py src/reports/models.py
 msgid "end date"
 msgstr "loppupäivämäärä"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "The date when implementation of this action ends"
-msgstr "Päivämäärä jona toimenpiteen toteutus päättyy/päättyi"
+msgid "The date when implementation ends"
+msgstr "Toteutuksen päättymispäivä"
 
 #: src/actions/models/action.py
 msgid "Date format"
 msgstr "Päivämäärän muoto"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "Format of action start and end dates shown in the public UI.             The default for all actions can be specified on the actions page."
-msgstr "Julkisella sivustolla näytettävien toimenpiteiden alkamis- ja päättymispäivien muoto. Kaikkien toimenpiteiden oletusarvo voidaan määrittää toimenpiteiden sivulla."
+msgid "Format of the start and end dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]]."
+msgstr "Julkisella sivustolla näytettävien alkamis- ja päättymispäivien muoto. Yhteisen oletusarvon voi määrittää sivulla, jolla [[T:pl]] on listattu."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 msgctxt "action"
 msgid "superseded by"
-msgstr "korvattu toimenpiteellä"
+msgstr "korvaava [[T]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "Set if this action is superseded by another action"
-msgstr "Aseta jos toimenpide on korvattu toisella toimenpiteellä"
+msgid "Set if another item has replaced this one"
+msgstr "Aseta, jos tämän tilalle on tullut toinen [[T]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 msgctxt "action"
 msgid "copy of"
-msgstr "kopio toimenpiteestä"
+msgstr "alkuperäinen [[T]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "Set if this action has been created by copying another action"
-msgstr "Aseta, jos tämä toimenpide on luotu kopioimalla toinen toimenpide"
+msgid "Set if this item has been created by copying another one"
+msgstr "Aseta, jos tämä [[T]] on kopio toisesta"
 
 #: src/actions/models/action.py
 msgid "Role in dependencies"
 msgstr "Rooli riippuvuuksissa"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "Set if this action has the same role in all its dependency relationships with other actions"
-msgstr "Aseta, jos toimenpiteellä on sama rooli kaikissa sen riippuvuussuhteissa muihin toimenpiteisiin"
+msgid "Set if the role is the same in all dependency relationships"
+msgstr "Aseta, jos rooli on sama kaikissa riippuvuussuhteissa"
 
-#: src/actions/models/action.py
-msgctxt "partitive"
-msgid "action"
-msgstr "toimenpidettä"
-
-#: src/actions/models/action.py
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py src/feedback/models.py
+#: src/reports/spreadsheets/excel_report.py
+#: src/reports/templates/reports/panels/report_submissions_panel.html
 msgctxt "Action model"
-msgid "action"
-msgstr "toimenpide"
-
-#: src/actions/models/action.py
-msgctxt "Action model"
-msgid "actions"
-msgstr "toimenpiteet"
+msgid "[[T]]"
+msgstr "[[T]]"
 
 #: src/actions/models/action.py
 msgid "Can administrate all actions"
 msgstr "Voi ylläpitää kaikkia toimenpiteitä"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "Other action is merged with this one"
-msgstr "Toinen toimenpide on jo yhdistetty tähän"
+msgid "Another item has already been merged into this one"
+msgstr "Toinen [[T]] on jo yhdistetty tähän"
 
 #: src/actions/models/action.py
 msgid "Has contact persons"
@@ -1529,11 +1576,11 @@ msgstr "Yhteyshenkilöt nimetty"
 msgid "Active tasks"
 msgstr "Aktiivisia tehtäviä"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-#, fuzzy, python-format
-#| msgid "These are sent when a visitor has left feedback for this action."
-msgid "The report %s does not belong to the plan of this action."
-msgstr "Näitä herätteitä lähetetään kun sivuston vierailija on antanut palautetta tästä toimenpiteestä."
+#, python-format
+msgid "The report %s does not belong to this plan."
+msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
 
 #: src/actions/models/action.py
 #, fuzzy, python-format
@@ -1541,35 +1588,41 @@ msgstr "Näitä herätteitä lähetetään kun sivuston vierailija on antanut pa
 msgid "The report %s is already marked as complete."
 msgstr "Raportti on jo merkitty valmiiksi."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
 #, python-format
-msgid "The action has already been submitted to the report %s."
-msgstr "Toimenpide on jo lähetetty raporttiin %s."
+msgid "Already submitted to the report %s."
+msgstr "On jo lähetetty raporttiin %s."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 #, python-format
-msgid "Submitted action '%(action)s' to report '%(report)s'"
-msgstr "Toimenpide '%(action)s' lähetettiin raporttiin '%(report)s'"
+msgid "Submitted [[T]] '%(action)s' to report '%(report)s'"
+msgstr "[[T]] '%(action)s' lähetettiin raporttiin '%(report)s'"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
 #, python-format
-msgid "The action has not been submitted to the report %s yet."
-msgstr "Toimenpidettä ei ole vielä lähetetty raporttiin %s."
+msgid "Not yet submitted to the report %s."
+msgstr "Raporttiin %s ei ole vielä lähetetty."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 #, python-format
-msgid "Resubmitted action '%(action)s' to report '%(report)s'"
-msgstr "Toimenpide '%(action)s' lähetettiin uudelleen raporttiin '%(report)s'"
+msgid "Resubmitted [[T]] '%(action)s' to report '%(report)s'"
+msgstr "[[T]] '%(action)s' lähetettiin uudelleen raporttiin '%(report)s'"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
 #, python-format
-msgid "Cannot undo the submission as the action has %s snapshots for the report"
-msgstr "Lähetystä ei voi perua, koska toimenpiteellä on raporttia varten %s tallennetta"
+msgid "Cannot undo the submission as there are %s snapshots for the report"
+msgstr "Lähetystä ei voi perua, koska raporttia varten on %s tallennetta"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 #, python-format
-msgid "Undid submitting action '%(action)s' to report '%(report)s'"
-msgstr "Toimenpiteen '%(action)s' lähetys raporttiin '%(report)s' peruttiin"
+msgid "[[T]] '%(action)s': undid submission to report '%(report)s'"
+msgstr "[[T]] '%(action)s': lähetys raporttiin '%(report)s' peruttiin"
 
 #: src/actions/models/action.py src/reports/blocks/action_content.py
 #: src/reports/report_formatters.py
@@ -1598,13 +1651,15 @@ msgstr "tarkenne"
 msgid "The responsibility domain for the organization"
 msgstr "organisaation vastuualue"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action responsible party"
-msgstr "toimenpiteen vastuutaho"
+msgid "responsible party ([[T]])"
+msgstr "vastuutaho ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action responsible parties"
-msgstr "toimenpiteen vastuutahot"
+msgid "responsible parties ([[T]])"
+msgstr "vastuutahot ([[T]])"
 
 #: src/actions/models/action.py
 msgid "Editor"
@@ -1618,25 +1673,30 @@ msgstr "Moderoija"
 msgid "primary contact person"
 msgstr "ensisijainen yhteyshenkilö"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "Is this person the primary contact person for the action?"
-msgstr "Onko tämä henkilö toimenpiteen ensisijainen yhteyshenkilö?"
+msgid "Is this person the primary contact person?"
+msgstr "Onko tämä henkilö ensisijainen yhteyshenkilö?"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action contact person"
-msgstr "toimenpiteen yhteyshenkilö"
+msgid "contact person ([[T]])"
+msgstr "yhteyshenkilö ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action contact persons"
-msgstr "toimenpiteen yhteyshenkilöt"
+msgid "contact persons ([[T]])"
+msgstr "yhteyshenkilöt ([[T]])"
 
-#: src/actions/models/action.py
-msgid "action schedule"
-msgstr "toimenpiteiden aikataulu"
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py src/actions/wagtail_admin.py
+msgid "schedule ([[T:pl]])"
+msgstr "aikataulu ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action schedules"
-msgstr "toimenpiteiden aikataulut"
+msgid "schedules ([[T:pl]])"
+msgstr "aikataulut ([[T:pl]])"
 
 #: src/actions/models/action.py
 msgid "is completed"
@@ -1646,21 +1706,25 @@ msgstr "valmis"
 msgid "color"
 msgstr "väri"
 
-#: src/actions/models/action.py
-msgid "action status"
-msgstr "toimenpiteen tila"
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py src/actions/wagtail_admin.py
+msgid "status ([[T]])"
+msgstr "tila ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action statuses"
-msgstr "toimenpiteen tilat"
+msgid "statuses ([[T]])"
+msgstr "tilat ([[T]])"
 
-#: src/actions/models/action.py
-msgid "action implementation phase"
-msgstr "toimenpiteen toteutusvaihe"
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py src/actions/wagtail_admin.py
+msgid "implementation phase ([[T]])"
+msgstr "toteutusvaihe ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action implementation phases"
-msgstr "toimenpiteen toteutusvaiheet"
+msgid "implementation phases ([[T]])"
+msgstr "toteutusvaiheet ([[T]])"
 
 #: src/actions/models/action.py
 msgid "not started"
@@ -1686,6 +1750,7 @@ msgstr "tila"
 msgid "details"
 msgstr "lisätiedot"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
 msgid "continuous task"
 msgstr "jatkuva tehtävä"
@@ -1706,9 +1771,10 @@ msgstr "Päivämäärä johon mennessä tehtävän pitäisi valmistua (deadline)
 msgid "Due date format"
 msgstr "Eräpäivän muoto"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "Format of action task due dates shown in the public UI.             The default for all actions can be specified on the actions page."
-msgstr "Julkisella sivustolla näytettävien toimenpiteen tehtävien eräpäivien muoto. Kaikkien toimenpiteiden oletusarvo voidaan määrittää toimenpiteiden sivulla."
+msgid "Format of task due dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]]."
+msgstr "Julkisella sivustolla näytettävien tehtävien eräpäivien muoto. Yhteisen oletusarvon voi määrittää sivulla, jolla [[T:pl]] on listattu."
 
 #: src/actions/models/action.py
 msgid "completion date"
@@ -1726,47 +1792,45 @@ msgstr "käyttäjä joka merkitsi tehtävän valmiiksi"
 msgid "modified at"
 msgstr "muokkausaika"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgctxt "partitive"
-msgid "action task"
-msgstr "toimenpiteen tehtävää"
+msgid "task"
+msgstr "tehtävä"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action task"
-msgstr "toimenpiteen tehtävä"
+msgid "tasks"
+msgstr "tehtävät"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action tasks"
-msgstr "toimenpiteen tehtävät"
+msgid "task responsible party"
+msgstr "tehtävän vastuutaho"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action task responsible party"
-msgstr "toimenpiteen tehtävän vastuutaho"
+msgid "task responsible parties"
+msgstr "tehtävän vastuutahot"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action task responsible parties"
-msgstr "toimenpiteen tehtävän vastuutahot"
+msgid "task contact person"
+msgstr "tehtävän yhteyshenkilö"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action task contact person"
-msgstr "toimenpiteen tehtävän yhteyshenkilö"
+msgid "task contact persons"
+msgstr "tehtävän yhteyshenkilöt"
 
-#: src/actions/models/action.py
-msgid "action task contact persons"
-msgstr "toimenpiteen tehtävän yhteyshenkilöt"
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py src/actions/wagtail_admin.py
+msgid "impact class ([[T]])"
+msgstr "vaikuttavuusluokka ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action impact class"
-msgstr "toimenpiteen vaikuttavuusluokka"
-
-#: src/actions/models/action.py
-msgid "action impact classes"
-msgstr "toimenpiteen vaikuttavuusluokat"
-
-#: src/actions/models/action.py
-msgctxt "action model"
-msgid "action"
-msgstr "toimenpide"
+msgid "impact classes ([[T]])"
+msgstr "vaikuttavuusluokat ([[T]])"
 
 #: src/actions/models/action.py src/feedback/models.py src/pages/blocks.py
 #: src/pages/models.py
@@ -1777,12 +1841,14 @@ msgstr "URL"
 msgid "title"
 msgstr "otsikko"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action link"
+msgid "external link"
 msgstr "ulkopuolinen linkki"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/action.py
-msgid "action links"
+msgid "external links"
 msgstr "ulkopuoliset linkit"
 
 #: src/actions/models/action.py src/pages/models.py
@@ -1793,15 +1859,17 @@ msgstr "revisio"
 msgid "The revision this change history message is associated with"
 msgstr "Revisio johon tämä muutoskuvaus liittyy"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 msgctxt "verbose name of model"
-msgid "action change history message"
-msgstr "toimenpiteen muutoskuvaus"
+msgid "change history message ([[T]])"
+msgstr "muutoskuvaus ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
 msgctxt "verbose name plural of model"
-msgid "action change history messages"
-msgstr "toimenpiteen muutoskuvaukset"
+msgid "change history messages ([[T]])"
+msgstr "muutoskuvaukset ([[T]])"
 
 #: src/actions/models/action.py src/indicators/models/action_links.py
 #: src/indicators/models/contact_persons.py src/indicators/models/indicator.py
@@ -1847,33 +1915,39 @@ msgstr "sisältö"
 msgid "created by"
 msgstr "luoja"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action status update"
-msgstr "toimenpiteen tilannepäivitys"
+msgid "status update ([[T]])"
+msgstr "tilannepäivitys ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "action status updates"
-msgstr "toimenpiteiden tilannepäivitykset"
+msgid "status updates ([[T]])"
+msgstr "tilannepäivitykset ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "impact group action"
-msgstr "toimenpiteen vaikuttavuusryhmä"
+msgid "impact group [[T]]"
+msgstr "vaikuttavuusryhmän [[T]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action.py
-msgid "impact group actions"
-msgstr "toimenpiteen vaikuttavuusryhmät"
+msgid "impact group [[T:pl]]"
+msgstr "vaikuttavuusryhmän [[T:pl]]"
 
 #: src/actions/models/action.py
 msgid "Request changes"
 msgstr "Pyydä muutoksia"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action_deps.py
-msgid "Preceding action"
-msgstr "Edeltävä toimenpide"
+msgid "[[T]] (preceding)"
+msgstr "Edeltävä [[T]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action_deps.py
-msgid "Dependent action"
-msgstr "Riippuva toimenpide"
+msgid "[[T]] (dependent)"
+msgstr "Riippuva [[T]]"
 
 #: src/actions/models/action_deps.py
 msgid "Maximum dependency chain length exceeded."
@@ -1959,9 +2033,10 @@ msgstr "Yksikkö voidaan asettaa vain numeerisille kentille."
 msgid "If no primary language is set, there may not be other languages."
 msgstr "Jos ensisijaista kieltä ei ole asetettu, muita kieliä ei voi olla."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/attributes.py src/admin_site/models.py
-msgid "This value is only allowed for action fields."
-msgstr "Tämä arvo on sallittu vain toimenpiteiden kentille."
+msgid "This value is only allowed for fields whose object type is [[T]]."
+msgstr "Tämä arvo on sallittu vain kentille, joiden kohdetyyppi on [[T]]."
 
 #: src/actions/models/attributes.py
 msgid "The icon must be an SVG file."
@@ -2003,17 +2078,19 @@ msgstr "Aseta jos kategorioilla ei ole tunnisteita"
 msgid "lead paragraph"
 msgstr "ingressi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/category.py
-msgid "usable for action categorization"
-msgstr "käytetään toimenpiteiden luokitukseen"
+msgid "usable for categorization ([[T:pl]])"
+msgstr "käytettävissä luokitteluun ([[T:pl]])"
 
 #: src/actions/models/category.py
 msgid "usable for indicator categorization"
 msgstr "käytetään mittareiden luokitukseen"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/category.py
-msgid "editable for actions"
-msgstr "muokattavissa toimenpiteille"
+msgid "editable for [[T:pl]]"
+msgstr "muokattavissa ([[T:pl]])"
 
 #: src/actions/models/category.py
 msgid "editable for indicators"
@@ -2170,13 +2247,15 @@ msgstr "Näytä kaikki tiedot"
 msgid "Show all information but only for authenticated users"
 msgstr "Näytä kaikki tiedot, mutta vain kirjautuneille käyttäjille"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Allow images for actions"
-msgstr "Salli toimenpiteille kuvat"
+msgid "[[T:pl]] can have images"
+msgstr "Salli, että [[T:pl]] voivat sisältää kuvia"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Should custom images for individual actions be allowed"
-msgstr "Voiko yksittäisille toimenpiteille lisätä kuvia"
+msgid "Should individual [[T:pl]] be allowed to have custom images"
+msgstr "Voivatko yksittäiset [[T:pl]] sisältää omia kuvia"
 
 #: src/actions/models/features.py
 msgid "Show admin link"
@@ -2226,61 +2305,73 @@ msgstr "Piilota moderaattorit yhteyshenkilöistä"
 msgid "Should moderators be hidden from the visible contact persons in the public UI?"
 msgstr "Piilotetaanko moderaattorit julkisella sivustolla näkyvistä yhteyshenkilöistä?"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Has action identifiers"
-msgstr "Toimenpiteillä on tunnisteet"
+msgid "[[T:pl]] have identifiers"
+msgstr "Tunnisteet käytössä ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Set if the plan uses meaningful action identifiers"
-msgstr "Aseta jos ohjelmassa käytetään toimenpiteiden tunnisteita"
+msgid "Set if [[T:pl]] in the plan are identified by meaningful identifiers"
+msgstr "Aseta, jos ohjelmassa [[T:pl]] yksilöidään merkityksellisillä tunnisteilla"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Show action identifiers"
-msgstr "Näytä toimenpiteiden tunnisteet"
+msgid "Show identifiers ([[T:pl]])"
+msgstr "Näytä tunnisteet ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Set if action identifiers should be visible in the public UI"
-msgstr "Aseta jos julkisessa sivustossa halutaan näyttää toimenpiteiden tunnisteet"
+msgid "Set if [[T:pl]] should be shown with their identifiers in the public UI"
+msgstr "Aseta, jos [[T:pl]] näytetään julkisella sivustolla tunnisteineen"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Action contact persons have different roles"
-msgstr "Toimenpiteiden yhteyshenkilöillä on eri rooleja"
+msgid "Contact persons have different roles ([[T:pl]])"
+msgstr "Yhteyshenkilöillä on eri rooleja ([[T:pl]])"
 
 #: src/actions/models/features.py
 msgid "Set if there are separate contact persons with publishing rights and others who can only suggest changes"
 msgstr "Aseta jos käytössä on yhteyshenkilöroolit, eli toisilla yhteyshenkilöillä on julkaisuoikeudet mutta toiset voivat vain ehdottaa muutoksia"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
 msgid "Minimal statuses"
-msgstr "Rajoitetut toimenpiteiden tilat"
+msgstr "Rajoitetut tilat"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
 msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
-msgstr "Aseta piilottaaksesi sivustolta toimenpiteiden tilaan perustuvat kuvaajat ja muut komponentit, jos tässä toimenpideohjelmassa ei ole kattavasti käytetty toimenpiteiden tilatietoa"
+msgstr "Aseta piilottaaksesi sivustolta tilaan perustuvat kuvaajat ja muut komponentit, jos tässä ohjelmassa ei ole kattavasti käytetty tilatietoja"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Has action official name field"
-msgstr "Toimenpiteillä on virallinen nimi -kenttä"
+msgid "Has official name field"
+msgstr "Virallinen nimi -kenttä käytössä"
 
 #: src/actions/models/features.py
 msgid "Set if the plan uses the official name field"
 msgstr "Aseta jos ohjelmassa käytetään virallinen nimi -kenttää"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Has action lead paragraph"
-msgstr "Toimenpiteillä on ingressi"
+msgid "Has lead paragraph field"
+msgstr "Ingressikenttä käytössä"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
 msgid "Set if the plan uses the lead paragraph field"
-msgstr "Aseta jos ohjelma käyttää ingressikenttää toimenpiteille"
+msgstr "Aseta, jos ohjelma käyttää ingressikenttää"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Has primary organizations for actions"
-msgstr "Toimenpiteillä on pääorganisaatiot"
+msgid "Primary organizations in use ([[T:pl]])"
+msgstr "Pääorganisaatiot käytössä ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Set if actions have a clear primary organization (such as multi-city plans)"
-msgstr "Aseta jos toimenpiteillä on selvä pääorganisaatio"
+msgid "Set if [[T:pl]] clearly belong to a primary organization (such as multi-city plans)"
+msgstr "Aseta, jos [[T:pl]] kuuluvat selkeästi jollekin pääorganisaatiolle"
 
 #: src/actions/models/features.py
 msgid "Enable site search"
@@ -2310,9 +2401,10 @@ msgstr "Ota käyttöön mittareiden lasketut tekijäarvot."
 msgid "Indicator order"
 msgstr "Mittareiden järjestys"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Choose how to order indicators in the action pages"
-msgstr "Valitse kuinka mittarit järjestetään toimenpiteiden sivuilla"
+msgid "Choose how to order indicators on the pages where [[T:pl]] are shown"
+msgstr "Valitse, kuinka mittarit järjestetään sivulla, jolla [[T]] esitetään"
 
 #: src/actions/models/features.py
 msgid "Set to enable drafting and reviewing functionality and choose the desired workflow for reviewing"
@@ -2326,13 +2418,15 @@ msgstr "Näytä kentän näkyvyys selitteenä muokkausnäkymissä"
 msgid "For plans which have field-specific visibility restrictions, show to users which fields are public and which are restricted."
 msgstr "Näytä käyttäjille, mitkä kentät ovat julkisia ja mitkä rajoitettuja niissä toimenpideohjelmissa, joissa on kenttäkohtaisia näkyvyysrajoituksia."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Include action print layout in reports"
-msgstr "Sisällytä toimenpiteiden tulostusasettelu raportteihin"
+msgid "Include [[T:pl]] in print layout in reports"
+msgstr "Sisällytä raportteihin [[T:pl]] tulostusasettelussa"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "In the report spreadsheet output, include a sheet with all actions in a layout optimized for printing."
-msgstr "Sisällytä raporttitaulukkoon välilehti, jossa on kaikki toimenpiteet tulostukseen optimoidussa asettelussa."
+msgid "In the report spreadsheet output, include a sheet with all [[T:pl]] in a layout optimized for printing."
+msgstr "Sisällytä raporttitaulukkoon välilehti, jossa on kaikki [[T:pl]] tulostukseen optimoidussa asettelussa."
 
 #: src/actions/models/features.py
 msgid "Password protected"
@@ -2354,9 +2448,10 @@ msgstr "Pitäisikö mittarien avautua aina modaaliin julkisella sivustolla?"
 msgid "Enable change history messages"
 msgstr "Ota muutoskuvaukset käyttöön"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Prompt users to add a public change history message after editing actions, indicators, or categories."
-msgstr "Pyydä käyttäjiä lisäämään julkinen muutoskuvaus toimenpiteiden, indikaattorien, kategorioiden tai sivujen muokkauksen jälkeen."
+msgid "Prompt users to add a public change history message after they have edited [[T:pl]], indicators, or categories."
+msgstr "Pyydä käyttäjiä lisäämään julkinen muutoskuvaus, kun he ovat muokanneet kohdetta ([[T]], mittari, kategoria tai sivu)."
 
 #: src/actions/models/features.py
 msgid "Enable community engagement"
@@ -2384,13 +2479,15 @@ msgstr "Ota pääsypyynnöt käyttöön"
 msgid "Let visitors of an internal plan ask for access to its public site. Plan admins approve or reject the requests."
 msgstr "Sisäisen toimenpideohjelman sivuston kävijät voivat pyytää pääsyä sen julkiselle sivustolle. Toimenpideohjelman ylläpitäjät hyväksyvät tai hylkäävät pyynnöt."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Enable PDF export of actions in public UI"
-msgstr "Ota käyttöön toimenpiteiden PDF-vienti julkisella sivustolla"
+msgid "Enable PDF export in public UI ([[T:pl]])"
+msgstr "Ota käyttöön PDF-vienti julkisella sivustolla ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Enable users of the public UI to export actions to PDF."
-msgstr "Salli julkisen sivuston käyttäjien viedä toimenpiteitä PDF-muotoon."
+msgid "Enable users of the public UI to export [[T:pl]] to PDF."
+msgstr "Salli julkisen sivuston käyttäjien viedä [[T:pl]] PDF-muotoon."
 
 #: src/actions/models/features.py
 msgid "Hide published plan from search engines"
@@ -2536,13 +2633,15 @@ msgstr "Jätetäänkö toimenpideohjelmaan liittyvät tiedot pois hakutuloksista
 msgid "site URL"
 msgstr "sivuston osoite"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "actions locked"
-msgstr "toimenpiteet lukittu"
+msgid "[[T:pl]] locked"
+msgstr "[[T:pl]] lukittu"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Can actions be added and the official metadata edited?"
-msgstr "Voidaanko toimenpiteitä lisätä ja virallisia tietoja muokata?"
+msgid "Can new [[T:pl]] be added and the official metadata edited?"
+msgstr "Voidaanko ohjelmaan lisätä uusia kohteita ([[T:pl]]) ja muokata virallisia tietoja?"
 
 #: src/actions/models/plan.py
 msgid "The main organization for the plan"
@@ -2647,45 +2746,55 @@ msgctxt "plan"
 msgid "parent"
 msgstr "Emo-ohjelma"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Primary action classification"
-msgstr "Toimenpiteiden pääluokittelu"
+msgid "Primary classification ([[T:pl]])"
+msgstr "Pääluokittelu ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Used for primary navigation and grouping of actions"
-msgstr "Käytetään toimenpiteiden ensisijaiseen luokitteluun esimerkiksi sivuston navigaatiossa"
+msgid "Used for primary navigation and to group [[T:pl]]"
+msgstr "Käytetään, kun [[T:pl]] ryhmitellään ensisijaisesti, esimerkiksi sivuston navigaatiossa"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Secondary action classification"
-msgstr "Toimenpiteiden toissijainen luokittelu"
+msgid "Secondary classification ([[T:pl]])"
+msgstr "Toissijainen luokittelu ([[T:pl]])"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/plan.py
-msgid "Leave empty unless specifically required. Action filters based on this category are displayed more prominently than filters of other categories."
-msgstr "Jätä tyhjäksi ellei erikseen toivottu. Sivustolla korostetaan toimenpiteiden luokittelua tällä kategorialla."
+msgid "Leave empty unless specifically required. Filters based on this category are displayed more prominently than filters of other categories."
+msgstr "Jätä tyhjäksi ellei erikseen toivottu. Tähän kategoriaan perustuvat suodattimet näytetään sivustolla muita näkyvämmin."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Days until actions considered stale"
-msgstr "Toimenpiteen vanhentuminen päivissä"
+msgid "Days until [[T:pl]] are considered stale"
+msgstr "Päivää, joiden jälkeen [[T:pl]] katsotaan vanhentuneiksi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Actions not updated since this many days are considered stale."
-msgstr "Toimenpiteitä, jotka ovat olleet päivittämättä näin monta päivää, pidetään vanhentuneina."
+msgid "[[T:pl]] not updated in this many days are considered stale."
+msgstr "[[T:pl]], joita ei ole päivitetty näin moneen päivään, katsotaan vanhentuneiksi."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Target interval in days to update actions"
-msgstr "Tavoiteaika päivissä toimenpiteiden päivittämiselle"
+msgid "Target interval in days within which [[T:pl]] are updated"
+msgstr "Tavoiteaika päivissä, jonka välein [[T:pl]] päivitetään"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "A desirable time interval in days within which actions should be updated in the optimal case."
-msgstr "Tavoiteltu aikaväli päivissä, jonka välein toimenpiteitä haluttaisiin päivitettävän."
+msgid "A desirable time interval in days within which [[T:pl]] should be updated in the optimal case."
+msgstr "Tavoiteltu aikaväli päivissä, jonka välein [[T:pl]] haluttaisiin päivittää."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "Acceptable interval in days to update actions"
-msgstr "Hyväksyttävä aikaväli päivissä toimenpiteiden päivittämiselle"
+msgid "Acceptable interval in days within which [[T:pl]] must be updated"
+msgstr "Hyväksyttävä aikaväli päivissä, jonka välein [[T:pl]] on päivitettävä"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "A maximum time interval in days within which actions should always be updated."
-msgstr "Maksimiaikaväli päivissä, jonka välein toimenpiteitä pitäisi päivittää."
+msgid "A maximum time interval in days within which [[T:pl]] should always be updated."
+msgstr "Maksimiaikaväli päivissä, jonka välein [[T:pl]] pitäisi päivittää."
 
 #: src/actions/models/plan.py
 msgctxt "plan"
@@ -2741,9 +2850,10 @@ msgstr "Vain yksi asiakas voidaan merkitä ensisijaiseksi."
 msgid "Category type must belong to plan"
 msgstr "Luokan tyypin täytyy kuulua toimenpideohjelmaan"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "You must create and choose a primary category type for classifying actions"
-msgstr "Toimenpiteiden pääluokitteluun on valittava luokan tyyppi"
+msgid "You must create and choose a primary category type with which [[T:pl]] are classified"
+msgstr "Sinun on luotava ja valittava ensisijainen luokan tyyppi, jolla [[T:pl]] luokitellaan"
 
 #: src/actions/models/plan.py
 msgid "Primary and secondary classification cannot be the same"
@@ -2950,13 +3060,15 @@ msgstr "vaikuttavuusryhmä"
 msgid "impact groups"
 msgstr "vaikuttavuusryhmät"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "description when action fulfills criteria"
-msgstr "kuvaus kun toimenpide täyttää ehdon"
+msgid "description when [[T]] fulfills criteria"
+msgstr "kuvaus kun [[T]] täyttää ehdon"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/plan.py
-msgid "description when action doesn't fulfill criteria"
-msgstr "kuvaus kun toimenpide ei täytä ehtoa"
+msgid "description when [[T]] doesn't fulfill criteria"
+msgstr "kuvaus kun [[T]] ei täytä ehtoa"
 
 #: src/actions/models/plan.py
 msgid "monitoring quality point"
@@ -3014,13 +3126,15 @@ msgstr "paikallinen vertailukohta"
 msgid "Translate the environmental impact into something relatable and specific to your community. Use local landmarks, familiar distances, or everyday activities. Start with \"That's equivalent to\" or \"That's like\" for consistency. Example: \"That's equivalent to avoiding 575 round trips between City Hall and the waterfront.\""
 msgstr "Muuta ympäristövaikutus muotoon, joka on samaistuttava ja omalle yhteisölle tuttu. Käytä paikallisia maamerkkejä, tuttuja etäisyyksiä tai arkisia toimia. Aloita yhtenäisyyden vuoksi sanoilla \"Se vastaa\" tai \"Se on kuin\". Esimerkki: \"Se vastaa 575 välttynyttä edestakaista matkaa kaupungintalolta rantaan.\""
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/pledge.py
-msgid "actions"
-msgstr "toimenpiteet"
+msgid "[[T:pl]]"
+msgstr "[[T:pl]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/pledge.py
-msgid "Actions this pledge supports"
-msgstr "Toimenpiteet, joita tämä sitoumus tukee"
+msgid "[[T:pl]] this pledge supports"
+msgstr "[[T:pl]], joita tämä sitoumus tukee"
 
 #: src/actions/models/pledge.py src/feedback/models.py
 msgid "pledge"
@@ -3042,13 +3156,15 @@ msgstr "sitoumukseen liittyminen"
 msgid "pledge commitments"
 msgstr "sitoumukseen liittymiset"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/pledge.py
-msgid "pledge action"
-msgstr "sitoumuksen toimenpide"
+msgid "pledge [[T]]"
+msgstr "sitoumuksen [[T]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/pledge.py
-msgid "pledge actions"
-msgstr "sitoumuksen toimenpiteet"
+msgid "pledge [[T:pl]]"
+msgstr "sitoumuksen [[T:pl]]"
 
 #: src/actions/models/pledge.py
 msgid "The key under which answers are stored, e.g. postal_code. It cannot be changed after the field is saved."
@@ -3273,17 +3389,20 @@ msgstr "Syötä tämä koodi, kun sitä pyydetään. Koodi vanhenee %(minutes)d 
 msgid "If you didn't request this code, you can ignore this email."
 msgstr "Jos et pyytänyt tätä koodia, voit jättää tämän viestin huomiotta."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/bulk_approve.html
-msgid "Selected actions will be published and marked as approved, skipping any remaining moderation tasks."
-msgstr "Valitut toimenpiteet julkaistaan ja merkitään hyväksytyiksi, ja jäljellä olevat moderointitehtävät ohitetaan."
+msgid "Selected [[T:pl]] will be published and marked as approved, skipping any remaining moderation tasks."
+msgstr "Valitut [[T:pl]] julkaistaan ja merkitään hyväksytyiksi, ja jäljellä olevat moderointitehtävät ohitetaan."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/bulk_approve.html
-msgid "There are no actions currently in moderation for this plan."
-msgstr "Tässä toimenpideohjelmassa ei ole tällä hetkellä moderoitavia toimenpiteitä."
+msgid "There are currently no [[T:pl]] in moderation for this plan."
+msgstr "Tässä ohjelmassa ei ole tällä hetkellä moderoitavia kohteita."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/bulk_approve.html
-msgid "Back to actions"
-msgstr "Takaisin toimenpiteisiin"
+msgid "Back to list ([[T:pl]])"
+msgstr "Takaisin luetteloon ([[T:pl]])"
 
 #: src/actions/templates/actions/bulk_approve.html
 msgid "Select all in progress"
@@ -3318,9 +3437,10 @@ msgstr "Lähetetty"
 msgid "Needs changes (not releasable)"
 msgstr "Vaatii muutoksia (ei vapautettavissa)"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/bulk_approve.html
-msgid "These actions were previously rejected by a moderator. They cannot be released in bulk and must be handled individually."
-msgstr "Moderoija on aiemmin hylännyt nämä toimenpiteet. Niitä ei voi vapauttaa joukkona, vaan ne on käsiteltävä yksitellen."
+msgid "These [[T:pl]] were previously rejected by a moderator. They cannot be released in bulk and must be handled individually."
+msgstr "Moderoija on aiemmin hylännyt nämä [[T:pl]]. Niitä ei voi vapauttaa joukkona, vaan ne on käsiteltävä yksitellen."
 
 #: src/actions/templates/actions/bulk_approve.html
 msgid "Send notification emails to contact persons"
@@ -3343,24 +3463,13 @@ msgstr "Vedä"
 msgid "Item %(index)s of %(total)s"
 msgstr "Kohde %(index)s / %(total)s"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/site_summary/actions.html
 #, python-format
-msgid ""
-"\n"
-"        <span>%(n)s</span> active action <span class=\"w-sr-only\">monitored in %(plan)s</span>\n"
-"    "
-msgid_plural ""
-"\n"
-"        <span>%(n)s</span> active actions <span class=\"w-sr-only\">monitored in %(plan)s</span>\n"
-"    "
-msgstr[0] ""
-"\n"
-"        <span>%(n)s</span> aktiivinen toimenpide <span class=\"w-sr-only\">seurannassa (%(plan)s)</span>\n"
-"    "
-msgstr[1] ""
-"\n"
-"        <span>%(n)s</span> aktiivista toimenpidettä <span class=\"w-sr-only\">seurannassa (%(plan)s)</span>\n"
-"    "
+msgid "<span>%(n)s</span> active [[T]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
+msgid_plural "<span>%(n)s</span> active [[T:pl]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
+msgstr[0] "<span>%(n)s</span> [[T]] (aktiivinen) <span class=\"w-sr-only\">seurannassa (%(plan)s)</span>"
+msgstr[1] "<span>%(n)s</span> kpl: aktiiviset [[T:pl]] <span class=\"w-sr-only\">seurannassa (%(plan)s)</span>"
 
 #: src/actions/templates/wagtailadmin/notifications/task_state_cancelled.txt
 #, python-format
@@ -3520,29 +3629,35 @@ msgstr ""
 msgid "Child plans"
 msgstr "Alatoimenpideohjelmat"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
-msgid "Action statuses"
-msgstr "Toimenpiteen tilat"
+msgid "Statuses ([[T:pl]])"
+msgstr "Tilat ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
-msgid "Action implementation phases"
-msgstr "Toimenpiteen toteutusvaiheet"
+msgid "Implementation phases ([[T:pl]])"
+msgstr "Toteutusvaiheet ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
-msgid "Action impacts"
-msgstr "Toimenpiteen vaikuttavuusluokat"
+msgid "Impacts ([[T:pl]])"
+msgstr "Vaikuttavuusluokat ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
-msgid "Action schedules"
-msgstr "Toimenpiteen aikataulu"
+msgid "Schedules ([[T:pl]])"
+msgstr "Aikataulut ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
-msgid "Action dependency roles"
-msgstr "Toimenpiteiden riippuvuusroolit"
+msgid "Dependency roles ([[T:pl]])"
+msgstr "Riippuvuusroolit ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
-msgid "Action classifications"
-msgstr "Toimenpiteiden luokittelu"
+msgid "Classifications ([[T:pl]])"
+msgstr "Luokittelu ([[T:pl]])"
 
 #: src/actions/wagtail_admin.py
 #, fuzzy
@@ -3721,10 +3836,11 @@ msgstr "Toimenpideohjelman \"%(plan)s\" julkaisu on peruttu."
 msgid "Plans"
 msgstr "Toimenpideohjelmat"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/wagtail_admin.py
 msgctxt "menu label"
-msgid "Action change history messages"
-msgstr "Toimenpiteiden muutoskuvaukset"
+msgid "Change history messages ([[T:pl]])"
+msgstr "Muutoskuvaukset ([[T:pl]])"
 
 #: src/actions/wagtail_admin.py
 msgctxt "menu label"
@@ -3879,9 +3995,10 @@ msgstr "Tällä sähköpostiosoitteella ei löytynyt käyttäjää. Pyydä yllä
 msgid "You do not have access to the public site."
 msgstr "Sinulla ei ole pääsyä julkiselle sivustolle."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/admin_site/login_method.py
-msgid "You do not have admin access. Your administrator may need to assign you an action or indicator, or grant you plan admin status."
-msgstr "Sinulla ei ole pääsyä ylläpitoon. Järjestelmänvalvojan on ehkä tehtävä sinusta yhteyshenkilö tai myönnettävä sinulle toimenpideohjelman ylläpitäjän asema."
+msgid "You do not have admin access. Your administrator may need to make you a contact person for [[T:pl]] or indicators, or grant you plan admin status."
+msgstr "Sinulla ei ole pääsyä ylläpitoon. Järjestelmänvalvojan on ehkä tehtävä sinusta yhteyshenkilö tai myönnettävä sinulle ohjelman ylläpitäjän asema."
 
 #: src/admin_site/login_method.py
 msgid "Cannot determine authentication method. The email address domain may be unknown."
@@ -4077,8 +4194,8 @@ msgstr "Käytössä: \"%(instance)s\""
 
 #: src/admin_site/viewsets.py
 #, python-format
-msgid "%s could not be created due to errors."
-msgstr "%s ei voitu tallentaa virheiden takia."
+msgid "%s could not be saved due to errors."
+msgstr "Tallennus epäonnistui virheiden vuoksi: %s"
 
 #: src/admin_site/viewsets.py
 #, python-format
@@ -4367,7 +4484,7 @@ msgstr "Toimenpideohjelman mukaisesti"
 msgid "Content"
 msgstr "Sisältö"
 
-#: src/content/models.py src/feedback/models.py src/reports/action_reporting.py
+#: src/content/models.py src/reports/action_reporting.py
 #: src/reports/spreadsheets/excel_report.py
 msgctxt "Action model"
 msgid "Action"
@@ -4762,13 +4879,15 @@ msgstr "Korvaa alkuperäinen toimenpideohjelma"
 msgid "Set if the copy should supersede the original plan"
 msgstr "Aseta, jos kopion tulee korvata alkuperäinen toimenpideohjelma"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/copying/views.py
-msgid "Supersede original actions"
-msgstr "Korvaa alkuperäiset toimenpiteet"
+msgid "Supersede original [[T:pl]]"
+msgstr "Korvaa alkuperäiset [[T:pl]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/copying/views.py
-msgid "Set if copies of actions should supersede their original"
-msgstr "Aseta, jos toimenpiteiden kopioiden tulee korvata alkuperäiset"
+msgid "Set if copies should supersede the original [[T:pl]]"
+msgstr "Aseta, jos kopioiden tulee korvata alkuperäiset [[T:pl]]"
 
 #: src/copying/views.py
 msgid "Copy indicators"
@@ -4840,9 +4959,10 @@ msgstr "asiakirja"
 msgid "documents"
 msgstr "asiakirjat"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/feedback/models.py src/indicators/models/action_links.py
-msgid "action"
-msgstr "toimenpide"
+msgid "[[T]]"
+msgstr "[[T]]"
 
 #: src/feedback/models.py
 msgid "comment"
@@ -5134,9 +5254,10 @@ msgstr "Arvon yhteenveto (tekijöiden mukaan)"
 msgid "Indicator visualization"
 msgstr "Mittarin visualisaatio"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/indicators/blocks/layout.py
-msgid "Connected actions"
-msgstr "Liittyvät toimenpiteet"
+msgid "Connected [[T:pl]]"
+msgstr "Liittyvät [[T:pl]]"
 
 #: src/indicators/blocks/layout.py src/reports/template_editor.py
 msgid "Category level"
@@ -5242,25 +5363,30 @@ msgstr "Valitse toinen arvo"
 msgid "effect type"
 msgstr "vaikutuksen tyyppi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/indicators/models/action_links.py
-msgid "What type of effect should the action cause?"
-msgstr "Minkälainen vaikutus toimenpiteellä on?"
+msgid "What type of effect is the [[T]] meant to cause?"
+msgstr "Millaisen vaikutuksen [[T]] on tarkoitus aiheuttaa?"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/indicators/models/action_links.py
-msgid "indicates action progress"
-msgstr "mittaa toimenpiteen etenemistä"
+msgid "indicates progress"
+msgstr "mittaa etenemistä"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/indicators/models/action_links.py
-msgid "Set if the indicator should be used to determine action progress"
-msgstr "Asetettu jos mittaria käytetään toimenpiteen edistymisen mittaamiseen"
+msgid "Set if the indicator should be used to measure how the [[T]] progresses"
+msgstr "Valitse, jos mittarilla seurataan, miten [[T]] etenee."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/indicators/models/action_links.py
-msgid "action indicator"
-msgstr "toimenpiteen mittari"
+msgid "indicator ([[T]])"
+msgstr "mittari ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/indicators/models/action_links.py
-msgid "action indicators"
-msgstr "toimenpiteen mittarit"
+msgid "indicators ([[T]])"
+msgstr "mittarit ([[T]])"
 
 #: src/indicators/models/common_indicator.py src/indicators/models/indicator.py
 #: src/indicators/models/metadata.py
@@ -5978,9 +6104,10 @@ msgstr "Muokkaa tekijöiden dataa"
 msgid "Add factor data"
 msgstr "Lisää tekijöiden dataa"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/indicators/wagtail_admin.py
-msgid "Indicator for actions"
-msgstr "Mittari toimenpiteille"
+msgid "Indicator for [[T:pl]]"
+msgstr "Liittyvät [[T:pl]]"
 
 #: src/indicators/wagtail_admin.py
 msgid "Effects"
@@ -6069,23 +6196,27 @@ msgstr "Tavoitteet päivitetty"
 msgid "Notifications"
 msgstr "Herätteet"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/forms.py
 #, python-format
-msgid "General notifications for action '%s'"
-msgstr "Toimenpiteen '%s' yleiset herätteet"
+msgid "[[T]] '%s': general notifications"
+msgstr "[[T]] '%s': yleiset herätteet"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/notifications/forms.py
-msgid "These are sent when there are news about this action such as reminders for deadlines."
-msgstr "Näitä herätteitä lähetetään kun toimenpiteestä on jotain muistutettavaa, esimerkiksi lähestyvä deadline"
+msgid "These are sent when there is news, such as reminders for deadlines."
+msgstr "Näitä herätteitä lähetetään, kun on jotain muistutettavaa, esimerkiksi lähestyvä määräaika."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/forms.py
 #, python-format
-msgid "Feedback notifications for action '%s'"
-msgstr "Herätteet toimenpiteen '%s' palautteista"
+msgid "[[T]] '%s': feedback notifications"
+msgstr "[[T]] '%s': palauteherätteet"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/notifications/forms.py
-msgid "These are sent when a visitor has left feedback for this action."
-msgstr "Näitä herätteitä lähetetään kun sivuston vierailija on antanut palautetta tästä toimenpiteestä."
+msgid "These are sent when a visitor has left feedback."
+msgstr "Näitä herätteitä lähetetään, kun sivuston vierailija on antanut palautetta."
 
 #: src/notifications/forms.py
 #, python-format
@@ -6096,13 +6227,11 @@ msgstr "Herätteet toimenpideohjelman '%s' palautteista"
 msgid "These are sent when a visitor has left feedback for this plan."
 msgstr "Näitä lähetetään kun sivuston vierailija on jättänyt palautetta toimenpideohjelmasta."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
-msgid "Thank you for keeping the action plan updated. Up-to-date information about the actions is essential for us to achieve our goals."
-msgstr ""
-"Kiitos, että pidät ohjelmavahdin ajan tasalla. Ajantasainen\n"
-"tieto toimenpiteistä on välttämätöntä, jotta saavutamme\n"
-"tavoitteemme."
+msgid "Thank you for keeping the plan updated. Up-to-date information about how the [[T:pl]] are progressing is essential for us to achieve our goals."
+msgstr "Kiitos, että pidät ohjelmavahdin ajan tasalla. Ajantasainen tieto siitä, miten [[T:pl]] etenevät, on välttämätöntä, jotta saavutamme tavoitteemme."
 
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "outro"
@@ -6136,11 +6265,6 @@ msgstr "herätteiden lähetysaika"
 #: src/notifications/models.py
 msgid "The local time of day when notifications are sent"
 msgstr "Paikallinen kellonaika jolloin herätteet lähetetään"
-
-#: src/notifications/models.py
-msgctxt "partitive"
-msgid "notification settings"
-msgstr "heräteasetuksia"
 
 #: src/notifications/models.py
 msgid "notification settings"
@@ -6177,11 +6301,6 @@ msgstr "Jätä tyhjäksi ellei toimenpideohjelmakohtaista kirjasinta toivottu"
 #: src/notifications/models.py
 msgid "Font CSS style URL"
 msgstr "URL-osoite kirjasimen CSS-tyylitiedostoon"
-
-#: src/notifications/models.py
-msgctxt "partitive"
-msgid "base templates"
-msgstr "perusmallit"
 
 #: src/notifications/models.py
 msgid "base template"
@@ -6259,9 +6378,10 @@ msgstr "herätteiden mallinteet"
 msgid "The content of the notification"
 msgstr "Herätteen sisältö"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/models.py
-msgid "send to action contact persons"
-msgstr "lähetä toimenpiteiden yhteyshenkilöille"
+msgid "send to contact persons ([[T:pl]])"
+msgstr "lähetä yhteyshenkilöille ([[T:pl]])"
 
 #: src/notifications/models.py
 msgid "send to indicator contact persons"
@@ -6316,27 +6436,21 @@ msgstr "sisältölohko"
 msgid "content blocks"
 msgstr "sisältölohkot"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/notifications/models.py
 msgid "receive feedback notifications"
 msgstr "vastaanota herätteitä uusista palautteista"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/notifications/models.py
-msgid "receive general action notifications"
-msgstr "vastaanota yleisiä herätteitä toimenpiteestä"
+msgid "receive general notifications"
+msgstr "vastaanota yleiset herätteet"
 
-#: src/notifications/models.py
-msgid "receive action feedback notifications"
-msgstr "vastaanota herätteitä toimenpiteen palautteista"
-
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/notifications.py
 msgctxt "task_late"
-msgid "This is an automatic reminder about updating the task information of your action in the action plan. There is an action whose deadline has passed. The action is shown to be late until you mark it as done and fill in some details."
-msgstr ""
-"Tämä on automaattinen muistutusviesti toimenpideohjelmaan\n"
-"kirjaamistasi tehtävistä. Toimenpideohjelmassa on tehtävä,\n"
-"jonka deadline on mennyt. Toimenpide näytetään myöhässä\n"
-"olevana, kunnes merkitset tehtävän valmistuneeksi ja\n"
-"täydennät siihen lisätietoja."
+msgid "This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline has passed. Affected [[T:pl]] are shown as late until you mark the task as done and fill in some details."
+msgstr "Tämä on automaattinen muistutusviesti ohjelmaan kirjaamistasi tehtävistä. Ohjelmassa on tehtävä, jonka määräaika on mennyt. [[T]] näytetään myöhässä olevana, kunnes merkitset tehtävän valmistuneeksi ja täydennät siihen lisätietoja."
 
 #: src/notifications/notifications.py
 msgid "Task is late"
@@ -6359,17 +6473,11 @@ msgstr ""
 msgid "Task is due soon"
 msgstr "Tehtävän tavoitepäivämäärä lähestyy"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/notifications.py
 msgctxt "task_due_soon"
-msgid "This is an automatic reminder about updating the task information of your action in the action plan.  There is an action in the action plan with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has gone, the action will be marked as late. You can edit the task details from the link below."
-msgstr ""
-"Tämä on automaattinen muistutusviesti toimenpideohjelmaan\n"
-"kirjaamistasi tehtävistä. Toimenpideohjelmassa on tehtävä,\n"
-"jonka tavoitepäivämäärä (deadline) lähestyy. Muistathan\n"
-"käydä merkitsemässä tehtävän valmiiksi heti, kun se on\n"
-"valmistunut. Kun deadline on mennyt, toimenpide merkitään\n"
-"myöhässä olevaksi. Voit muokata tehtävän tietoja\n"
-"allaolevasta linkistä."
+msgid "This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has passed, the affected [[T:pl]] will be marked as late. You can edit the task details from the link below."
+msgstr "Tämä on automaattinen muistutusviesti ohjelmaan kirjaamistasi tehtävistä. Ohjelmassa on tehtävä, jonka tavoitepäivämäärä (deadline) lähestyy. Muistathan käydä merkitsemässä tehtävän valmiiksi heti, kun se on valmistunut. Kun deadline on mennyt, [[T]] merkitään myöhässä olevaksi. Voit muokata tehtävän tietoja allaolevasta linkistä."
 
 #: src/notifications/notifications.py
 msgid "Updated indicator values are due soon"
@@ -6384,39 +6492,27 @@ msgstr ""
 "tavoitepäivämäärä lähestyy.  Käythän päivittämässä\n"
 "mittariin uusimmat arvot."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/notifications.py
-msgid "Action doesn't have enough in-progress tasks"
-msgstr "Toimenpiteellä ei ole tarpeeksi käynnissä olevia tehtäviä"
+msgid "[[T]]: not enough in-progress tasks"
+msgstr "[[T]]: liian vähän käynnissä olevia tehtäviä"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/notifications.py
 msgctxt "not_enough_tasks"
-msgid "This is an automatic reminder about updating the action details in the action plan.  You can see on the action plan watch site what has already been done to further the actions and what has been planned for the future.  This means that it would be preferrable for each action to have at least one upcoming task within the next year. Please go and add tasks for the action which show what the next planned steps for the action are."
-msgstr ""
-"Tämä on automaattinen muistutusviesti toimenpideohjelman\n"
-"tietojen päivittämisestä. Ohjelmavahdissa näytetään, mitä\n"
-"toimenpiteissä on jo tehty ja mitä aiotaan jatkossa\n"
-"tehdä. Tämän vuoksi jokaisella toimenpiteellä on hyvä olla\n"
-"aina sovittuna vähintään yksi seuraava tehtävä, joka\n"
-"tapahtuu vuoden sisällä. Merkitsethän toimenpiteelle\n"
-"tehtävät, joista näkee, mitä toimenpiteessä seuraavaksi on\n"
-"suunniteltu tehtävän."
+msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[T:pl]] and what has been planned for the future. This means that all [[T:pl]] should preferably have at least one upcoming task within the next year. Please add tasks that show what the next planned steps are."
+msgstr "Tämä on automaattinen muistutusviesti ohjelman tietojen päivittämisestä. Ohjelmavahdissa näytetään, mitä on jo tehty ja mitä aiotaan jatkossa tehdä. Tämän vuoksi olisi hyvä, että kaikki [[T:pl]] sisältävät aina vähintään yhden seuraavan tehtävän, joka tapahtuu vuoden sisällä. Merkitsethän tehtävät, joista näkee, mitä seuraavaksi on suunniteltu tehtävän."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/notifications.py
-msgid "Action metadata has not been updated recently"
-msgstr "Toimenpiteen tietoja ei ole päivitetty viime aikoina"
+msgid "[[T]]: metadata has not been updated recently"
+msgstr "[[T]]: tietoja ei ole päivitetty viime aikoina"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/notifications/notifications.py
 msgctxt "action_not_updated"
-msgid "This is an automatic reminder about updating the action details in the action plan.  You can see on the action plan watch site what has already been done to further the actions and what has been planned for the future.  It's already six months since you last updated an action. Please go and update the action with the latest information. You can add an upcoming task to the action at the same time."
-msgstr ""
-"Tämä on automaattinen muistutusviesti toimenpideohjelman\n"
-"tietojen päivittämisestä. Ohjelmavahdissa näytetään, mitä\n"
-"toimenpiteissä on jo tehty ja mitä aiotaan jatkossa\n"
-"tehdä. Edellisestä kerrasta, kun muokkasit toimenpiteen\n"
-"kuvausta, on vierähtänyt jo kuusi kuukautta. Käythän\n"
-"täydentämässä toimenpiteen kuvausta ja kirjoittamassa\n"
-"siihen viimeisimmät kuulumiset. Voit samalla lisätä\n"
-"toimenpiteelle myös seuraavan tehtävän."
+msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[T:pl]] and what has been planned for the future. It is already six months since the [[T]] was last updated. Please go and update it with the latest information. You can add an upcoming task at the same time."
+msgstr "Tämä on automaattinen muistutusviesti ohjelman tietojen päivittämisestä. Ohjelmavahdissa näytetään, mitä on jo tehty ja mitä aiotaan jatkossa tehdä. Edellisestä kerrasta, kun [[T]] päivitettiin, on vierähtänyt jo kuusi kuukautta. Käythän täydentämässä kuvausta ja kirjoittamassa siihen viimeisimmät kuulumiset. Voit samalla lisätä myös seuraavan tehtävän."
 
 #: src/notifications/notifications.py
 msgid "User feedback received"
@@ -6735,17 +6831,19 @@ msgstr "Sivulinkki"
 msgid "Card"
 msgstr "Kortti"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/pages/blocks.py
-msgid "Action category filter card"
-msgstr "Toimenpiteiden luokkasuodatinkortti"
+msgid "Category filter card"
+msgstr "Luokkasuodatinkortti"
 
 #: src/pages/blocks.py
 msgid "Links"
 msgstr "Linkit"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/pages/blocks.py
-msgid "Action category filter cards"
-msgstr "Toimenpiteiden luokkasuodatinkortit"
+msgid "Category filter cards"
+msgstr "Luokkasuodatinkortit"
 
 #: src/pages/blocks.py
 msgid "Accessibility statement compliance status"
@@ -6779,9 +6877,10 @@ msgstr "Saavutettavuusselosteen yhteystiedot"
 msgid "Accessibility statement contact form"
 msgstr "Saavutettavuusselosteen yhteydenottolomake"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/blocks.py
-msgid "Action status pie charts"
-msgstr "Ympyräkaaviot toimenpiteiden tilanteesta"
+msgid "Status pie charts ([[T:pl]])"
+msgstr "Tilanteen ympyräkaaviot ([[T:pl]])"
 
 #: src/pages/blocks.py
 msgid "Width"
@@ -6835,9 +6934,10 @@ msgstr "Näytetäänkö tämän sivun alisivuilla sivunavigaatio?"
 msgid "Common page configuration"
 msgstr "Yleiset sivuasetukset"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Links to actions in specific category"
-msgstr "Linkitä valittujen luokkien toimenpiteisiin"
+msgid "Links by category ([[T:pl]])"
+msgstr "Luokkakohtaiset linkit ([[T:pl]])"
 
 #: src/pages/models.py
 msgid "Front page"
@@ -6935,9 +7035,10 @@ msgstr "Tilannekuva"
 msgid "default view"
 msgstr "oletusnäkymä"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/pages/models.py
-msgid "Tab of the action list page that should be visible by default"
-msgstr "Toimenpideluettelosivun oletusnäkymä"
+msgid "Tab of the list page that should be visible by default"
+msgstr "Luettelosivun oletusnäkymä"
 
 #: src/pages/models.py
 msgid "Subheading hierarchy depth"
@@ -6947,29 +7048,33 @@ msgstr "Alaotsikoissa näytettävä hierarkiataso"
 msgid "Depth of category hierarchy to present as subheadings starting from the root."
 msgstr "Kategoriahierarkian syvyys joka esitetään alaotsikkoina, hierarkian juuresta laskien"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Action date format"
-msgstr "Toimenpiteen päivämäärämuoto"
+msgid "Date format ([[T:pl]])"
+msgstr "Päivämäärämuoto ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Default format of action start and end dates shown in the public UI."
-msgstr "Julkisella sivustolla näytettävien toimenpiteiden alkamis- ja päättymispäivien oletusmuoto."
+msgid "Default format used in the public UI for when the [[T:pl]] start and end."
+msgstr "Muoto, jossa julkisella sivustolla oletuksena näytetään, milloin [[T:pl]] alkavat ja päättyvät."
 
 #: src/pages/models.py
 msgid "Task due date format"
 msgstr "Tehtävän eräpäivän muoto"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/pages/models.py
-msgid "Default format of action task due dates shown in the public UI."
-msgstr "Julkisella sivustolla näytettävien toimenpiteen tehtävien eräpäivien oletusmuoto."
+msgid "Default format of task due dates shown in the public UI."
+msgstr "Julkisella sivustolla näytettävien tehtävien eräpäivien oletusmuoto."
 
 #: src/pages/models.py
 msgid "Include related plans"
 msgstr "Näytä liitetyt toimenpideohjelmat"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Enable to make this page include actions from related plans."
-msgstr "Ota käyttöön jos haluat että sivulla näytetään toimenpiteitä tähän toimenpideohjelmaan kytketyistä muista toimenpideohjelmista"
+msgid "Enable to make this page include [[T:pl]] from related plans."
+msgstr "Ota käyttöön, jos haluat, että sivulla näytetään myös kytkettyjen ohjelmien [[T:pl]]."
 
 #: src/pages/models.py
 msgid "Primary filters"
@@ -6983,9 +7088,10 @@ msgstr "Pääsuotimet"
 msgid "Advanced filters (hidden by default)"
 msgstr "Erikoissuotimet (piilotettu oletuksena)"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/pages/models.py
-msgid "Action list filters"
-msgstr "Toimenpideluettelon suotimet"
+msgid "List filters"
+msgstr "Luettelon suodattimet"
 
 #: src/pages/models.py
 msgid "Main column (top part on mobile)"
@@ -6999,21 +7105,25 @@ msgstr "Pääpalsta (alaosa mobiililla)"
 msgid "Side column"
 msgstr "Sivupalsta"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Action details page"
-msgstr "Toimenpiteen sivu"
+msgid "Details page ([[T]])"
+msgstr "Tietosivu ([[T]])"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/pages/models.py
-msgid "Action dashboard columns"
-msgstr "Toimenpiteiden koontinäytön sarakkeet"
+msgid "Dashboard columns"
+msgstr "Koontinäytön sarakkeet"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Action list page"
-msgstr "Toimenpideluettelosivu"
+msgid "List page ([[T:pl]])"
+msgstr "Luettelosivu ([[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/pages/models.py
-msgid "Action list pages"
-msgstr "Toimenpideluettelosivut"
+msgid "List pages ([[T:pl]])"
+msgstr "Luettelosivut ([[T:pl]])"
 
 #: src/pages/models.py
 msgid "Should insight network be shown for indicators?"
@@ -7141,9 +7251,10 @@ msgstr "osallistunut koulutukseen"
 msgid "Set to keep track who have attended training sessions"
 msgstr "Aseta pitääksesi kirjaa ketkä ovat osallistuneet koulutuksiin"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/people/models.py src/people/wagtail_admin.py
-msgid "contact for actions"
-msgstr "yhteyshenkilönä toimenpiteille"
+msgid "contact for: [[T:pl]]"
+msgstr "yhteyshenkilönä: [[T:pl]]"
 
 #: src/people/override_django_translations.py
 #, python-format
@@ -7247,13 +7358,15 @@ msgstr "Sivuston käyttöoikeus"
 msgid "Plan admin organizations"
 msgstr "Ylläpitäjä organisaatioille"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/people/wagtail_admin.py
-msgid "Contact person role in newly added actions"
-msgstr "Yhteyshenkilön rooli lisätyissä toimenpiteissä"
+msgid "Contact person role (newly added [[T:pl]])"
+msgstr "Yhteyshenkilön rooli (lisätyt [[T:pl]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/people/wagtail_admin.py
-msgid "Required if you add actions above. Moderators can choose the editors of the action and, if there is moderation, approve changes; editors can't. You can change the roles on the action's page."
-msgstr "Pakollinen, jos lisäät toimenpiteitä yllä. Moderoijat voivat valita toimenpiteen muokkaajat ja, jos käytössä on moderointi, hyväksyä muutokset; muokkaajat eivät voi. Voit muuttaa rooleja toimenpiteen sivulla."
+msgid "Required if you add [[T:pl]] above. Moderators can choose the editors and, if there is moderation, approve changes; editors can't. You can change the roles later on each item's own page."
+msgstr "Pakollinen, jos lisäsit yllä [[T:pl]]. Moderoijat voivat valita muokkaajat ja, jos käytössä on moderointi, hyväksyä muutokset; muokkaajat eivät voi. Rooleja voi muuttaa myöhemmin kunkin kohteen omalla sivulla."
 
 #: src/people/wagtail_admin.py
 msgid "Moderators are not shown on the public site."
@@ -7263,9 +7376,10 @@ msgstr "Moderoijia ei näytetä julkisella sivustolla."
 msgid "You have switched to a different plan since opening this page. Please reload it and try again."
 msgstr "Olet vaihtanut toiseen toimenpideohjelmaan tämän sivun avaamisen jälkeen. Lataa sivu uudelleen ja yritä uudestaan."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/people/wagtail_admin.py
-msgid "Choose the role of the person in the actions you added."
-msgstr "Valitse henkilön rooli lisäämissäsi toimenpiteissä."
+msgid "Choose the role of the person in the items you added."
+msgstr "Valitse henkilön rooli yllä lisätyissä kohteissa."
 
 #: src/people/wagtail_admin.py
 msgid "Role"
@@ -7297,9 +7411,10 @@ msgstr "Luo salasanan palautuslinkki"
 msgid "View site as it looks for this user"
 msgstr "Käytä palvelua tämän käyttäjän näkökulmasta"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/people/wagtail_admin.py
-msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgstr "Tällä henkilöllä ei ole pääsyä ylläpitoon. Tämä johtuu yleensä siitä, ettei hänelle ole määritetty yhtäkään toimenpidettä tai indikaattoria."
+msgid "This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or indicators) is assigned to them."
+msgstr "Tällä henkilöllä ei ole pääsyä ylläpitoon. Tämä johtuu yleensä siitä, ettei hänelle ole määritetty yhtäkään kohdetta ([[T:pl]] tai mittarit)."
 
 #: src/people/wagtail_admin.py
 msgid "last login"
@@ -7327,13 +7442,15 @@ msgstr "Merkinnyt valmiiksi"
 msgid "Marked as complete at"
 msgstr "Merkitty valmiiksi"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/blocks/action_content.py
-msgid "Action field"
-msgstr "Toimenpiteen kenttä"
+msgid "Field ([[T]])"
+msgstr "Kenttä ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/blocks/action_content.py
-msgid "Action category"
-msgstr "Toimenpiteen luokka"
+msgid "Category ([[T]])"
+msgstr "Luokka ([[T]])"
 
 #: src/reports/blocks/action_content.py
 msgid "Level of containing organization"
@@ -7377,9 +7494,10 @@ msgstr "\"%(report)s\" ei ole valitun pohjan raportti."
 msgid "\"%(report)s\" is not complete. Only completed reports can be compared."
 msgstr "\"%(report)s\" ei ole valmis. Vain valmiita raportteja voi verrata."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/blocks/report_comparison_block.py
-msgid "Choose a public action field of the chosen template."
-msgstr "Valitse valitun pohjan julkinen toimenpidekenttä."
+msgid "Choose a public field of the chosen template."
+msgstr "Valitse valitun pohjan julkinen kenttä."
 
 #: src/reports/chooser.py
 msgid "Choose a report template"
@@ -7401,13 +7519,15 @@ msgstr "Valitse toinen raportti"
 msgid "What the template is for, e.g. who receives its reports and when"
 msgstr "Mihin pohjaa käytetään, esim. kuka saa sen raportit ja milloin"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/models.py
-msgid "Only plan admins can submit actions for reporting"
-msgstr "Vain toimenpideohjelman ylläpitäjät voivat lähettää toimenpiteitä raportointiin"
+msgid "Only plan admins can submit [[T:pl]] for reporting"
+msgstr "Vain ohjelman ylläpitäjät voivat lähettää [[T:pl]] raportointiin"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/models.py
-msgid "Submitting an action ensures the action data at that point in time is used in the final report. When on, only plan administrators can submit individual actions for a report. Other users can still edit actions."
-msgstr "Kun toimenpide lähetetään, lopullisessa raportissa käytetään toimenpiteen sen hetkisiä tietoja. Kun asetus on päällä, vain toimenpideohjelman ylläpitäjät voivat lähettää yksittäisiä toimenpiteitä raporttiin. Muut käyttäjät voivat edelleen muokata toimenpiteitä."
+msgid "Submitting ensures the data at that point in time is used in the final report. When on, only plan administrators can submit individual [[T:pl]] for a report. Other users can still edit [[T:pl]]."
+msgstr "Kun [[T]] lähetetään, lopullisessa raportissa käytetään senhetkisiä tietoja. Kun asetus on päällä, vain ohjelman ylläpitäjät voivat lähettää yksittäiset [[T:pl]] raporttiin. Muut käyttäjät voivat edelleen muokata niitä."
 
 #: src/reports/models.py
 msgid "report template"
@@ -7430,13 +7550,15 @@ msgstr "valmis"
 msgid "Set if report cannot be changed anymore"
 msgstr "Aseta jos raporttia ei voi enää muuttaa"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/models.py
-msgid "Show in action reporting tab"
-msgstr "Näytä toimenpiteen Raportointi-välilehdellä"
+msgid "Show in the reporting tab"
+msgstr "Näytä Raportointi-välilehdellä"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/models.py
-msgid "Show this report to editors on each action's Reporting tab."
-msgstr "Näytä tämä raportti muokkaajille jokaisen toimenpiteen Raportointi-välilehdellä."
+msgid "Show this report to editors on the Reporting tab (all [[T:pl]])."
+msgstr "Näytä tämä raportti muokkaajille Raportointi-välilehdellä (kaikki [[T:pl]])."
 
 #: src/reports/models.py
 msgid "report"
@@ -7464,13 +7586,15 @@ msgstr "Raporttia ei ole merkitty valmiiksi."
 msgid "Undid marking report '%s' as complete"
 msgstr "Raportin '%s' merkitseminen valmiiksi peruttiin"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/models.py
-msgid "action snapshot"
-msgstr "toimenpiteen tallenne"
+msgid "snapshot ([[T]])"
+msgstr "tallenne ([[T]])"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/models.py
-msgid "action snapshots"
-msgstr "toimenpiteiden tallenteet"
+msgid "snapshots ([[T:pl]])"
+msgstr "tallenteet ([[T:pl]])"
 
 #: src/reports/models.py
 #, fuzzy
@@ -7483,11 +7607,6 @@ msgstr "mittarin tavoitteet"
 #| msgid "action snapshots"
 msgid "indicator snapshots"
 msgstr "toimenpiteiden tallenteet"
-
-#: src/reports/report_formatters.py
-#: src/reports/tests/test_task_assignees_export.py
-msgid "continuous"
-msgstr "jatkuva"
 
 #: src/reports/report_formatters.py
 msgid "Has goals"
@@ -7558,12 +7677,10 @@ msgstr "Aikaisin arvo"
 msgid "Tasks"
 msgstr "Tehtävät"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/spreadsheets/excel_report.py
-#: src/reports/tests/test_tasks_sheet.py
-#, fuzzy
-#| msgid "Has action identifiers"
-msgid "Action identifier"
-msgstr "Toimenpiteillä on tunnisteet"
+msgid "Identifier ([[T]])"
+msgstr "Tunniste ([[T]])"
 
 #: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_tasks_sheet.py
@@ -7571,11 +7688,6 @@ msgstr "Toimenpiteillä on tunnisteet"
 #| msgid "due date"
 msgid "Due date"
 msgstr "tavoitepäivämäärä"
-
-#: src/reports/spreadsheets/excel_report.py
-#: src/reports/tests/test_tasks_sheet.py
-msgid "Continuous"
-msgstr "Jatkuva"
 
 #: src/reports/spreadsheets/excel_report.py
 #: src/reports/tests/test_tasks_sheet.py
@@ -7640,17 +7752,17 @@ msgstr "Kenttää ei voitu lukea."
 msgid "Enter a name for the field."
 msgstr "Anna kentälle nimi."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "Marking the report <i>%(report)s</i> as complete freezes the data of its actions and indicators and closes it to submissions. It does not change the status of any action."
-msgstr "Kun raportti <i>%(report)s</i> merkitään valmiiksi, sen toimenpiteiden ja mittareiden tiedot lukitaan eikä siihen voi enää lähettää toimenpiteitä. Toimenpiteiden tila ei muutu."
+msgid "Marking the report <i>%(report)s</i> as complete freezes the data it holds for [[T:pl]] and indicators and closes it to submissions. All [[T:pl]] keep their current status."
+msgstr "Kun raportti <i>%(report)s</i> merkitään valmiiksi, siihen tallennetut tiedot lukitaan (sekä [[T:pl]] että mittarit) eikä raporttiin voi enää lähettää mitään. [[T:pl]] säilyttävät nykyisen tilansa."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "%(counter)s of %(total)s actions has not been submitted"
-msgid_plural "%(counter)s of %(total)s actions have not been submitted"
-msgstr[0] "%(counter)s/%(total)s toimenpiteestä ei ole lähetetty"
-msgstr[1] "%(counter)s/%(total)s toimenpiteestä ei ole lähetetty"
+msgid "Unsubmitted [[T:pl]]: %(counter)s of %(total)s"
+msgstr "Lähettämättömät [[T:pl]]: %(counter)s/%(total)s"
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 msgid "They will be captured using their current published versions."
@@ -7660,38 +7772,43 @@ msgstr "Ne tallennetaan niiden nykyisinä julkaistuina versioina."
 msgid "They will be captured using their current values."
 msgstr "Ne tallennetaan niiden nykyisillä arvoilla."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "Unsubmitted actions"
-msgstr "Lähettämättömät toimenpiteet"
+msgid "Unsubmitted [[T:pl]]"
+msgstr "Lähettämättömät [[T:pl]]"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "These submitted actions have changes waiting for approval. The report keeps their submitted versions, without the changes; resubmit an action after its changes are published to include them."
-msgstr "Näissä lähetetyissä toimenpiteissä on hyväksyntää odottavia muutoksia. Raportti säilyttää niiden lähetetyt versiot ilman muutoksia; lähetä toimenpide uudelleen, kun sen muutokset on julkaistu, jotta ne tulevat mukaan."
+msgid "These submitted [[T:pl]] have changes waiting for approval. The report keeps their submitted versions, without the changes; resubmit the [[T:pl]] once their changes are published to include them."
+msgstr "Nämä lähetetyt [[T:pl]] sisältävät hyväksyntää odottavia muutoksia. Raportti säilyttää niiden lähetetyt versiot ilman muutoksia; lähetä [[T]] uudelleen, kun sen muutokset on julkaistu, jotta ne tulevat mukaan."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "The submitted action will use its submitted values."
-msgid_plural "The %(counter)s submitted actions will use their submitted values."
-msgstr[0] "Lähetetyssä toimenpiteessä käytetään sen lähetettyjä arvoja."
-msgstr[1] "%(counter)s lähetetyssä toimenpiteessä käytetään niiden lähetettyjä arvoja."
+msgid "Already submitted: the submitted values will be used."
+msgid_plural "The %(counter)s submitted [[T:pl]] will use their submitted values."
+msgstr[0] "Lähetetty [[T]] käyttää lähetettyjä arvojaan."
+msgstr[1] "Lähetetyt [[T:pl]] (%(counter)s) käyttävät lähetettyjä arvojaan."
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
 msgid "Do you really want to undo marking the report <i>%(report)s</i> as complete?"
 msgstr "Haluatko todella perua raportin <i>%(report)s</i> merkitsemisen valmiiksi?"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "This also undoes the submissions that completing the report made for these actions:"
-msgstr "Tämä peruu myös lähetykset, jotka raportin valmiiksi merkitseminen teki näille toimenpiteille:"
+msgid "This also undoes the submissions that completing the report made. The [[T:pl]] concerned:"
+msgstr "Tämä peruu myös lähetykset, jotka tehtiin raportin valmiiksi merkitsemisen yhteydessä. Kyseiset [[T:pl]]:"
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #: src/reports/wagtail_admin.py
 msgid "Undo marking as complete"
 msgstr "Peru valmiiksi merkitseminen"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "Submit actions and mark as complete"
-msgstr "Lähetä toimenpiteet ja merkitse valmiiksi"
+msgid "Submit [[T:pl]] and mark as complete"
+msgstr "Lähetä [[T:pl]] ja merkitse valmiiksi"
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #: src/reports/wagtail_admin.py
@@ -7702,35 +7819,39 @@ msgstr "Merkitse valmiiksi"
 msgid "Report completed"
 msgstr "Raportti valmis"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #, python-format
-msgid "Action submitted %(date)s"
-msgstr "Toimenpide lähetetty %(date)s"
+msgid "[[T]] submitted %(date)s"
+msgstr "[[T]] lähetetty %(date)s"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 msgid "Not submitted"
 msgstr "Ei lähetetty"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
-msgid "Submit action for report"
-msgstr "Lähetä toimenpide raporttiin"
+msgid "Submit for report"
+msgstr "Lähetä [[T]] raporttiin"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #: src/reports/templates/reports/submit_action_confirmation.html
 msgid "Resubmit"
 msgstr "Lähetä uudelleen"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/templates/reports/panels/action_reports_panel.html
-msgid "No reports are shown in the reporting tab of this plan's actions."
-msgstr "Tämän toimenpideohjelman toimenpiteiden Raportointi-välilehdellä ei näytetä raportteja."
+msgid "No reports are shown in the reporting tab in this plan."
+msgstr "Tämän ohjelman Raportointi-välilehdillä ei näytetä raportteja."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 #, python-format
-msgid "%(counter)s action"
-msgid_plural "%(counter)s actions"
-msgstr[0] "%(counter)s toimenpide"
-msgstr[1] "%(counter)s toimenpidettä"
+msgid "[[T]]: %(counter)s"
+msgid_plural "[[T:pl]]: %(counter)s"
+msgstr[0] "[[T]]: %(counter)s"
+msgstr[1] "[[T:pl]]: %(counter)s"
 
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 #, python-format
@@ -7741,10 +7862,6 @@ msgstr "%(submitted_count)s lähetetty"
 #, python-format
 msgid "%(not_submitted_count)s not submitted"
 msgstr "%(not_submitted_count)s lähettämättä"
-
-#: src/reports/templates/reports/panels/report_submissions_panel.html
-msgid "Action"
-msgstr "Toimenpide"
 
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 msgid "Submitted"
@@ -7759,8 +7876,10 @@ msgstr "Peru"
 msgid "%(date)s by %(user)s"
 msgstr "%(date)s, %(user)s"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 #: src/reports/templates/reports/submit_action_confirmation.html
+#: src/reports/views.py
 msgid "Undo submission"
 msgstr "Peru lähetys"
 
@@ -7775,25 +7894,29 @@ msgstr[1] "Tähän pohjaan on määritetty %(counter)s kenttää:"
 msgid "No fields are configured on this template."
 msgstr "Tähän pohjaan ei ole määritetty kenttiä."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/report_type_delete.html
 #, python-format
-msgid "'%(instance_name)s' is used by a \"Report comparison\" block on the action details pages. Deleting it would break these pages. If you wanted to remove the report comparison from the action details pages, remove the block from the following pages instead:"
-msgstr "”%(instance_name)s” on käytössä ”Raporttien vertailu” -lohkossa toimenpiteiden sivuilla. Sen poistaminen rikkoisi nämä sivut. Jos halusit poistaa raporttien vertailun toimenpiteiden sivuilta, poista lohko sen sijaan seuraavilta sivuilta:"
+msgid "'%(instance_name)s' is used by a \"Report comparison\" block on the pages that show the [[T:pl]]. Deleting it would break these pages. If you wanted to remove the report comparison from these pages, remove the block from the following pages instead:"
+msgstr "”%(instance_name)s” on käytössä ”Raporttien vertailu” -lohkossa sivuilla, joilla [[T:pl]] näytetään. Sen poistaminen rikkoisi nämä sivut. Jos halusit poistaa raporttien vertailun näiltä sivuilta, poista lohko sen sijaan seuraavilta sivuilta:"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/templates/reports/report_type_delete.html
 #, python-format
-msgid "Deleting this report template also permanently deletes its report and the %(snapshot_count)s action snapshots saved in it."
-msgid_plural "Deleting this report template also permanently deletes its %(counter)s reports and the %(snapshot_count)s action snapshots saved in them."
-msgstr[0] "Raporttipohjan poistaminen poistaa pysyvästi myös sen raportin ja siihen tallennetut %(snapshot_count)s toimenpiteiden tallennetta."
-msgstr[1] "Raporttipohjan poistaminen poistaa pysyvästi myös sen %(counter)s raporttia ja niihin tallennetut %(snapshot_count)s toimenpiteiden tallennetta."
+msgid "Deleting this report template also permanently deletes its report and the %(snapshot_count)s snapshots saved in it."
+msgid_plural "Deleting this report template also permanently deletes its %(counter)s reports and the %(snapshot_count)s snapshots saved in them."
+msgstr[0] "Raporttipohjan poistaminen poistaa pysyvästi myös sen raportin ja siihen tallennetut %(snapshot_count)s tallennetta."
+msgstr[1] "Raporttipohjan poistaminen poistaa pysyvästi myös sen %(counter)s raporttia ja niihin tallennetut %(snapshot_count)s tallennetta."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/submit_action_confirmation.html
-msgid "This action has changes that have not been published yet, for example changes waiting for approval. The report gets the published version of the action, without these changes."
-msgstr "Tässä toimenpiteessä on muutoksia, joita ei ole vielä julkaistu, esimerkiksi hyväksyntää odottavia muutoksia. Raporttiin tulee toimenpiteen julkaistu versio ilman näitä muutoksia."
+msgid "This [[T]] has changes that have not been published yet, for example changes waiting for approval. The report gets the published version, without these changes."
+msgstr "Tämä [[T]] sisältää muutoksia, joita ei ole vielä julkaistu, esimerkiksi hyväksyntää odottavia muutoksia. Raporttiin tulee julkaistu versio ilman näitä muutoksia."
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/templates/reports/submit_action_confirmation.html
-msgid "The current values of the action's indicators are captured with it as part of the report:"
-msgstr "Toimenpiteen mittareiden nykyiset arvot tallennetaan sen mukana osaksi raporttia:"
+msgid "The current values of the linked indicators are also captured as part of the report:"
+msgstr "Myös liittyvien mittareiden nykyiset arvot tallennetaan osaksi raporttia:"
 
 #: src/reports/templates/reports/submit_action_confirmation.html
 #, python-format
@@ -7813,62 +7936,69 @@ msgstr "Lähetä"
 msgid "%(template)s • %(report)s"
 msgstr "%(template)s • %(report)s"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
-msgid "Resubmit action to report"
-msgstr "Lähetä toimenpide uudelleen raporttiin"
+msgid "Resubmit to report"
+msgstr "Lähetä [[T]] uudelleen raporttiin"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
-msgid "Submit action to report"
-msgstr "Lähetä toimenpide raporttiin"
+msgid "Submit to report"
+msgstr "Lähetä [[T]] raporttiin"
 
-#: src/reports/views.py
-msgid "Undo action submission"
-msgstr "Peru toimenpiteen lähetys"
-
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Confirm resubmitting action %(action)s to report %(report)s"
-msgstr "Vahvista toimenpiteen %(action)s lähettäminen uudelleen raporttiin %(report)s"
+msgid "[[T]] %(action)s: confirm resubmitting to report %(report)s"
+msgstr "[[T]] %(action)s: vahvista lähettäminen uudelleen raporttiin %(report)s"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Confirm submitting action %(action)s to report %(report)s"
-msgstr "Vahvista toimenpiteen %(action)s lähettäminen raporttiin %(report)s"
+msgid "[[T]] %(action)s: confirm submitting to report %(report)s"
+msgstr "[[T]] %(action)s: vahvista lähettäminen raporttiin %(report)s"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Confirm undoing the submission of action %(action)s to report %(report)s"
-msgstr "Vahvista toimenpiteen %(action)s raporttiin %(report)s lähettämisen peruminen"
+msgid "[[T]] %(action)s: confirm undoing the submission to report %(report)s"
+msgstr "[[T]] %(action)s: vahvista raporttiin %(report)s lähettämisen peruminen"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Do you want to resubmit the action '%(action)s' to the report '%(report)s'? This replaces its submission from %(date)s with the current data of the action."
-msgstr "Haluatko lähettää toimenpiteen '%(action)s' uudelleen raporttiin '%(report)s'? Tämä korvaa sen %(date)s tehdyn lähetyksen toimenpiteen nykyisillä tiedoilla."
+msgid "[[T]] '%(action)s': resubmit to the report '%(report)s'? This replaces the submission from %(date)s with the current data."
+msgstr "[[T]] '%(action)s': haluatko lähettää sen uudelleen raporttiin '%(report)s'? Tämä korvaa %(date)s tehdyn lähetyksen nykyisillä tiedoilla."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Do you want to submit the action '%(action)s' to the report '%(report)s'?"
-msgstr "Haluatko lähettää toimenpiteen '%(action)s' raporttiin '%(report)s'?"
+msgid "[[T]] '%(action)s': submit to the report '%(report)s'?"
+msgstr "[[T]] '%(action)s': haluatko lähettää sen raporttiin '%(report)s'?"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Do you want to undo submitting the action '%(action)s' to the report '%(report)s'?"
-msgstr "Haluatko perua toimenpiteen '%(action)s' lähetyksen raporttiin '%(report)s'?"
+msgid "[[T]] '%(action)s': undo the submission to the report '%(report)s'?"
+msgstr "[[T]] '%(action)s': haluatko perua sen lähetyksen raporttiin '%(report)s'?"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Action '%(action)s' has been resubmitted to the report '%(report)s'."
-msgstr "Toimenpide '%(action)s' on lähetetty uudelleen raporttiin '%(report)s'."
+msgid "[[T]] '%(action)s' has been resubmitted to the report '%(report)s'."
+msgstr "[[T]] '%(action)s' on lähetetty uudelleen raporttiin '%(report)s'."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "Action '%(action)s' has been submitted to the report '%(report)s'."
-msgstr "Toimenpide '%(action)s' on lähetetty raporttiin '%(report)s'."
+msgid "[[T]] '%(action)s' has been submitted to the report '%(report)s'."
+msgstr "[[T]] '%(action)s' on lähetetty raporttiin '%(report)s'."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
 #, python-format
-msgid "The submission of action '%(action)s' to the report '%(report)s' has been undone."
-msgstr "Toimenpiteen '%(action)s' lähetys raporttiin '%(report)s' on peruttu."
+msgid "[[T]] '%(action)s': the submission to the report '%(report)s' has been undone."
+msgstr "[[T]] '%(action)s': lähetys raporttiin '%(report)s' on peruttu."
 
 #: src/reports/views.py
 msgid "Mark report as complete"
@@ -7898,9 +8028,10 @@ msgstr "Raportti '%(report)s' on merkitty valmiiksi."
 msgid "Report '%(report)s' is no longer marked as complete."
 msgstr "Raportti '%(report)s' ei ole enää merkitty valmiiksi."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/wagtail_admin.py
-msgid "The report template is still used on action pages. Remove the report comparison blocks first."
-msgstr "Raporttipohjaa käytetään yhä toimenpidesivuilla. Poista ensin raporttien vertailulohkot."
+msgid "The report template is still used on the pages that show the [[T:pl]]. Remove the report comparison blocks first."
+msgstr "Raporttipohjaa käytetään yhä sivuilla, joilla [[T:pl]] näytetään. Poista ensin raporttien vertailulohkot."
 
 #: src/reports/wagtail_admin.py
 msgid "Edit template"
@@ -7944,37 +8075,38 @@ msgstr "Valmis"
 msgid "Open"
 msgstr "Avoin"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/wagtail_admin.py
-msgid "Actions submitted"
-msgstr "Lähetetyt toimenpiteet"
+msgid "Submitted [[T:pl]]"
+msgstr "Lähetetyt [[T:pl]]"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/reports/wagtail_admin.py
-msgid "The period during which action data for this report is collected."
-msgstr "Ajanjakso, jonka aikana tämän raportin toimenpidetiedot kerätään."
+msgid "The period during which data for this report is collected."
+msgstr "Ajanjakso, jonka aikana tämän raportin tiedot kerätään."
 
 #: src/reports/wagtail_admin.py
 msgid "Report details"
 msgstr "Raportin tiedot"
 
-#: src/reports/wagtail_admin.py
-msgid "Action submissions"
-msgstr "Toimenpiteiden lähetykset"
-
 #: src/users/apps.py
 msgid "Users"
 msgstr "Käyttäjät"
 
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/users/models.py
-msgid "You do not have permission to edit this action."
-msgstr "Sinulla ei ole oikeutta muokata tätä toimenpidettä."
+msgid "You do not have permission to edit this item."
+msgstr "Sinulla ei ole oikeutta muokata tätä kohdetta."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/users/models.py
-msgid "This action is moderated. Edit it in the action editor to submit your changes for review."
-msgstr "Tämä toimenpide on moderoinnin piirissä. Muokkaa sitä toimenpiteen muokkausnäkymässä lähettääksesi muutoksesi tarkastettavaksi."
+msgid "Moderation is enabled for this item. Edit it in the full editor to submit your changes for review."
+msgstr "Tämä [[T]] on moderoinnin piirissä. Muokkaa sitä varsinaisessa muokkausnäkymässä lähettääksesi muutoksesi tarkastettavaksi."
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/users/models.py
-msgid "This action has unpublished changes. Edit it in the action editor, so that your changes are not lost when the draft is published."
-msgstr "Tällä toimenpiteellä on julkaisemattomia muutoksia. Muokkaa sitä toimenpiteen muokkausnäkymässä, jotta muutoksesi eivät katoa, kun luonnos julkaistaan."
+msgid "This item has unpublished changes. Edit it in the full editor, so that your changes are not lost when the draft is published."
+msgstr "Tässä kohteessa on julkaisemattomia muutoksia. Muokkaa sitä varsinaisessa muokkausnäkymässä, jotta muutoksesi eivät katoa, kun luonnos julkaistaan."
 
 #: src/users/models.py
 msgid "No permission to remove the user belonging to plans you are not managing."
@@ -8130,6 +8262,347 @@ msgstr "Kopioi tunniste %(identifier)s"
 #: templates/aplans/plan_title_cell.html
 msgid "Copy identifier"
 msgstr "Kopioi tunniste"
+
+#~ msgid "Action dependencies"
+#~ msgstr "Toimenpiteen riippuvuudet"
+
+#~ msgid "Merged actions"
+#~ msgstr "Yhdistetyt toimenpiteet"
+
+#, fuzzy
+#~ msgid "Action identifier"
+#~ msgstr "Toimenpiteillä on tunnisteet"
+
+#~ msgid "There is already an action with this identifier."
+#~ msgstr "Tällä tunnisteella on jo toimenpide."
+
+#~ msgid "Dependent actions"
+#~ msgstr "Riippuvat toimenpiteet"
+
+#, python-format
+#~ msgid "%(count)d published action"
+#~ msgid_plural "%(count)d published actions"
+#~ msgstr[0] "%(count)d julkaistu toimenpide"
+#~ msgstr[1] "%(count)d julkaistua toimenpidettä"
+
+#, python-format
+#~ msgid "%(count)d action draft"
+#~ msgid_plural "%(count)d action drafts"
+#~ msgstr[0] "%(count)d toimenpideluonnos"
+#~ msgstr[1] "%(count)d toimenpideluonnosta"
+
+#~ msgid "Action highlights"
+#~ msgstr "Toimenpidenostot"
+
+#~ msgid "Action list"
+#~ msgstr "Toimenpideluettelo"
+
+#~ msgid "Continuous Action"
+#~ msgstr "Jatkuva toimenpide"
+
+#, python-format
+#~ msgid "%(count)d actions skipped (no permission)."
+#~ msgstr "%(count)d toimenpidettä ohitettiin (ei oikeutta)."
+
+#~ msgid "Action and indicator categorization"
+#~ msgstr "Toimenpiteiden ja mittareiden luokittelu"
+
+#~ msgid "Choose an action"
+#~ msgstr "Valitse toimenpide"
+
+#~ msgid "Choose another action"
+#~ msgstr "Valitse toinen toimenpide"
+
+#~ msgid "The impact of this action"
+#~ msgstr "Toimenpiteen vaikuttavuus"
+
+#~ msgid "The completion percentage for this action"
+#~ msgstr "Toimenpiteen toteutumisaste prosenteissa"
+
+#~ msgid "continuous action"
+#~ msgstr "jatkuva toimenpide"
+
+#~ msgid "related actions"
+#~ msgstr "liittyvät toimenpiteet"
+
+#~ msgid "Set if this action is superseded by another action"
+#~ msgstr "Aseta jos toimenpide on korvattu toisella toimenpiteellä"
+
+#~ msgctxt "partitive"
+#~ msgid "action"
+#~ msgstr "toimenpidettä"
+
+#~ msgctxt "Action model"
+#~ msgid "action"
+#~ msgstr "toimenpide"
+
+#~ msgctxt "Action model"
+#~ msgid "actions"
+#~ msgstr "toimenpiteet"
+
+#~ msgid "Other action is merged with this one"
+#~ msgstr "Toinen toimenpide on jo yhdistetty tähän"
+
+#, python-format
+#~ msgid "The action has not been submitted to the report %s yet."
+#~ msgstr "Toimenpidettä ei ole vielä lähetetty raporttiin %s."
+
+#, python-format
+#~ msgid "Undid submitting action '%(action)s' to report '%(report)s'"
+#~ msgstr "Toimenpiteen '%(action)s' lähetys raporttiin '%(report)s' peruttiin"
+
+#~ msgid "action responsible party"
+#~ msgstr "toimenpiteen vastuutaho"
+
+#~ msgid "action responsible parties"
+#~ msgstr "toimenpiteen vastuutahot"
+
+#~ msgid "action contact person"
+#~ msgstr "toimenpiteen yhteyshenkilö"
+
+#~ msgid "action contact persons"
+#~ msgstr "toimenpiteen yhteyshenkilöt"
+
+#~ msgid "action schedule"
+#~ msgstr "toimenpiteiden aikataulu"
+
+#~ msgid "action schedules"
+#~ msgstr "toimenpiteiden aikataulut"
+
+#~ msgid "action status"
+#~ msgstr "toimenpiteen tila"
+
+#~ msgid "action statuses"
+#~ msgstr "toimenpiteen tilat"
+
+#~ msgid "action implementation phase"
+#~ msgstr "toimenpiteen toteutusvaihe"
+
+#~ msgid "action implementation phases"
+#~ msgstr "toimenpiteen toteutusvaiheet"
+
+#~ msgctxt "partitive"
+#~ msgid "action task"
+#~ msgstr "toimenpiteen tehtävää"
+
+#~ msgid "action task"
+#~ msgstr "toimenpiteen tehtävä"
+
+#~ msgid "action tasks"
+#~ msgstr "toimenpiteen tehtävät"
+
+#~ msgid "action task contact person"
+#~ msgstr "toimenpiteen tehtävän yhteyshenkilö"
+
+#~ msgid "action task contact persons"
+#~ msgstr "toimenpiteen tehtävän yhteyshenkilöt"
+
+#~ msgctxt "action model"
+#~ msgid "action"
+#~ msgstr "toimenpide"
+
+#~ msgid "action link"
+#~ msgstr "ulkopuolinen linkki"
+
+#~ msgid "action links"
+#~ msgstr "ulkopuoliset linkit"
+
+#~ msgctxt "verbose name of model"
+#~ msgid "action change history message"
+#~ msgstr "toimenpiteen muutoskuvaus"
+
+#~ msgctxt "verbose name plural of model"
+#~ msgid "action change history messages"
+#~ msgstr "toimenpiteen muutoskuvaukset"
+
+#~ msgid "impact group action"
+#~ msgstr "toimenpiteen vaikuttavuusryhmä"
+
+#~ msgid "impact group actions"
+#~ msgstr "toimenpiteen vaikuttavuusryhmät"
+
+#~ msgid "Preceding action"
+#~ msgstr "Edeltävä toimenpide"
+
+#~ msgid "Dependent action"
+#~ msgstr "Riippuva toimenpide"
+
+#~ msgid "Allow images for actions"
+#~ msgstr "Salli toimenpiteille kuvat"
+
+#~ msgid "Should custom images for individual actions be allowed"
+#~ msgstr "Voiko yksittäisille toimenpiteille lisätä kuvia"
+
+#~ msgid "Has action identifiers"
+#~ msgstr "Toimenpiteillä on tunnisteet"
+
+#~ msgid "Set if action identifiers should be visible in the public UI"
+#~ msgstr "Aseta jos julkisessa sivustossa halutaan näyttää toimenpiteiden tunnisteet"
+
+#~ msgid "Has action lead paragraph"
+#~ msgstr "Toimenpiteillä on ingressi"
+
+#~ msgid "Has primary organizations for actions"
+#~ msgstr "Toimenpiteillä on pääorganisaatiot"
+
+#~ msgid "actions locked"
+#~ msgstr "toimenpiteet lukittu"
+
+#~ msgid "Target interval in days to update actions"
+#~ msgstr "Tavoiteaika päivissä toimenpiteiden päivittämiselle"
+
+#~ msgid "Acceptable interval in days to update actions"
+#~ msgstr "Hyväksyttävä aikaväli päivissä toimenpiteiden päivittämiselle"
+
+#~ msgid "actions"
+#~ msgstr "toimenpiteet"
+
+#~ msgid "pledge action"
+#~ msgstr "sitoumuksen toimenpide"
+
+#~ msgid "pledge actions"
+#~ msgstr "sitoumuksen toimenpiteet"
+
+#~ msgid "Back to actions"
+#~ msgstr "Takaisin toimenpiteisiin"
+
+#~ msgid "Action statuses"
+#~ msgstr "Toimenpiteen tilat"
+
+#~ msgid "Action implementation phases"
+#~ msgstr "Toimenpiteen toteutusvaiheet"
+
+#~ msgid "Action impacts"
+#~ msgstr "Toimenpiteen vaikuttavuusluokat"
+
+#~ msgid "Action schedules"
+#~ msgstr "Toimenpiteen aikataulu"
+
+#~ msgid "Action classifications"
+#~ msgstr "Toimenpiteiden luokittelu"
+
+#~ msgctxt "menu label"
+#~ msgid "Action change history messages"
+#~ msgstr "Toimenpiteiden muutoskuvaukset"
+
+#~ msgid "Supersede original actions"
+#~ msgstr "Korvaa alkuperäiset toimenpiteet"
+
+#~ msgid "Set if copies of actions should supersede their original"
+#~ msgstr "Aseta, jos toimenpiteiden kopioiden tulee korvata alkuperäiset"
+
+#~ msgid "action"
+#~ msgstr "toimenpide"
+
+#~ msgid "Connected actions"
+#~ msgstr "Liittyvät toimenpiteet"
+
+#~ msgid "action indicator"
+#~ msgstr "toimenpiteen mittari"
+
+#~ msgid "action indicators"
+#~ msgstr "toimenpiteen mittarit"
+
+#~ msgid "Indicator for actions"
+#~ msgstr "Mittari toimenpiteille"
+
+#, python-format
+#~ msgid "General notifications for action '%s'"
+#~ msgstr "Toimenpiteen '%s' yleiset herätteet"
+
+#, python-format
+#~ msgid "Feedback notifications for action '%s'"
+#~ msgstr "Herätteet toimenpiteen '%s' palautteista"
+
+#~ msgid "These are sent when a visitor has left feedback for this action."
+#~ msgstr "Näitä herätteitä lähetetään kun sivuston vierailija on antanut palautetta tästä toimenpiteestä."
+
+#~ msgctxt "partitive"
+#~ msgid "notification settings"
+#~ msgstr "heräteasetuksia"
+
+#~ msgctxt "partitive"
+#~ msgid "base templates"
+#~ msgstr "perusmallit"
+
+#~ msgid "send to action contact persons"
+#~ msgstr "lähetä toimenpiteiden yhteyshenkilöille"
+
+#~ msgid "receive action feedback notifications"
+#~ msgstr "vastaanota herätteitä toimenpiteen palautteista"
+
+#~ msgid "Links to actions in specific category"
+#~ msgstr "Linkitä valittujen luokkien toimenpiteisiin"
+
+#~ msgid "Action date format"
+#~ msgstr "Toimenpiteen päivämäärämuoto"
+
+#~ msgid "Default format of action start and end dates shown in the public UI."
+#~ msgstr "Julkisella sivustolla näytettävien toimenpiteiden alkamis- ja päättymispäivien oletusmuoto."
+
+#~ msgid "Action list filters"
+#~ msgstr "Toimenpideluettelon suotimet"
+
+#~ msgid "Action details page"
+#~ msgstr "Toimenpiteen sivu"
+
+#~ msgid "Action list page"
+#~ msgstr "Toimenpideluettelosivu"
+
+#~ msgid "Action list pages"
+#~ msgstr "Toimenpideluettelosivut"
+
+#~ msgid "contact for actions"
+#~ msgstr "yhteyshenkilönä toimenpiteille"
+
+#~ msgid "Action field"
+#~ msgstr "Toimenpiteen kenttä"
+
+#~ msgid "Action category"
+#~ msgstr "Toimenpiteen luokka"
+
+#~ msgid "Show in action reporting tab"
+#~ msgstr "Näytä toimenpiteen Raportointi-välilehdellä"
+
+#~ msgid "action snapshot"
+#~ msgstr "toimenpiteen tallenne"
+
+#~ msgid "action snapshots"
+#~ msgstr "toimenpiteiden tallenteet"
+
+#, python-format
+#~ msgid "%(counter)s of %(total)s actions has not been submitted"
+#~ msgid_plural "%(counter)s of %(total)s actions have not been submitted"
+#~ msgstr[0] "%(counter)s/%(total)s toimenpiteestä ei ole lähetetty"
+#~ msgstr[1] "%(counter)s/%(total)s toimenpiteestä ei ole lähetetty"
+
+#~ msgid "Action"
+#~ msgstr "Toimenpide"
+
+#~ msgid "Undo action submission"
+#~ msgstr "Peru toimenpiteen lähetys"
+
+#, python-format
+#~ msgid "Confirm resubmitting action %(action)s to report %(report)s"
+#~ msgstr "Vahvista toimenpiteen %(action)s lähettäminen uudelleen raporttiin %(report)s"
+
+#, python-format
+#~ msgid "Confirm submitting action %(action)s to report %(report)s"
+#~ msgstr "Vahvista toimenpiteen %(action)s lähettäminen raporttiin %(report)s"
+
+#, python-format
+#~ msgid "Do you want to submit the action '%(action)s' to the report '%(report)s'?"
+#~ msgstr "Haluatko lähettää toimenpiteen '%(action)s' raporttiin '%(report)s'?"
+
+#, python-format
+#~ msgid "Do you want to undo submitting the action '%(action)s' to the report '%(report)s'?"
+#~ msgstr "Haluatko perua toimenpiteen '%(action)s' lähetyksen raporttiin '%(report)s'?"
+
+#~ msgid "Actions submitted"
+#~ msgstr "Lähetetyt toimenpiteet"
+
+#~ msgid "Action submissions"
+#~ msgstr "Toimenpiteiden lähetykset"
 
 #, python-format
 #~ msgid "Undo marking as complete for report %s"
@@ -8788,9 +9261,6 @@ msgstr "Kopioi tunniste"
 #, fuzzy
 #~ msgid "Height"
 #~ msgstr "paino"
-
-#~ msgid "contact form"
-#~ msgstr "yhteydenottolomake"
 
 #~ msgid "Attribute"
 #~ msgstr "Ominaisuus"

@@ -25,7 +25,7 @@ from actions.models.action import Action, ActionTask
 from actions.models.plan import Plan
 from admin_site.models import BuiltInFieldCustomization
 from content.models import validate_form_value
-from content.terms import PLURAL, Concept
+from content.terms import PLURAL, Concept, term_gettext, term_pgettext
 from indicators.models.indicator import Indicator
 from orgs.models import Organization
 from people.models import Person
@@ -425,6 +425,13 @@ class ExcelReport:
             name = _('Tasks')
         return name
 
+    def _tasks_action_label(self, other_labels: set[str]) -> str:
+        label = term_pgettext('Action model', '[[T]]', self.plan)
+        if label in other_labels:
+            # A plan whose word for "action" is another column's name ("State") must not merge the two columns
+            return pgettext('Action model', 'Action')
+        return label
+
     def generate_tasks_dataframe(self) -> pl.DataFrame:
         """
         Return one row per task of the report's actions that `self.user` may see.
@@ -447,8 +454,8 @@ class ExcelReport:
         plan_names = {p.pk: p.name for p in (self.plan, *self.child_plans)} if self.child_plans else None
         show_assignees = any(p.features.has_action_task_assignees for p in (self.plan, *self.child_plans))
 
-        identifier_label = _('Action identifier')
-        action_label = pgettext('Action model', 'Action')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        identifier_label = term_gettext('Identifier ([[T]])', self.plan)
         plan_label = _('Plan')
         name_label = _('Name')
         due_label = _('Due date')
@@ -459,6 +466,15 @@ class ExcelReport:
         details_label = _('Details')
         organizations_label = _('Responsible organizations')
         persons_label = _('Contact persons')
+        other_labels = {
+            identifier_label, name_label, due_label, continuous_label, state_label, start_state_label,
+            completed_label, details_label,
+        }  # fmt: skip
+        if plan_names is not None:
+            other_labels.add(plan_label)
+        if show_assignees:
+            other_labels |= {organizations_label, persons_label}
+        action_label = self._tasks_action_label(other_labels)
         rows: list[dict[str, Any]] = []
         for action in action_versions:
             action_tasks = tasks_by_action.get(int(action.data['id']), {})

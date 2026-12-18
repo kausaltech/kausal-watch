@@ -89,12 +89,7 @@ class WatchEditView[ModelT: Model, FormT: WagtailAdminModelForm = WagtailAdminMo
             return self.render_to_response(self.get_context_data(form=form))
 
     def get_error_message(self):
-        if hasattr(self.object, 'verbose_name_partitive'):
-            model_name = self.object.verbose_name_partitive  # type: ignore[attr-defined]
-        else:
-            model_name = self.object._meta.verbose_name
-
-        return _('%s could not be created due to errors.') % capfirst(model_name)
+        return _('%s could not be saved due to errors.') % capfirst(self.object._meta.verbose_name)
 
 
 class WatchCreateView[ModelT: Model, FormT: ModelForm[Any] = WagtailAdminModelForm](

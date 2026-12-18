@@ -1,4 +1,4 @@
-{% load i18n wagtailadmin_tags %}
+{% load i18n plan_terms wagtailadmin_tags %}
 {% for table in tables %}
     <h3>{{ table.report_type.name }}</h3>
     <table class="listing action-reports">
@@ -13,10 +13,11 @@
                             {% status completed_label %}
                         {% endif %}
                         {% if column.submitted_at %}
+                            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
                             {% blocktranslate trimmed with date=column.submitted_at|date:"SHORT_DATE_FORMAT" asvar submitted_label %}
-                                Action submitted {{ date }}
+                                [[T]] submitted {{ date }}
                             {% endblocktranslate %}
-                            {% status submitted_label classname="w-status--primary" %}
+                            {% status submitted_label|plan_terms classname="w-status--primary" %}
                         {% elif not column.report.is_complete %}
                             {% translate "Not submitted" as not_submitted_label %}
                             {% status not_submitted_label %}
@@ -42,7 +43,9 @@
                 {% for column in table.columns %}
                     <td>
                         {% if column.submit_url %}
-                            <a href="{{ column.submit_url }}" class="button button-small">{% translate "Submit action for report" %}</a>
+                            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                            {% translate "Submit for report" as submit_label %}
+                            <a href="{{ column.submit_url }}" class="button button-small">{{ submit_label|plan_terms }}</a>
                         {% elif column.resubmit_url %}
                             <a href="{{ column.resubmit_url }}" class="button button-small button-secondary">{% translate "Resubmit" %}</a>
                         {% else %}
@@ -54,5 +57,6 @@
         </tbody>
     </table>
 {% empty %}
-    <p class="help">{% translate "No reports are shown in the reporting tab of this plan's actions." %}</p>
+    {# Translators: no word for "action" on purpose, as plans use their own word. #}
+    <p class="help">{% translate "No reports are shown in the reporting tab in this plan." %}</p>
 {% endfor %}

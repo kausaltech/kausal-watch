@@ -22,6 +22,7 @@ from django.utils.translation import gettext_lazy as _
 from kausal_common.blocks.registry import FieldBlockContext, FieldContextConfig, ModelFieldProperties, ModelFieldRegistry
 
 from actions.blocks.base import ActionColumnBlock, ActionContentBlockBase, ActionFilterBlock
+from content.terms import admin_term_gettext_lazy
 
 from .blocks import generated
 from .models.action import Action
@@ -119,7 +120,8 @@ def initialize():
             has_report_block=False,
             has_dashboard_column_block=False,
             has_details_block=True,
-            custom_label=_('Action dependencies'),
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            custom_label=_('Dependencies'),
         )
     )
     register(
@@ -165,7 +167,8 @@ def initialize():
         Field(
             field_name='merged_actions',
             field_type='many',
-            custom_label=_('Merged actions'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            custom_label=admin_term_gettext_lazy('Merged [[T:pl]]'),
             has_dashboard_column_block=False,
             has_report_block=False,
         )

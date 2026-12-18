@@ -476,6 +476,7 @@ class ActionResponsibleWithRoleSerializer[M: Model](serializers.Serializer[M]):
 @extend_schema_field(
     dict(
         type='object',
+        # Translators: no word for "action" on purpose, as plans use their own word.
         title=_('Responsible parties'),
     )
 )
@@ -1311,7 +1312,8 @@ class ConcurrentModificationError(exceptions.APIException):
 
     status_code = status.HTTP_409_CONFLICT
     default_code = 'concurrent_modification'
-    default_detail = _('Some of these actions were modified by someone else. Please reload the latest version and try again.')
+    # Translators: no word for "action" on purpose, as plans use their own word.
+    default_detail = _('Some of the edited items were modified by someone else. Please reload the latest version and try again.')
 
     def __init__(self, conflicting_ids: list[int]):
         super().__init__(
@@ -1347,6 +1349,7 @@ class ActionSerializer(  # type: ignore[misc]
     # `_lock_and_check_versions`).
     version = serializers.IntegerField(required=False)
     categories = ActionCategoriesSerializer(required=False)
+    # Translators: no word for "action" on purpose, as plans use their own word.
     responsible_parties = ActionResponsiblePartySerializer(required=False, label=_('Responsible parties'))
     contact_persons = ActionContactPersonSerializer(required=False, label=_('Contact persons'))
 
@@ -1555,7 +1558,8 @@ class ActionSerializer(  # type: ignore[misc]
         )
         if violating_roles:
             raise serializers.ValidationError(
-                _('You do not have permission to change contact persons with role "%(role)s" on action "%(action)s".')
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                _('You do not have permission to change contact persons with role "%(role)s" on "%(action)s".')
                 % {'role': violating_roles[0], 'action': self._instance}
             )
         return value
@@ -1574,7 +1578,8 @@ class ActionSerializer(  # type: ignore[misc]
         )
         if violating_roles:
             raise serializers.ValidationError(
-                _('You do not have permission to change responsible parties with role "%(role)s" on action "%(action)s".')
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                _('You do not have permission to change responsible parties with role "%(role)s" on "%(action)s".')
                 % {'role': violating_roles[0], 'action': self._instance}
             )
         return value
@@ -2416,6 +2421,7 @@ class ActionTaskSerializer(
     # Declared explicitly: the generated fields would serialize the primary keys of the join rows, which
     # identify nothing, since those models have no endpoint of their own. The table editor writes back what
     # it read, so a write takes the same shape and ignores the row ids; see `TaskAssignmentsField`.
+    # Translators: no word for "action" on purpose, as plans use their own word.
     responsible_parties = TaskResponsiblePartiesField(label=_('Responsible parties'))
     contact_persons = TaskContactPersonsField(label=_('Contact persons'))
 

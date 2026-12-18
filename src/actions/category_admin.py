@@ -53,6 +53,7 @@ from admin_site.wagtail import (
     get_translation_tabs,
     insert_model_translation_panels,
 )
+from content.terms import admin_term_gettext_lazy
 
 from .models import Category, CategoryLevel, CategoryType, CommonCategory, CommonCategoryType
 
@@ -155,7 +156,8 @@ CATEGORY_TYPE_PANELS: list[Panel[Any]] = [
                 FieldPanel('editable_for_indicators'),
             ]),
         ],
-        heading=_('Action and indicator categorization'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        heading=admin_term_gettext_lazy('Categorization: [[T:pl]] and indicators'),
         classname='collapsible',
     ),
     FieldPanel('synchronize_with_pages'),
@@ -622,7 +624,8 @@ class CommonCategoryTypeViewSet(WatchViewSet[CommonCategoryType]):
                     FieldPanel('editable_for_indicators'),
                 ]),
             ],
-            heading=_('Action and indicator categorization'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            heading=admin_term_gettext_lazy('Categorization: [[T:pl]] and indicators'),
             classname='collapsible',
         ),
     ]

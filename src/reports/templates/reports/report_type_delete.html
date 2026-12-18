@@ -1,15 +1,17 @@
 {% extends "wagtailadmin/generic/confirm_delete.html" %}
-{% load i18n %}
+{% load i18n plan_terms %}
 
 {% block main_content %}
     {% if usage.blocks_deletion %}
         <h2>{% blocktrans trimmed with model_opts.verbose_name|capfirst as model_name %}{{ model_name }} could not be deleted{% endblocktrans %}</h2>
         <p>
-            {% blocktrans trimmed with object as instance_name %}
-                '{{ instance_name }}' is used by a "Report comparison" block on the action details pages. Deleting it
-                would break these pages. If you wanted to remove the report comparison from the action details
-                pages, remove the block from the following pages instead:
-            {% endblocktrans %}
+            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+            {% blocktranslate trimmed with object as instance_name asvar message %}
+                '{{ instance_name }}' is used by a "Report comparison" block on the pages that show the [[T:pl]].
+                Deleting it would break these pages. If you wanted to remove the report comparison from these pages,
+                remove the block from the following pages instead:
+            {% endblocktranslate %}
+            {{ message|plan_terms }}
         </p>
         <ul>
             {% for page in usage.pages %}
@@ -26,12 +28,13 @@
     {% else %}
         {% if usage.report_count %}
             <div class="help-block help-warning">
+                {# Translators: no word for "action" on purpose, as plans use their own word. #}
                 {% blocktrans trimmed with snapshot_count=usage.snapshot_count count counter=usage.report_count %}
                     Deleting this report template also permanently deletes its report and the {{ snapshot_count }}
-                    action snapshots saved in it.
+                    snapshots saved in it.
                 {% plural %}
                     Deleting this report template also permanently deletes its {{ counter }} reports and the
-                    {{ snapshot_count }} action snapshots saved in them.
+                    {{ snapshot_count }} snapshots saved in them.
                 {% endblocktrans %}
             </div>
         {% endif %}

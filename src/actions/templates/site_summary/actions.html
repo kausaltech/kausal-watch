@@ -1,12 +1,14 @@
-{% load i18n wagtailadmin_tags %}
+{% load i18n plan_terms wagtailadmin_tags %}
 
 <li>
     {% icon name="kausal-action" %}
     <a href="{% url 'wagtailsnippets_actions_action:list' %}">
-    {% blocktranslate count counter=active_actions with n=active_actions|intcomma plan=plan.name %}
-        <span>{{ n }}</span> active action <span class="w-sr-only">monitored in {{ plan }}</span>
+    {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+    {% blocktranslate trimmed count counter=active_actions with n=active_actions|intcomma plan=plan.name asvar message %}
+        <span>{{ n }}</span> active [[T]] <span class="w-sr-only">monitored in {{ plan }}</span>
     {% plural %}
-        <span>{{ n }}</span> active actions <span class="w-sr-only">monitored in {{ plan }}</span>
+        <span>{{ n }}</span> active [[T:pl]] <span class="w-sr-only">monitored in {{ plan }}</span>
     {% endblocktranslate %}
+    {{ message|plan_terms }}
     </a>
 </li>

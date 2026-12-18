@@ -79,7 +79,7 @@ def test_report_listing_shows_completed_reports_as_complete(admin_client, plan_a
 def test_report_lists_its_submissions(admin_client, plan_admin_user, report, submitted_action, unsubmitted_action):
     ActionContactFactory.create(action=unsubmitted_action, primary_contact=True)
     content = _edit_page(admin_client, report)
-    assert '2 actions' in content
+    assert 'Actions: 2' in content
     assert '1 submitted' in content
     assert '1 not submitted' in content
     assert submitted_action.name in content
@@ -117,4 +117,4 @@ def test_completed_report_offers_no_undo(admin_client, plan_admin_user, report, 
 def test_new_report_has_no_submissions_to_list(admin_client, report):
     content = admin_client.get(f'{REPORTS_PATH}add/', {'report_type': report.type.pk}).content.decode()
     assert 'report-submissions' not in content
-    assert 'Action submissions' not in content
+    assert 'Submitted actions' not in content

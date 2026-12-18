@@ -10,6 +10,7 @@ from kausal_common.blocks.registry import FieldBlockContext
 from actions.blocks.base import ActionContentBlockBase, ActionReportContentField
 from actions.blocks.choosers import ActionAttributeTypeChooserBlock, CategoryLevelChooserBlock, CategoryTypeChooserBlock
 from actions.blocks.stream_block import generate_stream_block
+from content.terms import admin_term_gettext_lazy
 from reports import report_formatters as formatters
 
 
@@ -21,7 +22,8 @@ class ActionAttributeTypeReportFieldBlock(ActionReportContentField):
         return formatters.ActionAttributeTypeReportFieldFormatter
 
     class Meta:
-        label = _('Action field')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext_lazy('Field ([[T]])')
 
 
 @register_streamfield_block
@@ -33,7 +35,8 @@ class ActionCategoryReportFieldBlock(ActionReportContentField):
         return formatters.ActionCategoryReportFieldFormatter
 
     class Meta:
-        label = _('Action category')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext_lazy('Category ([[T]])')
 
 
 @register_streamfield_block

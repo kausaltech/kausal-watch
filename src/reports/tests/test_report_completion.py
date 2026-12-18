@@ -54,19 +54,19 @@ def _moderate(plan) -> None:
 
 def test_confirmation_explains_what_completing_does(admin_client, report, submitted_action):
     content = _confirmation(admin_client, report)
-    assert 'freezes the data of its actions and indicators' in content
-    assert 'It does not change the status of any action.' in content
+    assert 'freezes the data it holds for actions and' in content
+    assert 'All actions keep their current status.' in content
 
 
 def test_confirmation_warns_about_unsubmitted_actions(admin_client, report, submitted_action, unsubmitted_action):
     contact = ActionContactFactory.create(action=unsubmitted_action, primary_contact=True)
     party = ActionResponsiblePartyFactory.create(action=unsubmitted_action, role=ActionResponsibleParty.Role.PRIMARY)
     content = _confirmation(admin_client, report)
-    assert '1 of 2 actions has not been submitted' in content
+    assert 'Unsubmitted actions: 1 of 2' in content
     assert 'They will be captured using their current values.' in content
     assert unsubmitted_action.name in content
     assert f'{contact.person} • {party.organization.name}' in content
-    assert 'The submitted action will use its submitted values.' in content
+    assert 'Already submitted: the submitted values will be used.' in content
     assert 'value="Submit actions and mark as complete"' in content
 
 
@@ -102,6 +102,6 @@ def test_undo_confirmation_names_the_submissions_completing_made(
 ):
     report.mark_as_complete(plan_admin_user)
     content = admin_client.get(UNDO_PATH.format(report=report.pk)).content.decode()
-    assert 'This also undoes the submissions that completing the report made for these actions:' in content
+    assert 'This also undoes the submissions that completing the report made. The actions concerned:' in content
     assert unsubmitted_action.name in content
     assert 'value="Undo marking as complete"' in content

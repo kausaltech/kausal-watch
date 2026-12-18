@@ -59,9 +59,9 @@ def test_report_form_groups_details_and_visibility(admin_client, report_type):
     report = ReportFactory.create(type=report_type)
     content = admin_client.get(f'{REPORTS_PATH}edit/{report.pk}/').content.decode()
     assert 'Report details' in content
-    assert 'The period during which action data for this report is collected.' in content
+    assert 'The period during which data for this report is collected.' in content
     assert 'Visibility' in content
-    assert 'Show in action reporting tab' in content
+    assert 'Show in the reporting tab' in content
 
 
 def test_report_form_has_no_public_setting(admin_client, report_type):

@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext, gettext_lazy as _
 from wagtail import hooks
 from wagtail.admin.menu import MenuItem
 from wagtail.admin.search import SearchArea
@@ -25,6 +25,7 @@ from kausal_common.users import user_or_bust, user_or_none
 from aplans.context_vars import get_admin_cache
 
 from admin_site.wagtail import execute_admin_post_save_tasks
+from content.terms import admin_term_gettext_lazy, admin_term_pgettext_lazy
 
 from . import pledge_participants_admin, wagtail_admin  # noqa: F401
 from .bulk_approve import SKIP_LOG_ACTION
@@ -245,7 +246,8 @@ class ActionsSearchArea(SearchArea):
 @hooks.register('register_admin_search_area')
 def register_documents_search_area():
     return ActionsSearchArea(
-        pgettext_lazy('Action model', 'Actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        admin_term_pgettext_lazy('Action model', '[[T:pl]]'),
         reverse('wagtailsnippets_actions_action:list'),
         name='actions',
         icon_name='kausal-action',
@@ -267,8 +269,10 @@ class BulkApproveMenuItem(MenuItem):
 @hooks.register('register_settings_menu_item')
 def register_bulk_approve_menu_item():
     return BulkApproveMenuItem(
-        _('Release actions from moderation'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        admin_term_gettext_lazy('Release [[T:pl]] from moderation'),
         reverse('wagtailsnippets_actions_action:bulk_approve_in_moderation'),
+        name='bulk-approve',
         icon_name='lock-open',
         order=210,
     )

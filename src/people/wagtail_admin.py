@@ -52,6 +52,7 @@ from admin_site.viewsets import (
     WatchViewSet,
 )
 from admin_site.wagtail import AplansAdminModelForm, get_translation_tabs
+from content.terms import admin_term_gettext_lazy, term_gettext
 from indicators.models import IndicatorContactPerson
 from orgs.models import Organization, OrganizationPlanAdmin
 
@@ -150,7 +151,8 @@ class PersonFormForGeneralAdmin(PersonForm):
     contact_person_role = ChoiceField(
         choices=[('', '---------'), *ActionContactPerson.Role.choices],
         required=False,
-        label=_('Contact person role in newly added actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label=admin_term_gettext_lazy('Contact person role (newly added [[T:pl]])'),
     )
 
     def __init__(self, *args, **kwargs):
@@ -194,9 +196,11 @@ class PersonFormForGeneralAdmin(PersonForm):
             # Without roles, new contact persons are moderators, as the moderation workflow only lets them approve.
             del self.fields['contact_person_role']
             return
-        help_text = _(
-            'Required if you add actions above. Moderators can choose the editors of the action and, if there is '
-            "moderation, approve changes; editors can't. You can change the roles on the action's page."
+        help_text = term_gettext(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Required if you add [[T:pl]] above. Moderators can choose the editors and, if there is moderation, '
+            "approve changes; editors can't. You can change the roles later on each item's own page.",
+            self.plan,
         )
         if self.plan.features.contact_persons_hide_moderators:
             help_text = format_lazy('{} {}', help_text, _('Moderators are not shown on the public site.'))
@@ -226,7 +230,8 @@ class PersonFormForGeneralAdmin(PersonForm):
             # There is no default role, as the roles decide whether someone's contact details are public, say.
             role_is_missing = 'contact_person_role' in self.fields and not cleaned_data.get('contact_person_role')
             if role_is_missing and self._added_contact_for_actions:
-                self.add_error('contact_person_role', _('Choose the role of the person in the actions you added.'))
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                self.add_error('contact_person_role', _('Choose the role of the person in the items you added.'))
             contact_for_actions = contact_for_actions.filter(plan=self.plan)
         if access_level == self.AccessLevel.PUBLIC_SITE_ONLY:  # noqa: SIM102
             if is_plan_admin or organization_plan_admin_orgs or contact_for_actions:
@@ -563,9 +568,11 @@ class PersonIndexView(WatchIndexView[Person]):
         def cannot_access_admin_warning(obj: Person) -> str:
             if not _warn_about_missing_admin_access(obj, plan):
                 return ''
-            tooltip = _(
-                'This person has no access to the admin interface. This is commonly because no actions or '
-                'indicators are assigned to them.',
+            tooltip = term_gettext(
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                'This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or '
+                'indicators) is assigned to them.',
+                plan,
             )
             return format_html(
                 '<span data-controller="w-tooltip" data-w-tooltip-content-value="{}" style="cursor: pointer;">'
@@ -639,7 +646,8 @@ class PersonIndexView(WatchIndexView[Person]):
             columns.append(
                 HTMLColumn(
                     'contact_for_actions',
-                    label=capfirst(_('contact for actions')),
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    label=capfirst(admin_term_gettext_lazy('contact for: [[T:pl]]')),
                     accessor=lambda obj: '; '.join([smart_truncate(str(act), 40) for act in obj.plan_contact_for_actions]),
                 )
             )

@@ -37,6 +37,7 @@ from aplans.utils import (
     ReferenceIndexedModelMixin,
 )
 
+from content.terms import admin_term_gettext_lazy
 from indicators.models import Unit
 
 if TYPE_CHECKING:
@@ -245,9 +246,19 @@ class AttributeType(  # type: ignore[django-manager-missing]
             raise ValidationError(_('If no primary language is set, there may not be other languages.'))
         action_ct = ContentType.objects.get_for_model(Action)
         if self.instance_editability_is_action_specific and self.object_content_type != action_ct:
-            raise ValidationError({'instances_editable_by': _('This value is only allowed for action fields.')})
+            raise ValidationError({
+                'instances_editable_by': admin_term_gettext_lazy(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'This value is only allowed for fields whose object type is [[T]].'
+                )
+            })
         if self.instance_visibility_is_action_specific and self.object_content_type != action_ct:
-            raise ValidationError({'instances_visible_for': _('This value is only allowed for action fields.')})
+            raise ValidationError({
+                'instances_visible_for': admin_term_gettext_lazy(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'This value is only allowed for fields whose object type is [[T]].'
+                )
+            })
         if self.icon and not self.icon.filename.endswith('.svg'):
             raise ValidationError({'icon': _('The icon must be an SVG file.')})
 

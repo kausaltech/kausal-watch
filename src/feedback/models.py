@@ -5,7 +5,7 @@ import typing
 from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
 from django.forms import ValidationError
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext_lazy as _
 from wagtail.models import Page
 
 from aplans.utils import PlanRelatedModelWithRevision
@@ -13,6 +13,7 @@ from aplans.utils import PlanRelatedModelWithRevision
 from actions.models import Action, Plan
 from actions.models.category import Category
 from actions.models.pledge import Pledge
+from content.terms import admin_term_gettext_lazy, admin_term_pgettext_lazy
 from pages.models import ActionListPage, CategoryPage
 
 if typing.TYPE_CHECKING:
@@ -23,7 +24,8 @@ class UserFeedback(PlanRelatedModelWithRevision):
     class FeedbackType(models.TextChoices):
         GENERAL = '', _('General')
         ACCESSIBILITY = 'accessibility', _('Accessibility')
-        ACTION = 'action', pgettext_lazy('Action model', 'Action')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        ACTION = 'action', admin_term_pgettext_lazy('Action model', '[[T]]')
         CATEGORY = 'category', _('Category')
         PLEDGE = 'pledge', _('Pledge')
 
@@ -40,7 +42,8 @@ class UserFeedback(PlanRelatedModelWithRevision):
         null=True,
         on_delete=models.SET_NULL,
         related_name='user_feedbacks',
-        verbose_name=_('action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T]]', capitalize=False),
     )
     category = models.ForeignKey(
         Category,

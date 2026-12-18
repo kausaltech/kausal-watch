@@ -1,5 +1,5 @@
 {% extends "aplans/confirmation.html" %}
-{% load i18n %}
+{% load i18n plan_terms %}
 
 {% block content_main %}
     <div class="nice-padding">
@@ -7,17 +7,20 @@
 
         {% if has_unpublished_changes %}
             <div class="help-block help-warning">
-                {% blocktranslate trimmed %}
-                    This action has changes that have not been published yet, for example changes waiting for
-                    approval. The report gets the published version of the action, without these changes.
+                {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                {% blocktranslate trimmed asvar message %}
+                    This [[T]] has changes that have not been published yet, for example changes waiting for
+                    approval. The report gets the published version, without these changes.
                 {% endblocktranslate %}
+                {{ message|plan_terms:view.action.plan }}
             </div>
         {% endif %}
 
         {% if frozen_indicators %}
             <p>
+                {# Translators: no word for "action" on purpose, as plans use their own word. #}
                 {% blocktranslate trimmed %}
-                    The current values of the action's indicators are captured with it as part of the report:
+                    The current values of the linked indicators are also captured as part of the report:
                 {% endblocktranslate %}
             </p>
             <ul class="submitted-indicators">

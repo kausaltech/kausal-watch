@@ -45,6 +45,8 @@ def make_jinja_environment(plan: Plan | None = None, concept: Concept = Concept.
     """
     language = get_language()
     term: TermForms = plan.get_term(concept, language) if plan is not None else default_term(concept, language)
+    # The messages go into MJML markup, which does not escape them
+    term = term.html_escaped()
     loader = FileSystemLoader(Path(__file__).parent / 'mjml-templates')
     env = SandboxedEnvironment(
         trim_blocks=True,
