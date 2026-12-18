@@ -37,6 +37,8 @@ from aplans.utils import (
     generate_identifier,
 )
 
+from content.terms import admin_term_gettext_lazy
+
 from ..attributes import AttributeType
 from .attributes import AttributeType as AttributeTypeModel, ModelWithAttributes, build_attribute_panels
 
@@ -83,7 +85,8 @@ class CategoryTypeBase(ModelWithAdminHelpText):
     lead_paragraph = models.TextField(verbose_name=_('lead paragraph'), null=True, blank=True)
     usable_for_actions = models.BooleanField(
         default=False,
-        verbose_name=_('usable for action categorization'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('usable for categorization ([[T:pl]])'),
     )
     usable_for_indicators = models.BooleanField(
         default=False,
@@ -91,7 +94,8 @@ class CategoryTypeBase(ModelWithAdminHelpText):
     )
     editable_for_actions = models.BooleanField(
         default=False,
-        verbose_name=_('editable for actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('editable for [[T:pl]]'),
     )
     editable_for_indicators = models.BooleanField(
         default=False,

@@ -1,5 +1,5 @@
 {% extends "wagtailadmin/base.html" %}
-{% load i18n wagtailadmin_tags %}
+{% load i18n plan_terms wagtailadmin_tags %}
 
 {% block titletag %}{{ view.get_page_title }}{% endblock %}
 
@@ -8,12 +8,17 @@
 
     <div class="nice-padding">
         <p class="help-block">
-            {% trans "Selected actions will be published and marked as approved, skipping any remaining moderation tasks." %}
+            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+            {% translate "Selected [[T:pl]] will be published and marked as approved, skipping any remaining moderation tasks." as message %}{{ message|plan_terms }}
         </p>
 
         {% if not in_progress_rows and not needs_changes_rows %}
-            <p>{% trans "There are no actions currently in moderation for this plan." %}</p>
-            <a href="{{ index_url }}" class="button button-secondary">{% trans "Back to actions" %}</a>
+            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+            {% translate "There are currently no [[T:pl]] in moderation for this plan." as message %}
+            <p>{{ message|plan_terms }}</p>
+            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+            {% translate "Back to list ([[T:pl]])" as message %}
+            <a href="{{ index_url }}" class="button button-secondary">{{ message|plan_terms }}</a>
         {% else %}
             <form method="POST" action="{{ request.path }}">
                 {% csrf_token %}
@@ -61,7 +66,8 @@
                 {% if needs_changes_rows %}
                     <h2>{% trans "Needs changes (not releasable)" %}</h2>
                     <p class="help-block">
-                        {% trans "These actions were previously rejected by a moderator. They cannot be released in bulk and must be handled individually." %}
+                        {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                        {% translate "These [[T:pl]] were previously rejected by a moderator. They cannot be released in bulk and must be handled individually." as message %}{{ message|plan_terms }}
                     </p>
                     <table class="listing">
                         <thead>

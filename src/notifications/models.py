@@ -14,7 +14,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.db.models.query import QuerySet
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext_lazy as _
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
 from modelcluster.queryset import FakeQuerySet
@@ -28,6 +28,7 @@ from kausal_common.models.types import ModelManager
 
 from aplans.utils import PlanRelatedModel, PlanRelatedModelWithRevision
 
+from content.terms import admin_term_gettext_lazy
 from people.models import Person
 
 from .notifications import NotificationType
@@ -95,8 +96,6 @@ class NotificationSettings(ClusterableModel, PlanRelatedModelWithRevision):
         verbose_name=_('notification sending time'),
         help_text=_('The local time of day when notifications are sent'),
     )
-
-    verbose_name_partitive = pgettext_lazy('partitive', 'notification settings')
 
     class Meta:
         verbose_name = _('notification settings')
@@ -212,8 +211,6 @@ class BaseTemplate(ClusterableModel, PlanRelatedModelWithRevision):
     )
 
     objects = BaseTemplateManager()
-
-    verbose_name_partitive = pgettext_lazy('partitive', 'base templates')
 
     # Type annotations for related models etc.
     templates: RevMany[AutomaticNotificationTemplate]
@@ -528,7 +525,11 @@ class ManuallyScheduledNotificationTemplate(RichTextEditorCompatibleMixin, Notif
 
     sent_notifications = GenericRelation('notifications.SentNotification', related_query_name='manually_scheduled_notifications')
 
-    send_to_action_contact_persons = models.BooleanField(verbose_name=_('send to action contact persons'), default=True)
+    send_to_action_contact_persons = models.BooleanField(
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('send to contact persons ([[T:pl]])'),
+        default=True,
+    )
     send_to_indicator_contact_persons = models.BooleanField(verbose_name=_('send to indicator contact persons'), default=True)
     send_to_organization_admins = models.BooleanField(verbose_name=_('send to organization admins'), default=True)
 
@@ -665,11 +666,13 @@ class ActionContactPersonNotificationPreferences(models.Model):
         on_delete=models.CASCADE,
     )
     receive_general_action_notifications = models.BooleanField(
-        verbose_name=_('receive general action notifications'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('receive general notifications'),
         default=True,
     )
     receive_action_feedback_notifications = models.BooleanField(
-        verbose_name=_('receive action feedback notifications'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('receive feedback notifications'),
         default=True,
     )
 

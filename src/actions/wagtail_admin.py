@@ -82,6 +82,7 @@ from admin_site.wagtail import (
     diff_common_category_types,
     insert_model_translation_panels,
 )
+from content.terms import admin_term_pgettext_lazy, admin_terms_for, term_gettext
 from copying.views import PlanCopyView
 from indicators.models import Indicator
 from notifications.models import NotificationSettings
@@ -134,6 +135,7 @@ class PlanForm(AplansAdminModelForm[Plan]):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.instance.pk is not None:
+            self._use_plans_term()
             # Only used when creating a plan. No panel claims it on the edit page, so Wagtail would
             # render it as a bare, unlabelled input below the tabs.
             self.fields.pop('organization_name', None)
@@ -152,6 +154,15 @@ class PlanForm(AplansAdminModelForm[Plan]):
                 field.initial = ''
                 self.initial['primary_language'] = ''
                 field.choices = [('', '---------')] + [(k, v) for k, v in field.choices if k != '']
+
+    def _use_plans_term(self) -> None:
+        # The plan edited need not be the active admin plan, whose term the fields' lazy labels would use
+        with admin_terms_for(self.instance):
+            for field in self.fields.values():
+                if field.label:
+                    field.label = str(field.label)
+                if field.help_text:
+                    field.help_text = str(field.help_text)
 
     def clean_primary_language(self):
         primary_language = self.cleaned_data['primary_language']
@@ -414,6 +425,7 @@ def get_action_implementation_phase_panels(user: User):
 
 def get_plan_edit_handler():
     request = ctx_request.get()
+    # The plan edited need not be the active admin plan, so its labels take the term from the instance
     instance = ctx_instance.get_as_type(Plan)
 
     creating = instance.pk is None
@@ -551,14 +563,38 @@ def get_plan_edit_handler():
             ObjectList(
                 [
                     FieldPanel('primary_action_classification', widget=CategoryTypeChooser),
-                    CondensedInlinePanel('action_statuses', panels=action_status_panels, heading=_('Action statuses')),
+                    CondensedInlinePanel(
+                        'action_statuses',
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        label=term_gettext('status ([[T]])', instance),
+                        panels=action_status_panels,
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        heading=term_gettext('Statuses ([[T:pl]])', instance),
+                    ),
                     CondensedInlinePanel(
                         'action_implementation_phases',
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        label=term_gettext('implementation phase ([[T]])', instance),
                         panels=action_implementation_phase_panels,
-                        heading=_('Action implementation phases'),
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        heading=term_gettext('Implementation phases ([[T:pl]])', instance),
                     ),
-                    CondensedInlinePanel('action_impacts', panels=action_impact_panels, heading=_('Action impacts')),
-                    CondensedInlinePanel('action_schedules', panels=action_schedule_panels, heading=_('Action schedules')),
+                    CondensedInlinePanel(
+                        'action_impacts',
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        label=term_gettext('impact class ([[T]])', instance),
+                        panels=action_impact_panels,
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        heading=term_gettext('Impacts ([[T:pl]])', instance),
+                    ),
+                    CondensedInlinePanel(
+                        'action_schedules',
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        label=term_gettext('schedule ([[T:pl]])', instance),
+                        panels=action_schedule_panels,
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        heading=term_gettext('Schedules ([[T:pl]])', instance),
+                    ),
                     FieldPanel(
                         'common_category_types',
                         widget=autocomplete.ModelSelect2Multiple(url='commoncategorytype-autocomplete'),
@@ -572,10 +608,12 @@ def get_plan_edit_handler():
                         panels=[
                             FieldPanel('name'),
                         ],
-                        heading=_('Action dependency roles'),
+                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                        heading=term_gettext('Dependency roles ([[T:pl]])', instance),
                     ),
                 ],
-                heading=_('Action classifications'),
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                heading=term_gettext('Classifications ([[T:pl]])', instance),
             ),
         )
 
@@ -1672,7 +1710,8 @@ class ActionChangeLogMessageDeleteView(
 
 class ActionChangeLogMessageViewSet(BaseChangeLogMessageViewSet[ActionChangeLogMessage]):
     model = ActionChangeLogMessage
-    menu_label = pgettext_lazy('menu label', 'Action change history messages')
+    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+    menu_label = admin_term_pgettext_lazy('menu label', 'Change history messages ([[T:pl]])')
     plan_filter_path = 'plan'
     add_view_class = ActionChangeLogMessageCreateView
     edit_view_class = ActionChangeLogMessageEditView

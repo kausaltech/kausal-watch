@@ -20,6 +20,7 @@ from openpyxl import load_workbook
 from actions.models.action import ActionTask, ActionTaskContactPerson, ActionTaskResponsibleParty
 from actions.models.features import PlanFeatures
 from actions.tests.factories import ActionFactory, ActionTaskFactory, PlanFactory
+from content.models import PlanTerm
 from content.terms import PLURAL, Concept
 from orgs.tests.factories import OrganizationFactory
 from people.tests.factories import PersonFactory
@@ -57,7 +58,7 @@ def test_live_tasks_of_visible_actions(plan, action, report):
 
     assert set(rows) == {'Insulate the depot'}
     row = rows['Insulate the depot']
-    assert row[_('Action identifier')] == action.identifier
+    assert row['Identifier (action)'] == action.identifier
     assert row[_('Due date')] == datetime.date(2027, 1, 1)
     assert row[_('State')] == str(dict(ActionTask.STATES)[ActionTask.IN_PROGRESS])
     assert row[_('Details')] == 'Start with the **roof**'
@@ -138,6 +139,8 @@ def test_queries_do_not_grow_with_tasks(plan, superuser, report):
             exporter.generate_tasks_dataframe()
         return len(queries)
 
+    # The first export also loads the plan's terms, which then stay cached on the plan
+    count_queries(1)
     assert count_queries(2) == count_queries(6)
 
 
@@ -320,3 +323,20 @@ def test_summary_sheet_names_are_free_without_phases(plan_with_pages, superuser)
     _set_task_term(plan_with_pages, name)
     output = report.get_xlsx_exporter(user=superuser).generate_xlsx()
     assert name in load_workbook(io.BytesIO(output), read_only=True).sheetnames
+
+
+@pytest.mark.parametrize(('forms', 'action_column'), [
+    ({'sg': 'project', 'pl': 'projects'}, 'Project'),
+    # A word that is another column's name keeps the default, so the two columns stay apart
+    ({'sg': 'state', 'pl': 'states'}, 'Action'),
+    # Without assignees there is no such column to collide with
+    ({'sg': 'contact persons', 'pl': 'contact persons'}, 'Contact persons'),
+])  # fmt: skip
+def test_columns_use_the_plans_term(plan, action, report, forms, action_column):
+    PlanTerm.objects.create(plan=plan, concept='action', language=plan.primary_language, forms=forms)
+    plan.clear_term_cache()
+    ActionTaskFactory.create(action=action, name='Insulate the depot')
+    with translation.override(plan.primary_language):
+        row = _rows(report, None)['Insulate the depot']
+        assert row[f'Identifier ({forms["sg"]})'] == action.identifier
+        assert row[action_column] == action.name

@@ -16,6 +16,8 @@ from kausal_common.models.types import ModelManager
 
 from aplans.utils import OrderedModel
 
+from content.terms import admin_term_gettext_lazy
+
 if TYPE_CHECKING:
     from networkx import DiGraph
 
@@ -99,13 +101,15 @@ class ActionDependencyRelationship(models.Model):
         'actions.Action',
         on_delete=models.CASCADE,
         related_name='dependent_relationships',
-        verbose_name=_('Preceding action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T]] (preceding)'),
     )
     dependent: FK[Action] = ForeignKey(
         'actions.Action',
         on_delete=models.CASCADE,
         related_name='preceding_relationships',
-        verbose_name=_('Dependent action'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T]] (dependent)'),
     )
 
     objects: ActionDependencyRelationshipManager = ActionDependencyRelationshipManager()

@@ -85,7 +85,8 @@ class ReportComparisonBlock(blocks.StructBlock):
                 continue
             raise StructBlockValidationError({'reports': ValidationError(message)})
         if report_type is not None and result['report_field'] not in dict(comparable_fields(report_type)):
-            message = _('Choose a public action field of the chosen template.')
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            message = _('Choose a public field of the chosen template.')
             raise StructBlockValidationError({'report_field': ValidationError(message)})
         return result
 

@@ -18,6 +18,7 @@ from loguru import logger
 from kausal_common.i18n.helpers import convert_language_code
 
 from actions.models.plan import Plan, translation_key
+from content.terms import term_gettext
 from copying.main import may_copy_indicators
 from copying.tasks import copy_plan
 
@@ -63,8 +64,10 @@ class PlanCopyForm(forms.Form):
             required=False,
         )
         self.fields['supersede_original_actions'] = forms.BooleanField(
-            label=_('Supersede original actions'),
-            help_text=_('Set if copies of actions should supersede their original'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            label=term_gettext('Supersede original [[T:pl]]', self.plan),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            help_text=term_gettext('Set if copies should supersede the original [[T:pl]]', self.plan),
             initial=False,
             required=False,
         )

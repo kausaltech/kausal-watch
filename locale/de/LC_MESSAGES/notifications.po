@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-30 08:50+0000\n"
+"POT-Creation-Date: 2026-12-18 14:40+0100\n"
 "PO-Revision-Date: 2026-09-29 14:21+0000\n"
 "Last-Translator: Bernhard Bliem <bernhard.bliem@kausal.tech>\n"
 "Language: de\n"
@@ -47,11 +47,12 @@ msgstr "Anfragen prüfen"
 msgid "You are receiving this because you can approve access requests for %(plan_name)s."
 msgstr "Sie erhalten diese Nachricht, weil Sie Zugangsanfragen für %(plan_name)s genehmigen können."
 
+#. [[T]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/action_not_updated.mjml
 #: src/notifications/mjml-templates/not_enough_tasks.mjml
 #, python-format
-msgid "Action %(identifier)s. %(name)s"
-msgstr "Maßnahme %(identifier)s. %(name)s"
+msgid "[[T]] %(identifier)s. %(name)s"
+msgstr "[[T]] %(identifier)s. %(name)s"
 
 #: src/notifications/mjml-templates/action_not_updated.mjml
 #, python-format
@@ -116,11 +117,12 @@ msgstr "Geben Sie diesen Code ein, wenn Sie dazu aufgefordert werden. Er läuft 
 msgid "If you didn't request this code, you can ignore this email."
 msgstr "Wenn Sie diesen Code nicht angefordert haben, können Sie diese E-Mail ignorieren."
 
+#. [[T]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/task_due_soon.mjml
 #: src/notifications/mjml-templates/task_late.mjml
 #, python-format
-msgid "Action %(identifier)s"
-msgstr "Maßnahme %(identifier)s"
+msgid "[[T]] %(identifier)s"
+msgstr "[[T]] %(identifier)s"
 
 #: src/notifications/mjml-templates/task_due_soon.mjml
 #: src/notifications/mjml-templates/task_late.mjml
@@ -174,10 +176,12 @@ msgid "Anonymous feedback"
 msgstr "Anonymes Feedback"
 
 #: src/notifications/mjml-templates/includes/modify_action_button.mjml
-msgid "Edit action"
-msgstr "Maßnahme bearbeiten"
+msgid "Edit"
+msgstr "Bearbeiten"
 
 #: src/notifications/mjml-templates/includes/modify_indicator_button.mjml
 msgid "Edit indicator data"
 msgstr "Indikatordaten bearbeiten"
 
+#~ msgid "Edit action"
+#~ msgstr "Maßnahme bearbeiten"

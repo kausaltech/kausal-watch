@@ -22,6 +22,7 @@ from kausal_common.models.types import ModelManager
 
 from aplans.utils import IdentifierField, PlanRelatedModelQuerySet, PlanRelatedOrderedModel
 
+from content.terms import admin_term_gettext_lazy
 from pages.blocks import LargeImageBlock, QuestionAnswerBlock
 from search.models import SearchableModel
 
@@ -173,8 +174,10 @@ class Pledge(
         through='PledgeActionThrough',
         related_name='pledges',
         blank=True,
-        verbose_name=_('actions'),
-        help_text=_('Actions this pledge supports'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T:pl]]', capitalize=False),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('[[T:pl]] this pledge supports'),
     )
 
     updated_at = models.DateTimeField(
@@ -360,8 +363,10 @@ class PledgeActionThrough(models.Model):
 
     class Meta:
         unique_together = [('pledge', 'action')]
-        verbose_name = _('pledge action')
-        verbose_name_plural = _('pledge actions')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('pledge [[T]]')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('pledge [[T:pl]]')
 
     def __str__(self) -> str:
         return f'{self.pledge} - {self.action}'

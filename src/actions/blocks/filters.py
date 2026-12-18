@@ -104,7 +104,8 @@ class ActionScheduleFilterBlock(ActionFilterBlock):
 @register_streamfield_block
 class ContinuousActionFilterBlock(ActionFilterBlock):
     class Meta:
-        label = _('Continuous Action')
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        label = _('Continuous')
 
 
 @register_streamfield_block

@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from wagtail.users.models import UserProfile
 
+from content.terms import admin_term_gettext
 from users.managers import UserManager
 
 from .base import AbstractUser
@@ -57,15 +58,18 @@ class ActionReadOnlyReason(StrEnum):
     def message(self) -> str:
         match self:
             case ActionReadOnlyReason.NOT_PERMITTED:
-                return str(_('You do not have permission to edit this action.'))
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                return str(_('You do not have permission to edit this item.'))
             case ActionReadOnlyReason.NEEDS_MODERATION:
-                return str(_('This action is moderated. Edit it in the action editor to submit your changes for review.'))
+                return admin_term_gettext(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'Moderation is enabled for this item. Edit it in the full editor to submit your changes for review.'
+                )
             case ActionReadOnlyReason.PENDING_DRAFT:
-                return str(
-                    _(
-                        'This action has unpublished changes. Edit it in the action editor, so that your changes are '
-                        'not lost when the draft is published.'
-                    )
+                return admin_term_gettext(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'This item has unpublished changes. Edit it in the full editor, so that your changes are not lost '
+                    'when the draft is published.'
                 )
 
 

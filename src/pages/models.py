@@ -62,6 +62,7 @@ from actions.models.category import Category, CategoryType
 from actions.models.plan import Plan
 from admin_site.models import BaseChangeLogMessage
 from audit_logging.blocks import ChangeLogMessageBlock
+from content.terms import admin_term_gettext_lazy
 from indicators.blocks import (
     DashboardRowBlock,
     IndicatorGroupBlock,
@@ -389,7 +390,8 @@ class PlanRootPage(DefaultSlugForCopyingMixin, AplansPage):  # type: ignore[misc
         ('action_highlights', ActionHighlightsBlock()),
         ('related_plans', RelatedPlanListBlock()),
         ('cards', CardListBlock()),
-        ('action_links', ActionCategoryFilterCardsBlock(label=_('Links to actions in specific category'))),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        ('action_links', ActionCategoryFilterCardsBlock(label=admin_term_gettext_lazy('Links by category ([[T:pl]])'))),
         ('text', blocks.RichTextBlock(label=_('Text'))),
         ('action_status_graphs', ActionStatusGraphsBlock()),
         ('category_tree_map', CategoryTreeMapBlock()),
@@ -875,7 +877,8 @@ class ActionListPage(FixedSlugPage):
         choices=View.choices,
         default=View.CARDS,
         verbose_name=_('default view'),
-        help_text=_('Tab of the action list page that should be visible by default'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Tab of the list page that should be visible by default'),
     )
     heading_hierarchy_depth = models.IntegerField(
         verbose_name=_('Subheading hierarchy depth'),
@@ -884,18 +887,22 @@ class ActionListPage(FixedSlugPage):
         default=1,
     )
     action_date_format = DateFormatField(
-        verbose_name=_('Action date format'),
-        help_text=_('Default format of action start and end dates shown in the public UI.'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Date format ([[T:pl]])'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Default format used in the public UI for when the [[T:pl]] start and end.'),
         default=DateFormatOptions.FULL,
     )
     task_date_format = DateFormatField(
         verbose_name=_('Task due date format'),
-        help_text=_('Default format of action task due dates shown in the public UI.'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Default format of task due dates shown in the public UI.'),
         default=DateFormatOptions.FULL,
     )
     include_related_plans = models.BooleanField(
         verbose_name=_('Include related plans'),
-        help_text=_('Enable to make this page include actions from related plans.'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Enable to make this page include [[T:pl]] from related plans.'),
         default=False,
     )
 
@@ -917,7 +924,8 @@ class ActionListPage(FixedSlugPage):
                 FieldPanel('main_filters', heading=_('Main filters')),
                 FieldPanel('advanced_filters', heading=_('Advanced filters (hidden by default)')),
             ],
-            heading=_('Action list filters'),
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            heading=_('List filters'),
             classname='collapsible collapsed',
         ),
         MultiFieldPanel(
@@ -926,10 +934,12 @@ class ActionListPage(FixedSlugPage):
                 FieldPanel('details_main_bottom', heading=_('Main column (bottom part on mobile)')),
                 FieldPanel('details_aside', heading=_('Side column')),
             ],
-            heading=_('Action details page'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            heading=admin_term_gettext_lazy('Details page ([[T]])'),
             classname='collapsible collapsed',
         ),
-        FieldPanel('dashboard_columns', heading=_('Action dashboard columns'), classname='collapsible collapsed'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        FieldPanel('dashboard_columns', heading=_('Dashboard columns'), classname='collapsible collapsed'),
     ]
 
     graphql_fields = FixedSlugPage.graphql_fields + [
@@ -983,8 +993,10 @@ class ActionListPage(FixedSlugPage):
         return field.stream_block.remove_model_instance(instance, field)
 
     class Meta:
-        verbose_name = _('Action list page')
-        verbose_name_plural = _('Action list pages')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('List page ([[T:pl]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('List pages ([[T:pl]])')
 
 
 def indicator_list_streamfield(field_name: str):

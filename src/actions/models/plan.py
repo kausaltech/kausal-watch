@@ -56,6 +56,7 @@ from aplans.utils import (
 )
 
 from actions.permission_policy import PlanPermissionPolicy
+from content.terms import PLURAL, Concept, admin_term_gettext_lazy, term_gettext
 from indicators.models import Indicator, IndicatorLevel, RelatedIndicator
 from orgs.models import Organization
 from people.models import Person
@@ -83,7 +84,7 @@ if TYPE_CHECKING:
     from actions.models.category import CommonCategoryType
     from admin_site.models import Client, ClientPlan
     from content.models import PlanTerm, SiteGeneralContent
-    from content.terms import Concept, TermForms
+    from content.terms import TermForms
     from documentation.models import DocumentationRootPage
     from feedback.models import UserFeedback
     from indicators.models import IndicatorDimension, IndicatorLevelQuerySet
@@ -415,8 +416,10 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
     )
     actions_locked = models.BooleanField(
         default=False,
-        verbose_name=_('actions locked'),
-        help_text=_('Can actions be added and the official metadata edited?'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T:pl]] locked'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Can new [[T:pl]] be added and the official metadata edited?'),
     )
     organization: FK[Organization] = models.ForeignKey(
         Organization,
@@ -580,8 +583,10 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         on_delete=models.SET_NULL,
         related_name='primary_classification_for_plan',
-        verbose_name=_('Primary action classification'),
-        help_text=_('Used for primary navigation and grouping of actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Primary classification ([[T:pl]])'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Used for primary navigation and to group [[T:pl]]'),
     )
     secondary_action_classification = models.OneToOneField(
         'actions.CategoryType',
@@ -589,12 +594,13 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         on_delete=models.SET_NULL,
         related_name='secondary_classification_for_plan',
-        verbose_name=_('Secondary action classification'),
-        help_text=(
-            _(
-                'Leave empty unless specifically required. Action filters based on this category are displayed '
-                'more prominently than filters of other categories.',
-            )
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Secondary classification ([[T:pl]])'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_(
+            # Translators: no word for "action" on purpose, as plans use their own word.
+            'Leave empty unless specifically required. Filters based on this category are displayed '
+            'more prominently than filters of other categories.',
         ),
     )
 
@@ -602,9 +608,11 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         blank=True,
         validators=[MaxValueValidator(MAX_ACTION_DAYS_UNTIL_CONSIDERED_STALE)],
-        verbose_name=_('Days until actions considered stale'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Days until [[T:pl]] are considered stale'),
         help_text=help_text_with_default_disclaimer(
-            _('Actions not updated since this many days are considered stale.'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            admin_term_gettext_lazy('[[T:pl]] not updated in this many days are considered stale.'),
             DEFAULT_ACTION_DAYS_UNTIL_CONSIDERED_STALE,
         ),
     )
@@ -613,9 +621,13 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         blank=True,
         validators=[MaxValueValidator(365), MinValueValidator(1)],
-        verbose_name=_('Target interval in days to update actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Target interval in days within which [[T:pl]] are updated'),
         help_text=help_text_with_default_disclaimer(
-            _('A desirable time interval in days within which actions should be updated in the optimal case.'),
+            admin_term_gettext_lazy(
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                'A desirable time interval in days within which [[T:pl]] should be updated in the optimal case.'
+            ),
             DEFAULT_ACTION_UPDATE_TARGET_INTERVAL,
         ),
     )
@@ -623,9 +635,11 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         blank=True,
         validators=[MaxValueValidator(730), MinValueValidator(1)],
-        verbose_name=_('Acceptable interval in days to update actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Acceptable interval in days within which [[T:pl]] must be updated'),
         help_text=help_text_with_default_disclaimer(
-            _('A maximum time interval in days within which actions should always be updated.'),
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            admin_term_gettext_lazy('A maximum time interval in days within which [[T:pl]] should always be updated.'),
             DEFAULT_ACTION_UPDATE_ACCEPTABLE_INTERVAL,
         ),
     )
@@ -863,8 +877,10 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
 
         if self.actions.exists() and self.primary_action_classification is None:
             raise ValidationError({
-                'primary_action_classification': _(
-                    'You must create and choose a primary category type for classifying actions',
+                'primary_action_classification': term_gettext(
+                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    'You must create and choose a primary category type with which [[T:pl]] are classified',
+                    self,
                 )
             })
 
@@ -1167,6 +1183,9 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
     def _get_term_rows(self) -> dict[tuple[str, str], PlanTerm]:
         from content.terms import normalize_language
 
+        if self.pk is None:
+            # An unsaved plan has no rows yet (`create_pages` runs before the plan is saved)
+            return {}
         rows: dict[tuple[str, str], PlanTerm] | None = self.__dict__.get('_term_rows')
         if rows is None:
             rows = {(row.concept, normalize_language(row.language)): row for row in self.terms.all()}
@@ -1246,7 +1265,6 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         # Create subpages of root page
         def _dummy_function_so_makemessages_finds_strings():  # noqa: ANN202  # pyright: ignore[reportUnusedFunction]
             # This is never called
-            pgettext_lazy('Action model', 'Actions')
             _('Indicators')
             _('Privacy')
             _('Accessibility')
@@ -1264,13 +1282,58 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
                 primary_subpage = primary_root_page.get_children().type(page_model).get().specific
             except Page.DoesNotExist:
                 with translation.override(self.primary_language):
-                    primary_subpage = page_model(title=gettext(title_en), locale=primary_locale, **kwargs)
+                    if page_model is ActionListPage:
+                        title = self.get_term(Concept.ACTION, self.primary_language).label(PLURAL)
+                    else:
+                        title = gettext(title_en)
+                    primary_subpage = page_model(title=title, locale=primary_locale, **kwargs)
                     primary_root_page.add_child(instance=primary_subpage)
 
             # Create translations
+            existing_locales = set(primary_subpage.get_translations().values_list('locale_id', flat=True))
             translation_creator.create_translations(primary_subpage)
+            if page_model is ActionListPage:
+                self._title_action_list_translations(primary_subpage, skip_locales=existing_locales)
 
         return primary_root_page
+
+    def _title_action_list_translations(self, primary_page: ActionListPage, skip_locales: set[int]) -> None:
+        """
+        Give each new translation of the action list page the plan's term in its language.
+
+        Translations in `skip_locales` existed before, and their titles may have been edited since.
+
+        Translations start with the primary page's title, and Wagtail Localize publishes that revision
+        when the transaction commits. So the new title gets its own revision, published after that one.
+        It is also stored as the translation of the title segment, or Wagtail Localize would bring
+        back the primary title the next time it syncs the translation.
+        """
+        from wagtail_localize.models import StringSegment, StringTranslation, TranslationSource
+        from wagtail_localize.strings import StringValue
+
+        source, _created = TranslationSource.get_or_create_from_instance(primary_page)
+        title_segment = (
+            StringSegment.objects.select_related('string', 'context').filter(source=source, context__path='title').first()
+        )
+        for page in primary_page.get_translations().exclude(locale_id__in=skip_locales):
+            title = self.get_term(Concept.ACTION, page.locale.language_code).label(PLURAL)
+            if page.title == title:
+                continue
+            page.draft_title = page.title = title
+            page.save(update_fields=['draft_title', 'title'])
+            transaction.on_commit(page.save_revision().publish)
+            if title_segment is None:
+                continue
+            StringTranslation.objects.update_or_create(
+                translation_of=title_segment.string,
+                locale=page.locale,
+                context=title_segment.context,
+                defaults={
+                    # Wagtail Localize keeps strings as HTML
+                    'data': StringValue.from_plaintext(title).data,
+                    'translation_type': StringTranslation.TRANSLATION_TYPE_MANUAL,
+                },
+            )
 
     def is_live(self):
         now = self.now_in_local_timezone()
@@ -2281,11 +2344,13 @@ class MonitoringQualityPoint(PlanRelatedModelWithRevision, OrderedModel):
     name = models.CharField(max_length=100, verbose_name=_('name'))
     description_yes = models.CharField(
         max_length=200,
-        verbose_name=_('description when action fulfills criteria'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('description when [[T]] fulfills criteria'),
     )
     description_no = models.CharField(
         max_length=200,
-        verbose_name=_("description when action doesn't fulfill criteria"),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy("description when [[T]] doesn't fulfill criteria"),
     )
 
     plan = models.ForeignKey(

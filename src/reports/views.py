@@ -26,6 +26,7 @@ from kausal_common.auth.tokens import authenticate_from_authorization_header
 from kausal_common.users import user_or_bust
 
 from actions.models import Action, Plan
+from content.terms import term_gettext
 
 from .blocks.report_comparison_block import comparable_fields
 from .export import export_dashboard_report_for_plan
@@ -66,10 +67,13 @@ class MarkActionAsCompleteView(WagtailAdminTemplateMixin, TemplateView):
 
     def get_page_title(self):
         if self.resubmit:
-            return _('Resubmit action to report')
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            return term_gettext('Resubmit to report', self.action.plan)
         if self.complete:
-            return _('Submit action to report')
-        return _('Undo action submission')
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            return term_gettext('Submit to report', self.action.plan)
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        return _('Undo submission')
 
     def submitted_at(self) -> str | None:
         """Return the date of the submission that a resubmission replaces, formatted for display."""
@@ -89,25 +93,32 @@ class MarkActionAsCompleteView(WagtailAdminTemplateMixin, TemplateView):
 
     def get_meta_title(self):
         if self.resubmit:
-            msg = _('Confirm resubmitting action %(action)s to report %(report)s')
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext('[[T]] %(action)s: confirm resubmitting to report %(report)s', self.action.plan)
         elif self.complete:
-            msg = _('Confirm submitting action %(action)s to report %(report)s')
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext('[[T]] %(action)s: confirm submitting to report %(report)s', self.action.plan)
         else:
-            msg = _('Confirm undoing the submission of action %(action)s to report %(report)s')
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext('[[T]] %(action)s: confirm undoing the submission to report %(report)s', self.action.plan)
         return msg % {'action': self.action, 'report': report_label(self.report)}
 
     def confirmation_message(self):
         params = {'action': self.action, 'report': report_label(self.report)}
         if self.resubmit:
-            msg = _(
-                "Do you want to resubmit the action '%(action)s' to the report '%(report)s'? This replaces its "
-                'submission from %(date)s with the current data of the action.'
+            msg = term_gettext(
+                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                "[[T]] '%(action)s': resubmit to the report '%(report)s'? This replaces the submission from %(date)s "
+                'with the current data.',
+                self.action.plan,
             )
             return msg % {**params, 'date': self.submitted_at()}
         if self.complete:
-            msg = _("Do you want to submit the action '%(action)s' to the report '%(report)s'?")
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext("[[T]] '%(action)s': submit to the report '%(report)s'?", self.action.plan)
         else:
-            msg = _("Do you want to undo submitting the action '%(action)s' to the report '%(report)s'?")
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext("[[T]] '%(action)s': undo the submission to the report '%(report)s'?", self.action.plan)
         return msg % params
 
     def get_frozen_indicators(self) -> list[Indicator]:
@@ -153,11 +164,14 @@ class MarkActionAsCompleteView(WagtailAdminTemplateMixin, TemplateView):
             messages.error(request, str(e))
             return redirect(self.return_url)
         if self.resubmit:
-            msg = _("Action '%(action)s' has been resubmitted to the report '%(report)s'.")
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext("[[T]] '%(action)s' has been resubmitted to the report '%(report)s'.", self.action.plan)
         elif self.complete:
-            msg = _("Action '%(action)s' has been submitted to the report '%(report)s'.")
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext("[[T]] '%(action)s' has been submitted to the report '%(report)s'.", self.action.plan)
         else:
-            msg = _("The submission of action '%(action)s' to the report '%(report)s' has been undone.")
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            msg = term_gettext("[[T]] '%(action)s': the submission to the report '%(report)s' has been undone.", self.action.plan)
         messages.success(request, msg % {'action': self.action, 'report': report_label(self.report)})
         return redirect(self.return_url)
 

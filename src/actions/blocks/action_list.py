@@ -6,25 +6,29 @@ from grapple.models import GraphQLForeignKey, GraphQLString
 
 from actions.blocks.choosers import CategoryChooserBlock, CategoryLevelChooserBlock
 from actions.models.category import Category, CategoryLevel
+from content.terms import admin_term_gettext_lazy
 
 
 @register_streamfield_block
 class ActionHighlightsBlock(blocks.StaticBlock):
     class Meta:
-        label = _('Action highlights')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext_lazy('Highlights ([[T:pl]])')
 
 
 @register_streamfield_block
 class ActionListBlock(blocks.StructBlock):
     heading = blocks.CharBlock(
         required=False,
-        help_text=_('What heading should be used in the public UI for the Action list?'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('What heading should be used in the public UI for this list?'),
         default='',
         label=_('Heading'),
     )
     help_text = blocks.CharBlock(
         required=False,
-        help_text=_('Help text for the Action list to be shown in the public UI'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('Help text for this list to be shown in the public UI'),
         default='',
         label=_('Help text'),
     )
@@ -37,7 +41,8 @@ class ActionListBlock(blocks.StructBlock):
     )
 
     class Meta:
-        label = _('Action list')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label = admin_term_gettext_lazy('List: [[T:pl]]')
 
     graphql_fields = [
         GraphQLForeignKey('category_filter', Category),

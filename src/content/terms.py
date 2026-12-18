@@ -20,9 +20,11 @@ See kausaltech/kausal-specifications#22 for the design.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from django.utils import translation
 from django.utils.functional import lazy
@@ -31,9 +33,9 @@ from django.utils.translation import gettext_lazy as _, pgettext_lazy
 import sentry_sdk
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Generator, Mapping
 
-    from django_stubs_ext import StrOrPromise
+    from django_stubs_ext import StrOrPromise, StrPromise
 
     from actions.models.plan import Plan
 
@@ -234,6 +236,12 @@ class TermForms:
             current = specs[current].fallback if current in specs else None
         return self.forms.get(DEFAULT_FORM, '')
 
+    def html_escaped(self) -> TermForms:
+        """Return the term with its forms HTML-escaped, for filling it into markup."""
+        from django.utils.html import escape
+
+        return replace(self, forms={name: escape(value) for name, value in self.forms.items()})
+
     def all_forms(self) -> dict[str, str]:
         """Return every form the language has, fallbacks applied, in the language's order."""
         return {name: self.get(name) for name in form_specs(self.language)}
@@ -311,7 +319,9 @@ def default_term(concept: Concept, language: str | None = None) -> TermForms:
 TERM_TOKEN_RE = re.compile(r'\[\[T(?::([a-z.]+))?\]\]')
 # What may come right before a placeholder that starts a sentence: nothing but whitespace and
 # markup since the start of the message, the last line break, or sentence-ending punctuation.
-_SENTENCE_START_RE = re.compile(r'(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*$')
+# A placeholder starts a sentence, or opens a quotation: one that quotes a label or page title
+# ('set on the page "[[T:pl]]"'), which starts upper-case
+_SENTENCE_START_RE = re.compile(r'(?:(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*|(?:^|\s)["„“«»\u2018\'])$')
 
 
 def _starts_sentence(text_before: str) -> bool:
@@ -323,8 +333,13 @@ def capitalize_first(value: str) -> str:
     return value[:1].upper() + value[1:]
 
 
-def render_term_tokens(text: str, term: TermForms) -> str:
-    """Replace the term placeholders in `text` with the forms of `term`."""
+def render_term_tokens(text: str, term: TermForms, *, capitalize: bool = True) -> str:
+    """
+    Replace the term placeholders in `text` with the forms of `term`.
+
+    A placeholder that starts a sentence gets an upper-case first character, unless `capitalize`
+    is false (for model and field names, which are lower case by convention).
+    """
     if '[[' not in text:
         return text
 
@@ -334,7 +349,7 @@ def render_term_tokens(text: str, term: TermForms) -> str:
         before = text[pos : match.start()]
         parts.append(before)
         value = term.get(match.group(1) or DEFAULT_FORM)
-        if _starts_sentence(text[: match.start()]):
+        if capitalize and _starts_sentence(text[: match.start()]):
             value = capitalize_first(value)
         parts.append(value)
         pos = match.end()
@@ -351,9 +366,9 @@ def _lookup_override(plan: Plan, message: str, context: str, language: str) -> s
     return None
 
 
-def _render(message: str, plan: Plan, concept: Concept | str) -> str:
+def _render(message: str, plan: Plan, concept: Concept | str, *, capitalize: bool = True) -> str:
     language = translation.get_language() or plan.primary_language
-    return render_term_tokens(message, plan.get_term(Concept(concept), language))
+    return render_term_tokens(message, plan.get_term(Concept(concept), language), capitalize=capitalize)
 
 
 # The context, if any, comes first and the concept is keyword-only, as in Django's `pgettext`, so
@@ -371,7 +386,9 @@ def term_gettext(message: str, plan: Plan, *, concept: Concept | str = Concept.A
     return term_pgettext('', message, plan, concept=concept)
 
 
-def term_pgettext(context: str, message: str, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
+def term_pgettext(
+    context: str, message: str, plan: Plan, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True
+) -> str:
     """Like `term_gettext`, for a message with a context."""
     language = translation.get_language() or plan.primary_language
     override = _lookup_override(plan, message, context, language)
@@ -381,7 +398,7 @@ def term_pgettext(context: str, message: str, plan: Plan, *, concept: Concept | 
         translated = translation.pgettext(context, message)
     else:
         translated = translation.gettext(message)
-    return _render(translated, plan, concept)
+    return _render(translated, plan, concept, capitalize=capitalize)
 
 
 def term_ngettext(singular: str, plural: str, number: int, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
@@ -404,6 +421,107 @@ term_gettext_lazy = lazy(term_gettext, str)
 term_pgettext_lazy = lazy(term_pgettext, str)
 term_ngettext_lazy = lazy(term_ngettext, str)
 term_npgettext_lazy = lazy(term_npgettext, str)
+
+
+# --- Messages without a plan at hand -----------------------------------------------------------
+#
+# Labels and help texts of models, fields, blocks and admin menus are defined when the code is
+# loaded, long before there is a plan. The `admin_term_*` helpers fill in the term when the message
+# is shown: in an admin request, the term of the user's active admin plan (the plan the admin
+# shows); anywhere else (Celery, management commands, the public API) the default term. This is
+# the only place where the term comes from "the current plan" (or one set with `admin_terms_for`);
+# code that has a plan passes it to `term_gettext` and friends instead.
+
+
+_plan_override: ContextVar[Plan | None] = ContextVar('plan_terms_override', default=None)
+
+
+@contextmanager
+def admin_terms_for(plan: Plan) -> Generator[None]:
+    """
+    Make the `admin_term_*` helpers use `plan`'s term in this block.
+
+    For code that turns such messages into a plan's data outside of that plan's admin, such as
+    the notification texts copied into a new plan.
+    """
+    token = _plan_override.set(plan)
+    try:
+        yield
+    finally:
+        _plan_override.reset(token)
+
+
+def current_admin_plan() -> Plan | None:
+    """
+    Return the plan given to `admin_terms_for`, or the active admin plan of the request.
+
+    `AdminMiddleware` sets the active admin plan on every request of a staff user, not only on
+    admin pages: the admin's own scripts use the REST API, and their labels should match the admin.
+    """
+    from aplans.context_vars import get_admin_cache_from_context
+
+    plan = _plan_override.get()
+    if plan is not None:
+        return plan
+    cache = get_admin_cache_from_context()
+    return cache.plan if cache is not None else None
+
+
+def admin_term_gettext(message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True) -> str:
+    """Translate `message` and fill in the term of the active admin plan, or the default term."""
+    return admin_term_pgettext('', message, concept=concept, capitalize=capitalize)
+
+
+def admin_term_pgettext(context: str, message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True) -> str:
+    """Like `admin_term_gettext`, for a message with a context."""
+    plan = current_admin_plan()
+    if plan is not None:
+        return term_pgettext(context, message, plan, concept=concept, capitalize=capitalize)
+    translated = translation.pgettext(context, message) if context else translation.gettext(message)
+    return render_term_tokens(translated, default_term(Concept(concept)), capitalize=capitalize)
+
+
+def admin_term_ngettext(singular: str, plural: str, number: int, *, concept: Concept | str = Concept.ACTION) -> str:
+    """Like `admin_term_gettext`, for a message with singular and plural variants chosen by `number`."""
+    plan = current_admin_plan()
+    if plan is not None:
+        return term_ngettext(singular, plural, number, plan, concept=concept)
+    translated = translation.ngettext(singular, plural, number)
+    return render_term_tokens(translated, default_term(Concept(concept)))
+
+
+_admin_term_gettext_lazy = lazy(admin_term_gettext, str)
+_admin_term_pgettext_lazy = lazy(admin_term_pgettext, str)
+
+
+def admin_term_gettext_lazy(message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True) -> StrPromise:
+    """Like `admin_term_gettext`, but evaluated each time the message is shown."""
+    return cast('StrPromise', _admin_term_gettext_lazy(message, concept=concept, capitalize=capitalize))
+
+
+def admin_term_pgettext_lazy(
+    context: str, message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True
+) -> StrPromise:
+    """Like `admin_term_pgettext`, but evaluated each time the message is shown."""
+    return cast('StrPromise', _admin_term_pgettext_lazy(context, message, concept=concept, capitalize=capitalize))
+
+
+def render_admin_terms(
+    text: str, *, plan: Plan | None = None, concept: Concept | str = Concept.ACTION, escape: bool = False
+) -> str:
+    """
+    Fill in the term placeholders of an already translated `text` (e.g. from a template).
+
+    Uses the term of `plan`, else of the active admin plan, else the default term. With `escape`,
+    the forms are HTML-escaped, for inserting them into markup.
+    """
+    if plan is None:
+        plan = current_admin_plan()
+    language = translation.get_language() or (plan.primary_language if plan is not None else 'en')
+    term = plan.get_term(Concept(concept), language) if plan is not None else default_term(Concept(concept), language)
+    if escape:
+        term = term.html_escaped()
+    return render_term_tokens(text, term)
 
 
 # --- Admin support -----------------------------------------------------------------------------

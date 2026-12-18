@@ -9,6 +9,8 @@ from django.utils.translation import gettext_lazy as _
 
 from aplans.utils import PlanRelatedModelWithRevision
 
+from content.terms import admin_term_gettext_lazy
+
 if TYPE_CHECKING:
     from wagtail.models import Workflow
 
@@ -33,8 +35,10 @@ class PlanFeatures(PlanRelatedModelWithRevision):
     plan = models.OneToOneField('actions.Plan', related_name='features', on_delete=models.CASCADE)
     allow_images_for_actions = models.BooleanField(
         default=True,
-        verbose_name=_('Allow images for actions'),
-        help_text=_('Should custom images for individual actions be allowed'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T:pl]] can have images'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Should individual [[T:pl]] be allowed to have custom images'),
     )
     show_admin_link = models.BooleanField(
         default=False,
@@ -78,41 +82,53 @@ class PlanFeatures(PlanRelatedModelWithRevision):
     )
     has_action_identifiers = models.BooleanField(
         default=True,
-        verbose_name=_('Has action identifiers'),
-        help_text=_('Set if the plan uses meaningful action identifiers'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('[[T:pl]] have identifiers'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if [[T:pl]] in the plan are identified by meaningful identifiers'),
     )
     show_action_identifiers = models.BooleanField(
         default=True,
-        verbose_name=_('Show action identifiers'),
-        help_text=_('Set if action identifiers should be visible in the public UI'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Show identifiers ([[T:pl]])'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if [[T:pl]] should be shown with their identifiers in the public UI'),
     )
     has_action_contact_person_roles = models.BooleanField(
         default=False,
-        verbose_name=_('Action contact persons have different roles'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Contact persons have different roles ([[T:pl]])'),
         help_text=_('Set if there are separate contact persons with publishing rights and others who can only suggest changes'),
     )
     minimal_statuses = models.BooleanField(
         default=False,
+        # Translators: no word for "action" on purpose, as plans use their own word.
         verbose_name=_('Minimal statuses'),
         help_text=_(
+            # Translators: no word for "action" on purpose, as plans use their own word.
             'Set to prevent showing status-specific graphs '
             "and other elements if statuses aren't systematically used in this action plan",
         ),
     )
     has_action_official_name = models.BooleanField(
         default=False,
-        verbose_name=_('Has action official name field'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('Has official name field'),
         help_text=_('Set if the plan uses the official name field'),
     )
     has_action_lead_paragraph = models.BooleanField(
         default=True,
-        verbose_name=_('Has action lead paragraph'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        verbose_name=_('Has lead paragraph field'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
         help_text=_('Set if the plan uses the lead paragraph field'),
     )
     has_action_primary_orgs = models.BooleanField(
         default=False,
-        verbose_name=_('Has primary organizations for actions'),
-        help_text=_('Set if actions have a clear primary organization (such as multi-city plans)'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Primary organizations in use ([[T:pl]])'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Set if [[T:pl]] clearly belong to a primary organization (such as multi-city plans)'),
     )
     enable_search = models.BooleanField(
         default=True,
@@ -134,7 +150,8 @@ class PlanFeatures(PlanRelatedModelWithRevision):
         choices=OrderBy.choices,
         default=OrderBy.NONE,
         verbose_name=_('Indicator order'),
-        help_text=_('Choose how to order indicators in the action pages'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Choose how to order indicators on the pages where [[T:pl]] are shown'),
     )
     moderation_workflow: FK[Workflow | None] = models.ForeignKey(
         'wagtailcore.WorkFlow',
@@ -154,9 +171,11 @@ class PlanFeatures(PlanRelatedModelWithRevision):
     )
     output_report_action_print_layout = models.BooleanField(
         default=False,
-        verbose_name=_('Include action print layout in reports'),
-        help_text=_(
-            'In the report spreadsheet output, include a sheet with all actions in a layout optimized for printing.',
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Include [[T:pl]] in print layout in reports'),
+        help_text=admin_term_gettext_lazy(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'In the report spreadsheet output, include a sheet with all [[T:pl]] in a layout optimized for printing.',
         ),
     )
     password_protected = models.BooleanField(
@@ -172,7 +191,10 @@ class PlanFeatures(PlanRelatedModelWithRevision):
     enable_change_log = models.BooleanField(
         default=False,
         verbose_name=_('Enable change history messages'),
-        help_text=_('Prompt users to add a public change history message after editing actions, indicators, or categories.'),
+        help_text=admin_term_gettext_lazy(
+            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            'Prompt users to add a public change history message after they have edited [[T:pl]], indicators, or categories.'
+        ),
     )
     enable_community_engagement = models.BooleanField(
         default=False,
@@ -200,8 +222,10 @@ class PlanFeatures(PlanRelatedModelWithRevision):
     )
     enable_action_pdf_export_in_public_ui = models.BooleanField(
         default=False,
-        verbose_name=_('Enable PDF export of actions in public UI'),
-        help_text=_('Enable users of the public UI to export actions to PDF.'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('Enable PDF export in public UI ([[T:pl]])'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        help_text=admin_term_gettext_lazy('Enable users of the public UI to export [[T:pl]] to PDF.'),
     )
     hide_from_search_engines = models.BooleanField(
         default=False,

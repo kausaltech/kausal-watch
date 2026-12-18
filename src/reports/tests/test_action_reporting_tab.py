@@ -126,7 +126,7 @@ def test_reporting_tab_renders_the_reports(client, plan_with_pages, plan_admin_u
     content = client.get(f'/admin/actions/action/edit/{action.pk}/').content.decode()
     assert 'class="listing action-reports"' in content
     assert 'Q3 2026' in content
-    assert 'Submit action for report' in content
+    assert 'Submit for report' in content
     # The reports come after the fields that are filled in
     assert content.index('name="internal_notes"') < content.index('class="listing action-reports"')
 

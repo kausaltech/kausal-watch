@@ -60,6 +60,7 @@ class ActionContentCategoryTypeBlock(ActionContentBlockBase):  # block.details
 @register_streamfield_block
 class ActionResponsiblePartiesBlock(ActionContentBlockBase):  # block.details
     class Meta:
+        # Translators: no word for "action" on purpose, as plans use their own word.
         label = _('Responsible parties')
 
     heading = blocks.CharBlock(
@@ -139,7 +140,8 @@ class ActionTaskSectionsBlock(blocks.StreamBlock):
 class ActionTasksBlock(ActionContentBlockBase):  # block.details.custom
     sections = ActionTaskSectionsBlock(
         label=_('Sections'),
-        help_text=_('The task sections shown on the action page, in this order. Sections not listed are not shown.'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('The task sections shown on the page, in this order. Sections not listed are not shown.'),
     )
 
     graphql_fields = [
@@ -290,6 +292,7 @@ class IndicatorCausalChainBlock(blocks.StaticBlock):  # block.details.custom (in
     graphql_interfaces = (FieldBlockMetaInterface,)
 
     class Meta:
+        # Translators: no word for "action" on purpose, as plans use their own word.
         label = _('Indicator Causal Chain')
 
 

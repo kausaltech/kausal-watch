@@ -6,6 +6,7 @@ import re
 from django.contrib.auth.models import Permission
 from django.test import Client
 from django.urls import reverse
+from django.utils import translation
 from reversion.models import Version
 from wagtail.admin.admin_url_finder import AdminURLFinder
 
@@ -16,6 +17,7 @@ from actions.tests.factories import CategoryTypeFactory, PlanFactory
 from admin_site.tests.factories import ClientPlanFactory
 from admin_site.tests.utils import post_data, submenu_links
 from audit_logging.models import PlanScopedModelLogEntry
+from content.models import PlanTerm
 from people.tests.factories import PersonFactory
 
 pytestmark = pytest.mark.django_db
@@ -226,7 +228,7 @@ def test_superuser_only_fields(admin_client, superuser_client, plan_with_pages, 
 
 def test_edit_page_has_the_action_classification_tab(admin_client, plan_with_pages, plan_admin_user):
     content = admin_client.get(_edit_url(plan_admin_user, plan_with_pages)).content.decode()
-    assert 'Action classifications' in content
+    assert 'Classifications (actions)' in content
 
 
 def test_superuser_creates_a_plan(superuser_client, plan_with_client):
@@ -247,3 +249,27 @@ def test_superuser_creates_a_plan(superuser_client, plan_with_client):
     plan = Plan.objects.get(identifier='new-plan')
     assert response.status_code == 302
     assert response['Location'] == reverse('change-admin-plan', kwargs={'plan_id': plan.pk})
+
+
+def test_editing_another_plan_uses_its_term(client, plan_with_client, superuser):
+    other = PlanFactory.create(primary_language=plan_with_client.primary_language)
+    ClientPlanFactory.create(plan=other)
+    user = PersonFactory.create(general_admin_plans=[plan_with_client, other]).user
+    assert user is not None
+    client.force_login(user)
+    active = user.get_active_admin_plan()
+    inactive = other if active == plan_with_client else plan_with_client
+    for plan, forms in ((active, {'sg': 'project', 'pl': 'projects'}), (inactive, {'sg': 'strategy', 'pl': 'strategies'})):
+        PlanTerm.objects.create(plan=plan, concept='action', language=plan.primary_language, forms=forms)
+    with translation.override(inactive.primary_language):
+        content = html.unescape(client.get(_edit_url(superuser, inactive)).content.decode())
+    assert 'Classifications (strategies)' in content
+    assert 'Classifications (projects)' not in content
+    # The fields' own labels too
+    assert 'Primary classification (strategies)' in content
+    assert 'Primary classification (projects)' not in content
+    assert 'status (strategy)' in content
+    assert 'status (project)' not in content
+    # The menu still leads to the active plan's actions, under its term
+    assert '"label": "Projects"' in content
+    assert '"label": "Strategies"' not in content

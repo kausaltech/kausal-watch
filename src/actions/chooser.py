@@ -16,6 +16,7 @@ from kausal_common.datasets.models import DatasetSchema
 from kausal_common.users import user_or_bust
 
 from admin_site.scoped_choosers import ChosenFromOfferedObjectsMixin
+from content.terms import admin_term_gettext_lazy
 
 from .models.action import Action
 from .models.attributes import AttributeType
@@ -173,14 +174,17 @@ class ActionChooserViewSet(ModelChooserViewSet[Action]):
 
     icon = 'kausal-action'
     model = Action
-    page_title = _('Choose an action')
+    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+    page_title = admin_term_gettext_lazy('Choose [[T]]')
     per_page = 30
     fields = ['identifier', 'name']
 
 
 class ActionChooser(AdminChooser):
-    choose_one_text = _('Choose an action')
-    choose_another_text = _('Choose another action')
+    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+    choose_one_text = admin_term_gettext_lazy('Choose [[T]]')
+    # Translators: no word for "action" on purpose, as plans use their own word.
+    choose_another_text = _('Change selection')
     model = Action
     choose_modal_url_name = 'action_chooser:choose'
 

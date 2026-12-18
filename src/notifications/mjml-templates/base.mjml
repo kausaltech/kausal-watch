@@ -17,7 +17,7 @@
 -->
 <mjml>
     <mj-head>
-        {% if title %}<mj-title>{{ title }} | {{ site.title }}</mj-title>{% endif %}
+        {% if title %}<mj-title>{{ title|e }} | {{ site.title }}</mj-title>{% endif %}
         <mj-attributes>
             <mj-class name="link" color="{{ theme.brand_dark_color }}" />
             <mj-class name="service-title" padding="0" margin="0" />

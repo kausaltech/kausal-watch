@@ -29,6 +29,7 @@ from aplans.utils import IndirectPlanRelatedModel
 
 from actions.models import ActionContactPerson, ActionTaskContactPerson, PlanFeatures
 from admin_site.models import Client, ClientPlan
+from content.terms import admin_term_gettext_lazy
 from orgs.models import Organization
 from search.models import SearchableModel
 from users.models import User
@@ -138,7 +139,8 @@ class Person(SearchableModel[PersonQuerySet], BasePerson, IndirectPlanRelatedMod
         'actions.Action',
         through='actions.ActionContactPerson',
         blank=True,
-        verbose_name=_('contact for actions'),
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name=admin_term_gettext_lazy('contact for: [[T:pl]]'),
     )
 
     objects: ClassVar[PersonManager] = PersonManager()

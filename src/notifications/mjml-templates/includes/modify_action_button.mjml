@@ -1,3 +1,3 @@
 <mj-button align="left" href="{{ action.change_url }}">
-    <strong style="color: {{ theme.link_in_brand_bg_color }}">{% trans %}Edit action{% endtrans %}</strong>
+    <strong style="color: {{ theme.link_in_brand_bg_color }}">{% trans %}Edit{% endtrans %}</strong>
 </mj-button>

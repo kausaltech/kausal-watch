@@ -1194,7 +1194,7 @@ def test_stale_form_adding_existing_contact_person_is_rejected(plan_admin_user, 
 
     assert response.status_code == 200
     assert response.context['form'].non_field_errors() == [
-        f'{person_b} has been added to the action in the meantime. Please reload the page and try again.'
+        f'{person_b} has been added in the meantime. Please reload the page and try again.'
     ]
     assert sorted(ActionContactPerson.objects.filter(action=action).values_list('person_id', flat=True)) == sorted([
         person_a.pk,

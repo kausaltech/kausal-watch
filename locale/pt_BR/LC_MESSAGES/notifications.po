@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-30 08:50+0000\n"
+"POT-Creation-Date: 2026-12-18 14:40+0100\n"
 "PO-Revision-Date: 2026-09-28 07:51+0000\n"
 "Last-Translator: Gabriel Siqueira <gabriel.siqueira@kausal.tech>\n"
 "Language: pt_BR\n"
@@ -47,10 +47,11 @@ msgstr ""
 msgid "You are receiving this because you can approve access requests for %(plan_name)s."
 msgstr ""
 
+#. [[T]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/action_not_updated.mjml
 #: src/notifications/mjml-templates/not_enough_tasks.mjml
 #, fuzzy, python-format
-msgid "Action %(identifier)s. %(name)s"
+msgid "[[T]] %(identifier)s. %(name)s"
 msgstr "Ação %(identifier)s. %(name)s"
 
 #: src/notifications/mjml-templates/action_not_updated.mjml
@@ -114,10 +115,11 @@ msgstr ""
 msgid "If you didn't request this code, you can ignore this email."
 msgstr ""
 
+#. [[T]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/task_due_soon.mjml
 #: src/notifications/mjml-templates/task_late.mjml
 #, fuzzy, python-format
-msgid "Action %(identifier)s"
+msgid "[[T]] %(identifier)s"
 msgstr "Ação %(identifier)s"
 
 #: src/notifications/mjml-templates/task_due_soon.mjml
@@ -128,7 +130,7 @@ msgstr "Tarefas"
 
 #: src/notifications/mjml-templates/task_due_soon.mjml
 #: src/notifications/mjml-templates/updated_indicator_values_due_soon.mjml
-#, fuzzy, python-format
+#, python-format
 msgid "Due at %(due_at)s (tomorrow)"
 msgid_plural "Due at %(due_at)s (in %(days_left)s days)"
 msgstr[0] ""
@@ -136,7 +138,7 @@ msgstr[1] "Vencimento em %(due_at)s (em %(days_left)s dias)"
 
 #: src/notifications/mjml-templates/task_late.mjml
 #: src/notifications/mjml-templates/updated_indicator_values_late.mjml
-#, fuzzy, python-format
+#, python-format
 msgid "Was due at %(due_at)s (yesterday)"
 msgid_plural "Was due at %(due_at)s (%(days_late)s days ago)"
 msgstr[0] ""
@@ -174,15 +176,13 @@ msgid "Anonymous feedback"
 msgstr "Feedback anônimo"
 
 #: src/notifications/mjml-templates/includes/modify_action_button.mjml
-#, fuzzy
-msgid "Edit action"
-msgstr "Editar ação"
+msgid "Edit"
+msgstr "Editar"
 
 #: src/notifications/mjml-templates/includes/modify_indicator_button.mjml
 #, fuzzy
 msgid "Edit indicator data"
 msgstr "Processar dados do indicador"
 
-#~ msgid "Here is your sign-in code for the %(plan_name)s:"
-#~ msgstr ""
-
+#~ msgid "Edit action"
+#~ msgstr "Editar ação"
