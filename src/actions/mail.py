@@ -1,8 +1,12 @@
 from __future__ import annotations
 
 import logging
+from collections import defaultdict
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
+from django.contrib.contenttypes.models import ContentType
 from django.core.mail import EmailMessage
 from django.template.loader import render_to_string
 from django.utils.translation import override
@@ -27,11 +31,36 @@ from .models import Action
 from .moderation_recipients import get_step_reviewers
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Sequence
 
+    from actions.models import Plan
     from users.models import User
 
 logger = logging.getLogger(__name__)
+
+# While set, the per-action submission notifiers stay silent, as the batch is notified as a whole
+_submitting_in_batch: ContextVar[bool] = ContextVar('submitting_in_batch', default=False)
+
+
+@contextmanager
+def submitting_in_batch() -> Iterator[None]:
+    token = _submitting_in_batch.set(True)
+    try:
+        yield
+    finally:
+        _submitting_in_batch.reset(token)
+
+
+def valid_email_recipients(users: Iterable[User | None], profile_switch: str, *, follow_switch: bool = True) -> set[User]:
+    """Filter like Wagtail's `get_valid_recipients()`, by the given switch unless told otherwise."""
+    return {
+        user
+        for user in users
+        if user
+        and user.is_active
+        and user.email
+        and (not follow_switch or getattr(UserProfile.get_for_user(user), f'{profile_switch}_notifications'))
+    }
 
 
 def _comment(workflow_state: WorkflowState) -> str:
@@ -49,15 +78,7 @@ class DispatchingNotifierMixin(EmailNotificationMixin):
     profile_switch: ClassVar[str]
 
     def filter_email_recipients(self, users: Iterable[User | None], *, follow_switch: bool = True) -> set[User]:
-        """Filter like Wagtail's `get_valid_recipients()`, by the given switch unless told otherwise."""
-        return {
-            user
-            for user in users
-            if user
-            and user.is_active
-            and user.email
-            and (not follow_switch or getattr(UserProfile.get_for_user(user), f'{self.profile_switch}_notifications'))
-        }
+        return valid_email_recipients(users, self.profile_switch, follow_switch=follow_switch)
 
     def get_valid_recipients(self, instance, **kwargs):
         return self.filter_email_recipients(self.get_recipient_users(instance, **kwargs))
@@ -117,6 +138,8 @@ class BaseActionModeratorApprovalTaskStateEmailNotifier(DispatchingNotifierMixin
         return context
 
     def can_handle(self, instance, **kwargs):
+        if _submitting_in_batch.get():
+            return False
         return super().can_handle(instance, **kwargs) and isinstance(instance.workflow_state.content_object, Action)
 
     def __call__(self, instance=None, **kwargs):
@@ -289,3 +312,82 @@ class NonActionGroupApprovalTaskStateSubmissionEmailNotifier(GroupApprovalTaskSt
 
     def can_handle(self, instance, **kwargs):
         return super().can_handle(instance, **kwargs) and not isinstance(instance.workflow_state.content_object, Action)
+
+
+def _send_batch_emails(template: str, users: Sequence[User], context: dict[str, Any], plan: Plan) -> None:
+    # With the inbox, the dispatch has applied the settings table, which replaces Wagtail's switch
+    recipients = valid_email_recipients(users, 'submitted', follow_switch=not inbox_enabled())
+    email_sender = EmailSender(plan=plan)
+    for recipient in recipients:
+        recipient_context = {**context, 'user': recipient}
+        recipient_context['admin_url_finder'] = RecipientLinkFinder(recipient_context)
+        with override(recipient.wagtail_userprofile.get_preferred_language()):
+            subject = render_to_string(f'{template}_subject.txt', recipient_context).strip()
+            body = render_to_string(f'{template}.txt', recipient_context).strip()
+        email_sender.queue(EmailMessage(subject=subject, body=body, to=[recipient.email]))
+    try:
+        email_sender.send_all()
+    except Exception:
+        logger.exception('Failed to send notification emails for a batch of submitted actions.')
+
+
+def _batch_email_sender(template: str, context: dict[str, Any], plan: Plan) -> Callable[[Sequence[User]], None]:
+    def send(users: Sequence[User]) -> None:
+        _send_batch_emails(template, users, context, plan)
+
+    return send
+
+
+def notify_batch_submission(plan: Plan, actions: Sequence[Action], user: User) -> None:
+    """Notify each reviewer once about the actions of a batch they review, and confirm the batch to the sender."""
+    content_type = ContentType.objects.get_for_model(Action)
+    workflow_states = WorkflowState.objects.filter(
+        status=WorkflowState.STATUS_IN_PROGRESS,
+        base_content_type=content_type,
+        object_id__in=[str(action.pk) for action in actions],
+    ).select_related('current_task_state__task')
+    by_pk = {action.pk: action for action in actions}
+    # Per step, the actions that each reviewer reviews there
+    reviewed: dict[int, dict[int, list[Action]]] = defaultdict(lambda: defaultdict(list))
+    reviewers: dict[int, User] = {}
+    steps: dict[int, str] = {}
+    for workflow_state in workflow_states:
+        task_state = workflow_state.current_task_state
+        if task_state is None:
+            continue
+        steps[task_state.task.pk] = task_state.task.name
+        action = by_pk[int(workflow_state.object_id)]
+        for reviewer in get_step_reviewers(task_state, exclude=user):
+            reviewers[reviewer.pk] = reviewer
+            reviewed[task_state.task.pk][reviewer.pk].append(action)
+
+    for task_id, per_reviewer in reviewed.items():
+        # Reviewers of the same actions share one notification
+        groups: dict[tuple[int, ...], list[User]] = defaultdict(list)
+        for reviewer_pk, reviewer_actions in per_reviewer.items():
+            groups[tuple(action.pk for action in reviewer_actions)].append(reviewers[reviewer_pk])
+        for action_pks, users in groups.items():
+            group_actions = [by_pk[pk] for pk in action_pks]
+            context = {'actions': group_actions, 'plan': plan, 'submitter': user, 'step_name': steps[task_id]}
+            dispatch(
+                InboxNotification.Type.ACTION_SUBMITTED,
+                users,
+                send_email=_batch_email_sender('actions/notifications/batch_submitted', context, plan),
+                obj=group_actions,
+                plan=plan,
+                actor=user,
+                submitter=user,
+                step_name=steps[task_id],
+            )
+
+    step_name = next(iter(steps.values())) if len(steps) == 1 else ''
+    context = {'actions': list(actions), 'plan': plan, 'step_name': step_name}
+    dispatch(
+        InboxNotification.Type.ACTION_SUBMISSION_RECEIVED,
+        [user],
+        send_email=_batch_email_sender('actions/notifications/batch_submission_received', context, plan),
+        obj=list(actions),
+        plan=plan,
+        submitter=user,
+        step_name=step_name,
+    )

@@ -1,0 +1,13 @@
+{% extends 'wagtailadmin/notifications/base.txt' %}
+{% load wagtailadmin_tags i18n %}
+{% base_url_setting default="" as base_url %}
+
+{% block content %}
+{% blocktrans trimmed count count=actions|length with task=step_name|safe name=submitter.get_full_name|default:submitter.email|safe %}
+    {{ name }} has submitted {{ count }} action for approval to moderation stage "{{ task }}". You can edit it here:
+{% plural %}
+    {{ name }} has submitted {{ count }} actions for approval to moderation stage "{{ task }}". You can edit them here:
+{% endblocktrans %}
+{% for action in actions %}{% admin_edit_url action user as edit_url %}
+- {{ action|safe }}{% if edit_url %}: {{ base_url }}{{ edit_url }}{% endif %}{% endfor %}
+{% endblock %}

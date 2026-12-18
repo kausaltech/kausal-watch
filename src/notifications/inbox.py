@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 from django.conf import settings
@@ -28,7 +29,7 @@ ARRIVE_READ = frozenset({InboxNotification.Type.ACTION_SUBMISSION_RECEIVED})
 def notify(
     recipients: Iterable[User],
     type: InboxNotification.Type,
-    obj: Model,
+    obj: Model | Sequence[Model],
     *,
     plan: Plan | None = None,
     actor: User | None = None,
@@ -36,7 +37,10 @@ def notify(
     submitter: User | None = None,
     step_name: str = '',
 ) -> list[InboxNotification]:
-    content_type = ContentType.objects.get_for_model(obj)
+    objects = list(obj) if isinstance(obj, Sequence) else [obj]
+    first = objects[0]
+    items = [{'id': o.pk, 'title': str(o)[:1000]} for o in objects] if len(objects) > 1 else []
+    content_type = ContentType.objects.get_for_model(first)
     read_at = timezone.now() if type in ARRIVE_READ else None
     unique_recipients = {user.pk: user for user in recipients if actor is None or user.pk != actor.pk}
     return InboxNotification.objects.bulk_create(
@@ -45,8 +49,9 @@ def notify(
             plan=plan,
             type=type,
             content_type=content_type,
-            object_id=str(obj.pk),
-            object_title=str(obj)[:1000],
+            object_id='' if items else str(first.pk),
+            object_title=str(first)[:1000],
+            items=items,
             actor=actor,
             comment=comment,
             submitter=submitter,
