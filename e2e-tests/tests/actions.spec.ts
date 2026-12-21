@@ -61,8 +61,8 @@ test.describe('Test admin after customizing Action term', () => {
 
   test('List actions', async ({ page }) => {
     await setActionTerm(page, 'strategy');
-    // The menu item uses the plan's term; the list's filter box (extensions client) does not yet
+    // Both the menu item and the list's filter box (extensions client) use the plan's term
     await page.getByRole('link', { name: 'Strategies', exact: true }).click();
-    await expect(page.getByLabel('Filter actions')).toBeVisible();
+    await expect(page.getByLabel('Filter strategies')).toBeVisible();
   });
 })
