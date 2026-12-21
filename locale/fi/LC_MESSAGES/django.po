@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-21 17:51+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -557,6 +557,14 @@ msgstr "Alle %d päivää"
 msgid "Over %d days"
 msgstr "Yli %d päivää"
 
+#: src/actions/action_table.py src/actions/attributes.py
+msgid "A field used in this draft no longer exists. The field and its value have been removed from the draft."
+msgstr "Tässä luonnoksessa käytettyä kenttää ei enää ole. Kenttä ja sen arvo on poistettu luonnoksesta."
+
+#: src/actions/action_table.py src/actions/attributes.py
+msgid "A choice option used in this draft no longer exists. The selection has been cleared."
+msgstr "Tässä luonnoksessa käytettyä valintavaihtoehtoa ei enää ole. Valinta on tyhjennetty."
+
 #: src/actions/api.py
 msgid "Organization occurs multiple times as responsible party"
 msgstr "Sama organisaatio toistuu vastuutahona"
@@ -571,7 +579,7 @@ msgstr "Sama henkilö toistuu yhteyshenkilönä"
 msgid "Unknown attribute type"
 msgstr "ominaisuustyyppi"
 
-#: src/actions/api.py src/actions/models/attributes.py
+#: src/actions/api.py src/actions/drafts.py src/actions/models/attributes.py
 msgid "This choice option is archived and cannot be selected as a new value."
 msgstr "Tämä valintavaihtoehto on arkistoitu, eikä sitä voi valita uudeksi arvoksi."
 
@@ -584,7 +592,7 @@ msgstr "Toinen käyttäjä on sillä välin muokannut osaa muokatuista kohteista
 msgid "Identifier must be set"
 msgstr "Tunniste pitää asettaa"
 
-#: src/actions/api.py
+#: src/actions/api.py src/actions/drafts.py
 msgid "Identifier already exists"
 msgstr "Tunniste on jo olemassa"
 
@@ -733,10 +741,6 @@ msgid "Choice option '%s' has been restored."
 msgstr "Valintavaihtoehto \"%s\" on palautettu."
 
 #: src/actions/attributes.py
-msgid "A choice option used in this draft no longer exists. The selection has been cleared."
-msgstr "Tässä luonnoksessa käytettyä valintavaihtoehtoa ei enää ole. Valinta on tyhjennetty."
-
-#: src/actions/attributes.py
 #, python-format
 msgid "%(attribute_type)s (choice)"
 msgstr "%(attribute_type)s (valinta)"
@@ -750,10 +754,6 @@ msgstr "%(attribute_type)s (teksti)"
 #, python-format
 msgid "%(attribute_type)s"
 msgstr "%(attribute_type)s"
-
-#: src/actions/attributes.py
-msgid "A field used in this draft no longer exists. The field and its value have been removed from the draft."
-msgstr "Tässä luonnoksessa käytettyä kenttää ei enää ole. Kenttä ja sen arvo on poistettu luonnoksesta."
 
 #: src/actions/blocks/__init__.py src/actions/blocks/action_content.py
 #: src/actions/blocks/action_content_blocks.py
@@ -1331,6 +1331,153 @@ msgstr "Suunnittelu"
 #: src/actions/defaults.py
 msgid "Implementation"
 msgstr "Toteutus"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "Person %(id)d is not available in this plan."
+msgid "[[T]] %(id)d does not exist in this plan."
+msgstr "Henkilö %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change \"%(action)s\"."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "You are now viewing the site as %(user)s."
+msgid "You may not change the field \"%(field)s\"."
+msgstr "Käytät sivustoa nyt käyttäjänä %(user)s."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The field could not be read."
+msgid "The field \"%(field)s\" cannot be changed here."
+msgstr "Kenttää ei voitu lukea."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "Person %(id)d is not available in this plan."
+msgid "%(id)d is not available in this plan."
+msgstr "Henkilö %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "Person %(id)d is not available in this plan."
+msgid "%(pk)s is not available in this plan."
+msgstr "Henkilö %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "Set if report cannot be changed anymore"
+msgid "Category type %(id)d cannot be changed here."
+msgstr "Aseta jos raporttia ei voi enää muuttaa"
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change the categories of type \"%(type)s\"."
+msgstr ""
+
+#: src/actions/drafts.py
+#, python-format
+msgid "Only one category of type \"%(type)s\" can be chosen."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The report %s does not belong to this plan."
+msgid "A category does not belong to the type \"%(type)s\"."
+msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\" is no longer available."
+msgid "%(role)s is not a valid role."
+msgstr "\"%(title)s\" ei ole enää saatavilla."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "%(id)d occurs more than once."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "You do not have permission to change contact persons with role \"%(role)s\" on \"%(action)s\"."
+msgid "You do not have permission to change the role \"%(role)s\" on \"%(action)s\"."
+msgstr "Sinulla ei ole oikeutta muuttaa roolin \"%(role)s\" yhteyshenkilöitä kohteessa \"%(action)s\"."
+
+#: src/actions/drafts.py
+msgid "You may not change this field."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "Organization %(id)d is not available in this plan."
+msgid "Attribute type %(id)d does not exist in this plan."
+msgstr "Organisaatio %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The report %s does not belong to this plan."
+msgid "Task %(id)s does not belong to \"%(action)s\"."
+msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+
+#: src/actions/drafts.py
+msgid "An assignee occurs more than once."
+msgstr ""
+
+#: src/actions/drafts.py
+msgid "Tasks have no assignees in this plan."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "This field cannot be customized."
+msgid "This field cannot be changed here."
+msgstr "Tätä kenttää ei voi mukauttaa."
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Access requests"
+msgid "A choice is required."
+msgstr "Pääsypyynnöt"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Email required"
+msgid "A text is required."
+msgstr "Sähköpostiosoite pakollinen"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "The form \"%(name)s\" is required."
+msgid "A number is required."
+msgstr "Muoto \"%(name)s\" on pakollinen."
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Enter a valid hostname."
+msgid "Enter a number."
+msgstr "Syötä sallittu hostname."
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Categories as assigned"
+msgid "Categories are required."
+msgstr "Kategoriat sellaisinaan"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "The report %s does not belong to this plan."
+msgid "A category does not belong to the type of this field."
+msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "The report %s does not belong to this plan."
+msgid "The choice does not belong to this field."
+msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
 
 #: src/actions/models/action.py
 msgid "primary organization"
@@ -3471,6 +3618,41 @@ msgstr "Vedä"
 #, python-format
 msgid "Item %(index)s of %(total)s"
 msgstr "Kohde %(index)s / %(total)s"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submission_received.txt
+#, fuzzy, python-format
+#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgid "Your %(count)s [[T]] has been submitted for moderation. You will be notified when it has been reviewed:"
+msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation. You will be notified when they have been reviewed:"
+msgstr[0] "%(model_name)s \"%(title)s\" on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Saat ilmoituksen, kun se on käsitelty."
+msgstr[1] "%(model_name)s \"%(title)s\" on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Saat ilmoituksen, kun se on käsitelty."
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submission_received_subject.txt
+#, fuzzy, python-format
+#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+msgid "Your %(count)s [[T]] has been submitted for moderation"
+msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation"
+msgstr[0] "%(model_name)s \"%(title)s\" on lähetetty moderointiin"
+msgstr[1] "%(model_name)s \"%(title)s\" on lähetetty moderointiin"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submitted.txt
+#, fuzzy, python-format
+#| msgid "The page \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
+msgid "%(name)s has submitted %(count)s [[T]] for approval to moderation stage \"%(task)s\". You can edit it here:"
+msgid_plural "%(name)s has submitted %(count)s [[T:pl]] for approval to moderation stage \"%(task)s\". You can edit them here:"
+msgstr[0] "Sivu \"%(title)s\" on lähetetty hyväksyttäväksi katselmointivaiheeseen \"%(task)s\"."
+msgstr[1] "Sivu \"%(title)s\" on lähetetty hyväksyttäväksi katselmointivaiheeseen \"%(task)s\"."
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submitted_subject.txt
+#, fuzzy, python-format
+msgid "%(count)s [[T]] has been submitted for approval in moderation stage \"%(task)s\""
+msgid_plural "%(count)s [[T:pl]] have been submitted for approval in moderation stage \"%(task)s\""
+msgstr[0] "%(model_name)s '%(object)s' poistettu."
+msgstr[1] "%(model_name)s '%(object)s' poistettu."
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
@@ -6376,6 +6558,30 @@ msgstr "\"%(title)s\" vedettiin pois tarkastuksesta vaiheessa \"%(step)s\"."
 msgid "\"%(title)s\" was withdrawn from review."
 msgstr "\"%(title)s\" vedettiin pois tarkastuksesta."
 
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+msgid "\"%(title)s\" and %(count)d other, submitted by %(submitter)s, are waiting for your review."
+msgid_plural "\"%(title)s\" and %(count)d others, submitted by %(submitter)s, are waiting for your review."
+msgstr[0] "\"%(title)s\" odottaa tarkastustasi. Lähettäjä: %(submitter)s."
+msgstr[1] "\"%(title)s\" odottaa tarkastustasi. Lähettäjä: %(submitter)s."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\" is waiting for your review."
+msgid "\"%(title)s\" and %(count)d other are waiting for your review."
+msgid_plural "\"%(title)s\" and %(count)d others are waiting for your review."
+msgstr[0] "\"%(title)s\" odottaa tarkastustasi."
+msgstr[1] "\"%(title)s\" odottaa tarkastustasi."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\" was received and is waiting for review."
+msgid "\"%(title)s\" and %(count)d other were received and are waiting for review."
+msgid_plural "\"%(title)s\" and %(count)d others were received and are waiting for review."
+msgstr[0] "\"%(title)s\" vastaanotettiin ja odottaa tarkastusta."
+msgstr[1] "\"%(title)s\" vastaanotettiin ja odottaa tarkastusta."
+
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
 msgstr "Saapuneet"
@@ -6623,6 +6829,10 @@ msgstr "Vedetty pois tarkastuksesta"
 #: src/notifications/models.py
 msgid "recipient"
 msgstr "vastaanottaja"
+
+#: src/notifications/models.py
+msgid "items"
+msgstr ""
 
 #: src/notifications/models.py
 msgid "actor"
@@ -9357,10 +9567,6 @@ msgstr "Kopioi tunniste"
 
 #, fuzzy, python-format
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
-#~ msgstr "%(model_name)s '%(object)s' poistettu."
-
-#, fuzzy, python-format
-#~ msgid "The page \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
 #~ msgstr "%(model_name)s '%(object)s' poistettu."
 
 #, fuzzy, python-format
