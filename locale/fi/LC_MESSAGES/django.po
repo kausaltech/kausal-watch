@@ -1334,150 +1334,123 @@ msgstr "Toteutus"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Person %(id)d is not available in this plan."
+#, python-format
 msgid "[[T]] %(id)d does not exist in this plan."
-msgstr "Henkilö %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+msgstr "[[T]] %(id)d ei kuulu tähän suunnitelmaan."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "You may not change \"%(action)s\"."
-msgstr ""
+msgstr "Et voi muuttaa kohdetta \"%(action)s\"."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "You are now viewing the site as %(user)s."
+#, python-format
 msgid "You may not change the field \"%(field)s\"."
-msgstr "Käytät sivustoa nyt käyttäjänä %(user)s."
+msgstr "Et voi muuttaa kenttää \"%(field)s\"."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "The field could not be read."
+#, python-format
 msgid "The field \"%(field)s\" cannot be changed here."
-msgstr "Kenttää ei voitu lukea."
+msgstr "Kenttää \"%(field)s\" ei voi muuttaa tässä."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Person %(id)d is not available in this plan."
+#, python-format
 msgid "%(id)d is not available in this plan."
-msgstr "Henkilö %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+msgstr "%(id)d ei ole käytettävissä tässä suunnitelmassa."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Person %(id)d is not available in this plan."
+#, python-format
 msgid "%(pk)s is not available in this plan."
-msgstr "Henkilö %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+msgstr "%(pk)s ei ole käytettävissä tässä suunnitelmassa."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Set if report cannot be changed anymore"
+#, python-format
 msgid "Category type %(id)d cannot be changed here."
-msgstr "Aseta jos raporttia ei voi enää muuttaa"
+msgstr "Luokan tyyppiä %(id)d ei voi muuttaa tässä."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "You may not change the categories of type \"%(type)s\"."
-msgstr ""
+msgstr "Et voi muuttaa tyypin \"%(type)s\" luokkia."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "Only one category of type \"%(type)s\" can be chosen."
-msgstr ""
+msgstr "Tyypistä \"%(type)s\" voi valita vain yhden luokan."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "The report %s does not belong to this plan."
+#, python-format
 msgid "A category does not belong to the type \"%(type)s\"."
-msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+msgstr "Luokka ei kuulu tyyppiin \"%(type)s\"."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\" is no longer available."
+#, python-format
 msgid "%(role)s is not a valid role."
-msgstr "\"%(title)s\" ei ole enää saatavilla."
+msgstr "%(role)s ei ole kelvollinen rooli."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "%(id)d occurs more than once."
-msgstr ""
+msgstr "%(id)d esiintyy useammin kuin kerran."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "You do not have permission to change contact persons with role \"%(role)s\" on \"%(action)s\"."
+#, python-format
 msgid "You do not have permission to change the role \"%(role)s\" on \"%(action)s\"."
-msgstr "Sinulla ei ole oikeutta muuttaa roolin \"%(role)s\" yhteyshenkilöitä kohteessa \"%(action)s\"."
+msgstr "Sinulla ei ole oikeutta muuttaa roolia \"%(role)s\" kohteessa \"%(action)s\"."
 
 #: src/actions/drafts.py
 msgid "You may not change this field."
-msgstr ""
+msgstr "Et voi muuttaa tätä kenttää."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Organization %(id)d is not available in this plan."
+#, python-format
 msgid "Attribute type %(id)d does not exist in this plan."
-msgstr "Organisaatio %(id)d ei ole käytettävissä tässä toimenpideohjelmassa."
+msgstr "Kenttätyyppiä %(id)d ei ole tässä suunnitelmassa."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "The report %s does not belong to this plan."
+#, python-format
 msgid "Task %(id)s does not belong to \"%(action)s\"."
-msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+msgstr "Tehtävä %(id)s ei kuulu kohteeseen \"%(action)s\"."
 
 #: src/actions/drafts.py
 msgid "An assignee occurs more than once."
-msgstr ""
+msgstr "Sama vastuutaho on valittu useammin kuin kerran."
 
 #: src/actions/drafts.py
 msgid "Tasks have no assignees in this plan."
-msgstr ""
+msgstr "Tämän suunnitelman tehtävillä ei ole vastuutahoja."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "This field cannot be customized."
 msgid "This field cannot be changed here."
-msgstr "Tätä kenttää ei voi mukauttaa."
+msgstr "Tätä kenttää ei voi muuttaa tässä."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Access requests"
 msgid "A choice is required."
-msgstr "Pääsypyynnöt"
+msgstr "Valinta on pakollinen."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Email required"
 msgid "A text is required."
-msgstr "Sähköpostiosoite pakollinen"
+msgstr "Teksti on pakollinen."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "The form \"%(name)s\" is required."
 msgid "A number is required."
-msgstr "Muoto \"%(name)s\" on pakollinen."
+msgstr "Luku on pakollinen."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Enter a valid hostname."
 msgid "Enter a number."
-msgstr "Syötä sallittu hostname."
+msgstr "Syötä luku."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Categories as assigned"
 msgid "Categories are required."
-msgstr "Kategoriat sellaisinaan"
+msgstr "Luokat ovat pakollisia."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "The report %s does not belong to this plan."
 msgid "A category does not belong to the type of this field."
-msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+msgstr "Luokka ei kuulu tämän kentän tyyppiin."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "The report %s does not belong to this plan."
 msgid "The choice does not belong to this field."
-msgstr "Raportti %s ei kuulu tähän suunnitelmaan."
+msgstr "Valinta ei kuulu tähän kenttään."
 
 #: src/actions/models/action.py
 msgid "primary organization"
@@ -3621,38 +3594,35 @@ msgstr "Kohde %(index)s / %(total)s"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submission_received.txt
-#, fuzzy, python-format
-#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+#, python-format
 msgid "Your %(count)s [[T]] has been submitted for moderation. You will be notified when it has been reviewed:"
 msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation. You will be notified when they have been reviewed:"
-msgstr[0] "%(model_name)s \"%(title)s\" on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Saat ilmoituksen, kun se on käsitelty."
-msgstr[1] "%(model_name)s \"%(title)s\" on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Saat ilmoituksen, kun se on käsitelty."
+msgstr[0] "Lähettämäsi [[T]] on lähetetty moderoitavaksi. Saat ilmoituksen, kun se on käsitelty:"
+msgstr[1] "Lähettämäsi [[T:pl]] (%(count)s kpl) on lähetetty moderoitavaksi. Saat ilmoituksen, kun ne on käsitelty:"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submission_received_subject.txt
-#, fuzzy, python-format
-#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+#, python-format
 msgid "Your %(count)s [[T]] has been submitted for moderation"
 msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation"
-msgstr[0] "%(model_name)s \"%(title)s\" on lähetetty moderointiin"
-msgstr[1] "%(model_name)s \"%(title)s\" on lähetetty moderointiin"
+msgstr[0] "Lähettämäsi [[T]] on lähetetty moderoitavaksi"
+msgstr[1] "Lähettämäsi [[T:pl]] (%(count)s kpl) on lähetetty moderoitavaksi"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submitted.txt
-#, fuzzy, python-format
-#| msgid "The page \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
+#, python-format
 msgid "%(name)s has submitted %(count)s [[T]] for approval to moderation stage \"%(task)s\". You can edit it here:"
 msgid_plural "%(name)s has submitted %(count)s [[T:pl]] for approval to moderation stage \"%(task)s\". You can edit them here:"
-msgstr[0] "Sivu \"%(title)s\" on lähetetty hyväksyttäväksi katselmointivaiheeseen \"%(task)s\"."
-msgstr[1] "Sivu \"%(title)s\" on lähetetty hyväksyttäväksi katselmointivaiheeseen \"%(task)s\"."
+msgstr[0] "[[T]] on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Lähettäjä: %(name)s. Voit muokata sitä täällä:"
+msgstr[1] "[[T:pl]] (%(count)s kpl) on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\". Lähettäjä: %(name)s. Voit muokata niitä täällä:"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submitted_subject.txt
-#, fuzzy, python-format
+#, python-format
 msgid "%(count)s [[T]] has been submitted for approval in moderation stage \"%(task)s\""
 msgid_plural "%(count)s [[T:pl]] have been submitted for approval in moderation stage \"%(task)s\""
-msgstr[0] "%(model_name)s '%(object)s' poistettu."
-msgstr[1] "%(model_name)s '%(object)s' poistettu."
+msgstr[0] "[[T]] on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\""
+msgstr[1] "[[T:pl]] (%(count)s kpl) on lähetetty hyväksyttäväksi moderointivaiheeseen \"%(task)s\""
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
@@ -6559,28 +6529,25 @@ msgid "\"%(title)s\" was withdrawn from review."
 msgstr "\"%(title)s\" vedettiin pois tarkastuksesta."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+#, python-format
 msgid "\"%(title)s\" and %(count)d other, submitted by %(submitter)s, are waiting for your review."
 msgid_plural "\"%(title)s\" and %(count)d others, submitted by %(submitter)s, are waiting for your review."
-msgstr[0] "\"%(title)s\" odottaa tarkastustasi. Lähettäjä: %(submitter)s."
-msgstr[1] "\"%(title)s\" odottaa tarkastustasi. Lähettäjä: %(submitter)s."
+msgstr[0] "\"%(title)s\" ja %(count)d muu odottavat tarkastustasi. Lähettäjä: %(submitter)s."
+msgstr[1] "\"%(title)s\" ja %(count)d muuta odottavat tarkastustasi. Lähettäjä: %(submitter)s."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\" is waiting for your review."
+#, python-format
 msgid "\"%(title)s\" and %(count)d other are waiting for your review."
 msgid_plural "\"%(title)s\" and %(count)d others are waiting for your review."
-msgstr[0] "\"%(title)s\" odottaa tarkastustasi."
-msgstr[1] "\"%(title)s\" odottaa tarkastustasi."
+msgstr[0] "\"%(title)s\" ja %(count)d muu odottavat tarkastustasi."
+msgstr[1] "\"%(title)s\" ja %(count)d muuta odottavat tarkastustasi."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\" was received and is waiting for review."
+#, python-format
 msgid "\"%(title)s\" and %(count)d other were received and are waiting for review."
 msgid_plural "\"%(title)s\" and %(count)d others were received and are waiting for review."
-msgstr[0] "\"%(title)s\" vastaanotettiin ja odottaa tarkastusta."
-msgstr[1] "\"%(title)s\" vastaanotettiin ja odottaa tarkastusta."
+msgstr[0] "\"%(title)s\" ja %(count)d muu vastaanotettiin ja odottavat tarkastusta."
+msgstr[1] "\"%(title)s\" ja %(count)d muuta vastaanotettiin ja odottavat tarkastusta."
 
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
@@ -6832,7 +6799,7 @@ msgstr "vastaanottaja"
 
 #: src/notifications/models.py
 msgid "items"
-msgstr ""
+msgstr "kohteet"
 
 #: src/notifications/models.py
 msgid "actor"
