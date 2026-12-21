@@ -1,5 +1,5 @@
 """
-The term form in the plan's site settings: each concept's term in each plan language.
+The term form in the plan's site settings: the term of each concept in `EDITABLE_CONCEPTS` in each plan language.
 
 Only superusers (Kausal staff) see and change it (plan decision D8). Leaving every form of a
 concept empty in a language removes the plan's own term there, so the plan's preset applies again.
@@ -37,6 +37,12 @@ from content.terms import (
 
 if TYPE_CHECKING:
     from actions.models.plan import Plan
+
+# The concepts whose term the form offers: those whose strings have been rewritten to use the
+# term (plan phase 4.1). Other concepts keep only their preset until their strings are rewritten,
+# so that a custom term cannot be entered where the admin and emails would ignore it. Their stored
+# terms, if any, still apply where code reads them.
+EDITABLE_CONCEPTS: tuple[Concept, ...] = (Concept.ACTION,)
 
 
 def term_field_name(concept: Concept, language: str, form: str) -> str:
@@ -83,7 +89,7 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         assert self.plan is not None
         existing = {(row.concept, normalize_language(row.language)): row for row in self.plan.terms.all()}
         for language in plan_languages(self.plan):
-            for concept in Concept:
+            for concept in EDITABLE_CONCEPTS:
                 row = existing.get((str(concept), normalize_language(language)))
                 for spec in form_specs(language).values():
                     self.fields[term_field_name(concept, language, spec.name)] = forms.CharField(
@@ -115,7 +121,7 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         assert self.plan is not None
         stored = {(row.concept, normalize_language(row.language)): row for row in PlanTerm.objects.filter(plan=self.plan)}
         for language in plan_languages(self.plan):
-            for concept in Concept:
+            for concept in EDITABLE_CONCEPTS:
                 if not self.term_changed(concept, language):
                     continue
                 if self.changed_since_shown(concept, language, stored.get((str(concept), normalize_language(language)))):
@@ -191,7 +197,7 @@ class SiteGeneralContentForm(WatchAdminModelForm[SiteGeneralContent]):
         assert self.plan is not None
         existing = {(row.concept, normalize_language(row.language)): row for row in PlanTerm.objects.filter(plan=self.plan)}
         for language in plan_languages(self.plan):
-            for concept in Concept:
+            for concept in EDITABLE_CONCEPTS:
                 if not self.term_changed(concept, language):
                     continue
                 row = existing.get((str(concept), normalize_language(language)))
@@ -279,12 +285,12 @@ def _script_data(form: SiteGeneralContentForm, plan: Plan) -> dict[str, Any]:
                 'base': _base_language_code(plan, language),
             }
             for language in languages
-            for concept in Concept
+            for concept in EDITABLE_CONCEPTS
         ],
         'presets': {
             language: {
                 str(concept): {preset: preset_term(concept, preset, language).all_forms() for preset in PRESETS[concept]}
-                for concept in Concept
+                for concept in EDITABLE_CONCEPTS
             }
             for language in languages
         },
@@ -316,7 +322,7 @@ class PlanTermsPanel(Panel):
 
         def _language_block(self, form: SiteGeneralContentForm, plan: Plan, language: str) -> LanguageBlock:
             rows = []
-            for concept in Concept:
+            for concept in EDITABLE_CONCEPTS:
                 entered = form.entered_forms(concept, language)
                 fallback, fallback_label = _fallback_term(form, plan, concept, language)
                 if any(entered.values()):

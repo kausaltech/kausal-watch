@@ -54,6 +54,20 @@ def test_term_fields_are_only_for_superusers(plan, superuser):
     assert _field(Concept.ACTION, 'fi', 'pl') in form.fields
 
 
+def test_only_concepts_with_rewritten_strings_are_offered(plan, superuser):
+    # A stored term of a concept the form does not offer survives saving the form
+    PlanTerm.objects.create(plan=plan, concept=Concept.INDICATOR, language='fi', forms={'sg': 'KPI', 'pl': 'KPI:t'})
+    form = _form(plan, superuser, {_field(Concept.ACTION, 'de', 'sg'): 'Projekt', _field(Concept.ACTION, 'de', 'pl'): 'Projekte'})
+    for concept in (Concept.ACTION_TASK, Concept.INDICATOR, Concept.ORGANIZATION):
+        assert _field(concept, 'fi', 'sg') not in form.fields
+    assert form.is_valid(), form.errors
+    form.save()
+    assert set(PlanTerm.objects.filter(plan=plan).values_list('concept', 'language')) == {('action', 'de'), ('indicator', 'fi')}
+    assert PlanTerm.objects.get(plan=plan, concept='indicator').forms == {'sg': 'KPI', 'pl': 'KPI:t'}
+    plan.refresh_from_db()
+    assert plan.get_term(Concept.INDICATOR, 'fi').plural == 'KPI:t'
+
+
 def test_saving_creates_updates_and_deletes_terms(plan, superuser):
     form = _form(
         plan,
@@ -61,20 +75,20 @@ def test_saving_creates_updates_and_deletes_terms(plan, superuser):
         {
             _field(Concept.ACTION, 'de', 'sg'): 'Projekt',
             _field(Concept.ACTION, 'de', 'pl'): 'Projekte',
-            _field(Concept.INDICATOR, 'fi', 'sg'): 'KPI',
-            _field(Concept.INDICATOR, 'fi', 'pl'): 'KPI:t',
+            _field(Concept.ACTION, 'fi', 'sg'): 'hanke',
+            _field(Concept.ACTION, 'fi', 'pl'): 'hankkeet',
         },
     )
     assert form.is_valid(), form.errors
     form.save()
     rows = {(row.concept, row.language): row.forms for row in PlanTerm.objects.filter(plan=plan)}
-    assert rows == {('action', 'de'): {'sg': 'Projekt', 'pl': 'Projekte'}, ('indicator', 'fi'): {'sg': 'KPI', 'pl': 'KPI:t'}}
+    assert rows == {('action', 'de'): {'sg': 'Projekt', 'pl': 'Projekte'}, ('action', 'fi'): {'sg': 'hanke', 'pl': 'hankkeet'}}
     assert plan.get_term(Concept.ACTION, 'de').plural == 'Projekte'
 
     # The stored values come back as initial values; emptying a concept removes its term
     unbound = _form_class()(instance=plan.general_content, plan=plan, for_user=superuser)
     assert unbound[_field(Concept.ACTION, 'de', 'sg')].value() == 'Projekt'
-    form = _form(plan, superuser, {_field(Concept.INDICATOR, 'fi', 'sg'): '', _field(Concept.INDICATOR, 'fi', 'pl'): ''})
+    form = _form(plan, superuser, {_field(Concept.ACTION, 'fi', 'sg'): '', _field(Concept.ACTION, 'fi', 'pl'): ''})
     assert form.is_valid(), form.errors
     form.save()
     assert set(PlanTerm.objects.filter(plan=plan).values_list('concept', 'language')) == {('action', 'de')}
@@ -86,13 +100,13 @@ def test_partial_and_invalid_terms_are_rejected(plan, superuser):
         superuser,
         {
             _field(Concept.ACTION, 'de', 'sg'): 'Projekt',
-            _field(Concept.ACTION_TASK, 'fi', 'sg'): 'teh%tävä',
-            _field(Concept.ACTION_TASK, 'fi', 'pl'): 'tehtävät',
+            _field(Concept.ACTION, 'fi', 'sg'): 'han%ke',
+            _field(Concept.ACTION, 'fi', 'pl'): 'hankkeet',
         },
     )
     assert not form.is_valid()
     assert _field(Concept.ACTION, 'de', 'pl') in form.errors
-    assert _field(Concept.ACTION_TASK, 'fi', 'sg') in form.errors
+    assert _field(Concept.ACTION, 'fi', 'sg') in form.errors
     assert not PlanTerm.objects.filter(plan=plan).exists()
 
 
@@ -170,12 +184,12 @@ def test_preview_uses_the_preset_selected_on_the_page(plan, superuser):
 
 def test_unchanged_singular_only_term_does_not_block_other_edits(plan, superuser):
     """A stored term without a plural (it falls back to the singular) must not block saving the page."""
-    PlanTerm.objects.create(plan=plan, concept='indicator', language=plan.primary_language, forms={'sg': 'KPI'})
+    PlanTerm.objects.create(plan=plan, concept='action', language=plan.primary_language, forms={'sg': 'Projekt'})
     data = {**_form(plan, superuser).data, 'site_title': 'New title'}
     form = _form_class()(data, instance=plan.general_content, plan=plan, for_user=superuser)
     assert form.is_valid(), form.errors
     form.save()
-    assert PlanTerm.objects.get(plan=plan, concept='indicator').forms == {'sg': 'KPI'}
+    assert PlanTerm.objects.get(plan=plan, concept='action').forms == {'sg': 'Projekt'}
 
 
 def test_unchanged_overlong_term_does_not_block_other_edits(plan, superuser):
