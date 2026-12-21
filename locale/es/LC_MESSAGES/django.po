@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-21 17:51+0200\n"
 "PO-Revision-Date: 2026-09-28 07:53+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Spanish <https://weblate.kausal.tech/projects/watch/django/es/>\n"
@@ -593,6 +593,14 @@ msgstr "Menos de %d días"
 msgid "Over %d days"
 msgstr "Más de %d días"
 
+#: src/actions/action_table.py src/actions/attributes.py
+msgid "A field used in this draft no longer exists. The field and its value have been removed from the draft."
+msgstr ""
+
+#: src/actions/action_table.py src/actions/attributes.py
+msgid "A choice option used in this draft no longer exists. The selection has been cleared."
+msgstr ""
+
 #: src/actions/api.py
 msgid "Organization occurs multiple times as responsible party"
 msgstr "La organización aparece varias veces como parte responsable"
@@ -607,7 +615,7 @@ msgstr "La persona aparece varias veces como persona de contacto"
 msgid "Unknown attribute type"
 msgstr "%(attribute_type)s (texto)"
 
-#: src/actions/api.py src/actions/models/attributes.py
+#: src/actions/api.py src/actions/drafts.py src/actions/models/attributes.py
 msgid "This choice option is archived and cannot be selected as a new value."
 msgstr ""
 
@@ -620,7 +628,7 @@ msgstr ""
 msgid "Identifier must be set"
 msgstr "Debe fijarse el identificador"
 
-#: src/actions/api.py
+#: src/actions/api.py src/actions/drafts.py
 msgid "Identifier already exists"
 msgstr "El identificador ya existe"
 
@@ -779,10 +787,6 @@ msgid "Choice option '%s' has been restored."
 msgstr ""
 
 #: src/actions/attributes.py
-msgid "A choice option used in this draft no longer exists. The selection has been cleared."
-msgstr ""
-
-#: src/actions/attributes.py
 #, python-format
 msgid "%(attribute_type)s (choice)"
 msgstr "%(attribute_type)s (elección)"
@@ -797,10 +801,6 @@ msgstr "%(attribute_type)s (texto)"
 #| msgid "%(attribute_type)s (text)"
 msgid "%(attribute_type)s"
 msgstr "%(attribute_type)s (texto)"
-
-#: src/actions/attributes.py
-msgid "A field used in this draft no longer exists. The field and its value have been removed from the draft."
-msgstr ""
 
 #: src/actions/blocks/__init__.py src/actions/blocks/action_content.py
 #: src/actions/blocks/action_content_blocks.py
@@ -1432,6 +1432,153 @@ msgstr "Planificación"
 #: src/actions/defaults.py
 msgid "Implementation"
 msgstr "Aplicación"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The organization is not included in the plan"
+msgid "[[T]] %(id)d does not exist in this plan."
+msgstr "La organización no está incluida en el plan"
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change \"%(action)s\"."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "You are now viewing the site as %(user)s."
+msgid "You may not change the field \"%(field)s\"."
+msgstr "Ahora está viendo el sitio como %(user)s."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The field could not be read."
+msgid "The field \"%(field)s\" cannot be changed here."
+msgstr "No se pudo leer el campo."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The organization is not included in the plan"
+msgid "%(id)d is not available in this plan."
+msgstr "La organización no está incluida en el plan"
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The organization is not included in the plan"
+msgid "%(pk)s is not available in this plan."
+msgstr "La organización no está incluida en el plan"
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "Set if report cannot be changed anymore"
+msgid "Category type %(id)d cannot be changed here."
+msgstr "Establecer si el informe ya no se puede modificar"
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change the categories of type \"%(type)s\"."
+msgstr ""
+
+#: src/actions/drafts.py
+#, python-format
+msgid "Only one category of type \"%(type)s\" can be chosen."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "These are sent when a visitor has left feedback for this action."
+msgid "A category does not belong to the type \"%(type)s\"."
+msgstr "Se envían cuando un visitante ha dejado un comentario para esta acción."
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\" is no longer available."
+msgid "%(role)s is not a valid role."
+msgstr "\"%(title)s\" ya no está disponible."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "%(id)d occurs more than once."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "You do not have access to the public site."
+msgid "You do not have permission to change the role \"%(role)s\" on \"%(action)s\"."
+msgstr "No tiene acceso al sitio público."
+
+#: src/actions/drafts.py
+msgid "You may not change this field."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "The organization is not included in the plan"
+msgid "Attribute type %(id)d does not exist in this plan."
+msgstr "La organización no está incluida en el plan"
+
+#: src/actions/drafts.py
+#, fuzzy, python-format
+#| msgid "These are sent when a visitor has left feedback for this action."
+msgid "Task %(id)s does not belong to \"%(action)s\"."
+msgstr "Se envían cuando un visitante ha dejado un comentario para esta acción."
+
+#: src/actions/drafts.py
+msgid "An assignee occurs more than once."
+msgstr ""
+
+#: src/actions/drafts.py
+msgid "Tasks have no assignees in this plan."
+msgstr ""
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Set if report cannot be changed anymore"
+msgid "This field cannot be changed here."
+msgstr "Establecer si el informe ya no se puede modificar"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Accessibility"
+msgid "A choice is required."
+msgstr "Accesibilidad"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Email required"
+msgid "A text is required."
+msgstr "Correo electrónico requerido"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Email required"
+msgid "A number is required."
+msgstr "Correo electrónico requerido"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Enter a valid hostname."
+msgid "Enter a number."
+msgstr "Introduzca un nombre de host válido."
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "Categories as assigned"
+msgid "Categories are required."
+msgstr "Categorías tal como están asignadas"
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "These are sent when a visitor has left feedback for this action."
+msgid "A category does not belong to the type of this field."
+msgstr "Se envían cuando un visitante ha dejado un comentario para esta acción."
+
+#: src/actions/drafts.py
+#, fuzzy
+#| msgid "These are sent when a visitor has left feedback for this action."
+msgid "The choice does not belong to this field."
+msgstr "Se envían cuando un visitante ha dejado un comentario para esta acción."
 
 #: src/actions/models/action.py
 msgid "primary organization"
@@ -3888,6 +4035,41 @@ msgstr "Arrastrar"
 #, python-format
 msgid "Item %(index)s of %(total)s"
 msgstr "Elemento %(index)s de %(total)s"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submission_received.txt
+#, fuzzy, python-format
+#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+msgid "Your %(count)s [[T]] has been submitted for moderation. You will be notified when it has been reviewed:"
+msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation. You will be notified when they have been reviewed:"
+msgstr[0] "Su %(model_name)s \"%(title)s\" ha sido enviada para aprobación a la etapa de moderación \"%(task)s\". Recibirá una notificación cuando haya sido revisada."
+msgstr[1] "Su %(model_name)s \"%(title)s\" ha sido enviada para aprobación a la etapa de moderación \"%(task)s\". Recibirá una notificación cuando haya sido revisada."
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submission_received_subject.txt
+#, fuzzy, python-format
+#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+msgid "Your %(count)s [[T]] has been submitted for moderation"
+msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation"
+msgstr[0] "Su %(model_name)s \"%(title)s\" ha sido enviada a moderación"
+msgstr[1] "Su %(model_name)s \"%(title)s\" ha sido enviada a moderación"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submitted.txt
+#, fuzzy, python-format
+#| msgid "The page \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
+msgid "%(name)s has submitted %(count)s [[T]] for approval to moderation stage \"%(task)s\". You can edit it here:"
+msgid_plural "%(name)s has submitted %(count)s [[T:pl]] for approval to moderation stage \"%(task)s\". You can edit them here:"
+msgstr[0] "La página \"%(title)s\" ha sido enviada para su aprobación a la etapa de moderación \"%(task)s\"."
+msgstr[1] "La página \"%(title)s\" ha sido enviada para su aprobación a la etapa de moderación \"%(task)s\"."
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submitted_subject.txt
+#, fuzzy, python-format
+msgid "%(count)s [[T]] has been submitted for approval in moderation stage \"%(task)s\""
+msgid_plural "%(count)s [[T:pl]] have been submitted for approval in moderation stage \"%(task)s\""
+msgstr[0] "La página \"%(title)s\" ha sido sometida a aprobación en fase de moderación \"%(task)s\"."
+msgstr[1] "La página \"%(title)s\" ha sido sometida a aprobación en fase de moderación \"%(task)s\"."
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
@@ -7128,6 +7310,30 @@ msgstr "\"%(title)s\" fue retirado de la revisión en el paso \"%(step)s\"."
 msgid "\"%(title)s\" was withdrawn from review."
 msgstr "\"%(title)s\" fue retirado de la revisión."
 
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+msgid "\"%(title)s\" and %(count)d other, submitted by %(submitter)s, are waiting for your review."
+msgid_plural "\"%(title)s\" and %(count)d others, submitted by %(submitter)s, are waiting for your review."
+msgstr[0] "\"%(title)s\", enviado por %(submitter)s, está en espera de su revisión."
+msgstr[1] "\"%(title)s\", enviado por %(submitter)s, está en espera de su revisión."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\" is waiting for your review."
+msgid "\"%(title)s\" and %(count)d other are waiting for your review."
+msgid_plural "\"%(title)s\" and %(count)d others are waiting for your review."
+msgstr[0] "\"%(title)s\" está en espera de su revisión."
+msgstr[1] "\"%(title)s\" está en espera de su revisión."
+
+#: src/notifications/inbox_views.py
+#, fuzzy, python-format
+#| msgid "\"%(title)s\" was received and is waiting for review."
+msgid "\"%(title)s\" and %(count)d other were received and are waiting for review."
+msgid_plural "\"%(title)s\" and %(count)d others were received and are waiting for review."
+msgstr[0] "\"%(title)s\" se recibió y está en espera de revisión."
+msgstr[1] "\"%(title)s\" se recibió y está en espera de revisión."
+
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
 msgstr "Bandeja de entrada"
@@ -7382,6 +7588,10 @@ msgstr "Retirado de la revisión"
 #: src/notifications/models.py
 msgid "recipient"
 msgstr "destinatario"
+
+#: src/notifications/models.py
+msgid "items"
+msgstr ""
 
 #: src/notifications/models.py
 msgid "actor"
@@ -10289,10 +10499,6 @@ msgstr "Copiar identificador"
 #, fuzzy, python-format
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
 #~ msgstr "La página \"%(title)s\" ha sido enviada para su aprobación a la etapa de moderación \"%(task)s\"."
-
-#, fuzzy, python-format
-#~ msgid "The page \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
-#~ msgstr "La página \"%(title)s\" ha sido sometida a aprobación en fase de moderación \"%(task)s\"."
 
 #, fuzzy, python-format
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
