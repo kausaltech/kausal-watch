@@ -402,8 +402,16 @@ class ActionCategoriesSerializer(serializers.Serializer[QuerySet[Category]]):
     def update(self, instance: Action, validated_data):  # type: ignore[override]
         assert isinstance(instance, Action)
         assert instance.pk is not None
+        changed = False
         for ct_id, cats in validated_data.items():
-            instance.set_categories(ct_id, cats)
+            changed |= instance.set_categories(ct_id, cats, save=False)
+        if not changed:
+            return
+        # The caller has just saved the action, so only the categories are left to commit. Saving just them also
+        # skips re-indexing the action for search, which categories are not part of; a full save would re-index it
+        # in every language, which costs seconds per action when the search index is remote.
+        # The django-stubs plugin does not know that modelcluster accepts its relations in `update_fields`.
+        instance.save(update_fields=['categories'])  # type: ignore[misc]
 
 
 class ActionResponsibleWithRoleSerializer[M: Model](serializers.Serializer[M]):
