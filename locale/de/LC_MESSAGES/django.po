@@ -1341,150 +1341,123 @@ msgstr "Umsetzung"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Person %(id)d is not available in this plan."
+#, python-format
 msgid "[[T]] %(id)d does not exist in this plan."
-msgstr "Die Person %(id)d ist in diesem Plan nicht verfügbar."
+msgstr "[[T]] %(id)d existiert in diesem Plan nicht."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "You may not change \"%(action)s\"."
-msgstr ""
+msgstr "Sie dürfen \"%(action)s\" nicht ändern."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "You are now viewing the site as %(user)s."
+#, python-format
 msgid "You may not change the field \"%(field)s\"."
-msgstr "Sie sehen die Website jetzt als %(user)s."
+msgstr "Sie dürfen das Feld \"%(field)s\" nicht ändern."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "The field could not be read."
+#, python-format
 msgid "The field \"%(field)s\" cannot be changed here."
-msgstr "Das Feld konnte nicht gelesen werden."
+msgstr "Das Feld \"%(field)s\" kann hier nicht geändert werden."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Person %(id)d is not available in this plan."
+#, python-format
 msgid "%(id)d is not available in this plan."
-msgstr "Die Person %(id)d ist in diesem Plan nicht verfügbar."
+msgstr "%(id)d ist in diesem Plan nicht verfügbar."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Person %(id)d is not available in this plan."
+#, python-format
 msgid "%(pk)s is not available in this plan."
-msgstr "Die Person %(id)d ist in diesem Plan nicht verfügbar."
+msgstr "%(pk)s ist in diesem Plan nicht verfügbar."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Set if report cannot be changed anymore"
+#, python-format
 msgid "Category type %(id)d cannot be changed here."
-msgstr "Setzen, wenn Bericht nicht mehr geändert werden kann"
+msgstr "Kategorietyp %(id)d kann hier nicht geändert werden."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "You may not change the categories of type \"%(type)s\"."
-msgstr ""
+msgstr "Sie dürfen die Kategorien des Typs \"%(type)s\" nicht ändern."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "Only one category of type \"%(type)s\" can be chosen."
-msgstr ""
+msgstr "Vom Typ \"%(type)s\" kann nur eine Kategorie gewählt werden."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "The report %s does not belong to this plan."
+#, python-format
 msgid "A category does not belong to the type \"%(type)s\"."
-msgstr "Der Bericht %s gehört nicht zu diesem Plan."
+msgstr "Eine Kategorie gehört nicht zum Typ \"%(type)s\"."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\" is no longer available."
+#, python-format
 msgid "%(role)s is not a valid role."
-msgstr "\"%(title)s\" ist nicht mehr verfügbar."
+msgstr "%(role)s ist keine gültige Rolle."
 
 #: src/actions/drafts.py
 #, python-format
 msgid "%(id)d occurs more than once."
-msgstr ""
+msgstr "%(id)d kommt mehr als einmal vor."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "You do not have permission to change contact persons with role \"%(role)s\" on \"%(action)s\"."
+#, python-format
 msgid "You do not have permission to change the role \"%(role)s\" on \"%(action)s\"."
-msgstr "Sie haben keine Berechtigung, Ansprechpersonen mit der Rolle „%(role)s“ für „%(action)s“ zu ändern."
+msgstr "Sie haben keine Berechtigung, die Rolle \"%(role)s\" bei \"%(action)s\" zu ändern."
 
 #: src/actions/drafts.py
 msgid "You may not change this field."
-msgstr ""
+msgstr "Sie dürfen dieses Feld nicht ändern."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "Organization %(id)d is not available in this plan."
+#, python-format
 msgid "Attribute type %(id)d does not exist in this plan."
-msgstr "Die Organisation %(id)d ist in diesem Plan nicht verfügbar."
+msgstr "Feldtyp %(id)d existiert in diesem Plan nicht."
 
 #: src/actions/drafts.py
-#, fuzzy, python-format
-#| msgid "The report %s does not belong to this plan."
+#, python-format
 msgid "Task %(id)s does not belong to \"%(action)s\"."
-msgstr "Der Bericht %s gehört nicht zu diesem Plan."
+msgstr "Aufgabe %(id)s gehört nicht zu \"%(action)s\"."
 
 #: src/actions/drafts.py
 msgid "An assignee occurs more than once."
-msgstr ""
+msgstr "Eine zuständige Stelle oder Person kommt mehr als einmal vor."
 
 #: src/actions/drafts.py
 msgid "Tasks have no assignees in this plan."
-msgstr ""
+msgstr "Aufgaben haben in diesem Plan keine zuständigen Stellen oder Personen."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "This field cannot be customized."
 msgid "This field cannot be changed here."
-msgstr "Dieses Feld kann nicht angepasst werden."
+msgstr "Dieses Feld kann hier nicht geändert werden."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Access requests"
 msgid "A choice is required."
-msgstr "Zugangsanfragen"
+msgstr "Eine Auswahl ist erforderlich."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Email required"
 msgid "A text is required."
-msgstr "E-Mail erforderlich"
+msgstr "Ein Text ist erforderlich."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "The form \"%(name)s\" is required."
 msgid "A number is required."
-msgstr "Die Form „%(name)s“ ist erforderlich."
+msgstr "Eine Zahl ist erforderlich."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Enter a valid hostname."
 msgid "Enter a number."
-msgstr "Geben Sie einen gültigen Hostname ein."
+msgstr "Bitte eine Zahl eingeben."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "Categories as assigned"
 msgid "Categories are required."
-msgstr "Kategorien wie zugewiesen"
+msgstr "Kategorien sind erforderlich."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "The report %s does not belong to this plan."
 msgid "A category does not belong to the type of this field."
-msgstr "Der Bericht %s gehört nicht zu diesem Plan."
+msgstr "Eine Kategorie gehört nicht zum Typ dieses Feldes."
 
 #: src/actions/drafts.py
-#, fuzzy
-#| msgid "The report %s does not belong to this plan."
 msgid "The choice does not belong to this field."
-msgstr "Der Bericht %s gehört nicht zu diesem Plan."
+msgstr "Die Auswahl gehört nicht zu diesem Feld."
 
 #: src/actions/models/action.py
 msgid "primary organization"
@@ -3641,39 +3614,35 @@ msgstr "Element %(index)s von %(total)s"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submission_received.txt
-#, fuzzy, python-format
-#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\". You will be notified when it has been reviewed."
+#, python-format
 msgid "Your %(count)s [[T]] has been submitted for moderation. You will be notified when it has been reviewed:"
 msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation. You will be notified when they have been reviewed:"
-msgstr[0] "%(model_name)s \"%(title)s\" wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Sie werden benachrichtigt, sobald die Prüfung abgeschlossen ist."
-msgstr[1] "%(model_name)s \"%(title)s\" wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Sie werden benachrichtigt, sobald die Prüfung abgeschlossen ist."
+msgstr[0] "%(count)s [[T]] wurde zur Moderation eingereicht. Sie werden benachrichtigt, sobald die Prüfung abgeschlossen ist:"
+msgstr[1] "Ihre %(count)s [[T:pl]] wurden zur Moderation eingereicht. Sie werden benachrichtigt, sobald die Prüfung abgeschlossen ist:"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submission_received_subject.txt
-#, fuzzy, python-format
-#| msgid "Your %(model_name)s \"%(title)s\" has been submitted for moderation"
+#, python-format
 msgid "Your %(count)s [[T]] has been submitted for moderation"
 msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation"
-msgstr[0] "%(model_name)s \"%(title)s\" wurde zur Moderation eingereicht"
-msgstr[1] "%(model_name)s \"%(title)s\" wurde zur Moderation eingereicht"
+msgstr[0] "%(count)s [[T]] wurde zur Moderation eingereicht"
+msgstr[1] "Ihre %(count)s [[T:pl]] wurden zur Moderation eingereicht"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submitted.txt
-#, fuzzy, python-format
-#| msgid "The page \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
+#, python-format
 msgid "%(name)s has submitted %(count)s [[T]] for approval to moderation stage \"%(task)s\". You can edit it here:"
 msgid_plural "%(name)s has submitted %(count)s [[T:pl]] for approval to moderation stage \"%(task)s\". You can edit them here:"
-msgstr[0] "Die Seite \"%(title)s\" wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht."
-msgstr[1] "Die Seite \"%(title)s\" wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht."
+msgstr[0] "%(name)s hat %(count)s [[T]] zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Zur Bearbeitung:"
+msgstr[1] "%(name)s hat %(count)s [[T:pl]] zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Sie können sie hier bearbeiten:"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/templates/actions/notifications/batch_submitted_subject.txt
-#, fuzzy, python-format
-#| msgid "The page \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
+#, python-format
 msgid "%(count)s [[T]] has been submitted for approval in moderation stage \"%(task)s\""
 msgid_plural "%(count)s [[T:pl]] have been submitted for approval in moderation stage \"%(task)s\""
-msgstr[0] "Die Seite „%(title)s“ wurde zur Freigabe in Moderationsphase „%(task)s“ eingereicht"
-msgstr[1] "Die Seite „%(title)s“ wurde zur Freigabe in Moderationsphase „%(task)s“ eingereicht"
+msgstr[0] "%(count)s [[T]] wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht"
+msgstr[1] "%(count)s [[T:pl]] wurden zur Freigabe in Moderationsphase \"%(task)s\" eingereicht"
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
@@ -6571,28 +6540,25 @@ msgid "\"%(title)s\" was withdrawn from review."
 msgstr "\"%(title)s\" wurde aus der Prüfung zurückgezogen."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\", submitted by %(submitter)s, is waiting for your review."
+#, python-format
 msgid "\"%(title)s\" and %(count)d other, submitted by %(submitter)s, are waiting for your review."
 msgid_plural "\"%(title)s\" and %(count)d others, submitted by %(submitter)s, are waiting for your review."
-msgstr[0] "\"%(title)s\", eingereicht von %(submitter)s, wartet auf Ihre Prüfung."
-msgstr[1] "\"%(title)s\", eingereicht von %(submitter)s, wartet auf Ihre Prüfung."
+msgstr[0] "\"%(title)s\" und %(count)d weiterer Eintrag, eingereicht von %(submitter)s, warten auf Ihre Prüfung."
+msgstr[1] "\"%(title)s\" und %(count)d weitere Einträge, eingereicht von %(submitter)s, warten auf Ihre Prüfung."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\" is waiting for your review."
+#, python-format
 msgid "\"%(title)s\" and %(count)d other are waiting for your review."
 msgid_plural "\"%(title)s\" and %(count)d others are waiting for your review."
-msgstr[0] "\"%(title)s\" wartet auf Ihre Prüfung."
-msgstr[1] "\"%(title)s\" wartet auf Ihre Prüfung."
+msgstr[0] "\"%(title)s\" und %(count)d weiterer Eintrag warten auf Ihre Prüfung."
+msgstr[1] "\"%(title)s\" und %(count)d weitere Einträge warten auf Ihre Prüfung."
 
 #: src/notifications/inbox_views.py
-#, fuzzy, python-format
-#| msgid "\"%(title)s\" was received and is waiting for review."
+#, python-format
 msgid "\"%(title)s\" and %(count)d other were received and are waiting for review."
 msgid_plural "\"%(title)s\" and %(count)d others were received and are waiting for review."
-msgstr[0] "\"%(title)s\" ist eingegangen und wartet auf Prüfung."
-msgstr[1] "\"%(title)s\" ist eingegangen und wartet auf Prüfung."
+msgstr[0] "\"%(title)s\" und %(count)d weiterer Eintrag sind eingegangen und warten auf Prüfung."
+msgstr[1] "\"%(title)s\" und %(count)d weitere Einträge sind eingegangen und warten auf Prüfung."
 
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
@@ -6844,7 +6810,7 @@ msgstr "Empfänger"
 
 #: src/notifications/models.py
 msgid "items"
-msgstr ""
+msgstr "Einträge"
 
 #: src/notifications/models.py
 msgid "actor"
