@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from django.db import connection
 from django.template import Context, Template
 from django.test.utils import CaptureQueriesContext
@@ -85,6 +87,36 @@ class TestPlanTermsFilter:
         plan = _plan_with_term(sg='R&D', pl='R&Ds')
         with translation.override('en'), admin_terms_for(plan):
             assert self._render('{% translate "Choose [[T]]" as m %}{{ m|plan_terms }}') == 'Choose R&amp;D'
+
+
+class TestPlanTermsJsonFilter:
+    def _render(self, source: str, **context) -> dict:
+        return json.loads(Template('{% load plan_terms %}' + source).render(Context(context)))
+
+    def test_gives_every_concept_of_the_plan(self):
+        plan = _plan_with_term()
+        with translation.override('en'):
+            terms = self._render('{{ plan|plan_terms_json }}', plan=plan)
+        assert terms['action'] == {'sg': 'project', 'pl': 'projects'}
+        assert set(terms) == {'action', 'action_task', 'indicator', 'organization'}
+        assert terms['indicator'] == {'sg': 'indicator', 'pl': 'indicators'}
+
+    def test_without_a_plan_uses_the_active_admin_plan(self):
+        plan = _plan_with_term()
+        with translation.override('en'), admin_terms_for(plan):
+            assert self._render('{{ missing|plan_terms_json }}')['action']['sg'] == 'project'
+
+    def test_without_any_plan_uses_the_default_terms(self):
+        with translation.override('fi'):
+            assert self._render('{{ missing|plan_terms_json }}')['action'] == {'sg': 'toimenpide', 'pl': 'toimenpiteet'}
+
+    def test_cannot_end_the_script_element(self):
+        # Form validation refuses `<`; the filter must not depend on that
+        plan = _plan_with_term(sg='</script><b>R&D', pl='R&Ds')
+        with translation.override('en'):
+            source = Template('{% load plan_terms %}{{ plan|plan_terms_json }}').render(Context({'plan': plan}))
+        assert not set('<>&') & set(source)
+        assert json.loads(source)['action']['sg'] == '</script><b>R&D'
 
 
 def test_admin_shows_the_plans_term(plan_with_pages, plan_admin_user, client):
