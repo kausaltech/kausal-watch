@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from itertools import permutations
+from unittest import mock
 
 from django.contrib.contenttypes.models import ContentType
 from django.db.models import F
@@ -11,8 +12,14 @@ import pytest
 from aplans.utils import InstancesEditableByMixin, RestrictedVisibilityModel
 
 from actions.api import ActionSerializer, CategorySerializer, NonTreebeardModelWithTreePositionSerializerMixin
-from actions.models import Action, ActionTask, Category
-from actions.tests.factories import ActionContactFactory, ActionFactory, PlanFactory
+from actions.models import Action, ActionTask, Category, CategoryType
+from actions.tests.factories import (
+    ActionContactFactory,
+    ActionFactory,
+    CategoryFactory,
+    CategoryTypeFactory,
+    PlanFactory,
+)
 from actions.tests.utils import assert_log_entry_created, count_log_entries
 from admin_site.tests.factories import BuiltInFieldCustomizationFactory
 from audit_logging.models import PlanScopedModelLogEntry
@@ -630,6 +637,88 @@ def test_bulk_create_keeps_orders_distinct(api_client, plan, plan_admin_user, ac
     orders = list(Action.objects.filter(plan=plan).values_list('order', flat=True))
     assert len(orders) == 4
     assert len(set(orders)) == len(orders), f'duplicate orders: {sorted(orders)}'
+
+
+def _action_reindex_calls(search_task) -> list[str]:
+    """Return the pks of the actions whose search re-indexing was enqueued."""
+    return [call.args[2] for call in search_task.enqueue.call_args_list if call.args[:2] == ('actions', 'action')]
+
+
+def _action_category_types(plan) -> tuple[CategoryType, CategoryType]:
+    single, multiple = (
+        CategoryTypeFactory.create(plan=plan, usable_for_actions=True, editable_for_actions=True, select_widget=widget)
+        for widget in (CategoryType.SelectWidget.SINGLE, CategoryType.SelectWidget.MULTIPLE)
+    )
+    return single, multiple
+
+
+def test_bulk_create_with_categories_indexes_each_action_once(api_client, plan, plan_admin_user, action_list_url):
+    """
+    Setting the categories of a created action saves them without re-indexing it for search.
+
+    Categories are not indexed, but saving the whole action re-indexes it in every language, which
+    costs seconds per action and category type with a remote Elasticsearch.
+    """
+    single, multiple = _action_category_types(plan)
+    theme = CategoryFactory.create(type=single)
+    tags = CategoryFactory.create_batch(2, type=multiple)
+    api_client.force_login(plan_admin_user)
+
+    with mock.patch('modelsearch.signal_handlers.insert_or_update_object_task') as search_task:
+        resp = api_client.post(
+            action_list_url,
+            data=[
+                {
+                    'identifier': f'A{i}',
+                    'name': f'A{i}',
+                    'plan': plan.pk,
+                    'categories': {single.identifier: theme.pk, multiple.identifier: [cat.pk for cat in tags]},
+                }
+                for i in range(2)
+            ],
+        )
+
+    assert resp.status_code == 201, resp.json_data
+    actions = list(Action.objects.filter(plan=plan, identifier__in=['A0', 'A1']))
+    assert len(actions) == 2
+    for action in actions:
+        assert set(action.categories.all()) == {theme, *tags}
+    assert sorted(_action_reindex_calls(search_task)) == sorted(str(action.pk) for action in actions)
+
+
+def test_bulk_update_of_categories_saves_them_without_reindexing(api_client, plan, plan_admin_user, action_list_url):
+    """Changing only an action's categories commits them and bumps its version once, without re-indexing it."""
+    single, multiple = _action_category_types(plan)
+    old_theme, new_theme = CategoryFactory.create_batch(2, type=single)
+    tag = CategoryFactory.create(type=multiple)
+    action = ActionFactory.create(plan=plan)
+    action.categories.set([old_theme])
+    action.save()
+    action.refresh_from_db()
+    version_before = action.version
+    api_client.force_login(plan_admin_user)
+
+    with mock.patch('modelsearch.signal_handlers.insert_or_update_object_task') as search_task:
+        resp = api_client.put(
+            action_list_url,
+            data=[
+                {
+                    'id': action.pk,
+                    'identifier': action.identifier,
+                    'name': action.name,
+                    'version': version_before,
+                    'categories': {single.identifier: new_theme.pk, multiple.identifier: [tag.pk]},
+                }
+            ],
+        )
+
+    assert resp.status_code == 200, resp.json_data
+    action = Action.objects.get(pk=action.pk)
+    assert set(action.categories.all()) == {new_theme, tag}
+    # One bump for the update itself and one for committing the categories, however many types changed
+    assert action.version == version_before + 2
+    # The update itself re-indexes the action (its name is indexed); the categories must not add more
+    assert _action_reindex_calls(search_task) == [str(action.pk)]
 
 
 def test_action_post_as_plan_admin_allowed(api_client, plan, action_list_url, plan_factory, person_factory):
