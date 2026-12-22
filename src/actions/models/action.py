@@ -2764,6 +2764,12 @@ class ImpactGroupAction(models.Model):
 
 
 class ActionModeratorApprovalTask(Task):
+    class Meta:
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name = admin_term_gettext_lazy('moderator approval task ([[T:pl]])')
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        verbose_name_plural = admin_term_gettext_lazy('moderator approval tasks ([[T:pl]])')
+
     def locked_for_user(self, obj: Action, user: User):
         return not user.can_approve_action(obj)
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 15:40+0200\n"
+"POT-Creation-Date: 2026-12-22 17:29+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Latvian <https://weblate.kausal.tech/projects/watch/django/lv/>\n"
@@ -1264,6 +1264,18 @@ msgstr "galvenajā slejā (apakšā)"
 msgid "in side column"
 msgstr "sānu slejā"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/blocks/mixins.py
+#, fuzzy
+#| msgid "Action contact persons have different roles"
+msgid "Filters on the list page ([[T:pl]])"
+msgstr "Rīcības kontaktpersonām ir dažādas lomas"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/blocks/mixins.py
+msgid "Content of the details page ([[T]])"
+msgstr ""
+
 #: src/actions/blocks/paths_content.py
 #, fuzzy
 #| msgid "What label should be used in the public UI for the official name?"
@@ -2163,9 +2175,37 @@ msgstr "ietekmes grupa"
 msgid "impact group [[T:pl]]"
 msgstr "ietekmes grupa"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py
+#, fuzzy
+#| msgid "Contact form"
+msgid "moderator approval task ([[T:pl]])"
+msgstr "Kontaktinformācija"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py
+#, fuzzy
+#| msgid "Implementation phase"
+msgid "moderator approval tasks ([[T:pl]])"
+msgstr "Īstenošanas posms"
+
 #: src/actions/models/action.py
 msgid "Request changes"
 msgstr "Pieprasīt izmaiņas"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action schedules"
+msgid "dependency role ([[T:pl]])"
+msgstr "Rīcības grafiki"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action schedules"
+msgid "dependency roles ([[T:pl]])"
+msgstr "Rīcības grafiki"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action_deps.py
@@ -2176,6 +2216,20 @@ msgstr ""
 #: src/actions/models/action_deps.py
 msgid "[[T]] (dependent)"
 msgstr ""
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action schedules"
+msgid "dependency ([[T:pl]])"
+msgstr "Rīcības grafiki"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action schedules"
+msgid "dependencies ([[T:pl]])"
+msgstr "Rīcības grafiki"
 
 #: src/actions/models/action_deps.py
 msgid "Maximum dependency chain length exceeded."

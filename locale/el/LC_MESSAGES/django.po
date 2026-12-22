@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 15:40+0200\n"
+"POT-Creation-Date: 2026-12-22 17:29+0200\n"
 "PO-Revision-Date: 2026-09-28 07:51+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Greek <https://weblate.kausal.tech/projects/watch/django/el/>\n"
@@ -1259,6 +1259,18 @@ msgstr "στην κύρια στήλη (κάτω)"
 msgid "in side column"
 msgstr "στην πλαϊνή στήλη"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/blocks/mixins.py
+#, fuzzy
+#| msgid "Action contact persons have different roles"
+msgid "Filters on the list page ([[T:pl]])"
+msgstr "Τα πρόσωπα επαφής της δράσης έχουν διαφορετικούς ρόλους"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/blocks/mixins.py
+msgid "Content of the details page ([[T]])"
+msgstr ""
+
 #: src/actions/blocks/paths_content.py
 #, fuzzy
 #| msgid "What label should be used in the public UI for the official name?"
@@ -2154,9 +2166,37 @@ msgstr "ομάδα αντίκτυπου"
 msgid "impact group [[T:pl]]"
 msgstr "ομάδα αντίκτυπου"
 
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py
+#, fuzzy
+#| msgid "Date format"
+msgid "moderator approval task ([[T:pl]])"
+msgstr "Μορφή ημερομηνίας"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action.py
+#, fuzzy
+#| msgid "Implementation phase"
+msgid "moderator approval tasks ([[T:pl]])"
+msgstr "Φάση υλοποίησης"
+
 #: src/actions/models/action.py
 msgid "Request changes"
 msgstr "Αίτημα αλλαγών"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action dependency roles"
+msgid "dependency role ([[T:pl]])"
+msgstr "Ρόλοι εξάρτησης δράσης"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action dependency roles"
+msgid "dependency roles ([[T:pl]])"
+msgstr "Ρόλοι εξάρτησης δράσης"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/action_deps.py
@@ -2167,6 +2207,20 @@ msgstr ""
 #: src/actions/models/action_deps.py
 msgid "[[T]] (dependent)"
 msgstr ""
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action dependency roles"
+msgid "dependency ([[T:pl]])"
+msgstr "Ρόλοι εξάρτησης δράσης"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/models/action_deps.py
+#, fuzzy
+#| msgid "Action dependency roles"
+msgid "dependencies ([[T:pl]])"
+msgstr "Ρόλοι εξάρτησης δράσης"
 
 #: src/actions/models/action_deps.py
 msgid "Maximum dependency chain length exceeded."

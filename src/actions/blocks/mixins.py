@@ -4,7 +4,9 @@ import contextlib
 from typing import TYPE_CHECKING, cast
 
 from django import forms
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
+
+from content.terms import admin_term_gettext_lazy
 
 if TYPE_CHECKING:
     from wagtail.blocks import BaseStreamBlock
@@ -99,8 +101,18 @@ class ActionListPageBlockFormMixin(_FormBase):
         ('details_aside', _('in side column')),
     ]
 
-    action_list_filter_section = forms.ChoiceField(choices=ACTION_LIST_FILTER_SECTION_CHOICES, required=False)
-    action_detail_content_section = forms.ChoiceField(choices=ACTION_DETAIL_CONTENT_SECTION_CHOICES, required=False)
+    action_list_filter_section = forms.ChoiceField(
+        choices=ACTION_LIST_FILTER_SECTION_CHOICES,
+        required=False,
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label=admin_term_gettext_lazy('Filters on the list page ([[T:pl]])'),
+    )
+    action_detail_content_section = forms.ChoiceField(
+        choices=ACTION_DETAIL_CONTENT_SECTION_CHOICES,
+        required=False,
+        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+        label=admin_term_gettext_lazy('Content of the details page ([[T]])'),
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
