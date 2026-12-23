@@ -1,0 +1,19 @@
+{% load i18n %}
+<table class="listing notification-channels">
+    <thead>
+        <tr>
+            <th scope="col">{% trans "Notification" %}</th>
+            <th scope="col">{% trans "Email" %}</th>
+            <th scope="col">{% trans "In app" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for label, email, in_app in form.rows %}
+            <tr>
+                <th scope="row">{{ label }}</th>
+                <td>{{ email }}</td>
+                <td>{{ in_app }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

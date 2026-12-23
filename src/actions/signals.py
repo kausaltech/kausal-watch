@@ -7,9 +7,10 @@ from django.dispatch import receiver
 from wagtail.admin.signal_handlers import (
     task_submission_email_notifier as _wagtail_group_task_submission_notifier,
     workflow_approval_email_notifier as _wagtail_workflow_approval_notifier,
+    workflow_rejection_email_notifier as _wagtail_workflow_rejection_notifier,
 )
 from wagtail.models import TaskState, WorkflowState
-from wagtail.signals import task_cancelled, task_submitted, workflow_approved
+from wagtail.signals import task_cancelled, task_submitted, workflow_approved, workflow_rejected
 
 from anymail.signals import post_send, pre_send
 
@@ -28,6 +29,7 @@ from .mail import (
     ActionSubmissionReceivedEmailNotifier,
     NonActionGroupApprovalTaskStateSubmissionEmailNotifier,
     WorkflowStateApprovalWithCommentEmailNotifier,
+    WorkflowStateRejectionDispatchingEmailNotifier,
 )
 from .models import (
     Action,
@@ -80,6 +82,7 @@ action_moderator_cancel_task_submission_email_notifier = ActionModeratorCancelTa
 action_submission_received_email_notifier = ActionSubmissionReceivedEmailNotifier()
 workflow_approval_email_notifier = WorkflowStateApprovalWithCommentEmailNotifier()
 group_task_submission_email_notifier = NonActionGroupApprovalTaskStateSubmissionEmailNotifier()
+workflow_rejection_email_notifier = WorkflowStateRejectionDispatchingEmailNotifier()
 
 
 MODELS_WHICH_AFFECT_LOGIN_RIGHTS = (
@@ -245,5 +248,15 @@ def register_signal_handlers():
         workflow_approval_email_notifier,
         sender=WorkflowState,
         dispatch_uid='workflow_state_approved_email_notification',
+    )
+    workflow_rejected.disconnect(
+        _wagtail_workflow_rejection_notifier,
+        sender=WorkflowState,
+        dispatch_uid='workflow_state_rejected_email_notification',
+    )
+    workflow_rejected.connect(
+        workflow_rejection_email_notifier,
+        sender=WorkflowState,
+        dispatch_uid='workflow_state_rejected_email_notification',
     )
     post_migrate.connect(sync_permissions, dispatch_uid='sync_app_permissions')
