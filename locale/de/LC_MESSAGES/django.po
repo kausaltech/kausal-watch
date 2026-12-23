@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-21 17:51+0200\n"
 "PO-Revision-Date: 2026-09-28 14:31+0000\n"
 "Last-Translator: Bernhard Bliem <bernhard.bliem@kausal.tech>\n"
 "Language-Team: German <https://weblate.kausal.tech/projects/watch/django/de/>\n"
@@ -554,6 +554,14 @@ msgstr "Weniger als %d Tage"
 msgid "Over %d days"
 msgstr "Mehr als %d Tage"
 
+#: src/actions/action_table.py src/actions/attributes.py
+msgid "A field used in this draft no longer exists. The field and its value have been removed from the draft."
+msgstr "Ein in diesem Entwurf verwendetes Feld existiert nicht mehr. Das Feld und sein Wert wurden aus dem Entwurf entfernt."
+
+#: src/actions/action_table.py src/actions/attributes.py
+msgid "A choice option used in this draft no longer exists. The selection has been cleared."
+msgstr "Eine in diesem Entwurf verwendete Wahlmöglichkeit existiert nicht mehr. Die Auswahl wurde gelöscht."
+
 #: src/actions/api.py
 msgid "Organization occurs multiple times as responsible party"
 msgstr "Organisation kommt mehrfach als zuständige Stelle vor"
@@ -568,7 +576,7 @@ msgstr "Person tritt mehrfach als Ansprechperson auf"
 msgid "Unknown attribute type"
 msgstr "%(attribute_type)s"
 
-#: src/actions/api.py src/actions/models/attributes.py
+#: src/actions/api.py src/actions/drafts.py src/actions/models/attributes.py
 msgid "This choice option is archived and cannot be selected as a new value."
 msgstr "Diese Wahlmöglichkeit ist archiviert und kann nicht als neuer Wert ausgewählt werden."
 
@@ -581,7 +589,7 @@ msgstr "Einige der bearbeiteten Einträge wurden von jemand anderem geändert. B
 msgid "Identifier must be set"
 msgstr "Kennung muss gesetzt sein"
 
-#: src/actions/api.py
+#: src/actions/api.py src/actions/drafts.py
 msgid "Identifier already exists"
 msgstr "Kennung existiert bereits"
 
@@ -730,10 +738,6 @@ msgid "Choice option '%s' has been restored."
 msgstr "Die Wahlmöglichkeit „%s“ wurde wiederhergestellt."
 
 #: src/actions/attributes.py
-msgid "A choice option used in this draft no longer exists. The selection has been cleared."
-msgstr "Eine in diesem Entwurf verwendete Wahlmöglichkeit existiert nicht mehr. Die Auswahl wurde gelöscht."
-
-#: src/actions/attributes.py
 #, python-format
 msgid "%(attribute_type)s (choice)"
 msgstr "%(attribute_type)s (Auswahl)"
@@ -747,10 +751,6 @@ msgstr "%(attribute_type)s (Text)"
 #, python-format
 msgid "%(attribute_type)s"
 msgstr "%(attribute_type)s"
-
-#: src/actions/attributes.py
-msgid "A field used in this draft no longer exists. The field and its value have been removed from the draft."
-msgstr "Ein in diesem Entwurf verwendetes Feld existiert nicht mehr. Das Feld und sein Wert wurden aus dem Entwurf entfernt."
 
 #: src/actions/blocks/__init__.py src/actions/blocks/action_content.py
 #: src/actions/blocks/action_content_blocks.py
@@ -1338,6 +1338,126 @@ msgstr "Planung"
 #: src/actions/defaults.py
 msgid "Implementation"
 msgstr "Umsetzung"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/drafts.py
+#, python-format
+msgid "[[T]] %(id)d does not exist in this plan."
+msgstr "[[T]] %(id)d existiert in diesem Plan nicht."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change \"%(action)s\"."
+msgstr "Sie dürfen \"%(action)s\" nicht ändern."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change the field \"%(field)s\"."
+msgstr "Sie dürfen das Feld \"%(field)s\" nicht ändern."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "The field \"%(field)s\" cannot be changed here."
+msgstr "Das Feld \"%(field)s\" kann hier nicht geändert werden."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "%(id)d is not available in this plan."
+msgstr "%(id)d ist in diesem Plan nicht verfügbar."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "%(pk)s is not available in this plan."
+msgstr "%(pk)s ist in diesem Plan nicht verfügbar."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "Category type %(id)d cannot be changed here."
+msgstr "Kategorietyp %(id)d kann hier nicht geändert werden."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You may not change the categories of type \"%(type)s\"."
+msgstr "Sie dürfen die Kategorien des Typs \"%(type)s\" nicht ändern."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "Only one category of type \"%(type)s\" can be chosen."
+msgstr "Vom Typ \"%(type)s\" kann nur eine Kategorie gewählt werden."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "A category does not belong to the type \"%(type)s\"."
+msgstr "Eine Kategorie gehört nicht zum Typ \"%(type)s\"."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "%(role)s is not a valid role."
+msgstr "%(role)s ist keine gültige Rolle."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "%(id)d occurs more than once."
+msgstr "%(id)d kommt mehr als einmal vor."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "You do not have permission to change the role \"%(role)s\" on \"%(action)s\"."
+msgstr "Sie haben keine Berechtigung, die Rolle \"%(role)s\" bei \"%(action)s\" zu ändern."
+
+#: src/actions/drafts.py
+msgid "You may not change this field."
+msgstr "Sie dürfen dieses Feld nicht ändern."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "Attribute type %(id)d does not exist in this plan."
+msgstr "Feldtyp %(id)d existiert in diesem Plan nicht."
+
+#: src/actions/drafts.py
+#, python-format
+msgid "Task %(id)s does not belong to \"%(action)s\"."
+msgstr "Aufgabe %(id)s gehört nicht zu \"%(action)s\"."
+
+#: src/actions/drafts.py
+msgid "An assignee occurs more than once."
+msgstr "Eine zuständige Stelle oder Person kommt mehr als einmal vor."
+
+#: src/actions/drafts.py
+msgid "Tasks have no assignees in this plan."
+msgstr "Aufgaben haben in diesem Plan keine zuständigen Stellen oder Personen."
+
+#: src/actions/drafts.py
+msgid "This field cannot be changed here."
+msgstr "Dieses Feld kann hier nicht geändert werden."
+
+#: src/actions/drafts.py
+msgid "A choice is required."
+msgstr "Eine Auswahl ist erforderlich."
+
+#: src/actions/drafts.py
+msgid "A text is required."
+msgstr "Ein Text ist erforderlich."
+
+#: src/actions/drafts.py
+msgid "A number is required."
+msgstr "Eine Zahl ist erforderlich."
+
+#: src/actions/drafts.py
+msgid "Enter a number."
+msgstr "Bitte eine Zahl eingeben."
+
+#: src/actions/drafts.py
+msgid "Categories are required."
+msgstr "Kategorien sind erforderlich."
+
+#: src/actions/drafts.py
+msgid "A category does not belong to the type of this field."
+msgstr "Eine Kategorie gehört nicht zum Typ dieses Feldes."
+
+#: src/actions/drafts.py
+msgid "The choice does not belong to this field."
+msgstr "Die Auswahl gehört nicht zu diesem Feld."
 
 #: src/actions/models/action.py
 msgid "primary organization"
@@ -3491,6 +3611,38 @@ msgstr "Ziehen"
 #, python-format
 msgid "Item %(index)s of %(total)s"
 msgstr "Element %(index)s von %(total)s"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submission_received.txt
+#, python-format
+msgid "Your %(count)s [[T]] has been submitted for moderation. You will be notified when it has been reviewed:"
+msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation. You will be notified when they have been reviewed:"
+msgstr[0] "%(count)s [[T]] wurde zur Moderation eingereicht. Sie werden benachrichtigt, sobald die Prüfung abgeschlossen ist:"
+msgstr[1] "Ihre %(count)s [[T:pl]] wurden zur Moderation eingereicht. Sie werden benachrichtigt, sobald die Prüfung abgeschlossen ist:"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submission_received_subject.txt
+#, python-format
+msgid "Your %(count)s [[T]] has been submitted for moderation"
+msgid_plural "Your %(count)s [[T:pl]] have been submitted for moderation"
+msgstr[0] "%(count)s [[T]] wurde zur Moderation eingereicht"
+msgstr[1] "Ihre %(count)s [[T:pl]] wurden zur Moderation eingereicht"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submitted.txt
+#, python-format
+msgid "%(name)s has submitted %(count)s [[T]] for approval to moderation stage \"%(task)s\". You can edit it here:"
+msgid_plural "%(name)s has submitted %(count)s [[T:pl]] for approval to moderation stage \"%(task)s\". You can edit them here:"
+msgstr[0] "%(name)s hat %(count)s [[T]] zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Zur Bearbeitung:"
+msgstr[1] "%(name)s hat %(count)s [[T:pl]] zur Freigabe in Moderationsphase \"%(task)s\" eingereicht. Sie können sie hier bearbeiten:"
+
+#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#: src/actions/templates/actions/notifications/batch_submitted_subject.txt
+#, python-format
+msgid "%(count)s [[T]] has been submitted for approval in moderation stage \"%(task)s\""
+msgid_plural "%(count)s [[T:pl]] have been submitted for approval in moderation stage \"%(task)s\""
+msgstr[0] "%(count)s [[T]] wurde zur Freigabe in Moderationsphase \"%(task)s\" eingereicht"
+msgstr[1] "%(count)s [[T:pl]] wurden zur Freigabe in Moderationsphase \"%(task)s\" eingereicht"
 
 #: src/actions/templates/actions/notifications/task_state_submission_received.txt
 #, python-format
@@ -6387,6 +6539,27 @@ msgstr "\"%(title)s\" wurde im Schritt \"%(step)s\" aus der Prüfung zurückgezo
 msgid "\"%(title)s\" was withdrawn from review."
 msgstr "\"%(title)s\" wurde aus der Prüfung zurückgezogen."
 
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" and %(count)d other, submitted by %(submitter)s, are waiting for your review."
+msgid_plural "\"%(title)s\" and %(count)d others, submitted by %(submitter)s, are waiting for your review."
+msgstr[0] "\"%(title)s\" und %(count)d weiterer Eintrag, eingereicht von %(submitter)s, warten auf Ihre Prüfung."
+msgstr[1] "\"%(title)s\" und %(count)d weitere Einträge, eingereicht von %(submitter)s, warten auf Ihre Prüfung."
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" and %(count)d other are waiting for your review."
+msgid_plural "\"%(title)s\" and %(count)d others are waiting for your review."
+msgstr[0] "\"%(title)s\" und %(count)d weiterer Eintrag warten auf Ihre Prüfung."
+msgstr[1] "\"%(title)s\" und %(count)d weitere Einträge warten auf Ihre Prüfung."
+
+#: src/notifications/inbox_views.py
+#, python-format
+msgid "\"%(title)s\" and %(count)d other were received and are waiting for review."
+msgid_plural "\"%(title)s\" and %(count)d others were received and are waiting for review."
+msgstr[0] "\"%(title)s\" und %(count)d weiterer Eintrag sind eingegangen und warten auf Prüfung."
+msgstr[1] "\"%(title)s\" und %(count)d weitere Einträge sind eingegangen und warten auf Prüfung."
+
 #: src/notifications/inbox_views.py src/notifications/sidebar.py
 msgid "Inbox"
 msgstr "Inbox"
@@ -6634,6 +6807,10 @@ msgstr "Aus der Prüfung zurückgezogen"
 #: src/notifications/models.py
 msgid "recipient"
 msgstr "Empfänger"
+
+#: src/notifications/models.py
+msgid "items"
+msgstr "Einträge"
 
 #: src/notifications/models.py
 msgid "actor"
@@ -9378,10 +9555,6 @@ msgstr "Kennung kopieren"
 #, python-format
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval to moderation stage \"%(task)s\"."
 #~ msgstr "Das „%(model_name)s“-Objekt %(title)s wurde zur Genehmigung in die Moderationsphase „%(task)s“ eingereicht."
-
-#, python-format
-#~ msgid "The page \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""
-#~ msgstr "Die Seite „%(title)s“ wurde zur Freigabe in Moderationsphase „%(task)s“ eingereicht"
 
 #, python-format
 #~ msgid "The %(model_name)s \"%(title)s\" has been submitted for approval in moderation stage \"%(task)s\""

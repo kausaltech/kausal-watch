@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import timedelta
 from typing import TYPE_CHECKING
 
@@ -21,6 +22,7 @@ from actions.models.attributes import (
 )
 from actions.tests.factories import ActionFactory, AttributeTypeFactory, CategoryFactory, CategoryTypeFactory, PlanFactory
 from orgs.tests.factories import OrganizationFactory
+from people.tests.factories import PersonFactory
 
 if TYPE_CHECKING:
     from orgs.models import Organization
@@ -235,8 +237,8 @@ class TestMutationPermissions:
         )
         assert 'errors' in response
 
-    def test_action_mutations_require_superuser(self, graphql_client_query, client, user: User):
-        client.force_login(user)
+    def test_action_mutations_require_permission(self, graphql_client_query, client):
+        client.force_login(PersonFactory.create().user)
         response = graphql_client_query(
             CREATE_ACTION,
             variables={'input': {'planId': '1', 'name': 'x', 'identifier': 'x'}},
@@ -450,10 +452,50 @@ class TestCreateAction:
                 }
             },
         )
-        result = data['action']['createAction']
-        assert result['description'] == '<p>a<br/>b</p>'
+        expected = re.compile(r'<p data-block-key="\w+">a<br/>b</p>')
+        assert expected.fullmatch(data['action']['createAction']['description'])
         action = Action.objects.get(plan=plan, identifier='void-tag-action')
-        assert action.description == '<p>a<br/>b</p>'
+        assert expected.fullmatch(action.description or '')
+
+    def test_create_action_cleans_rich_text(self, graphql_client_query_data, client, superuser: User, plan: Plan):
+        unsafe = '<p>Kept<img src="x" onerror="alert(1)"/> <a href="javascript:alert(2)">link</a></p>'
+        action_ct = ContentType.objects.get_for_model(Action)
+        rich_text = AttributeTypeFactory.create(
+            scope=plan, object_content_type=action_ct, format=AttributeType.AttributeFormat.RICH_TEXT
+        )
+        with_text = AttributeTypeFactory.create(
+            scope=plan, object_content_type=action_ct, format=AttributeType.AttributeFormat.OPTIONAL_CHOICE_WITH_TEXT
+        )
+        option = AttributeTypeChoiceOption.objects.create(type=with_text, identifier='option', name='Option', order=0)
+        client.force_login(superuser)
+
+        graphql_client_query_data(
+            CREATE_ACTION,
+            variables={
+                'input': {
+                    'planId': plan.identifier,
+                    'name': 'Unsafe',
+                    'identifier': 'unsafe',
+                    'description': unsafe,
+                    'attributeValues': [
+                        {'attributeTypeId': str(rich_text.pk), 'value': {'richText': unsafe}},
+                        {'attributeTypeId': str(with_text.pk), 'value': {'choice': {'choiceId': str(option.pk), 'text': unsafe}}},
+                    ],
+                }
+            },
+        )
+
+        action = Action.objects.get(plan=plan, identifier='unsafe')
+        saved = [
+            action.description,
+            AttributeRichText.objects.get(type=rich_text, object_id=action.pk).text,
+            AttributeChoiceWithText.objects.get(type=with_text, object_id=action.pk).text,
+        ]
+        for html in saved:
+            assert html is not None
+            assert 'Kept' in html
+            assert 'onerror' not in html
+            assert 'javascript:' not in html
 
     def test_create_action_generates_identifier_when_not_required(
         self,
@@ -999,8 +1041,8 @@ class TestUpdateActions:
             variables={
                 'planId': str(plan.pk),
                 'actions': [
-                    {'id': str(a1.pk), 'description': '<p>New desc 1</p>'},
-                    {'id': str(a2.pk), 'description': '<p>New desc 2</p>'},
+                    {'id': str(a1.pk), 'description': '<p data-block-key="k0001">New desc 1</p>'},
+                    {'id': str(a2.pk), 'description': '<p data-block-key="k0001">New desc 2</p>'},
                 ],
             },
         )
@@ -1011,8 +1053,8 @@ class TestUpdateActions:
 
         a1.refresh_from_db()
         a2.refresh_from_db()
-        assert a1.description == '<p>New desc 1</p>'
-        assert a2.description == '<p>New desc 2</p>'
+        assert a1.description == '<p data-block-key="k0001">New desc 1</p>'
+        assert a2.description == '<p data-block-key="k0001">New desc 2</p>'
 
     def test_update_lead_paragraph(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
@@ -1042,7 +1084,7 @@ class TestUpdateActions:
             variables={
                 'planId': str(plan.pk),
                 'actions': [
-                    {'id': 'upd-ident', 'description': '<p>Updated by identifier</p>'},
+                    {'id': 'upd-ident', 'description': '<p data-block-key="k0001">Updated by identifier</p>'},
                 ],
             },
         )
@@ -1051,7 +1093,7 @@ class TestUpdateActions:
         assert result['ids'] == [str(action.pk)]
 
         action.refresh_from_db()
-        assert action.description == '<p>Updated by identifier</p>'
+        assert action.description == '<p data-block-key="k0001">Updated by identifier</p>'
 
     def test_update_choice_attributes(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
@@ -1123,7 +1165,10 @@ class TestUpdateActions:
                     {
                         'id': str(action.pk),
                         'attributeValues': [
-                            {'attributeTypeId': str(attr_type.pk), 'value': {'richText': '<p>Rich text content</p>'}},
+                            {
+                                'attributeTypeId': str(attr_type.pk),
+                                'value': {'richText': '<p data-block-key="k0001">Rich text content</p>'},
+                            },
                         ],
                     }
                 ],
@@ -1133,7 +1178,7 @@ class TestUpdateActions:
 
         action_ct = ContentType.objects.get_for_model(Action)
         rt = AttributeRichText.objects.get(type=attr_type, content_type=action_ct, object_id=action.pk)
-        assert rt.text == '<p>Rich text content</p>'
+        assert rt.text == '<p data-block-key="k0001">Rich text content</p>'
 
         # Update — should replace
         data = graphql_client_query_data(
@@ -1144,7 +1189,10 @@ class TestUpdateActions:
                     {
                         'id': str(action.pk),
                         'attributeValues': [
-                            {'attributeTypeId': str(attr_type.pk), 'value': {'richText': '<p>Updated content</p>'}},
+                            {
+                                'attributeTypeId': str(attr_type.pk),
+                                'value': {'richText': '<p data-block-key="k0001">Updated content</p>'},
+                            },
                         ],
                     }
                 ],
@@ -1152,7 +1200,7 @@ class TestUpdateActions:
         )
         rts = AttributeRichText.objects.filter(type=attr_type, content_type=action_ct, object_id=action.pk)
         assert rts.count() == 1
-        assert rts.get().text == '<p>Updated content</p>'
+        assert rts.get().text == '<p data-block-key="k0001">Updated content</p>'
 
     def test_update_responsible_parties(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
@@ -1229,8 +1277,8 @@ class TestUpdateActions:
         )
         assert 'errors' in response
 
-    def test_update_requires_superuser(self, graphql_client_query, client, user: User, plan: Plan):
-        client.force_login(user)
+    def test_update_requires_permission(self, graphql_client_query, client, plan: Plan):
+        client.force_login(PersonFactory.create().user)
         action = self._create_action(plan, 'upd-perm', 'Action Perm')
         response = graphql_client_query(
             UPDATE_ACTIONS,
@@ -1241,7 +1289,9 @@ class TestUpdateActions:
                 ],
             },
         )
-        assert 'errors' in response
+        assert response['data']['action']['updateActions']['messages'][0]['kind'] == 'PERMISSION'
+        action.refresh_from_db()
+        assert action.description != 'should fail'
 
 
 # -- update_action (singular) --------------------------------------------------
@@ -1308,14 +1358,14 @@ class TestUpdateAction:
             UPDATE_ACTION,
             variables={
                 'planId': str(plan.pk),
-                'input': {'id': str(action.pk), 'description': '<p>Updated description</p>'},
+                'input': {'id': str(action.pk), 'description': '<p data-block-key="k0001">Updated description</p>'},
             },
         )
         result = data['action']['updateAction']
-        assert result['description'] == '<p>Updated description</p>'
+        assert result['description'] == '<p data-block-key="k0001">Updated description</p>'
 
         action.refresh_from_db()
-        assert action.description == '<p>Updated description</p>'
+        assert action.description == '<p data-block-key="k0001">Updated description</p>'
 
     def test_update_name_identifier_and_primary_org(
         self,
@@ -1329,6 +1379,7 @@ class TestUpdateAction:
         plan.features.save()
         action = self._create_action(plan, 'ua-editable', 'Original Name')
         org = OrganizationFactory.create(name='Primary Org')
+        plan.related_organizations.add(org)
 
         data = graphql_client_query_data(
             UPDATE_ACTION,
@@ -1373,7 +1424,7 @@ class TestUpdateAction:
         data = response['data']['action']['updateAction']
         assert 'errors' not in response
         assert data['messages'][0]['kind'] == 'VALIDATION'
-        assert data['messages'][0]['message'] == 'Action primary organizations are not enabled for this plan.'
+        assert data['messages'][0]['message'] == 'The field "primary_org" cannot be changed here.'
 
         action.refresh_from_db()
         assert action.primary_org is None
@@ -1430,12 +1481,12 @@ class TestUpdateAction:
             UPDATE_ACTION,
             variables={
                 'planId': str(plan.pk),
-                'input': {'id': 'ua-ident', 'description': '<p>Found by identifier</p>'},
+                'input': {'id': 'ua-ident', 'description': '<p data-block-key="k0001">Found by identifier</p>'},
             },
         )
         result = data['action']['updateAction']
         assert result['identifier'] == 'ua-ident'
-        assert result['description'] == '<p>Found by identifier</p>'
+        assert result['description'] == '<p data-block-key="k0001">Found by identifier</p>'
 
     def test_lookup_plan_by_identifier(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         """PlanId should accept a plan identifier string."""
@@ -1446,11 +1497,11 @@ class TestUpdateAction:
             UPDATE_ACTION,
             variables={
                 'planId': plan.identifier,
-                'input': {'id': str(action.pk), 'description': '<p>Plan by ident</p>'},
+                'input': {'id': str(action.pk), 'description': '<p data-block-key="k0001">Plan by ident</p>'},
             },
         )
         result = data['action']['updateAction']
-        assert result['description'] == '<p>Plan by ident</p>'
+        assert result['description'] == '<p data-block-key="k0001">Plan by ident</p>'
 
     def test_update_choice_attribute(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
@@ -1669,7 +1720,10 @@ class TestUpdateAction:
                 'input': {
                     'id': str(action.pk),
                     'attributeValues': [
-                        {'attributeTypeId': str(attr_type.pk), 'value': {'richText': '<p>Some rich text</p>'}},
+                        {
+                            'attributeTypeId': str(attr_type.pk),
+                            'value': {'richText': '<p data-block-key="k0001">Some rich text</p>'},
+                        },
                     ],
                 },
             },
@@ -1677,7 +1731,7 @@ class TestUpdateAction:
         result = data['action']['updateAction']
         rt_attrs = [a for a in result['attributes'] if 'richTextValue' in a]
         assert len(rt_attrs) == 1
-        assert rt_attrs[0]['richTextValue'] == '<p>Some rich text</p>'
+        assert rt_attrs[0]['richTextValue'] == '<p data-block-key="k0001">Some rich text</p>'
 
         # Update — should replace
         data = graphql_client_query_data(
@@ -1687,7 +1741,10 @@ class TestUpdateAction:
                 'input': {
                     'id': str(action.pk),
                     'attributeValues': [
-                        {'attributeTypeId': str(attr_type.pk), 'value': {'richText': '<p>Updated rich text</p>'}},
+                        {
+                            'attributeTypeId': str(attr_type.pk),
+                            'value': {'richText': '<p data-block-key="k0001">Updated rich text</p>'},
+                        },
                     ],
                 },
             },
@@ -1695,7 +1752,7 @@ class TestUpdateAction:
         result = data['action']['updateAction']
         rt_attrs = [a for a in result['attributes'] if 'richTextValue' in a]
         assert len(rt_attrs) == 1
-        assert rt_attrs[0]['richTextValue'] == '<p>Updated rich text</p>'
+        assert rt_attrs[0]['richTextValue'] == '<p data-block-key="k0001">Updated rich text</p>'
 
         action_ct = ContentType.objects.get_for_model(Action)
         assert AttributeRichText.objects.filter(type=attr_type, content_type=action_ct, object_id=action.pk).count() == 1
@@ -1811,7 +1868,9 @@ class TestUpdateAction:
     def test_update_categories(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         client.force_login(superuser)
         action = self._create_action(plan, 'ua-cat', 'Action Cat')
-        ct = CategoryTypeFactory.create(plan=plan, editable_for_actions=True, select_widget=CategoryType.SelectWidget.MULTIPLE)
+        ct = CategoryTypeFactory.create(
+            plan=plan, usable_for_actions=True, editable_for_actions=True, select_widget=CategoryType.SelectWidget.MULTIPLE
+        )
         cat1 = CategoryFactory.create(type=ct, identifier='cat-a', name='Cat A')
         cat2 = CategoryFactory.create(type=ct, identifier='cat-b', name='Cat B')
 
@@ -1912,7 +1971,7 @@ class TestUpdateAction:
         """Updating description, attributes, categories, and links in a single call."""
         client.force_login(superuser)
         action = self._create_action(plan, 'ua-multi', 'Action Multi')
-        ct = CategoryTypeFactory.create(plan=plan, editable_for_actions=True)
+        ct = CategoryTypeFactory.create(plan=plan, usable_for_actions=True, editable_for_actions=True)
         cat = CategoryFactory.create(type=ct, identifier='theme-x', name='Theme X')
         attr_type = AttributeTypeFactory.create(
             scope=plan,
@@ -1927,7 +1986,7 @@ class TestUpdateAction:
                 'planId': str(plan.pk),
                 'input': {
                     'id': str(action.pk),
-                    'description': '<p>Full update</p>',
+                    'description': '<p data-block-key="k0001">Full update</p>',
                     'leadParagraph': 'Summary',
                     'categoryIds': [str(cat.pk)],
                     'attributeValues': [
@@ -1938,7 +1997,7 @@ class TestUpdateAction:
             },
         )
         result = data['action']['updateAction']
-        assert result['description'] == '<p>Full update</p>'
+        assert result['description'] == '<p data-block-key="k0001">Full update</p>'
         assert result['leadParagraph'] == 'Summary'
         assert len(result['categories']) == 1
         assert result['categories'][0]['identifier'] == 'theme-x'
@@ -1956,8 +2015,8 @@ class TestUpdateAction:
         )
         assert 'errors' in response
 
-    def test_update_requires_superuser(self, graphql_client_query, client, user: User, plan: Plan):
-        client.force_login(user)
+    def test_update_requires_permission(self, graphql_client_query, client, plan: Plan):
+        client.force_login(PersonFactory.create().user)
         action = self._create_action(plan, 'ua-perm', 'Action Perm')
         response = graphql_client_query(
             UPDATE_ACTION,
@@ -1966,7 +2025,9 @@ class TestUpdateAction:
                 'input': {'id': str(action.pk), 'description': 'should fail'},
             },
         )
-        assert 'errors' in response
+        assert response['data']['action']['updateAction']['messages'][0]['kind'] == 'PERMISSION'
+        action.refresh_from_db()
+        assert action.description != 'should fail'
 
     def test_no_change_returns_action(self, graphql_client_query_data, client, superuser: User, plan: Plan):
         """Sending an update with no fields should still return the action."""
