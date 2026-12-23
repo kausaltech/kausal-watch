@@ -21,6 +21,7 @@ from indicators.tests.factories import (
     IndicatorDimensionFactory,
     IndicatorFactory,
     IndicatorValueFactory,
+    UnitFactory,
 )
 from people.tests.factories import PersonFactory
 
@@ -331,6 +332,31 @@ def test_update_categories(api_client, plan, plan_admin_user, indicator, indicat
     indicator.refresh_from_db()
     assert indicator.categories.count() == 2
     assert set(indicator.categories.values_list('id', flat=True)) == {category1.id, category2.id}
+
+
+@pytest.mark.parametrize('bulk', [True, False])
+def test_create_with_categories(api_client, plan, plan_admin_user, indicator_list_url, bulk):
+    single, multiple = (
+        CategoryTypeFactory.create(plan=plan, usable_for_indicators=True, editable_for_indicators=True, select_widget=widget)
+        for widget in ('single', 'multiple')
+    )
+    theme = CategoryFactory.create(type=single)
+    tags = CategoryFactory.create_batch(2, type=multiple)
+    data = {
+        'name': 'New indicator',
+        'unit': UnitFactory.create().pk,
+        'organization': plan.organization.pk,
+        'categories': {single.identifier: theme.pk, multiple.identifier: [tag.pk for tag in tags]},
+    }
+
+    api_client.force_login(plan_admin_user)
+    response = api_client.post(indicator_list_url, data=[data] if bulk else data)
+    assert response.status_code == 201, response.json_data
+
+    # Read from the database, as the response shows the categories even if they were not committed
+    created = response.json_data[0] if bulk else response.json_data
+    indicator = Indicator.objects.get(pk=created['id'])
+    assert set(indicator.categories.all()) == {theme, *tags}
 
 
 def test_update_single_select_category(api_client, plan, plan_admin_user, indicator, indicator_detail_url):

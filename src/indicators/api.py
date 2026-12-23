@@ -548,6 +548,10 @@ class IndicatorSerializer(RichTextEditorCompatSerializerMixin, IndicatorSerializ
 
         if categories_data is not None and hasattr(fields['categories'], 'update'):
             fields['categories'].update(instance, categories_data)
+            # `categories` is a modelcluster relation, so changes to it are only committed by saving. Saving just the
+            # categories avoids re-indexing the new indicator for search a second time.
+            # The django-stubs plugin does not know that modelcluster accepts its relations in `update_fields`.
+            instance.save(update_fields=['categories'])  # type: ignore[misc]
         if contact_persons_data is not None and hasattr(fields['contact_persons'], 'update'):
             fields['contact_persons'].update(instance, contact_persons_data)
         assert not instance.levels.exists()
