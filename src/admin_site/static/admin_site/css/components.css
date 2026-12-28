@@ -11,6 +11,14 @@
   padding: 10px 0;
 }
 
+/* Limit the height rather than the width, so that wide client logos stay legible */
+.sidebar-custom-branding img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 5rem);
+  max-height: 3rem;
+}
+
 .active-plan-info {
   display: flex;
   flex-direction: column;
