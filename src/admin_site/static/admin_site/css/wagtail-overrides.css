@@ -7,6 +7,27 @@
   font-weight: 600;
 }
 
+/* The main heading of a page. In listings, it is the last breadcrumb; in forms, an h2. */
+h1.w-h1,
+.w-h1[id="header-title"],
+.w-header .w-header__title,
+.login h1,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) li:only-child a,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) li[hidden] ~ li:last-child a {
+  color: var(--kausal-color-page-heading);
+}
+
+.w-h1[id="header-title"] > .icon,
+.w-header .w-header__title > .w-header__glyph,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) .w-breadcrumbs__icon {
+  color: var(--kausal-color-page-heading-icon);
+}
+
+/* The headings of modals are on a dark background */
+.modal-body .w-header .w-header__title > .w-header__glyph {
+  color: inherit;
+}
+
 .page-explorer .w-breadcrumb li:only-child a,
 .page-explorer .w-breadcrumb li[hidden] ~ li:last-child a {
   font-weight: 600;

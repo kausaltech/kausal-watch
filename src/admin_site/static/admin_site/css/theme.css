@@ -34,6 +34,8 @@
   --w-color-text-placeholder: var(--w-color-grey-500);
 
   /* Kausal's own variables, for colors that Wagtail has no variable for */
+  --kausal-color-page-heading: #1a1817; /* grey/100 */
+  --kausal-color-page-heading-icon: var(--w-color-grey-600);
   --kausal-color-status-live-bg: #fef08a;
   --kausal-color-status-live-text: #854d0e;
   --kausal-color-status-scheduled-bg: #d8b4fe;
@@ -50,14 +52,18 @@
     --w-color-critical-200: #e37d7d;
   }
 
-  /* Wagtail's own values for the dark theme, as the ones above would replace these, too */
+  /* The dark theme keeps Wagtail's own values for these, which the ones above would replace, too */
   &.w-theme-dark {
+    --kausal-color-page-heading: var(--w-color-text-label);
+    --kausal-color-page-heading-icon: var(--w-color-text-label);
     --w-color-text-meta: var(--w-color-grey-150);
     --w-color-text-placeholder: var(--w-color-grey-200);
   }
 
   @media (prefers-color-scheme: dark) {
     &.w-theme-system {
+      --kausal-color-page-heading: var(--w-color-text-label);
+      --kausal-color-page-heading-icon: var(--w-color-text-label);
       --w-color-text-meta: var(--w-color-grey-150);
       --w-color-text-placeholder: var(--w-color-grey-200);
     }
