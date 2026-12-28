@@ -510,3 +510,9 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 .w-field__wrapper:has(> .w-field--report_template_fields_widget) {
   max-width: 75rem;
 }
+
+/* AG Grid sets a font of its own. `body` makes this take precedence, as AG Grid's stylesheet may be loaded later. */
+body .ag-theme-alpine,
+body .ag-theme-alpine-dark {
+  --ag-font-family: var(--w-font-sans);
+}
