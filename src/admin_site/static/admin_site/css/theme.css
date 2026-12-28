@@ -25,8 +25,8 @@
     var(--w-color-primary) 50.2%,
     var(--w-color-secondary) 100%
   );
-  --w-color-surface-menus: var(--w-color-grey-700);
-  --w-color-surface-menu-item-active: var(--w-color-grey-800);
+  --w-color-surface-menus: var(--w-color-grey-800);
+  --w-color-surface-menu-item-active: #1a1817; /* grey/100, for which Wagtail has no variable */
   --w-color-text-label-menus-default: var(--w-color-white);
   --w-color-text-label-menus-active: var(--w-color-grey-50);
   /* Wagtail's grey-400 has too little contrast on white (3.7:1) */
