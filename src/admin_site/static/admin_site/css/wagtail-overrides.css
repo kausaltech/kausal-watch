@@ -35,6 +35,14 @@ h1.w-h1,
   color: var(--kausal-color-heading-icon);
 }
 
+/*
+ * The column headings in our React tables have the same color as in Wagtail's own listings. Wagtail makes the sorted
+ * column green, as all of its columns have an arrow. In our tables, only the sorted one has an arrow.
+ */
+.listing thead th.sortable a {
+  color: inherit;
+}
+
 /* The headings of modals are on a dark background */
 .modal-body .w-header .w-header__title > .w-header__glyph {
   color: inherit;
