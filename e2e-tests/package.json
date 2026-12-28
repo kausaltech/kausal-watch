@@ -4,7 +4,10 @@
   "description": "E2E tests for the Kausal Watch backend",
   "main": "index.js",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "visual": "playwright test --config playwright.visual.config.ts",
+    "visual:update": "playwright test --config playwright.visual.config.ts --update-snapshots=changed"
+  },
   "author": "",
   "license": "AGPL-3.0-only",
   "devDependencies": {

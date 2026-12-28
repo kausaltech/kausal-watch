@@ -9,6 +9,7 @@
   },
   "include": [
     "*.ts",
-    "tests/**/*.ts"
+    "tests/**/*.ts",
+    "visual/**/*.ts"
   ],
 }
