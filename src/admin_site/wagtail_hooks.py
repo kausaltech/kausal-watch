@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 from django.db.models import Q
 from django.templatetags.static import static
 from django.urls import reverse
-from django.utils.html import format_html
+from django.utils.html import format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
@@ -182,9 +182,11 @@ def remove_default_site_summary_items(request, items: list[MenuItem]):
 
 @hooks.register('insert_global_admin_css')
 def global_admin_css():
-    return format_html(
+    # The theme comes first, since the other stylesheets use its variables
+    return format_html_join(
+        '\n',
         '<link rel="stylesheet" href="{}">',
-        static('css/admin-styles.css'),
+        ((static(f'admin_site/css/{name}.css'),) for name in ('theme', 'components', 'wagtail-overrides')),
     )
 
 

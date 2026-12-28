@@ -219,7 +219,7 @@ class TestLiveState:
 
         status_class = LiveStateColumn().get_cell_context_data(plan, {'row': None, 'table': None})['status_class']
 
-        stylesheet = finders.find('css/admin-styles.css')
+        stylesheet = finders.find('admin_site/css/components.css')
         assert isinstance(stylesheet, str)
         assert f'.{status_class} {{' in Path(stylesheet).read_text(encoding='utf-8')
 
