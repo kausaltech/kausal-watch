@@ -48,6 +48,44 @@ h1.w-h1,
   color: inherit;
 }
 
+/* Wagtail's shadow is meant for a dark background */
+.login .content-wrapper {
+  box-shadow: 0 0.25rem 1.5rem var(--w-color-black-10);
+}
+
+/* The "page not found" page has the same background as the login page, and our logo above the text */
+.page404__bg {
+  background: var(--w-login-fullscreen-background);
+  color: var(--w-color-text-context);
+}
+
+.page404__bg > div {
+  flex-direction: column;
+}
+
+.page404__kausal-logo {
+  margin-bottom: 2rem;
+}
+
+.page404__text-container {
+  height: auto;
+  max-width: 90vw;
+}
+
+.page404__header {
+  color: var(--kausal-color-heading);
+}
+
+a.button.page404__button {
+  background-color: var(--w-color-surface-button-default);
+  border-color: transparent;
+  color: var(--w-color-text-button);
+}
+
+a.button.page404__button:hover {
+  background-color: var(--w-color-surface-button-hover);
+}
+
 .page-explorer .w-breadcrumb li:only-child a,
 .page-explorer .w-breadcrumb li[hidden] ~ li:last-child a {
   font-weight: 600;

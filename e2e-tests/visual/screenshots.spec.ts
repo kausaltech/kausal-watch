@@ -88,4 +88,10 @@ test.describe('Signed in', () => {
     await expect(page.getByRole('link', { name: 'Scheduled Plan' }).first()).toBeVisible();
     await takeScreenshot(page, 'plan-list');
   });
+
+  test('Page not found', async ({ page }) => {
+    await page.goto('/admin/nonexistent/');
+    await expect(page.getByRole('heading', { name: 'Error 404' })).toBeVisible();
+    await takeScreenshot(page, 'not-found');
+  });
 });
