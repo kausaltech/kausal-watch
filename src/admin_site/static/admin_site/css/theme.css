@@ -1,11 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap");
-
 /*
  * The Kausal theme of the Wagtail admin: only variables, no rules for individual elements.
  * Loaded before components.css and wagtail-overrides.css, which should take their colors from here.
  */
 :root {
-  --w-font-sans: "Inter", sans-serif;
+  --w-font-sans: "Inter Variable", sans-serif;
   /*--w-font-mono: Inconsolata;*/
   --w-color-primary-hue: 160;
   --w-color-secondary-hue: 160;

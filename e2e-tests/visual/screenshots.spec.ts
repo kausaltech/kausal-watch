@@ -19,9 +19,25 @@ async function signIn(page: Page) {
   await page.waitForURL('/admin/');
 }
 
-test.beforeEach(async ({ page }) => {
+let externalRequests: string[] = [];
+
+test.beforeEach(async ({ page, baseURL }) => {
+  externalRequests = [];
+  page.on('request', (request) => {
+    const url = request.url();
+    // Wagtail loads the avatars of users without a profile photo from Gravatar
+    const isAvatar = new URL(url).hostname === 'www.gravatar.com';
+    if (url.startsWith('http') && !url.startsWith(baseURL!) && !isAvatar) {
+      externalRequests.push(url);
+    }
+  });
   // The React views show times relative to the browser's clock, e.g. "a month ago"
   await page.clock.setFixedTime(new Date('2024-02-15T12:00:00Z'));
+});
+
+test.afterEach(() => {
+  // Fonts etc. must come from our own server, so that users' IP addresses aren't given to third parties
+  expect(externalRequests).toEqual([]);
 });
 
 test.describe('Login page', () => {

@@ -391,6 +391,11 @@ STATICFILES_FINDERS = [
     'django.contrib.staticfiles.finders.AppDirectoriesFinder',
 ]
 
+# Fonts of the admin UI, installed from npm. The prefix keeps the rest of `node_modules` from being served.
+STATICFILES_DIRS = [
+    ('fontsource/inter', root('node_modules/@fontsource-variable/inter')),
+]
+
 WSGI_APPLICATION = f'{PROJECT_NAME}.wsgi.application'
 ASGI_APPLICATION = f'{PROJECT_NAME}.asgi.application'
 

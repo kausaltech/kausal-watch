@@ -182,12 +182,14 @@ def remove_default_site_summary_items(request, items: list[MenuItem]):
 
 @hooks.register('insert_global_admin_css')
 def global_admin_css():
-    # The theme comes first, since the other stylesheets use its variables
-    return format_html_join(
-        '\n',
-        '<link rel="stylesheet" href="{}">',
-        ((static(f'admin_site/css/{name}.css'),) for name in ('theme', 'components', 'wagtail-overrides')),
+    # The theme comes before the stylesheets that use its variables
+    stylesheets = (
+        'fontsource/inter/index.css',
+        'admin_site/css/theme.css',
+        'admin_site/css/components.css',
+        'admin_site/css/wagtail-overrides.css',
     )
+    return format_html_join('\n', '<link rel="stylesheet" href="{}">', ((static(path),) for path in stylesheets))
 
 
 @hooks.register('construct_explorer_page_queryset')
