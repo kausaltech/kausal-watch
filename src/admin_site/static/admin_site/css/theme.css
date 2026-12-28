@@ -5,7 +5,7 @@
  * Loaded before components.css and wagtail-overrides.css, which should take their colors from here.
  */
 :root {
-  --w-font-sans: "Inter";
+  --w-font-sans: "Inter", sans-serif;
   /*--w-font-mono: Inconsolata;*/
   --w-color-primary-hue: 160;
   --w-color-secondary-hue: 160;
