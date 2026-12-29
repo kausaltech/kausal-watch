@@ -322,15 +322,25 @@ def add_documentation_to_help_menu(request, items: list[MenuItem]):
 def register_icons(icons):
     # Only the names that Wagtail doesn't have. The icons themselves are chosen in `admin_site.tabler_icons`.
     basenames = [
+        'kausal-accessibility',
         'kausal-action',
         'kausal-attribute',
+        'kausal-cards',
         'kausal-category',
+        'kausal-contact',
         'kausal-dimension',
+        'kausal-hero',
         'kausal-indicator',
+        'kausal-map',
         'kausal-organization',
+        'kausal-outcome',
         'kausal-plan',
         'kausal-pledge',
         'kausal-spreadsheet',
+        'kausal-target',
+        'kausal-tree',
+        'kausal-tree-map',
+        'kausal-trend',
         # These have a `fontawesome-` prefix because they used to come from Font Awesome.
         # It would be tempting to use `fa-` instead of `fontawesome-`, but the modeladmin package checks in
         # `ModelAdminMenuItem` and `GroupMenuItem` for this hard-coded prefix, and if it's there, it uses

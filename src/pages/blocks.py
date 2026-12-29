@@ -155,6 +155,7 @@ class AdaptiveEmbedBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Embed')
+        icon = 'code'
 
     graphql_fields = [
         GraphQLField('embed', EmbedHTMLValue),
@@ -177,6 +178,7 @@ class QuestionAnswerBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Questions & Answers')
+        icon = 'help'
 
     graphql_fields = [
         GraphQLString('heading'),
@@ -276,6 +278,7 @@ class FrontPageHeroBlock(ConditionalStructBlock):
 
     class Meta:
         label = _('Front page hero block')
+        icon = 'kausal-hero'
 
     def clean(self, value):
         result = super().clean(value)
@@ -344,6 +347,7 @@ class CardListBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Cards')
+        icon = 'kausal-cards'
 
     graphql_fields = [
         GraphQLString('heading'),
@@ -378,6 +382,7 @@ class ActionCategoryFilterCardsBlock(blocks.StructBlock):
         # FIXME: The label (and class name) is probably misleading
         # Translators: no word for "action" on purpose, as plans use their own word.
         label = _('Category filter cards')
+        icon = 'link'
 
     graphql_fields = [
         make_grapple_field('cards', ActionCategoryFilterCardBlock, is_list=True, required=True),
@@ -388,12 +393,14 @@ class ActionCategoryFilterCardsBlock(blocks.StructBlock):
 class AccessibilityStatementComplianceStatusBlock(blocks.StaticBlock):
     class Meta:
         label = _('Accessibility statement compliance status')
+        icon = 'kausal-accessibility'
 
 
 @register_streamfield_block
 class AccessibilityStatementPreparationInformationBlock(blocks.StaticBlock):
     class Meta:
         label = _('Accessibility statement preparation information')
+        icon = 'doc-full'
 
 
 @register_streamfield_block
@@ -414,12 +421,14 @@ class AccessibilityStatementContactInformationBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Accessibility statement contact information')
+        icon = 'kausal-contact'
 
 
 @register_streamfield_block
 class AccessibilityStatementContactFormBlock(blocks.StaticBlock):
     class Meta:
         label = _('Accessibility statement contact form')
+        icon = 'mail'
 
 
 @register_streamfield_block
@@ -427,6 +436,7 @@ class ActionStatusGraphsBlock(blocks.StaticBlock):
     class Meta:
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
         label = admin_term_gettext_lazy('Status pie charts ([[T:pl]])')
+        icon = 'fontawesome-chart-pie'
 
 
 @register_streamfield_block
@@ -443,6 +453,7 @@ class LargeImageBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Large image')
+        icon = 'image'
 
     graphql_fields = [
         GraphQLImage('image'),

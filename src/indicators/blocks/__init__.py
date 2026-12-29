@@ -75,6 +75,7 @@ class DimensionChooserBlock(ChooserBlock[Dimension]):
 class IndicatorHighlightsBlock(StaticBlock):
     class Meta:
         label = _('Indicator highlights')
+        icon = 'kausal-trend'
 
 
 @register_streamfield_block
@@ -125,6 +126,7 @@ class IndicatorGroupBlock(StructBlock):
 
     class Meta:
         label = _('Indicators')
+        icon = 'kausal-indicator'
 
 
 @register_streamfield_block
@@ -145,6 +147,7 @@ class IndicatorShowcaseBlock(StructBlock):
 
     class Meta:
         label = _('Indicator showcase')
+        icon = 'kausal-target'
 
     graphql_fields = [
         GraphQLString('title'),
@@ -390,4 +393,5 @@ class DashboardRowBlock(StreamBlock):
 
 @register_streamfield_block
 class RelatedIndicatorsBlock(StaticBlock):
-    pass
+    class Meta:
+        icon = 'kausal-indicator'

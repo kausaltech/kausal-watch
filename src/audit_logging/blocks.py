@@ -13,3 +13,4 @@ class ChangeLogMessageBlock(ContentBlockBase):
 
     class Meta:
         label = _('Latest change history message')
+        icon = 'history'
