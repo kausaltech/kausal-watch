@@ -314,7 +314,14 @@ def set_menu_icons(request, items: list[MenuItem]):
         item.icon_name = icons.get(item.url, item.icon_name)
 
 
-# Run after the hooks that add and remove items
+# The hooks that add lines between items run after the ones that add and remove items
+@hooks.register('construct_main_menu', order=1000)
+def separate_main_menu_items(request, items: list[MenuItem]):
+    # Set the content of the plan apart from clients, plans, settings and other tools. Users who can't see
+    # clients or plans get the line above the first tool.
+    separate_menu_items(items, group_starts=[520])
+
+
 @hooks.register('construct_settings_menu', order=1000)
 def separate_settings_menu_items(request, items: list[MenuItem]):
     separate_menu_items(

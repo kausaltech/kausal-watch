@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from wagtail.admin.menu import MenuItem, settings_menu
+from wagtail.admin.menu import MenuItem, admin_menu, settings_menu
 
 import pytest
 
@@ -83,3 +83,13 @@ def test_settings_menu_groups(client, plan_with_pages, superuser):
     components = settings_menu.render_component(request)
     separated = [str(c.label) for c in components if SEPARATED_MENU_ITEM_CLASS in c.classname]
     assert separated == ['Plan', 'Locales', 'Fields (Action)']
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(('user_fixture', 'expected'), [('superuser', 'Clients'), ('plan_admin_user', 'Plans')])
+def test_main_menu_groups(client, request, plan_with_pages, user_fixture, expected):
+    ClientPlanFactory.create(plan=plan_with_pages)
+    client.force_login(request.getfixturevalue(user_fixture))
+    components = admin_menu.render_component(client.get('/admin/account/').wsgi_request)
+    separated = [str(c.label) for c in components if SEPARATED_MENU_ITEM_CLASS in c.classname]
+    assert separated == [expected]
