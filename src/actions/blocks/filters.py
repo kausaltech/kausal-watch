@@ -11,6 +11,7 @@ from actions.blocks.choosers import ActionAttributeTypeChooserBlock, CategoryTyp
 from actions.blocks.mixins import ActionListPageBlockPresenceMixin
 from actions.models.attributes import AttributeType
 from actions.models.category import CategoryType
+from admin_site.block_icons import FieldIconsMixin
 
 
 @register_streamfield_block
@@ -109,7 +110,7 @@ class ContinuousActionFilterBlock(ActionFilterBlock):
 
 
 @register_streamfield_block
-class ActionListFilterBlock(ActionListPageBlockPresenceMixin, blocks.StreamBlock):
+class ActionListFilterBlock(FieldIconsMixin, ActionListPageBlockPresenceMixin, blocks.StreamBlock):
     responsible_party = ResponsiblePartyFilterBlock()
     primary_org = PrimaryOrganizationFilterBlock()
     implementation_phase = ActionImplementationPhaseFilterBlock()

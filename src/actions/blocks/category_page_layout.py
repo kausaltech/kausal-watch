@@ -14,6 +14,7 @@ from actions.blocks.choosers import (
     CategoryTypeDatasetSchemaChooserBlock,
 )
 from actions.models.attributes import AttributeType
+from admin_site.block_icons import FieldIconsMixin
 from audit_logging.blocks import ChangeLogMessageBlock
 from content.terms import admin_term_gettext_lazy
 
@@ -104,7 +105,7 @@ class PathsNodeSummaryBlock(blocks.StructBlock):
 
 
 @register_streamfield_block
-class CategoryPageMainTopBlock(blocks.StreamBlock):
+class CategoryPageMainTopBlock(FieldIconsMixin, blocks.StreamBlock):
     attribute = CategoryPageAttributeTypeBlock()
     progress = CategoryPageProgressBlock()
     paths_node_summary = PathsNodeSummaryBlock()
@@ -117,7 +118,7 @@ class CategoryPageMainTopBlock(blocks.StreamBlock):
 
 
 @register_streamfield_block
-class CategoryPageMainBottomBlock(blocks.StreamBlock):
+class CategoryPageMainBottomBlock(FieldIconsMixin, blocks.StreamBlock):
     attribute = CategoryPageAttributeTypeBlock()
     body = CategoryPageBodyBlock()
     category_list = CategoryPageCategoryListBlock()

@@ -33,6 +33,7 @@ from aplans.context_vars import ctx_request, get_admin_cache, has_admin_cache
 from actions.blocks.choosers import CategoryLevelChooserBlock, CategoryTypeChooserBlock
 from actions.blocks.filters import CategoryTypeFilterBlock
 from actions.models.category import CategoryLevel, CategoryType
+from admin_site.block_icons import FieldIconsMixin
 from content.terms import admin_term_gettext_lazy
 from indicators.models import Indicator
 
@@ -314,6 +315,7 @@ IndicatorListColumnsStream = generate_stream_block(
     ),
     block_context=FieldBlockContext.DASHBOARD,
     field_registry=indicator_registry,
+    mixins=(FieldIconsMixin,),
 )
 
 
@@ -332,6 +334,7 @@ IndicatorListFilterStream = generate_stream_block(
     ),
     block_context=FieldBlockContext.LIST_FILTERS,
     field_registry=indicator_registry,
+    mixins=(FieldIconsMixin,),
 )
 
 
@@ -481,7 +484,7 @@ IndicatorAsideContentStream = generate_stream_block(
     fields=ASIDE_BLOCK_FIELDS,
     block_context=FieldBlockContext.DETAILS,
     field_registry=indicator_registry,
-    mixins=(_IndicatorDetailsContentStreamFeatureGateMixin,),
+    mixins=(FieldIconsMixin, _IndicatorDetailsContentStreamFeatureGateMixin),
 )
 
 IndicatorMainContentStream = generate_stream_block(
@@ -489,7 +492,7 @@ IndicatorMainContentStream = generate_stream_block(
     fields=MAIN_BLOCK_FIELDS,
     block_context=FieldBlockContext.DETAILS,
     field_registry=indicator_registry,
-    mixins=(_IndicatorDetailsContentStreamFeatureGateMixin,),
+    mixins=(FieldIconsMixin, _IndicatorDetailsContentStreamFeatureGateMixin),
 )
 
 _feature_gated_adapter = FeatureGatedStreamBlockAdapter()

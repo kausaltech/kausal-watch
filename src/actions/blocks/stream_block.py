@@ -9,6 +9,7 @@ from actions.action_fields import action_registry
 from actions.blocks.mixins import ActionListPageBlockPresenceMixin
 from actions.models.attributes import AttributeType
 from actions.models.category import CategoryType
+from admin_site.block_icons import FieldIconsMixin
 
 if typing.TYPE_CHECKING:
     from collections.abc import Iterable
@@ -43,7 +44,7 @@ def generate_stream_block(
       - an AttributeType's block from within the AttributeType's edit form and
       - a CategoryType's block from within the CategoryType's edit form.
     """
-    mixins: tuple[type[typing.Any], ...] = tuple()
+    mixins: tuple[type[typing.Any], ...] = (FieldIconsMixin,)
     extra_args = dict()
 
     if support_editing_from_other_form:

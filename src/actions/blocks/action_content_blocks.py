@@ -20,6 +20,7 @@ from actions.blocks.choosers import ActionAttributeTypeChooserBlock, CategoryTyp
 from actions.models.action import ActionTask
 from actions.models.attributes import AttributeType
 from actions.models.category import CategoryType
+from admin_site.block_icons import FieldIconsMixin
 
 if TYPE_CHECKING:
     from django_stubs_ext import StrOrPromise
@@ -123,7 +124,7 @@ TASK_SECTIONS: tuple[tuple[str, StrOrPromise, type[ActionTaskSectionBlock]], ...
 DEFAULT_TASK_SECTIONS = (ActionTask.NOT_STARTED, ActionTask.IN_PROGRESS, ActionTask.COMPLETED)
 
 
-class ActionTaskSectionsBlock(blocks.StreamBlock):
+class ActionTaskSectionsBlock(FieldIconsMixin, blocks.StreamBlock):
     def __init__(self, **kwargs):
         child_blocks = [(state, block_class(label=label)) for state, label, block_class in TASK_SECTIONS]
         # Spell out every child value: `StructBlock.normalize()` only fills in the keys it is given.
@@ -157,6 +158,7 @@ class FormChoiceBlock(blocks.StructBlock):  # child
 
     class Meta:
         label = _('Choice')
+        icon = 'list-ul'
 
     graphql_fields = [
         GraphQLString('choice_label'),
@@ -206,6 +208,7 @@ class FormFieldBlock(blocks.StructBlock):  # child
 
     class Meta:
         label = _('Form Field')
+        icon = 'kausal-form-field'
 
     graphql_fields = [
         GraphQLString('field_label'),
