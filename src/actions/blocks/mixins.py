@@ -104,14 +104,14 @@ class ActionListPageBlockFormMixin(_FormBase):
     action_list_filter_section = forms.ChoiceField(
         choices=ACTION_LIST_FILTER_SECTION_CHOICES,
         required=False,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label=admin_term_gettext_lazy('Filters on the list page ([[T:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label=admin_term_gettext_lazy('Filters on the list page ([[action:pl]])'),
     )
     action_detail_content_section = forms.ChoiceField(
         choices=ACTION_DETAIL_CONTENT_SECTION_CHOICES,
         required=False,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label=admin_term_gettext_lazy('Content of the details page ([[T]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label=admin_term_gettext_lazy('Content of the details page ([[action]])'),
     )
 
     def __init__(self, *args, **kwargs):

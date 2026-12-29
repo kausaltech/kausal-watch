@@ -330,7 +330,8 @@ class PlanTermsPanel(Panel):
                 else:
                     term = fallback
                 previews = [
-                    {'template': sentence, 'text': render_term_tokens(sentence, term)} for sentence in preview_sentences(language)
+                    {'template': sentence, 'text': render_term_tokens(sentence, {concept: term}.__getitem__)}
+                    for sentence in preview_sentences(concept, language)
                 ]
                 warnings = [
                     compound_warning() % {'value': value}

@@ -390,8 +390,8 @@ class PlanRootPage(DefaultSlugForCopyingMixin, AplansPage):  # type: ignore[misc
         ('action_highlights', ActionHighlightsBlock()),
         ('related_plans', RelatedPlanListBlock()),
         ('cards', CardListBlock()),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        ('action_links', ActionCategoryFilterCardsBlock(label=admin_term_gettext_lazy('Links by category ([[T:pl]])'))),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        ('action_links', ActionCategoryFilterCardsBlock(label=admin_term_gettext_lazy('Links by category ([[action:pl]])'))),
         ('text', blocks.RichTextBlock(label=_('Text'))),
         ('action_status_graphs', ActionStatusGraphsBlock()),
         ('category_tree_map', CategoryTreeMapBlock()),
@@ -887,10 +887,10 @@ class ActionListPage(FixedSlugPage):
         default=1,
     )
     action_date_format = DateFormatField(
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('Date format ([[T:pl]])'),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Default format used in the public UI for when the [[T:pl]] start and end.'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('Date format ([[action:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        help_text=admin_term_gettext_lazy('Default format used in the public UI for when the [[action:pl]] start and end.'),
         default=DateFormatOptions.FULL,
     )
     task_date_format = DateFormatField(
@@ -901,8 +901,8 @@ class ActionListPage(FixedSlugPage):
     )
     include_related_plans = models.BooleanField(
         verbose_name=_('Include related plans'),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Enable to make this page include [[T:pl]] from related plans.'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        help_text=admin_term_gettext_lazy('Enable to make this page include [[action:pl]] from related plans.'),
         default=False,
     )
 
@@ -934,8 +934,8 @@ class ActionListPage(FixedSlugPage):
                 FieldPanel('details_main_bottom', heading=_('Main column (bottom part on mobile)')),
                 FieldPanel('details_aside', heading=_('Side column')),
             ],
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            heading=admin_term_gettext_lazy('Details page ([[T]])'),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            heading=admin_term_gettext_lazy('Details page ([[action]])'),
             classname='collapsible collapsed',
         ),
         # Translators: no word for "action" on purpose, as plans use their own word.
@@ -993,10 +993,10 @@ class ActionListPage(FixedSlugPage):
         return field.stream_block.remove_model_instance(instance, field)
 
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name = admin_term_gettext_lazy('List page ([[T:pl]])')
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name_plural = admin_term_gettext_lazy('List pages ([[T:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name = admin_term_gettext_lazy('List page ([[action:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name_plural = admin_term_gettext_lazy('List pages ([[action:pl]])')
 
 
 def indicator_list_streamfield(field_name: str):

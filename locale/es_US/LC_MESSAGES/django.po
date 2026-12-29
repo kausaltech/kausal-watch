@@ -378,11 +378,11 @@ msgstr ""
 msgid "Last updated"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/action_admin.py src/actions/models/action.py
 #: src/actions/wagtail_hooks.py src/indicators/wagtail_admin.py
 msgctxt "Action model"
-msgid "[[T:pl]]"
+msgid "[[action:pl]]"
 msgstr ""
 
 #: src/actions/action_admin.py src/actions/category_admin.py
@@ -422,9 +422,9 @@ msgstr ""
 msgid "Reporting"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/action_admin.py
-msgid "Dependent [[T:pl]]"
+msgid "Dependent [[action:pl]]"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -494,9 +494,9 @@ msgstr ""
 msgid "Cancel moderation"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/action_fields.py src/actions/tests/fixtures_stream_block.py
-msgid "Merged [[T:pl]]"
+msgid "Merged [[action:pl]]"
 msgstr ""
 
 #: src/actions/action_status_summary.py
@@ -650,10 +650,10 @@ msgid_plural "%(count)d reports"
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/attribute_type_admin.py
 #, python-format
-msgid "Published [[T:pl]]: %(count)d"
+msgid "Published [[action:pl]]: %(count)d"
 msgstr ""
 
 #: src/actions/attribute_type_admin.py
@@ -670,10 +670,10 @@ msgid_plural "%(count)d pledges"
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/attribute_type_admin.py
 #, python-format
-msgid "Drafts ([[T:pl]]): %(count)d"
+msgid "Drafts ([[action:pl]]): %(count)d"
 msgstr ""
 
 #: src/actions/attribute_type_admin.py
@@ -973,9 +973,9 @@ msgstr ""
 msgid "Official name"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/action_list.py
-msgid "Highlights ([[T:pl]])"
+msgid "Highlights ([[action:pl]])"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1000,9 +1000,9 @@ msgstr ""
 msgid "Use category level for tabbed grouping in the public UI"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/action_list.py
-msgid "List: [[T:pl]]"
+msgid "List: [[action:pl]]"
 msgstr ""
 
 #: src/actions/blocks/category_list.py src/pages/blocks.py
@@ -1052,10 +1052,10 @@ msgstr ""
 msgid "Kausal Paths target node ID"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/category_list.py
 #: src/actions/blocks/category_page_layout.py
-msgid "Kausal Paths target node used to calculate how the [[T:pl]] contribute. If not set, the default outcome node will be used."
+msgid "Kausal Paths target node used to calculate how the [[action:pl]] contribute. If not set, the default outcome node will be used."
 msgstr ""
 
 #: src/actions/blocks/category_list.py
@@ -1162,14 +1162,14 @@ msgstr ""
 msgid "in side column"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/mixins.py
-msgid "Filters on the list page ([[T:pl]])"
+msgid "Filters on the list page ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/mixins.py
-msgid "Content of the details page ([[T]])"
+msgid "Content of the details page ([[action]])"
 msgstr ""
 
 #: src/actions/blocks/paths_content.py
@@ -1192,9 +1192,9 @@ msgstr ""
 msgid "Paths outcome"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/bulk_approve.py src/actions/wagtail_hooks.py
-msgid "Release [[T:pl]] from moderation"
+msgid "Release [[action:pl]] from moderation"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1235,9 +1235,9 @@ msgstr ""
 msgid "While editing this category type you have switched to a different plan. This category type was still saved with the original plan \"%s\"."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/category_admin.py
-msgid "Categorization: [[T:pl]] and indicators"
+msgid "Categorization: [[action:pl]] and indicators"
 msgstr ""
 
 #: src/actions/category_admin.py
@@ -1296,9 +1296,9 @@ msgstr ""
 msgid "Choose a category level"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/chooser.py
-msgid "Choose [[T]]"
+msgid "Choose [[action]]"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1437,7 +1437,7 @@ msgstr ""
 msgid "merged into"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgid "Set if this item has been merged into another item"
 msgstr ""
@@ -1481,9 +1481,9 @@ msgstr ""
 msgid "indicators"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "related [[T:pl]]"
+msgid "related [[action:pl]]"
 msgstr ""
 
 #: src/actions/models/action.py
@@ -1530,29 +1530,29 @@ msgstr ""
 msgid "Date format"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "Format of the start and end dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]]."
+msgid "Format of the start and end dates shown in the public UI. A common default can be set on the page that lists the [[action:pl]]."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgctxt "action"
 msgid "superseded by"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgid "Set if another item has replaced this item"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgctxt "action"
 msgid "copy of"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgid "Set if this item has been created by copying another item"
 msgstr ""
@@ -1566,19 +1566,19 @@ msgstr ""
 msgid "Set if the role is the same in all dependency relationships"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/feedback/models.py
 #: src/reports/spreadsheets/excel_report.py
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 msgctxt "Action model"
-msgid "[[T]]"
+msgid "[[action]]"
 msgstr ""
 
 #: src/actions/models/action.py
 msgid "Can administrate all actions"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgid "Another item has already been merged into this item."
 msgstr ""
@@ -1608,10 +1608,10 @@ msgstr ""
 msgid "Already submitted to the report %s."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, python-format
-msgid "Submitted [[T]] '%(action)s' to report '%(report)s'"
+msgid "Submitted [[action]] '%(action)s' to report '%(report)s'"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1620,10 +1620,10 @@ msgstr ""
 msgid "Not yet submitted to the report %s."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, python-format
-msgid "Resubmitted [[T]] '%(action)s' to report '%(report)s'"
+msgid "Resubmitted [[action]] '%(action)s' to report '%(report)s'"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1632,10 +1632,10 @@ msgstr ""
 msgid "Cannot undo the submission as there are %s snapshots for the report"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, python-format
-msgid "[[T]] '%(action)s': undid submission to report '%(report)s'"
+msgid "[[action]] '%(action)s': undid submission to report '%(report)s'"
 msgstr ""
 
 #: src/actions/models/action.py src/reports/blocks/action_content.py
@@ -1665,18 +1665,18 @@ msgstr ""
 msgid "The responsibility domain for the organization"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Other responsible parties"
-msgid "responsible party ([[T]])"
+msgid "responsible party ([[action]])"
 msgstr "Otros responsables"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Other responsible parties"
-msgid "responsible parties ([[T]])"
+msgid "responsible parties ([[action]])"
 msgstr "Otros responsables"
 
 #: src/actions/models/action.py
@@ -1696,24 +1696,24 @@ msgstr ""
 msgid "Is this person the primary contact person?"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "contact person ([[T]])"
+msgid "contact person ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "contact persons ([[T]])"
+msgid "contact persons ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
-msgid "schedule ([[T:pl]])"
+msgid "schedule ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "schedules ([[T:pl]])"
+msgid "schedules ([[action:pl]])"
 msgstr ""
 
 #: src/actions/models/action.py
@@ -1724,24 +1724,24 @@ msgstr ""
 msgid "color"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
-msgid "status ([[T]])"
+msgid "status ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "statuses ([[T]])"
+msgid "statuses ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
-msgid "implementation phase ([[T]])"
+msgid "implementation phase ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "implementation phases ([[T]])"
+msgid "implementation phases ([[action]])"
 msgstr ""
 
 #: src/actions/models/action.py
@@ -1789,9 +1789,9 @@ msgstr ""
 msgid "Due date format"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "Format of task due dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]]."
+msgid "Format of task due dates shown in the public UI. A common default can be set on the page that lists the [[action:pl]]."
 msgstr ""
 
 #: src/actions/models/action.py
@@ -1844,14 +1844,14 @@ msgstr ""
 msgid "task contact persons"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
-msgid "impact class ([[T]])"
+msgid "impact class ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "impact classes ([[T]])"
+msgid "impact classes ([[action]])"
 msgstr ""
 
 #: src/actions/models/action.py src/feedback/models.py src/pages/blocks.py
@@ -1881,16 +1881,16 @@ msgstr ""
 msgid "The revision this change history message is associated with"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgctxt "verbose name of model"
-msgid "change history message ([[T]])"
+msgid "change history message ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgctxt "verbose name plural of model"
-msgid "change history messages ([[T]])"
+msgid "change history messages ([[action]])"
 msgstr ""
 
 #: src/actions/models/action.py src/indicators/models/action_links.py
@@ -1937,34 +1937,34 @@ msgstr ""
 msgid "created by"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "status update ([[T]])"
+msgid "status update ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "status updates ([[T]])"
+msgid "status updates ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "impact group [[T]]"
+msgid "impact group [[action]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "impact group [[T:pl]]"
+msgid "impact group [[action:pl]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "moderator approval task ([[T:pl]])"
+msgid "moderator approval task ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "moderator approval tasks ([[T:pl]])"
+msgid "moderator approval tasks ([[action:pl]])"
 msgstr ""
 
 #: src/actions/models/action.py
@@ -1975,36 +1975,36 @@ msgstr ""
 msgid "Request changes"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "dependency role ([[T:pl]])"
+msgid "dependency role ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "dependency roles ([[T:pl]])"
+msgid "dependency roles ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "[[T]] (preceding)"
+msgid "[[action]] (preceding)"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "[[T]] (dependent)"
+msgid "[[action]] (dependent)"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "dependency ([[T:pl]])"
+msgid "dependency ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
 #, fuzzy
 #| msgid "Other responsible parties"
-msgid "dependencies ([[T:pl]])"
+msgid "dependencies ([[action:pl]])"
 msgstr "Otros responsables"
 
 #: src/actions/models/action_deps.py
@@ -2091,9 +2091,9 @@ msgstr ""
 msgid "If no primary language is set, there may not be other languages."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/attributes.py src/admin_site/models.py
-msgid "This value is only allowed for fields whose object type is [[T]]."
+msgid "This value is only allowed for fields whose object type is [[action]]."
 msgstr ""
 
 #: src/actions/models/attributes.py
@@ -2136,18 +2136,18 @@ msgstr ""
 msgid "lead paragraph"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/category.py
-msgid "usable for categorization ([[T:pl]])"
+msgid "usable for categorization ([[action:pl]])"
 msgstr ""
 
 #: src/actions/models/category.py
 msgid "usable for indicator categorization"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/category.py
-msgid "editable for [[T:pl]]"
+msgid "editable for [[action:pl]]"
 msgstr ""
 
 #: src/actions/models/category.py
@@ -2307,14 +2307,14 @@ msgstr ""
 msgid "Show all information but only for authenticated users"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "[[T:pl]] can have images"
+msgid "[[action:pl]] can have images"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images?"
+msgid "Should individual [[action:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2365,29 +2365,29 @@ msgstr ""
 msgid "Should moderators be hidden from the visible contact persons in the public UI?"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "[[T:pl]] have identifiers"
+msgid "[[action:pl]] have identifiers"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Set if [[T:pl]] in the plan are identified by meaningful identifiers"
+msgid "Set if [[action:pl]] in the plan are identified by meaningful identifiers"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Show identifiers ([[T:pl]])"
+msgid "Show identifiers ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Set if [[T:pl]] should be shown with their identifiers in the public UI"
+msgid "Set if [[action:pl]] should be shown with their identifiers in the public UI"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Contact persons have different roles ([[T:pl]])"
+msgid "Contact persons have different roles ([[action:pl]])"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2423,14 +2423,14 @@ msgstr ""
 msgid "Set if the plan uses the lead paragraph field"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Primary organizations in use ([[T:pl]])"
+msgid "Primary organizations in use ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Set if [[T:pl]] clearly belong to a primary organization (such as multi-city plans)"
+msgid "Set if [[action:pl]] clearly belong to a primary organization (such as multi-city plans)"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2461,9 +2461,9 @@ msgstr ""
 msgid "Indicator order"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Choose how to order indicators on the pages where [[T:pl]] are shown"
+msgid "Choose how to order indicators on the pages where [[action:pl]] are shown"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2478,14 +2478,14 @@ msgstr ""
 msgid "For plans which have field-specific visibility restrictions, show to users which fields are public and which are restricted."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Include [[T:pl]] in print layout in reports"
+msgid "Include [[action:pl]] in print layout in reports"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "In the report spreadsheet output, include a sheet with all [[T:pl]] in a layout optimized for printing."
+msgid "In the report spreadsheet output, include a sheet with all [[action:pl]] in a layout optimized for printing."
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2508,9 +2508,9 @@ msgstr ""
 msgid "Enable change history messages"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Prompt users to add a public change history message after they have edited [[T:pl]], indicators, or categories."
+msgid "Prompt users to add a public change history message after they have edited [[action:pl]], indicators, or categories."
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2537,14 +2537,14 @@ msgstr ""
 msgid "Let visitors of an internal plan ask for access to its public site. Plan admins approve or reject the requests."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Enable PDF export in public UI ([[T:pl]])"
+msgid "Enable PDF export in public UI ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Enable users of the public UI to export [[T:pl]] to PDF."
+msgid "Enable users of the public UI to export [[action:pl]] to PDF."
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2691,14 +2691,14 @@ msgstr ""
 msgid "site URL"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "[[T:pl]] locked"
+msgid "[[action:pl]] locked"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Can new [[T:pl]] be added and the official metadata edited?"
+msgid "Can new [[action:pl]] be added and the official metadata edited?"
 msgstr ""
 
 #: src/actions/models/plan.py
@@ -2798,19 +2798,19 @@ msgctxt "plan"
 msgid "parent"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Primary classification ([[T:pl]])"
+msgid "Primary classification ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Used for primary navigation and to group [[T:pl]]"
+msgid "Used for primary navigation and to group [[action:pl]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Secondary classification ([[T:pl]])"
+msgid "Secondary classification ([[action:pl]])"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -2818,34 +2818,34 @@ msgstr ""
 msgid "Leave empty unless specifically required. Filters based on this category are displayed more prominently than filters of other categories."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Days until [[T:pl]] are considered stale"
+msgid "Days until [[action:pl]] are considered stale"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "[[T:pl]] not updated in this many days are considered stale."
+msgid "[[action:pl]] not updated in this many days are considered stale."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Target interval in days within which [[T:pl]] are updated"
+msgid "Target interval in days within which [[action:pl]] are updated"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "A desirable time interval in days within which [[T:pl]] should be updated in the optimal case."
+msgid "A desirable time interval in days within which [[action:pl]] should be updated in the optimal case."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "Acceptable interval in days within which [[T:pl]] must be updated"
+msgid "Acceptable interval in days within which [[action:pl]] must be updated"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "A maximum time interval in days within which [[T:pl]] should always be updated."
+msgid "A maximum time interval in days within which [[action:pl]] should always be updated."
 msgstr ""
 
 #: src/actions/models/plan.py
@@ -2902,9 +2902,9 @@ msgstr ""
 msgid "Category type must belong to plan"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
+msgid "You must create and choose a primary category type with which [[action:pl]] are classified."
 msgstr ""
 
 #: src/actions/models/plan.py
@@ -3112,14 +3112,14 @@ msgstr ""
 msgid "impact groups"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "description when [[T]] fulfills criteria"
+msgid "description when [[action]] fulfills criteria"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "description when [[T]] doesn't fulfill criteria"
+msgid "description when [[action]] doesn't fulfill criteria"
 msgstr ""
 
 #: src/actions/models/plan.py
@@ -3178,14 +3178,14 @@ msgstr ""
 msgid "Translate the environmental impact into something relatable and specific to your community. Use local landmarks, familiar distances, or everyday activities. Start with \"That's equivalent to\" or \"That's like\" for consistency. Example: \"That's equivalent to avoiding 575 round trips between City Hall and the waterfront.\""
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "[[T:pl]]"
+msgid "[[action:pl]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "[[T:pl]] this pledge supports"
+msgid "[[action:pl]] this pledge supports"
 msgstr ""
 
 #: src/actions/models/pledge.py src/feedback/models.py
@@ -3208,14 +3208,14 @@ msgstr ""
 msgid "pledge commitments"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "pledge [[T]]"
+msgid "pledge [[action]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "pledge [[T:pl]]"
+msgid "pledge [[action:pl]]"
 msgstr ""
 
 #: src/actions/models/pledge.py
@@ -3437,19 +3437,19 @@ msgstr ""
 msgid "If you didn't request this code, you can ignore this email."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "Selected [[T:pl]] will be published and marked as approved, skipping any remaining moderation tasks."
+msgid "Selected [[action:pl]] will be published and marked as approved, skipping any remaining moderation tasks."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "There are currently no [[T:pl]] in moderation for this plan."
+msgid "There are currently no [[action:pl]] in moderation for this plan."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "Back to list ([[T:pl]])"
+msgid "Back to list ([[action:pl]])"
 msgstr ""
 
 #: src/actions/templates/actions/bulk_approve.html
@@ -3487,9 +3487,9 @@ msgstr ""
 msgid "Needs changes (not releasable)"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "These [[T:pl]] were previously rejected by a moderator. They cannot be released in bulk and must be handled individually."
+msgid "These [[action:pl]] were previously rejected by a moderator. They cannot be released in bulk and must be handled individually."
 msgstr ""
 
 #: src/actions/templates/actions/bulk_approve.html
@@ -3533,11 +3533,11 @@ msgstr ""
 msgid "Submitted by %(name)s."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/site_summary/actions.html
 #, python-format
-msgid "<span>%(n)s</span> active [[T]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
-msgid_plural "<span>%(n)s</span> active [[T:pl]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
+msgid "<span>%(n)s</span> active [[action]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
+msgid_plural "<span>%(n)s</span> active [[action:pl]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -3699,34 +3699,34 @@ msgstr ""
 msgid "Child plans"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Statuses ([[T:pl]])"
+msgid "Statuses ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Implementation phases ([[T:pl]])"
+msgid "Implementation phases ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Impacts ([[T:pl]])"
+msgid "Impacts ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Schedules ([[T:pl]])"
+msgid "Schedules ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Dependency roles ([[T:pl]])"
+msgid "Dependency roles ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Classifications ([[T:pl]])"
+msgid "Classifications ([[action:pl]])"
 msgstr ""
 
 #: src/actions/wagtail_admin.py
@@ -3900,10 +3900,10 @@ msgstr ""
 msgid "Plans"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
 msgctxt "menu label"
-msgid "Change history messages ([[T:pl]])"
+msgid "Change history messages ([[action:pl]])"
 msgstr ""
 
 #: src/actions/wagtail_admin.py
@@ -4059,9 +4059,9 @@ msgstr ""
 msgid "You do not have access to the public site."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/admin_site/login_method.py
-msgid "You do not have admin access. Your administrator may need to make you a contact person for [[T:pl]] or indicators, or grant you plan admin status."
+msgid "You do not have admin access. Your administrator may need to make you a contact person for [[action:pl]] or indicators, or grant you plan admin status."
 msgstr ""
 
 #: src/admin_site/login_method.py
@@ -4944,14 +4944,14 @@ msgstr ""
 msgid "Set if the copy should supersede the original plan"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/copying/views.py
-msgid "Supersede original [[T:pl]]"
+msgid "Supersede original [[action:pl]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/copying/views.py
-msgid "Set if copies should supersede the original [[T:pl]]"
+msgid "Set if copies should supersede the original [[action:pl]]"
 msgstr ""
 
 #: src/copying/views.py
@@ -5022,9 +5022,9 @@ msgstr ""
 msgid "documents"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/feedback/models.py src/indicators/models/action_links.py
-msgid "[[T]]"
+msgid "[[action]]"
 msgstr ""
 
 #: src/feedback/models.py src/notifications/models.py
@@ -5317,9 +5317,9 @@ msgstr ""
 msgid "Indicator visualization"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/blocks/layout.py
-msgid "Connected [[T:pl]]"
+msgid "Connected [[action:pl]]"
 msgstr ""
 
 #: src/indicators/blocks/layout.py src/reports/template_editor.py
@@ -5438,19 +5438,19 @@ msgstr ""
 msgid "indicates progress"
 msgstr "Ejecución"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/models/action_links.py
-msgid "Set if the indicator should be used to measure how the [[T]] progresses"
+msgid "Set if the indicator should be used to measure how the [[action]] progresses"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/models/action_links.py
-msgid "indicator ([[T]])"
+msgid "indicator ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/models/action_links.py
-msgid "indicators ([[T]])"
+msgid "indicators ([[action]])"
 msgstr ""
 
 #: src/indicators/models/common_indicator.py src/indicators/models/indicator.py
@@ -6160,9 +6160,9 @@ msgstr ""
 msgid "Add factor data"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/wagtail_admin.py
-msgid "Indicator for [[T:pl]]"
+msgid "Indicator for [[action:pl]]"
 msgstr ""
 
 #: src/indicators/wagtail_admin.py
@@ -6283,11 +6283,11 @@ msgstr ""
 msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/forms.py
 #, fuzzy, python-format
 #| msgid "Event-based notifications"
-msgid "[[T]] '%s': general notifications"
+msgid "[[action]] '%s': general notifications"
 msgstr "Notificaciones basadas en eventos"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -6295,10 +6295,10 @@ msgstr "Notificaciones basadas en eventos"
 msgid "These are sent when there is news, such as reminders for deadlines."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/forms.py
 #, python-format
-msgid "[[T]] '%s': feedback notifications"
+msgid "[[action]] '%s': feedback notifications"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -6413,10 +6413,10 @@ msgstr ""
 msgid "\"%(title)s\" is no longer available."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/management/commands/initialize_notifications.py
 msgctxt "motivation"
-msgid "Thank you for keeping the plan updated. Up-to-date information about how the [[T:pl]] are progressing is essential for us to achieve our goals."
+msgid "Thank you for keeping the plan updated. Up-to-date information about how the [[action:pl]] are progressing is essential for us to achieve our goals."
 msgstr ""
 
 #: src/notifications/management/commands/initialize_notifications.py
@@ -6558,9 +6558,9 @@ msgstr ""
 msgid "The content of the notification"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/models.py
-msgid "send to contact persons ([[T:pl]])"
+msgid "send to contact persons ([[action:pl]])"
 msgstr ""
 
 #: src/notifications/models.py
@@ -6700,10 +6700,10 @@ msgstr ""
 msgid "notification preferences"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 msgctxt "task_late"
-msgid "This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline has passed. Affected [[T:pl]] are shown as late until you mark the task as done and fill in some details."
+msgid "This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline has passed. Affected [[action:pl]] are shown as late until you mark the task as done and fill in some details."
 msgstr ""
 
 #: src/notifications/notifications.py
@@ -6723,10 +6723,10 @@ msgstr ""
 msgid "Task is due soon"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 msgctxt "task_due_soon"
-msgid "This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has passed, the affected [[T:pl]] will be marked as late. You can edit the task details from the link below."
+msgid "This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has passed, the affected [[action:pl]] will be marked as late. You can edit the task details from the link below."
 msgstr ""
 
 #: src/notifications/notifications.py
@@ -6738,26 +6738,26 @@ msgctxt "updated_indicator_values_due_soon"
 msgid "This is an automatic reminder about updating indicator details in the action plan.  The deadline for updating the indicator values is approaching. Please go and update the indicator with the latest values."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
-msgid "[[T]]: not enough in-progress tasks"
+msgid "[[action]]: not enough in-progress tasks"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 msgctxt "not_enough_tasks"
-msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[T:pl]] and what has been planned for the future. This means that all [[T:pl]] should preferably have at least one upcoming task within the next year. Please add tasks that show what the next planned steps are."
+msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[action:pl]] and what has been planned for the future. This means that all [[action:pl]] should preferably have at least one upcoming task within the next year. Please add tasks that show what the next planned steps are."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
-msgid "[[T]]: metadata has not been updated recently"
+msgid "[[action]]: metadata has not been updated recently"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 msgctxt "action_not_updated"
-msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[T:pl]] and what has been planned for the future. It is already six months since the [[T]] was last updated. Please go and update it with the latest information. You can add an upcoming task at the same time."
+msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[action:pl]] and what has been planned for the future. It is already six months since the [[action]] was last updated. Please go and update it with the latest information. You can add an upcoming task at the same time."
 msgstr ""
 
 #: src/notifications/notifications.py
@@ -7163,9 +7163,9 @@ msgstr ""
 msgid "Accessibility statement contact form"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/blocks.py
-msgid "Status pie charts ([[T:pl]])"
+msgid "Status pie charts ([[action:pl]])"
 msgstr ""
 
 #: src/pages/blocks.py
@@ -7220,9 +7220,9 @@ msgstr ""
 msgid "Common page configuration"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Links by category ([[T:pl]])"
+msgid "Links by category ([[action:pl]])"
 msgstr ""
 
 #: src/pages/models.py
@@ -7334,14 +7334,14 @@ msgstr ""
 msgid "Depth of category hierarchy to present as subheadings starting from the root."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Date format ([[T:pl]])"
+msgid "Date format ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Default format used in the public UI for when the [[T:pl]] start and end."
+msgid "Default format used in the public UI for when the [[action:pl]] start and end."
 msgstr ""
 
 #: src/pages/models.py
@@ -7357,9 +7357,9 @@ msgstr ""
 msgid "Include related plans"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Enable to make this page include [[T:pl]] from related plans."
+msgid "Enable to make this page include [[action:pl]] from related plans."
 msgstr ""
 
 #: src/pages/models.py
@@ -7391,9 +7391,9 @@ msgstr ""
 msgid "Side column"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Details page ([[T]])"
+msgid "Details page ([[action]])"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -7401,14 +7401,14 @@ msgstr ""
 msgid "Dashboard columns"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "List page ([[T:pl]])"
+msgid "List page ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "List pages ([[T:pl]])"
+msgid "List pages ([[action:pl]])"
 msgstr ""
 
 #: src/pages/models.py
@@ -7537,9 +7537,9 @@ msgstr ""
 msgid "Set to keep track who have attended training sessions"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/models.py src/people/wagtail_admin.py
-msgid "contact for [[T:pl]]"
+msgid "contact for [[action:pl]]"
 msgstr ""
 
 #: src/people/override_django_translations.py
@@ -7644,14 +7644,14 @@ msgstr ""
 msgid "Plan admin organizations"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/wagtail_admin.py
-msgid "Contact person role (newly added [[T:pl]])"
+msgid "Contact person role (newly added [[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/wagtail_admin.py
-msgid "Required if you add [[T:pl]] above. Moderators can choose the editors and, if there is moderation, approve changes; editors can't. You can change the roles later on each item's own page."
+msgid "Required if you add [[action:pl]] above. Moderators can choose the editors and, if there is moderation, approve changes; editors can't. You can change the roles later on each item's own page."
 msgstr ""
 
 #: src/people/wagtail_admin.py
@@ -7695,9 +7695,9 @@ msgstr ""
 msgid "View site as it looks for this user"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/wagtail_admin.py
-msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[action:pl]] or indicators assigned to them."
 msgstr ""
 
 #: src/people/wagtail_admin.py
@@ -7726,14 +7726,14 @@ msgstr ""
 msgid "Marked as complete at"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/blocks/action_content.py
-msgid "Field ([[T]])"
+msgid "Field ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/blocks/action_content.py
-msgid "Category ([[T]])"
+msgid "Category ([[action]])"
 msgstr ""
 
 #: src/reports/blocks/action_content.py
@@ -7803,14 +7803,14 @@ msgstr ""
 msgid "What the template is for, e.g. who receives its reports and when"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "Only plan admins can submit [[T:pl]] for reporting"
+msgid "Only plan admins can submit [[action:pl]] for reporting"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "Submitting ensures the data at that point in time is used in the final report. When on, only plan administrators can submit individual [[T:pl]] for a report. Other users can still edit [[T:pl]]."
+msgid "Submitting ensures the data at that point in time is used in the final report. When on, only plan administrators can submit individual [[action:pl]] for a report. Other users can still edit [[action:pl]]."
 msgstr ""
 
 #: src/reports/models.py
@@ -7839,9 +7839,9 @@ msgstr ""
 msgid "Show in the reporting tab"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "Show this report to editors on the Reporting tab (all [[T:pl]])."
+msgid "Show this report to editors on the Reporting tab (all [[action:pl]])."
 msgstr ""
 
 #: src/reports/models.py
@@ -7870,14 +7870,14 @@ msgstr ""
 msgid "Undid marking report '%s' as complete"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "snapshot ([[T]])"
+msgid "snapshot ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "snapshots ([[T:pl]])"
+msgid "snapshots ([[action:pl]])"
 msgstr ""
 
 #: src/reports/models.py
@@ -7951,9 +7951,9 @@ msgstr ""
 msgid "Tasks"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/spreadsheets/excel_report.py
-msgid "Identifier ([[T]])"
+msgid "Identifier ([[action]])"
 msgstr ""
 
 #: src/reports/spreadsheets/excel_report.py
@@ -8022,16 +8022,16 @@ msgstr ""
 msgid "Enter a name for the field."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "Marking the report <i>%(report)s</i> as complete freezes the data it holds for [[T:pl]] and indicators and closes it to submissions. All [[T:pl]] keep their current status."
+msgid "Marking the report <i>%(report)s</i> as complete freezes the data it holds for [[action:pl]] and indicators and closes it to submissions. All [[action:pl]] keep their current status."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "Unsubmitted [[T:pl]]: %(counter)s of %(total)s"
+msgid "Unsubmitted [[action:pl]]: %(counter)s of %(total)s"
 msgstr ""
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
@@ -8042,21 +8042,21 @@ msgstr ""
 msgid "They will be captured using their current values."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "Unsubmitted [[T:pl]]"
+msgid "Unsubmitted [[action:pl]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "These submitted [[T:pl]] have changes waiting for approval. The report keeps their submitted versions, without the changes; resubmit the [[T:pl]] once their changes are published to include them."
+msgid "These submitted [[action:pl]] have changes waiting for approval. The report keeps their submitted versions, without the changes; resubmit the [[action:pl]] once their changes are published to include them."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
 msgid "Already submitted: the submitted values will be used."
-msgid_plural "The %(counter)s submitted [[T:pl]] will use their submitted values."
+msgid_plural "The %(counter)s submitted [[action:pl]] will use their submitted values."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -8065,9 +8065,9 @@ msgstr[1] ""
 msgid "Do you really want to undo marking the report <i>%(report)s</i> as complete?"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "This also undoes the submissions that completing the report made. The [[T:pl]] concerned:"
+msgid "This also undoes the submissions that completing the report made. The [[action:pl]] concerned:"
 msgstr ""
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
@@ -8075,9 +8075,9 @@ msgstr ""
 msgid "Undo marking as complete"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "Submit [[T:pl]] and mark as complete"
+msgid "Submit [[action:pl]] and mark as complete"
 msgstr ""
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
@@ -8091,10 +8091,10 @@ msgstr ""
 msgid "Report completed"
 msgstr "Finalizado"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #, python-format
-msgid "[[T]] submitted %(date)s"
+msgid "[[action]] submitted %(date)s"
 msgstr ""
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
@@ -8104,7 +8104,7 @@ msgstr ""
 msgid "Not submitted"
 msgstr "No iniciado"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #: src/reports/views.py
 msgid "Submit to report"
@@ -8120,11 +8120,11 @@ msgstr ""
 msgid "No reports are shown in the reporting tab in this plan."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 #, python-format
-msgid "[[T]]: %(counter)s"
-msgid_plural "[[T:pl]]: %(counter)s"
+msgid "[[action]]: %(counter)s"
+msgid_plural "[[action:pl]]: %(counter)s"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -8170,10 +8170,10 @@ msgstr[1] ""
 msgid "No fields are configured on this template."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/report_type_delete.html
 #, python-format
-msgid "'%(instance_name)s' is used by a \"Report comparison\" block on the pages that show the [[T:pl]]. Deleting it would break these pages. If you wanted to remove the report comparison from these pages, remove the block from the following pages instead:"
+msgid "'%(instance_name)s' is used by a \"Report comparison\" block on the pages that show the [[action:pl]]. Deleting it would break these pages. If you wanted to remove the report comparison from these pages, remove the block from the following pages instead:"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8184,9 +8184,9 @@ msgid_plural "Deleting this report template also permanently deletes its %(count
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/submit_action_confirmation.html
-msgid "This [[T]] has changes that have not been published yet, for example changes waiting for approval. The report gets the published version, without these changes."
+msgid "This [[action]] has changes that have not been published yet, for example changes waiting for approval. The report gets the published version, without these changes."
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8212,63 +8212,63 @@ msgstr ""
 msgid "%(template)s • %(report)s"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 msgid "Resubmit to report"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] %(action)s: confirm resubmitting to report %(report)s"
+msgid "[[action]] %(action)s: confirm resubmitting to report %(report)s"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] %(action)s: confirm submitting to report %(report)s"
+msgid "[[action]] %(action)s: confirm submitting to report %(report)s"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] %(action)s: confirm undoing the submission to report %(report)s"
+msgid "[[action]] %(action)s: confirm undoing the submission to report %(report)s"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s': resubmit to the report '%(report)s'? This replaces the submission from %(date)s with the current data."
+msgid "[[action]] '%(action)s': resubmit to the report '%(report)s'? This replaces the submission from %(date)s with the current data."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s': submit to the report '%(report)s'?"
+msgid "[[action]] '%(action)s': submit to the report '%(report)s'?"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s': undo the submission to the report '%(report)s'?"
+msgid "[[action]] '%(action)s': undo the submission to the report '%(report)s'?"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s' has been resubmitted to the report '%(report)s'."
+msgid "[[action]] '%(action)s' has been resubmitted to the report '%(report)s'."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s' has been submitted to the report '%(report)s'."
+msgid "[[action]] '%(action)s' has been submitted to the report '%(report)s'."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s': the submission to the report '%(report)s' has been undone."
+msgid "[[action]] '%(action)s': the submission to the report '%(report)s' has been undone."
 msgstr ""
 
 #: src/reports/views.py
@@ -8299,9 +8299,9 @@ msgstr ""
 msgid "Report '%(report)s' is no longer marked as complete."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/wagtail_admin.py
-msgid "The report template is still used on the pages that show the [[T:pl]]. Remove the report comparison blocks first."
+msgid "The report template is still used on the pages that show the [[action:pl]]. Remove the report comparison blocks first."
 msgstr ""
 
 #: src/reports/wagtail_admin.py
@@ -8348,9 +8348,9 @@ msgstr "Finalizado"
 msgid "Open"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/wagtail_admin.py
-msgid "Submitted [[T:pl]]"
+msgid "Submitted [[action:pl]]"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8371,12 +8371,12 @@ msgstr ""
 msgid "You do not have permission to edit this item."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/users/models.py
 msgid "Moderation is enabled for this item. Edit it in the full editor to submit your changes for review."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/users/models.py
 msgid "This item has unpublished changes. Edit it in the full editor, so that your changes are not lost when the draft is published."
 msgstr ""

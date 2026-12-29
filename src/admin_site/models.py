@@ -348,13 +348,13 @@ class BuiltInFieldCustomization(
         errors: dict[str, ValidationError] = {}
         if self.instance_visibility_is_action_specific:
             errors['instances_visible_for'] = ValidationError(
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                admin_term_gettext_lazy('This value is only allowed for fields whose object type is [[T]].')
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                admin_term_gettext_lazy('This value is only allowed for fields whose object type is [[action]].')
             )
         if self.instance_editability_is_action_specific:
             errors['instances_editable_by'] = ValidationError(
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                admin_term_gettext_lazy('This value is only allowed for fields whose object type is [[T]].')
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                admin_term_gettext_lazy('This value is only allowed for fields whose object type is [[action]].')
             )
         if errors:
             raise ValidationError(errors)

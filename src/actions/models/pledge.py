@@ -174,10 +174,10 @@ class Pledge(
         through='PledgeActionThrough',
         related_name='pledges',
         blank=True,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('[[T:pl]]', capitalize=False),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('[[T:pl]] this pledge supports'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('[[action:pl]]', capitalize=False),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        help_text=admin_term_gettext_lazy('[[action:pl]] this pledge supports'),
     )
 
     updated_at = models.DateTimeField(
@@ -363,10 +363,10 @@ class PledgeActionThrough(models.Model):
 
     class Meta:
         unique_together = [('pledge', 'action')]
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name = admin_term_gettext_lazy('pledge [[T]]')
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name_plural = admin_term_gettext_lazy('pledge [[T:pl]]')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name = admin_term_gettext_lazy('pledge [[action]]')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name_plural = admin_term_gettext_lazy('pledge [[action:pl]]')
 
     def __str__(self) -> str:
         return f'{self.pledge} - {self.action}'

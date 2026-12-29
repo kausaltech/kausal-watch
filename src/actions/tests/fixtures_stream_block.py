@@ -147,7 +147,7 @@ def populated_action_registry():
     register(
         'merged_actions',
         field_type='many',
-        custom_label=_('Merged [[T:pl]]'),
+        custom_label=_('Merged [[action:pl]]'),
         has_dashboard_column_block=False,
         has_report_block=False,
     )

@@ -412,11 +412,11 @@ msgstr "Πρωτοβάθμια οργάνωση"
 msgid "Last updated"
 msgstr "Τελευταία ενημέρωση"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/action_admin.py src/actions/models/action.py
 #: src/actions/wagtail_hooks.py src/indicators/wagtail_admin.py
 msgctxt "Action model"
-msgid "[[T:pl]]"
+msgid "[[action:pl]]"
 msgstr ""
 
 #: src/actions/action_admin.py src/actions/category_admin.py
@@ -456,9 +456,9 @@ msgstr "Αναφορές"
 msgid "Reporting"
 msgstr "Αναφορά"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/action_admin.py
-msgid "Dependent [[T:pl]]"
+msgid "Dependent [[action:pl]]"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -531,9 +531,9 @@ msgstr "Επανυποβολή για έλεγχο"
 msgid "Cancel moderation"
 msgstr "Ακύρωση της μετριοπάθειας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/action_fields.py src/actions/tests/fixtures_stream_block.py
-msgid "Merged [[T:pl]]"
+msgid "Merged [[action:pl]]"
 msgstr ""
 
 #: src/actions/action_status_summary.py
@@ -700,10 +700,10 @@ msgid_plural "%(count)d reports"
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/attribute_type_admin.py
 #, python-format
-msgid "Published [[T:pl]]: %(count)d"
+msgid "Published [[action:pl]]: %(count)d"
 msgstr ""
 
 #: src/actions/attribute_type_admin.py
@@ -721,10 +721,10 @@ msgid_plural "%(count)d pledges"
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/attribute_type_admin.py
 #, python-format
-msgid "Drafts ([[T:pl]]): %(count)d"
+msgid "Drafts ([[action:pl]]): %(count)d"
 msgstr ""
 
 #: src/actions/attribute_type_admin.py
@@ -1051,9 +1051,9 @@ msgstr "Λεζάντα"
 msgid "Official name"
 msgstr "Επίσημη ονομασία"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/action_list.py
-msgid "Highlights ([[T:pl]])"
+msgid "Highlights ([[action:pl]])"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1084,9 +1084,9 @@ msgstr "Ομαδοποίηση ανά επίπεδο"
 msgid "Use category level for tabbed grouping in the public UI"
 msgstr "Χρήση επιπέδου κατηγορίας για ομαδοποίηση με καρτέλες στο δημόσιο UI"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/action_list.py
-msgid "List: [[T:pl]]"
+msgid "List: [[action:pl]]"
 msgstr ""
 
 #: src/actions/blocks/category_list.py src/pages/blocks.py
@@ -1144,10 +1144,10 @@ msgstr "Φίλτρο ανά επίπεδο"
 msgid "Kausal Paths target node ID"
 msgstr "Kausal Paths αποτέλεσμα ID κόμβου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/category_list.py
 #: src/actions/blocks/category_page_layout.py
-msgid "Kausal Paths target node used to calculate how the [[T:pl]] contribute. If not set, the default outcome node will be used."
+msgid "Kausal Paths target node used to calculate how the [[action:pl]] contribute. If not set, the default outcome node will be used."
 msgstr ""
 
 #: src/actions/blocks/category_list.py
@@ -1264,16 +1264,16 @@ msgstr "στην κύρια στήλη (κάτω)"
 msgid "in side column"
 msgstr "στην πλαϊνή στήλη"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/mixins.py
 #, fuzzy
 #| msgid "Action contact persons have different roles"
-msgid "Filters on the list page ([[T:pl]])"
+msgid "Filters on the list page ([[action:pl]])"
 msgstr "Τα πρόσωπα επαφής της δράσης έχουν διαφορετικούς ρόλους"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/blocks/mixins.py
-msgid "Content of the details page ([[T]])"
+msgid "Content of the details page ([[action]])"
 msgstr ""
 
 #: src/actions/blocks/paths_content.py
@@ -1300,11 +1300,11 @@ msgstr "Κόμβος αποτελέσματος Kausal Paths που πρέπει
 msgid "Paths outcome"
 msgstr "Αποτελέσματα Paths"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/bulk_approve.py src/actions/wagtail_hooks.py
 #, fuzzy
 #| msgid "Resubmit for moderation"
-msgid "Release [[T:pl]] from moderation"
+msgid "Release [[action:pl]] from moderation"
 msgstr "Επανυποβολή για έλεγχο"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1349,9 +1349,9 @@ msgstr "Υπάρχει ήδη μια κατηγορία με αυτό το αν�
 msgid "While editing this category type you have switched to a different plan. This category type was still saved with the original plan \"%s\"."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/category_admin.py
-msgid "Categorization: [[T:pl]] and indicators"
+msgid "Categorization: [[action:pl]] and indicators"
 msgstr ""
 
 #: src/actions/category_admin.py
@@ -1410,9 +1410,9 @@ msgstr "Επιλέξτε έναν άλλο τύπο κατηγορίας"
 msgid "Choose a category level"
 msgstr "Επιλέξτε ένα επίπεδο κατηγορίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/chooser.py
-msgid "Choose [[T]]"
+msgid "Choose [[action]]"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1567,7 +1567,7 @@ msgstr "Περιγράψτε τον λόγο για τον οποίο η δρά�
 msgid "merged into"
 msgstr "συγχωνεύθηκε με τη δράση"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is merged with another action"
@@ -1617,11 +1617,11 @@ msgstr "κατηγορίες"
 msgid "indicators"
 msgstr "δείκτες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Related plans"
-msgid "related [[T:pl]]"
+msgid "related [[action:pl]]"
 msgstr "Σχετικά σχέδια"
 
 #: src/actions/models/action.py
@@ -1674,33 +1674,33 @@ msgstr "Η ημερομηνία λήξης της εφαρμογής της δρ
 msgid "Date format"
 msgstr "Μορφή ημερομηνίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Format of action start and end dates shown in the public UI.             The default for all actions can be specified on the actions page."
-msgid "Format of the start and end dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]]."
+msgid "Format of the start and end dates shown in the public UI. A common default can be set on the page that lists the [[action:pl]]."
 msgstr "Μορφή των ημερομηνιών έναρξης και λήξης των ενεργειών που εμφανίζονται στο δημόσιο περιβάλλον εργασίας.             Η προεπιλογή για όλες τις ενέργειες μπορεί να καθοριστεί στη σελίδα των ενεργειών."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgctxt "action"
 msgid "superseded by"
 msgstr "αντικαταστάθηκε από"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if the category has a theme color"
 msgid "Set if another item has replaced this item"
 msgstr "Ορίζει αν η κατηγορία έχει χρώμα θέματος"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 msgctxt "action"
 msgid "copy of"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is superseded by another action"
@@ -1718,19 +1718,19 @@ msgstr "Ρόλος στις εξαρτήσεις"
 msgid "Set if the role is the same in all dependency relationships"
 msgstr "Ορίζεται εάν αυτή η ενέργεια έχει τον ίδιο ρόλο σε όλες τις σχέσεις εξάρτησης με άλλες ενέργειες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/feedback/models.py
 #: src/reports/spreadsheets/excel_report.py
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 msgctxt "Action model"
-msgid "[[T]]"
+msgid "[[action]]"
 msgstr ""
 
 #: src/actions/models/action.py
 msgid "Can administrate all actions"
 msgstr "Μπορεί να διαχειρίζεται όλες τις δράσεις"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "The action is already marked as complete for report %s."
@@ -1765,11 +1765,11 @@ msgstr "Η έκθεση έχει ήδη επισημανθεί ως πλήρης
 msgid "Already submitted to the report %s."
 msgstr "Η ενέργεια έχει ήδη επισημανθεί ως ολοκληρωμένη για την έκθεση %s."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy, python-format
 #| msgid "Marked action '%(action)s' as complete for report '%(report)s'"
-msgid "Submitted [[T]] '%(action)s' to report '%(report)s'"
+msgid "Submitted [[action]] '%(action)s' to report '%(report)s'"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1779,11 +1779,11 @@ msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολ�
 msgid "Not yet submitted to the report %s."
 msgstr "Η ενέργεια έχει ήδη επισημανθεί ως ολοκληρωμένη για την έκθεση %s."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy, python-format
 #| msgid "Marked action '%(action)s' as complete for report '%(report)s'"
-msgid "Resubmitted [[T]] '%(action)s' to report '%(report)s'"
+msgid "Resubmitted [[action]] '%(action)s' to report '%(report)s'"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -1793,11 +1793,11 @@ msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολ�
 msgid "Cannot undo the submission as there are %s snapshots for the report"
 msgstr "Αναίρεση της επισήμανσης αυτής της ενέργειας ως ολοκληρωμένης για την αναφορά %s"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] '%(action)s': undid submission to report '%(report)s'"
+msgid "[[action]] '%(action)s': undid submission to report '%(report)s'"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
 #: src/actions/models/action.py src/reports/blocks/action_content.py
@@ -1827,18 +1827,18 @@ msgstr "διευκρινιστής"
 msgid "The responsibility domain for the organization"
 msgstr "Ο τομέας ευθύνης για τον οργανισμό"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Responsible party"
-msgid "responsible party ([[T]])"
+msgid "responsible party ([[action]])"
 msgstr "Υπεύθυνος"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Responsible parties"
-msgid "responsible parties ([[T]])"
+msgid "responsible parties ([[action]])"
 msgstr "Υπεύθυνα μέρη"
 
 #: src/actions/models/action.py
@@ -1860,28 +1860,28 @@ msgstr "κύριο πρόσωπο επικοινωνίας"
 msgid "Is this person the primary contact person?"
 msgstr "Είναι το πρόσωπο αυτό ο κύριος υπεύθυνος επικοινωνίας για τη δράση;"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "contact persons"
-msgid "contact person ([[T]])"
+msgid "contact person ([[action]])"
 msgstr "πρόσωπα επικοινωνίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "contact persons"
-msgid "contact persons ([[T]])"
+msgid "contact persons ([[action]])"
 msgstr "πρόσωπα επικοινωνίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
-msgid "schedule ([[T:pl]])"
+msgid "schedule ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "schedules ([[T:pl]])"
+msgid "schedules ([[action:pl]])"
 msgstr ""
 
 #: src/actions/models/action.py
@@ -1892,30 +1892,30 @@ msgstr "ολοκληρώνεται"
 msgid "color"
 msgstr "χρώμα"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "status"
-msgid "status ([[T]])"
+msgid "status ([[action]])"
 msgstr "κατάσταση"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
-msgid "statuses ([[T]])"
+msgid "statuses ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "implementation phase"
-msgid "implementation phase ([[T]])"
+msgid "implementation phase ([[action]])"
 msgstr "φάση υλοποίησης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "implementation phase"
-msgid "implementation phases ([[T]])"
+msgid "implementation phases ([[action]])"
 msgstr "φάση υλοποίησης"
 
 #: src/actions/models/action.py
@@ -1965,11 +1965,11 @@ msgstr "Η ημερομηνία μέχρι την οποία θα πρέπει �
 msgid "Due date format"
 msgstr "Μορφή ημερομηνίας λήξης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Format of action task due dates shown in the public UI.             The default for all actions can be specified on the actions page."
-msgid "Format of task due dates shown in the public UI. A common default can be set on the page that lists the [[T:pl]]."
+msgid "Format of task due dates shown in the public UI. A common default can be set on the page that lists the [[action:pl]]."
 msgstr "Μορφή των καταληκτικών ημερομηνιών εργασιών δράσης που εμφανίζονται στο δημόσιο περιβάλλον εργασίας.             Η προεπιλογή για όλες τις ενέργειες μπορεί να καθοριστεί στη σελίδα των ενεργειών."
 
 #: src/actions/models/action.py
@@ -2032,18 +2032,18 @@ msgstr "Διαθέτει πρόσωπα επαφής"
 msgid "task contact persons"
 msgstr "Διαθέτει πρόσωπα επαφής"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "action impact class"
-msgid "impact class ([[T]])"
+msgid "impact class ([[action]])"
 msgstr "κατηγορία επιπτώσεων δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "action impact classes"
-msgid "impact classes ([[T]])"
+msgid "impact classes ([[action]])"
 msgstr "τάξεις αντίκτυπου δράσης"
 
 #: src/actions/models/action.py src/feedback/models.py src/pages/blocks.py
@@ -2081,20 +2081,20 @@ msgstr "Τμήμα"
 msgid "The revision this change history message is associated with"
 msgstr "χρονοδιαγράμματα δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "action schedules"
 msgctxt "verbose name of model"
-msgid "change history message ([[T]])"
+msgid "change history message ([[action]])"
 msgstr "χρονοδιαγράμματα δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "action schedules"
 msgctxt "verbose name plural of model"
-msgid "change history messages ([[T]])"
+msgid "change history messages ([[action]])"
 msgstr "χρονοδιαγράμματα δράσης"
 
 #: src/actions/models/action.py src/indicators/models/action_links.py
@@ -2149,46 +2149,46 @@ msgstr "περιεχόμενο"
 msgid "created by"
 msgstr "δημιουργήθηκε από"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "action status update"
-msgid "status update ([[T]])"
+msgid "status update ([[action]])"
 msgstr "επικαιροποίηση της κατάστασης της δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "action status updates"
-msgid "status updates ([[T]])"
+msgid "status updates ([[action]])"
 msgstr "ενημερώσεις κατάστασης δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "impact group"
-msgid "impact group [[T]]"
+msgid "impact group [[action]]"
 msgstr "ομάδα αντίκτυπου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "impact group"
-msgid "impact group [[T:pl]]"
+msgid "impact group [[action:pl]]"
 msgstr "ομάδα αντίκτυπου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Date format"
-msgid "moderator approval task ([[T:pl]])"
+msgid "moderator approval task ([[action:pl]])"
 msgstr "Μορφή ημερομηνίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Implementation phase"
-msgid "moderator approval tasks ([[T:pl]])"
+msgid "moderator approval tasks ([[action:pl]])"
 msgstr "Φάση υλοποίησης"
 
 #: src/actions/models/action.py
@@ -2199,42 +2199,42 @@ msgstr ""
 msgid "Request changes"
 msgstr "Αίτημα αλλαγών"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
 #, fuzzy
 #| msgid "Action dependency roles"
-msgid "dependency role ([[T:pl]])"
+msgid "dependency role ([[action:pl]])"
 msgstr "Ρόλοι εξάρτησης δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
 #, fuzzy
 #| msgid "Action dependency roles"
-msgid "dependency roles ([[T:pl]])"
+msgid "dependency roles ([[action:pl]])"
 msgstr "Ρόλοι εξάρτησης δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "[[T]] (preceding)"
+msgid "[[action]] (preceding)"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
-msgid "[[T]] (dependent)"
+msgid "[[action]] (dependent)"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
 #, fuzzy
 #| msgid "Action dependency roles"
-msgid "dependency ([[T:pl]])"
+msgid "dependency ([[action:pl]])"
 msgstr "Ρόλοι εξάρτησης δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/action_deps.py
 #, fuzzy
 #| msgid "Action dependency roles"
-msgid "dependencies ([[T:pl]])"
+msgid "dependencies ([[action:pl]])"
 msgstr "Ρόλοι εξάρτησης δράσης"
 
 #: src/actions/models/action_deps.py
@@ -2327,11 +2327,11 @@ msgstr "Η μονάδα πρέπει να χρησιμοποιείται μόν�
 msgid "If no primary language is set, there may not be other languages."
 msgstr "Εάν δεν έχει οριστεί κύρια γλώσσα, δεν πρέπει να υπάρχουν άλλες γλώσσες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/attributes.py src/admin_site/models.py
 #, fuzzy
 #| msgid "This value is only allowed for action fields"
-msgid "This value is only allowed for fields whose object type is [[T]]."
+msgid "This value is only allowed for fields whose object type is [[action]]."
 msgstr "Αυτή η τιμή επιτρέπεται μόνο για πεδία δράσης"
 
 #: src/actions/models/attributes.py
@@ -2378,22 +2378,22 @@ msgstr "Ορίζεται εάν οι κατηγορίες δεν έχουν ση
 msgid "lead paragraph"
 msgstr "κύρια παράγραφος"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/category.py
 #, fuzzy
 #| msgid "usable for action categorization"
-msgid "usable for categorization ([[T:pl]])"
+msgid "usable for categorization ([[action:pl]])"
 msgstr "χρήσιμη για την κατηγοριοποίηση δράσεων"
 
 #: src/actions/models/category.py
 msgid "usable for indicator categorization"
 msgstr "που μπορούν να χρησιμοποιηθούν για την κατηγοριοποίηση των δεικτών"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/category.py
 #, fuzzy
 #| msgid "editable for actions"
-msgid "editable for [[T:pl]]"
+msgid "editable for [[action:pl]]"
 msgstr "επεξεργάσιμο για δράσεις"
 
 #: src/actions/models/category.py
@@ -2559,14 +2559,14 @@ msgstr "Εμφάνιση όλων των πληροφοριών"
 msgid "Show all information but only for authenticated users"
 msgstr "Εμφάνιση όλων των πληροφοριών αλλά μόνο για πιστοποιημένους χρήστες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "[[T:pl]] can have images"
+msgid "[[action:pl]] can have images"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images?"
+msgid "Should individual [[action:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2619,37 +2619,37 @@ msgstr "Απόκρυψη των συντονιστών από τα πρόσωπ�
 msgid "Should moderators be hidden from the visible contact persons in the public UI?"
 msgstr "Θα πρέπει οι συντονιστές να αποκρύπτονται από τα ορατά πρόσωπα επικοινωνίας στο δημόσιο περιβάλλον εργασίας;"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Theme identifier"
-msgid "[[T:pl]] have identifiers"
+msgid "[[action:pl]] have identifiers"
 msgstr "Αναγνωριστικό θέματος"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Set if the plan uses meaningful action identifiers"
-msgid "Set if [[T:pl]] in the plan are identified by meaningful identifiers"
+msgid "Set if [[action:pl]] in the plan are identified by meaningful identifiers"
 msgstr "Ορίζεται εάν το σχέδιο χρησιμοποιεί αναγνωριστικά δράσης με νόημα"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Show action identifiers"
-msgid "Show identifiers ([[T:pl]])"
+msgid "Show identifiers ([[action:pl]])"
 msgstr "Εμφάνιση αναγνωριστικών δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Set if [[T:pl]] should be shown with their identifiers in the public UI"
+msgid "Set if [[action:pl]] should be shown with their identifiers in the public UI"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Action contact persons have different roles"
-msgid "Contact persons have different roles ([[T:pl]])"
+msgid "Contact persons have different roles ([[action:pl]])"
 msgstr "Τα πρόσωπα επαφής της δράσης έχουν διαφορετικούς ρόλους"
 
 #: src/actions/models/features.py
@@ -2689,18 +2689,18 @@ msgstr "κύρια παράγραφος"
 msgid "Set if the plan uses the lead paragraph field"
 msgstr "Ορίζεται εάν το σχέδιο χρησιμοποιεί το πεδίο της επικεφαλής παραγράφου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Primary organization"
-msgid "Primary organizations in use ([[T:pl]])"
+msgid "Primary organizations in use ([[action:pl]])"
 msgstr "Πρωτοβάθμια οργάνωση"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Set if actions have a clear primary organization (such as multi-city plans)"
-msgid "Set if [[T:pl]] clearly belong to a primary organization (such as multi-city plans)"
+msgid "Set if [[action:pl]] clearly belong to a primary organization (such as multi-city plans)"
 msgstr "Ορίστε εάν οι δράσεις έχουν σαφή πρωτογενή οργάνωση (όπως τα σχέδια πολλαπλών πόλεων)"
 
 #: src/actions/models/features.py
@@ -2735,11 +2735,11 @@ msgstr "επαφή για δείκτες"
 msgid "Indicator order"
 msgstr "Εντολή δείκτη"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Choose how to order indicators in the action pages"
-msgid "Choose how to order indicators on the pages where [[T:pl]] are shown"
+msgid "Choose how to order indicators on the pages where [[action:pl]] are shown"
 msgstr "Επιλέξτε τον τρόπο διάταξης των δεικτών στις σελίδες δράσης"
 
 #: src/actions/models/features.py
@@ -2754,18 +2754,18 @@ msgstr "Εμφάνιση ορατότητας πεδίου ως ετικέτα �
 msgid "For plans which have field-specific visibility restrictions, show to users which fields are public and which are restricted."
 msgstr "Για σχέδια που έχουν περιορισμούς ορατότητας για συγκεκριμένα πεδία, δείξτε στους χρήστες ποια πεδία είναι δημόσια και ποια περιορισμένα."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "Include action print layout in reports"
-msgid "Include [[T:pl]] in print layout in reports"
+msgid "Include [[action:pl]] in print layout in reports"
 msgstr "Συμπεριλάβετε διάταξη εκτύπωσης ενέργειας στις αναφορές"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
 #, fuzzy
 #| msgid "In the report spreadsheet output, include a sheet with all actions in a layout optimized for printing."
-msgid "In the report spreadsheet output, include a sheet with all [[T:pl]] in a layout optimized for printing."
+msgid "In the report spreadsheet output, include a sheet with all [[action:pl]] in a layout optimized for printing."
 msgstr "Στην έξοδο φύλλου αναφοράς, συμπεριλάβετε ένα φύλλο με όλες τις ενέργειες σε διάταξη βελτιστοποιημένη για εκτύπωση."
 
 #: src/actions/models/features.py
@@ -2794,9 +2794,9 @@ msgstr "Θα πρέπει να εμφανίζονται φωτογραφίες �
 msgid "Enable change history messages"
 msgstr "επίπεδα κατηγορίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Prompt users to add a public change history message after they have edited [[T:pl]], indicators, or categories."
+msgid "Prompt users to add a public change history message after they have edited [[action:pl]], indicators, or categories."
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2823,14 +2823,14 @@ msgstr ""
 msgid "Let visitors of an internal plan ask for access to its public site. Plan admins approve or reject the requests."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Enable PDF export in public UI ([[T:pl]])"
+msgid "Enable PDF export in public UI ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/features.py
-msgid "Enable users of the public UI to export [[T:pl]] to PDF."
+msgid "Enable users of the public UI to export [[action:pl]] to PDF."
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2987,16 +2987,16 @@ msgstr ""
 msgid "site URL"
 msgstr "URL του ιστότοπου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
-msgid "[[T:pl]] locked"
+msgid "[[action:pl]] locked"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "Can actions be added and the official metadata edited?"
-msgid "Can new [[T:pl]] be added and the official metadata edited?"
+msgid "Can new [[action:pl]] be added and the official metadata edited?"
 msgstr "Μπορούν να προστεθούν δράσεις και να επεξεργαστούν τα επίσημα μεταδεδομένα;"
 
 #: src/actions/models/plan.py
@@ -3100,25 +3100,25 @@ msgctxt "plan"
 msgid "parent"
 msgstr "γονέας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "Primary action classification"
-msgid "Primary classification ([[T:pl]])"
+msgid "Primary classification ([[action:pl]])"
 msgstr "Ταξινόμηση πρωτογενούς δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "Used for primary navigation and grouping of actions"
-msgid "Used for primary navigation and to group [[T:pl]]"
+msgid "Used for primary navigation and to group [[action:pl]]"
 msgstr "Χρησιμοποιείται για πρωτογενή πλοήγηση και ομαδοποίηση ενεργειών"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "Secondary action classification"
-msgid "Secondary classification ([[T:pl]])"
+msgid "Secondary classification ([[action:pl]])"
 msgstr "Ταξινόμηση δευτερογενούς δράσης"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -3128,46 +3128,46 @@ msgstr "Ταξινόμηση δευτερογενούς δράσης"
 msgid "Leave empty unless specifically required. Filters based on this category are displayed more prominently than filters of other categories."
 msgstr "Αφήστε το κενό εκτός αν απαιτείται ρητά. Τα φίλτρα ενεργειών που βασίζονται σε αυτή την κατηγορία εμφανίζονται πιο εμφανώς από τα φίλτρα άλλων κατηγοριών."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "Days until actions considered stale"
-msgid "Days until [[T:pl]] are considered stale"
+msgid "Days until [[action:pl]] are considered stale"
 msgstr "Ημέρες έως ότου οι δράσεις θεωρηθούν παρωχημένες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "Actions not updated since this many days are considered stale."
-msgid "[[T:pl]] not updated in this many days are considered stale."
+msgid "[[action:pl]] not updated in this many days are considered stale."
 msgstr "Οι ενέργειες που δεν έχουν ενημερωθεί εδώ και τόσες ημέρες θεωρούνται παρωχημένες."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "A maximum time interval in days within which actions should always be updated."
-msgid "Target interval in days within which [[T:pl]] are updated"
+msgid "Target interval in days within which [[action:pl]] are updated"
 msgstr "Ένα μέγιστο χρονικό διάστημα σε ημέρες εντός του οποίου οι ενέργειες θα πρέπει πάντα να ενημερώνονται."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "A desirable time interval in days within which actions should be updated in the optimal case."
-msgid "A desirable time interval in days within which [[T:pl]] should be updated in the optimal case."
+msgid "A desirable time interval in days within which [[action:pl]] should be updated in the optimal case."
 msgstr "Ένα επιθυμητό χρονικό διάστημα σε ημέρες εντός του οποίου θα πρέπει να ενημερώνονται οι δράσεις στη βέλτιστη περίπτωση."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "A maximum time interval in days within which actions should always be updated."
-msgid "Acceptable interval in days within which [[T:pl]] must be updated"
+msgid "Acceptable interval in days within which [[action:pl]] must be updated"
 msgstr "Ένα μέγιστο χρονικό διάστημα σε ημέρες εντός του οποίου οι ενέργειες θα πρέπει πάντα να ενημερώνονται."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "A maximum time interval in days within which actions should always be updated."
-msgid "A maximum time interval in days within which [[T:pl]] should always be updated."
+msgid "A maximum time interval in days within which [[action:pl]] should always be updated."
 msgstr "Ένα μέγιστο χρονικό διάστημα σε ημέρες εντός του οποίου οι ενέργειες θα πρέπει πάντα να ενημερώνονται."
 
 #: src/actions/models/plan.py
@@ -3228,11 +3228,11 @@ msgstr ""
 msgid "Category type must belong to plan"
 msgstr "Ο τύπος κατηγορίας πρέπει να ανήκει σε σχέδιο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "You must create and choose a primary category type for classifying actions"
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
+msgid "You must create and choose a primary category type with which [[action:pl]] are classified."
 msgstr "Πρέπει να δημιουργήσετε και να επιλέξετε έναν πρωτεύοντα τύπο κατηγορίας για την ταξινόμηση των ενεργειών"
 
 #: src/actions/models/plan.py
@@ -3452,18 +3452,18 @@ msgstr "ομάδα αντίκτυπου"
 msgid "impact groups"
 msgstr "ομάδες επιπτώσεων"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "description when action fulfills criteria"
-msgid "description when [[T]] fulfills criteria"
+msgid "description when [[action]] fulfills criteria"
 msgstr "περιγραφή όταν η δράση πληροί τα κριτήρια"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "description when action doesn't fulfill criteria"
-msgid "description when [[T]] doesn't fulfill criteria"
+msgid "description when [[action]] doesn't fulfill criteria"
 msgstr "περιγραφή όταν η δράση δεν πληροί τα κριτήρια"
 
 #: src/actions/models/plan.py
@@ -3526,16 +3526,16 @@ msgstr "Ενεργοποίηση σύγκρισης δεικτών"
 msgid "Translate the environmental impact into something relatable and specific to your community. Use local landmarks, familiar distances, or everyday activities. Start with \"That's equivalent to\" or \"That's like\" for consistency. Example: \"That's equivalent to avoiding 575 round trips between City Hall and the waterfront.\""
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "[[T:pl]]"
+msgid "[[action:pl]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
 #, fuzzy
 #| msgid "Action list pages"
-msgid "[[T:pl]] this pledge supports"
+msgid "[[action:pl]] this pledge supports"
 msgstr "Σελίδες λίστας ενεργειών"
 
 #: src/actions/models/pledge.py src/feedback/models.py
@@ -3564,14 +3564,14 @@ msgstr "σχόλιο"
 msgid "pledge commitments"
 msgstr "σχόλιο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "pledge [[T]]"
+msgid "pledge [[action]]"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/models/pledge.py
-msgid "pledge [[T:pl]]"
+msgid "pledge [[action:pl]]"
 msgstr ""
 
 #: src/actions/models/pledge.py
@@ -3844,21 +3844,21 @@ msgstr ""
 msgid "If you didn't request this code, you can ignore this email."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "Selected [[T:pl]] will be published and marked as approved, skipping any remaining moderation tasks."
+msgid "Selected [[action:pl]] will be published and marked as approved, skipping any remaining moderation tasks."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
 #, fuzzy
 #| msgid "main organization for the plan"
-msgid "There are currently no [[T:pl]] in moderation for this plan."
+msgid "There are currently no [[action:pl]] in moderation for this plan."
 msgstr "κύρια οργάνωση του σχεδίου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "Back to list ([[T:pl]])"
+msgid "Back to list ([[action:pl]])"
 msgstr ""
 
 #: src/actions/templates/actions/bulk_approve.html
@@ -3900,9 +3900,9 @@ msgstr "που δημοσιεύτηκε στο"
 msgid "Needs changes (not releasable)"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/actions/bulk_approve.html
-msgid "These [[T:pl]] were previously rejected by a moderator. They cannot be released in bulk and must be handled individually."
+msgid "These [[action:pl]] were previously rejected by a moderator. They cannot be released in bulk and must be handled individually."
 msgstr ""
 
 #: src/actions/templates/actions/bulk_approve.html
@@ -3948,7 +3948,7 @@ msgstr ""
 msgid "Submitted by %(name)s."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/templates/site_summary/actions.html
 #, fuzzy, python-format
 #| msgid ""
@@ -3959,8 +3959,8 @@ msgstr ""
 #| "\n"
 #| "        <span>%(n)s</span> active actions <span class=\"w-sr-only\">monitored in %(plan)s</span>\n"
 #| "    "
-msgid "<span>%(n)s</span> active [[T]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
-msgid_plural "<span>%(n)s</span> active [[T:pl]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
+msgid "<span>%(n)s</span> active [[action]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
+msgid_plural "<span>%(n)s</span> active [[action:pl]] <span class=\"w-sr-only\">monitored in %(plan)s</span>"
 msgstr[0] ""
 "\n"
 "        <span>%(n)s</span> ενεργή δράση <span class=\"w-sr-only\">που παρακολουθείται σε %(plan)s</span>\n"
@@ -4150,40 +4150,40 @@ msgstr ""
 msgid "Child plans"
 msgstr "Σχετικά σχέδια"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Statuses ([[T:pl]])"
+msgid "Statuses ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "Implementation phase"
-msgid "Implementation phases ([[T:pl]])"
+msgid "Implementation phases ([[action:pl]])"
 msgstr "Φάση υλοποίησης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Impacts ([[T:pl]])"
+msgid "Impacts ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
-msgid "Schedules ([[T:pl]])"
+msgid "Schedules ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "Action dependency roles"
-msgid "Dependency roles ([[T:pl]])"
+msgid "Dependency roles ([[action:pl]])"
 msgstr "Ρόλοι εξάρτησης δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "Classification"
-msgid "Classifications ([[T:pl]])"
+msgid "Classifications ([[action:pl]])"
 msgstr "Ταξινόμηση"
 
 #: src/actions/wagtail_admin.py
@@ -4391,12 +4391,12 @@ msgstr ""
 msgid "Plans"
 msgstr "Σχέδια"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/actions/wagtail_admin.py
 #, fuzzy
 #| msgid "action schedules"
 msgctxt "menu label"
-msgid "Change history messages ([[T:pl]])"
+msgid "Change history messages ([[action:pl]])"
 msgstr "χρονοδιαγράμματα δράσης"
 
 #: src/actions/wagtail_admin.py
@@ -4568,11 +4568,11 @@ msgstr "Δεν βρέθηκε χρήστης με αυτή τη διεύθυνσ
 msgid "You do not have access to the public site."
 msgstr "Δεν έχετε πρόσβαση στον δημόσιο ιστότοπο."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/admin_site/login_method.py
 #, fuzzy
 #| msgid "You do not have admin access. Your administrator may need to assign you an action or indicator, or grant you plan admin status."
-msgid "You do not have admin access. Your administrator may need to make you a contact person for [[T:pl]] or indicators, or grant you plan admin status."
+msgid "You do not have admin access. Your administrator may need to make you a contact person for [[action:pl]] or indicators, or grant you plan admin status."
 msgstr "Δεν έχετε πρόσβαση διαχειριστή. Ο διαχειριστής σας μπορεί να χρειαστεί να σας αναθέσει μια ενέργεια ή μια ένδειξη ή να σας χορηγήσει την ιδιότητα διαχειριστή σχεδίου."
 
 #: src/admin_site/login_method.py
@@ -5524,18 +5524,18 @@ msgstr ""
 msgid "Set if the copy should supersede the original plan"
 msgstr "Ορίζεται εάν αυτό το σχέδιο αντικαθίσταται από άλλο σχέδιο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/copying/views.py
 #, fuzzy
 #| msgid "editable for actions"
-msgid "Supersede original [[T:pl]]"
+msgid "Supersede original [[action:pl]]"
 msgstr "επεξεργάσιμο για δράσεις"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/copying/views.py
 #, fuzzy
 #| msgid "Set if this plan is superseded by another plan"
-msgid "Set if copies should supersede the original [[T:pl]]"
+msgid "Set if copies should supersede the original [[action:pl]]"
 msgstr "Ορίζεται εάν αυτό το σχέδιο αντικαθίσταται από άλλο σχέδιο"
 
 #: src/copying/views.py
@@ -5620,9 +5620,9 @@ msgstr "έγγραφο"
 msgid "documents"
 msgstr "έγγραφα"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/feedback/models.py src/indicators/models/action_links.py
-msgid "[[T]]"
+msgid "[[action]]"
 msgstr ""
 
 #: src/feedback/models.py src/notifications/models.py
@@ -5963,9 +5963,9 @@ msgstr "Περίληψη"
 msgid "Indicator visualization"
 msgstr "Δείκτης Αιτιώδης αλυσίδα"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/blocks/layout.py
-msgid "Connected [[T:pl]]"
+msgid "Connected [[action:pl]]"
 msgstr ""
 
 #: src/indicators/blocks/layout.py src/reports/template_editor.py
@@ -6112,25 +6112,25 @@ msgstr "Τι είδους αποτέλεσμα πρέπει να προκαλέ�
 msgid "indicates progress"
 msgstr "υποδεικνύει την πρόοδο της δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "Set if the indicator should be used to determine action progress"
-msgid "Set if the indicator should be used to measure how the [[T]] progresses"
+msgid "Set if the indicator should be used to measure how the [[action]] progresses"
 msgstr "Ορίστε αν ο δείκτης θα πρέπει να χρησιμοποιείται για τον προσδιορισμό της προόδου της δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "indicator"
-msgid "indicator ([[T]])"
+msgid "indicator ([[action]])"
 msgstr "δείκτης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "indicators"
-msgid "indicators ([[T]])"
+msgid "indicators ([[action]])"
 msgstr "δείκτες"
 
 #: src/indicators/models/common_indicator.py src/indicators/models/indicator.py
@@ -6933,11 +6933,11 @@ msgstr "Επεξεργασία δεδομένων"
 msgid "Add factor data"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/indicators/wagtail_admin.py
 #, fuzzy
 #| msgid "Indicator for actions"
-msgid "Indicator for [[T:pl]]"
+msgid "Indicator for [[action:pl]]"
 msgstr "Δείκτης για δράσεις"
 
 #: src/indicators/wagtail_admin.py
@@ -7070,11 +7070,11 @@ msgstr ""
 msgid "Choose for each kind of notification whether you get it by email, in the inbox, or both."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/forms.py
 #, fuzzy, python-format
 #| msgid "receive general action notifications"
-msgid "[[T]] '%s': general notifications"
+msgid "[[action]] '%s': general notifications"
 msgstr "να λαμβάνετε γενικές ειδοποιήσεις δράσης"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -7084,11 +7084,11 @@ msgstr "να λαμβάνετε γενικές ειδοποιήσεις δράσ
 msgid "These are sent when there is news, such as reminders for deadlines."
 msgstr "Αυτά αποστέλλονται όταν υπάρχουν νέα σχετικά με αυτή τη δράση, όπως υπενθυμίσεις για προθεσμίες."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/forms.py
 #, fuzzy, python-format
 #| msgid "receive feedback notifications"
-msgid "[[T]] '%s': feedback notifications"
+msgid "[[action]] '%s': feedback notifications"
 msgstr "να λαμβάνετε ειδοποιήσεις ανατροφοδότησης"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -7206,13 +7206,13 @@ msgstr ""
 msgid "\"%(title)s\" is no longer available."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/management/commands/initialize_notifications.py
 #, fuzzy
 #| msgctxt "motivation"
 #| msgid "Thank you for keeping the action plan updated. Up-to-date information about the actions is essential for us to achieve our goals."
 msgctxt "motivation"
-msgid "Thank you for keeping the plan updated. Up-to-date information about how the [[T:pl]] are progressing is essential for us to achieve our goals."
+msgid "Thank you for keeping the plan updated. Up-to-date information about how the [[action:pl]] are progressing is essential for us to achieve our goals."
 msgstr "Σας ευχαριστούμε για την ενημέρωση του σχεδίου δράσης. Η επικαιροποίηση των πληροφοριών σχετικά με τις δράσεις είναι απαραίτητη για την επίτευξη των στόχων μας."
 
 #: src/notifications/management/commands/initialize_notifications.py
@@ -7360,11 +7360,11 @@ msgstr "πρότυπα ειδοποίησης"
 msgid "The content of the notification"
 msgstr "Το περιεχόμενο της κοινοποίησης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/models.py
 #, fuzzy
 #| msgid "send to contact persons"
-msgid "send to contact persons ([[T:pl]])"
+msgid "send to contact persons ([[action:pl]])"
 msgstr "αποστολή στα πρόσωπα επικοινωνίας"
 
 #: src/notifications/models.py
@@ -7516,13 +7516,13 @@ msgstr "Προτιμήσεις ειδοποιήσεων"
 msgid "notification preferences"
 msgstr "Προτιμήσεις ειδοποιήσεων"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 #, fuzzy
 #| msgctxt "task_late"
 #| msgid "This is an automatic reminder about updating the task information of your action in the action plan. There is an action whose deadline has passed. The action is shown to be late until you mark it as done and fill in some details."
 msgctxt "task_late"
-msgid "This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline has passed. Affected [[T:pl]] are shown as late until you mark the task as done and fill in some details."
+msgid "This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline has passed. Affected [[action:pl]] are shown as late until you mark the task as done and fill in some details."
 msgstr "Πρόκειται για μια αυτόματη υπενθύμιση σχετικά με την ενημέρωση των πληροφοριών εργασίας της ενέργειάς σας στο σχέδιο δράσης. Υπάρχει μια δράση της οποίας η προθεσμία έχει παρέλθει. Η ενέργεια εμφανίζεται ως καθυστερημένη μέχρι να την επισημάνετε ως τελειωμένη και να συμπληρώσετε ορισμένες λεπτομέρειες."
 
 #: src/notifications/notifications.py
@@ -7542,13 +7542,13 @@ msgstr "Πρόκειται για μια αυτόματη υπενθύμιση �
 msgid "Task is due soon"
 msgstr "Η εργασία αναμένεται σύντομα"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 #, fuzzy
 #| msgctxt "task_due_soon"
 #| msgid "This is an automatic reminder about updating the task information of your action in the action plan.  There is an action in the action plan with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has gone, the action will be marked as late. You can edit the task details from the link below."
 msgctxt "task_due_soon"
-msgid "This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has passed, the affected [[T:pl]] will be marked as late. You can edit the task details from the link below."
+msgid "This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline approaching. Please remember to mark the task as done as soon as it has been completed. After the deadline has passed, the affected [[action:pl]] will be marked as late. You can edit the task details from the link below."
 msgstr "Πρόκειται για μια αυτόματη υπενθύμιση σχετικά με την ενημέρωση των πληροφοριών εργασίας της ενέργειάς σας στο σχέδιο δράσης.  Υπάρχει μια ενέργεια στο σχέδιο δράσης με προθεσμία που πλησιάζει. Θυμηθείτε να σημειώσετε ότι η εργασία έχει ολοκληρωθεί μόλις ολοκληρωθεί. Αφού παρέλθει η προθεσμία, η ενέργεια θα σημειωθεί ως καθυστερημένη. Μπορείτε να επεξεργαστείτε τις λεπτομέρειες της εργασίας από τον παρακάτω σύνδεσμο."
 
 #: src/notifications/notifications.py
@@ -7560,36 +7560,36 @@ msgctxt "updated_indicator_values_due_soon"
 msgid "This is an automatic reminder about updating indicator details in the action plan.  The deadline for updating the indicator values is approaching. Please go and update the indicator with the latest values."
 msgstr "Πρόκειται για μια αυτόματη υπενθύμιση σχετικά με την ενημέρωση των στοιχείων του δείκτη στο σχέδιο δράσης.  Η προθεσμία για την επικαιροποίηση των τιμών των δεικτών πλησιάζει. Παρακαλείστε να πάτε και να ενημερώσετε τον δείκτη με τις τελευταίες τιμές."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 #, fuzzy
 #| msgid "Action doesn't have enough in-progress tasks"
-msgid "[[T]]: not enough in-progress tasks"
+msgid "[[action]]: not enough in-progress tasks"
 msgstr "Η δράση δεν έχει αρκετές εργασίες σε εξέλιξη"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 #, fuzzy
 #| msgctxt "not_enough_tasks"
 #| msgid "This is an automatic reminder about updating the action details in the action plan.  You can see on the action plan watch site what has already been done to further the actions and what has been planned for the future.  This means that it would be preferrable for each action to have at least one upcoming task within the next year. Please go and add tasks for the action which show what the next planned steps for the action are."
 msgctxt "not_enough_tasks"
-msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[T:pl]] and what has been planned for the future. This means that all [[T:pl]] should preferably have at least one upcoming task within the next year. Please add tasks that show what the next planned steps are."
+msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[action:pl]] and what has been planned for the future. This means that all [[action:pl]] should preferably have at least one upcoming task within the next year. Please add tasks that show what the next planned steps are."
 msgstr "Πρόκειται για μια αυτόματη υπενθύμιση σχετικά με την ενημέρωση των λεπτομερειών δράσης στο σχέδιο δράσης.  Μπορείτε να δείτε στον ιστότοπο παρακολούθησης του σχεδίου δράσης τι έχει ήδη γίνει για την προώθηση των δράσεων και τι έχει προγραμματιστεί για το μέλλον.  Αυτό σημαίνει ότι θα ήταν προτιμότερο κάθε δράση να έχει τουλάχιστον μία επερχόμενη εργασία εντός του επόμενου έτους. Παρακαλούμε πηγαίνετε και προσθέστε εργασίες για τη δράση που δείχνουν ποια είναι τα επόμενα προγραμματισμένα βήματα για τη δράση."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 #, fuzzy
 #| msgid "Action metadata has not been updated recently"
-msgid "[[T]]: metadata has not been updated recently"
+msgid "[[action]]: metadata has not been updated recently"
 msgstr "Τα μεταδεδομένα της δράσης δεν έχουν ενημερωθεί πρόσφατα"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/notifications/notifications.py
 #, fuzzy
 #| msgctxt "action_not_updated"
 #| msgid "This is an automatic reminder about updating the action details in the action plan.  You can see on the action plan watch site what has already been done to further the actions and what has been planned for the future.  It's already six months since you last updated an action. Please go and update the action with the latest information. You can add an upcoming task to the action at the same time."
 msgctxt "action_not_updated"
-msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[T:pl]] and what has been planned for the future. It is already six months since the [[T]] was last updated. Please go and update it with the latest information. You can add an upcoming task at the same time."
+msgid "This is an automatic reminder about updating the details in the plan. You can see on the plan watch site what has already been done to further the [[action:pl]] and what has been planned for the future. It is already six months since the [[action]] was last updated. Please go and update it with the latest information. You can add an upcoming task at the same time."
 msgstr "Πρόκειται για μια αυτόματη υπενθύμιση σχετικά με την ενημέρωση των λεπτομερειών δράσης στο σχέδιο δράσης.  Μπορείτε να δείτε στον ιστότοπο παρακολούθησης του σχεδίου δράσης τι έχει ήδη γίνει για την προώθηση των δράσεων και τι έχει προγραμματιστεί για το μέλλον.  Έχουν περάσει ήδη έξι μήνες από την τελευταία φορά που ενημερώσατε μια δράση. Παρακαλείστε να πάτε και να ενημερώσετε τη δράση με τις πιο πρόσφατες πληροφορίες. Μπορείτε ταυτόχρονα να προσθέσετε μια επερχόμενη εργασία στη δράση."
 
 #: src/notifications/notifications.py
@@ -8020,11 +8020,11 @@ msgstr "Στοιχεία επικοινωνίας της δήλωσης προσ
 msgid "Accessibility statement contact form"
 msgstr "Δήλωση προσβασιμότητας φόρμα επικοινωνίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/blocks.py
 #, fuzzy
 #| msgid "Action status pie charts"
-msgid "Status pie charts ([[T:pl]])"
+msgid "Status pie charts ([[action:pl]])"
 msgstr "Κυκλικά διαγράμματα κατάστασης δράσης"
 
 #: src/pages/blocks.py
@@ -8079,9 +8079,9 @@ msgstr "Θα πρέπει οι υποσελίδες αυτής της σελίδ
 msgid "Common page configuration"
 msgstr "Διαμόρφωση κοινής σελίδας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Links by category ([[T:pl]])"
+msgid "Links by category ([[action:pl]])"
 msgstr ""
 
 #: src/pages/models.py
@@ -8195,16 +8195,16 @@ msgstr "Βάθος ιεραρχίας υποτίτλων"
 msgid "Depth of category hierarchy to present as subheadings starting from the root."
 msgstr "Βάθος της ιεραρχίας των κατηγοριών που θα παρουσιάζονται ως υποκεφαλίδες ξεκινώντας από τη ρίζα."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
 #, fuzzy
 #| msgid "Date format"
-msgid "Date format ([[T:pl]])"
+msgid "Date format ([[action:pl]])"
 msgstr "Μορφή ημερομηνίας"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Default format used in the public UI for when the [[T:pl]] start and end."
+msgid "Default format used in the public UI for when the [[action:pl]] start and end."
 msgstr ""
 
 #: src/pages/models.py
@@ -8222,11 +8222,11 @@ msgstr "Προεπιλεγμένη μορφή των ημερομηνιών λή
 msgid "Include related plans"
 msgstr "Συμπεριλάβετε σχετικά σχέδια"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
 #, fuzzy
 #| msgid "Enable to make this page include actions from related plans."
-msgid "Enable to make this page include [[T:pl]] from related plans."
+msgid "Enable to make this page include [[action:pl]] from related plans."
 msgstr "Ενεργοποίηση για να συμπεριλάβει αυτή η σελίδα ενέργειες από σχετικά σχέδια."
 
 #: src/pages/models.py
@@ -8260,9 +8260,9 @@ msgstr "Κύρια στήλη (κάτω μέρος στο κινητό)"
 msgid "Side column"
 msgstr "Πλευρική στήλη"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "Details page ([[T]])"
+msgid "Details page ([[action]])"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8272,14 +8272,14 @@ msgstr ""
 msgid "Dashboard columns"
 msgstr "Στήλες ταμπλό δράσης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "List page ([[T:pl]])"
+msgid "List page ([[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/pages/models.py
-msgid "List pages ([[T:pl]])"
+msgid "List pages ([[action:pl]])"
 msgstr ""
 
 #: src/pages/models.py
@@ -8433,11 +8433,11 @@ msgstr "συμμετείχε σε εκπαίδευση"
 msgid "Set to keep track who have attended training sessions"
 msgstr "Ρύθμιση για να παρακολουθείτε ποιοι έχουν παρακολουθήσει εκπαιδευτικές συνεδρίες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/models.py src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "Contact form"
-msgid "contact for [[T:pl]]"
+msgid "contact for [[action:pl]]"
 msgstr "Φόρμα επικοινωνίας"
 
 #: src/people/override_django_translations.py
@@ -8550,14 +8550,14 @@ msgstr "Πρόσβαση στην τοποθεσία"
 msgid "Plan admin organizations"
 msgstr "Οργανισμοί διαχείρισης σχεδίου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/wagtail_admin.py
-msgid "Contact person role (newly added [[T:pl]])"
+msgid "Contact person role (newly added [[action:pl]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/wagtail_admin.py
-msgid "Required if you add [[T:pl]] above. Moderators can choose the editors and, if there is moderation, approve changes; editors can't. You can change the roles later on each item's own page."
+msgid "Required if you add [[action:pl]] above. Moderators can choose the editors and, if there is moderation, approve changes; editors can't. You can change the roles later on each item's own page."
 msgstr ""
 
 #: src/people/wagtail_admin.py
@@ -8609,11 +8609,11 @@ msgstr "Δημιουργία συνδέσμου επαναφοράς κωδικ�
 msgid "View site as it looks for this user"
 msgstr "Προβολή του ιστότοπου όπως φαίνεται για αυτόν τον χρήστη"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[action:pl]] or indicators assigned to them."
 msgstr "Αυτό το άτομο δεν έχει πρόσβαση στη διεπαφή διαχειριστή. Αυτό συμβαίνει συνήθως επειδή δεν του έχουν εκχωρηθεί ενέργειες ή δείκτες."
 
 #: src/people/wagtail_admin.py
@@ -8644,18 +8644,18 @@ msgstr "Σημειώθηκε ως πλήρης από"
 msgid "Marked as complete at"
 msgstr "Σημειώθηκε ως πλήρης στο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/blocks/action_content.py
 #, fuzzy
 #| msgid "Field label"
-msgid "Field ([[T]])"
+msgid "Field ([[action]])"
 msgstr "Τύπος πεδίου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/blocks/action_content.py
 #, fuzzy
 #| msgid "Category"
-msgid "Category ([[T]])"
+msgid "Category ([[action]])"
 msgstr "Κατηγορία"
 
 #: src/reports/blocks/action_content.py
@@ -8744,16 +8744,16 @@ msgstr "Επιλέξτε έναν άλλο τύπο αναφοράς"
 msgid "What the template is for, e.g. who receives its reports and when"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
 #, fuzzy
 #| msgid "Confirm undoing marking action %(action)s as complete for report %(report)s"
-msgid "Only plan admins can submit [[T:pl]] for reporting"
+msgid "Only plan admins can submit [[action:pl]] for reporting"
 msgstr "Επιβεβαίωση αναίρεσης της σήμανσης της ενέργειας %(action)s ως ολοκληρωμένης για την έκθεση %(report)s"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "Submitting ensures the data at that point in time is used in the final report. When on, only plan administrators can submit individual [[T:pl]] for a report. Other users can still edit [[T:pl]]."
+msgid "Submitting ensures the data at that point in time is used in the final report. When on, only plan administrators can submit individual [[action:pl]] for a report. Other users can still edit [[action:pl]]."
 msgstr ""
 
 #: src/reports/models.py
@@ -8788,9 +8788,9 @@ msgstr "Ορίζεται εάν η έκθεση δεν μπορεί πλέον �
 msgid "Show in the reporting tab"
 msgstr "εμφάνιση στην καρτέλα αναφοράς"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "Show this report to editors on the Reporting tab (all [[T:pl]])."
+msgid "Show this report to editors on the Reporting tab (all [[action:pl]])."
 msgstr ""
 
 #: src/reports/models.py
@@ -8819,14 +8819,14 @@ msgstr "Η έκθεση δεν χαρακτηρίζεται ως πλήρης."
 msgid "Undid marking report '%s' as complete"
 msgstr "Αναίρεση της σήμανσης της έκθεσης '%s' ως πλήρης"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "snapshot ([[T]])"
+msgid "snapshot ([[action]])"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/models.py
-msgid "snapshots ([[T:pl]])"
+msgid "snapshots ([[action:pl]])"
 msgstr ""
 
 #: src/reports/models.py
@@ -8910,11 +8910,11 @@ msgstr "επικαιροποιημένες τιμές που οφείλοντα�
 msgid "Tasks"
 msgstr "Εργασίες"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/spreadsheets/excel_report.py
 #, fuzzy
 #| msgid "Identifier"
-msgid "Identifier ([[T]])"
+msgid "Identifier ([[action]])"
 msgstr "Αναγνωριστικό"
 
 #: src/reports/spreadsheets/excel_report.py
@@ -8994,16 +8994,16 @@ msgstr ""
 msgid "Enter a name for the field."
 msgstr "όριο χαρακτήρων για τα πεδία κειμένου"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "Marking the report <i>%(report)s</i> as complete freezes the data it holds for [[T:pl]] and indicators and closes it to submissions. All [[T:pl]] keep their current status."
+msgid "Marking the report <i>%(report)s</i> as complete freezes the data it holds for [[action:pl]] and indicators and closes it to submissions. All [[action:pl]] keep their current status."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
-msgid "Unsubmitted [[T:pl]]: %(counter)s of %(total)s"
+msgid "Unsubmitted [[action:pl]]: %(counter)s of %(total)s"
 msgstr ""
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
@@ -9014,23 +9014,23 @@ msgstr ""
 msgid "They will be captured using their current values."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, fuzzy
 #| msgid "published at"
-msgid "Unsubmitted [[T:pl]]"
+msgid "Unsubmitted [[action:pl]]"
 msgstr "που δημοσιεύτηκε στο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "These submitted [[T:pl]] have changes waiting for approval. The report keeps their submitted versions, without the changes; resubmit the [[T:pl]] once their changes are published to include them."
+msgid "These submitted [[action:pl]] have changes waiting for approval. The report keeps their submitted versions, without the changes; resubmit the [[action:pl]] once their changes are published to include them."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, python-format
 msgid "Already submitted: the submitted values will be used."
-msgid_plural "The %(counter)s submitted [[T:pl]] will use their submitted values."
+msgid_plural "The %(counter)s submitted [[action:pl]] will use their submitted values."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -9039,9 +9039,9 @@ msgstr[1] ""
 msgid "Do you really want to undo marking the report <i>%(report)s</i> as complete?"
 msgstr "Θέλετε πραγματικά να αναιρέσετε τη σήμανση της έκθεσης <i>%(report)s</i> ως ολοκληρωμένης;"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
-msgid "This also undoes the submissions that completing the report made. The [[T:pl]] concerned:"
+msgid "This also undoes the submissions that completing the report made. The [[action:pl]] concerned:"
 msgstr ""
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
@@ -9049,11 +9049,11 @@ msgstr ""
 msgid "Undo marking as complete"
 msgstr "Αναίρεση σήμανσης ως ολοκληρωμένη"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
 #, fuzzy
 #| msgid "Mark action as complete"
-msgid "Submit [[T:pl]] and mark as complete"
+msgid "Submit [[action:pl]] and mark as complete"
 msgstr "Σημειώστε την ενέργεια ως ολοκληρωμένη"
 
 #: src/reports/templates/reports/mark_report_as_complete_confirmation.html
@@ -9067,11 +9067,11 @@ msgstr "Χαρακτηρίστε ως ολοκληρωμένο"
 msgid "Report completed"
 msgstr "ολοκληρωμένο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #, fuzzy, python-format
 #| msgid "action status updates"
-msgid "[[T]] submitted %(date)s"
+msgid "[[action]] submitted %(date)s"
 msgstr "ενημερώσεις κατάστασης δράσης"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
@@ -9081,7 +9081,7 @@ msgstr "ενημερώσεις κατάστασης δράσης"
 msgid "Not submitted"
 msgstr "Δεν έχει ξεκινήσει"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #: src/reports/views.py
 #, fuzzy
@@ -9101,12 +9101,12 @@ msgstr ""
 msgid "No reports are shown in the reporting tab in this plan."
 msgstr "Αυτά αποστέλλονται όταν ένας επισκέπτης έχει αφήσει σχόλια για αυτή την ενέργεια."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/panels/report_submissions_panel.html
 #, fuzzy, python-format
 #| msgid "common category"
-msgid "[[T]]: %(counter)s"
-msgid_plural "[[T:pl]]: %(counter)s"
+msgid "[[action]]: %(counter)s"
+msgid_plural "[[action:pl]]: %(counter)s"
 msgstr[0] "κοινή κατηγορία"
 msgstr[1] "κοινή κατηγορία"
 
@@ -9156,10 +9156,10 @@ msgstr[1] ""
 msgid "No fields are configured on this template."
 msgstr "Ο οργανισμός περιλαμβάνεται ήδη στο σχέδιο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/report_type_delete.html
 #, python-format
-msgid "'%(instance_name)s' is used by a \"Report comparison\" block on the pages that show the [[T:pl]]. Deleting it would break these pages. If you wanted to remove the report comparison from these pages, remove the block from the following pages instead:"
+msgid "'%(instance_name)s' is used by a \"Report comparison\" block on the pages that show the [[action:pl]]. Deleting it would break these pages. If you wanted to remove the report comparison from these pages, remove the block from the following pages instead:"
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -9170,9 +9170,9 @@ msgid_plural "Deleting this report template also permanently deletes its %(count
 msgstr[0] ""
 msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/templates/reports/submit_action_confirmation.html
-msgid "This [[T]] has changes that have not been published yet, for example changes waiting for approval. The report gets the published version, without these changes."
+msgid "This [[action]] has changes that have not been published yet, for example changes waiting for approval. The report gets the published version, without these changes."
 msgstr ""
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -9202,73 +9202,73 @@ msgstr "ενημερώθηκε από"
 msgid "%(template)s • %(report)s"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy
 #| msgid "Resubmit for moderation"
 msgid "Resubmit to report"
 msgstr "Επανυποβολή για έλεγχο"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] %(action)s: confirm resubmitting to report %(report)s"
+msgid "[[action]] %(action)s: confirm resubmitting to report %(report)s"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] %(action)s: confirm submitting to report %(report)s"
+msgid "[[action]] %(action)s: confirm submitting to report %(report)s"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Confirm undoing marking action %(action)s as complete for report %(report)s"
-msgid "[[T]] %(action)s: confirm undoing the submission to report %(report)s"
+msgid "[[action]] %(action)s: confirm undoing the submission to report %(report)s"
 msgstr "Επιβεβαίωση αναίρεσης της σήμανσης της ενέργειας %(action)s ως ολοκληρωμένης για την έκθεση %(report)s"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, python-format
-msgid "[[T]] '%(action)s': resubmit to the report '%(report)s'? This replaces the submission from %(date)s with the current data."
+msgid "[[action]] '%(action)s': resubmit to the report '%(report)s'? This replaces the submission from %(date)s with the current data."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] '%(action)s': submit to the report '%(report)s'?"
+msgid "[[action]] '%(action)s': submit to the report '%(report)s'?"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] '%(action)s': undo the submission to the report '%(report)s'?"
+msgid "[[action]] '%(action)s': undo the submission to the report '%(report)s'?"
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] '%(action)s' has been resubmitted to the report '%(report)s'."
+msgid "[[action]] '%(action)s' has been resubmitted to the report '%(report)s'."
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Action '%(action)s' has been marked as complete for report '%(report)s'."
-msgid "[[T]] '%(action)s' has been submitted to the report '%(report)s'."
+msgid "[[action]] '%(action)s' has been submitted to the report '%(report)s'."
 msgstr "Η ενέργεια '%(action)s' χαρακτηρίστηκε ως ολοκληρωμένη για την έκθεση '%(report)s'."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/views.py
 #, fuzzy, python-format
 #| msgid "Undid marking action '%(action)s' as complete for report '%(report)s'"
-msgid "[[T]] '%(action)s': the submission to the report '%(report)s' has been undone."
+msgid "[[action]] '%(action)s': the submission to the report '%(report)s' has been undone."
 msgstr "Αναίρεση της επισήμανσης της ενέργειας \"%(action)s\" ως ολοκληρωμένης για την έκθεση \"%(report)s\""
 
 #: src/reports/views.py
@@ -9299,9 +9299,9 @@ msgstr "Η αναφορά '%(report)s' έχει επισημανθεί ως πλ
 msgid "Report '%(report)s' is no longer marked as complete."
 msgstr "Η αναφορά '%(report)s' δεν χαρακτηρίζεται πλέον ως πλήρης."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/wagtail_admin.py
-msgid "The report template is still used on the pages that show the [[T:pl]]. Remove the report comparison blocks first."
+msgid "The report template is still used on the pages that show the [[action:pl]]. Remove the report comparison blocks first."
 msgstr ""
 
 #: src/reports/wagtail_admin.py
@@ -9352,11 +9352,11 @@ msgstr "Ολοκληρωμένο"
 msgid "Open"
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/reports/wagtail_admin.py
 #, fuzzy
 #| msgid "updated by"
-msgid "Submitted [[T:pl]]"
+msgid "Submitted [[action:pl]]"
 msgstr "ενημερώθηκε από"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -9381,12 +9381,12 @@ msgstr "Χρήστες"
 msgid "You do not have permission to edit this item."
 msgstr "Δεν έχετε πρόσβαση στον δημόσιο ιστότοπο."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/users/models.py
 msgid "Moderation is enabled for this item. Edit it in the full editor to submit your changes for review."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
 #: src/users/models.py
 msgid "This item has unpublished changes. Edit it in the full editor, so that your changes are not lost when the draft is published."
 msgstr ""
@@ -9579,7 +9579,7 @@ msgstr "αναγνωριστικό"
 
 #, fuzzy, python-format
 #~| msgid "Related actions"
-#~ msgid "Released [[T:pl]]: %(count)d"
+#~ msgid "Released [[action:pl]]: %(count)d"
 #~ msgstr "Σχετικές ενέργειες"
 
 #, fuzzy, python-format

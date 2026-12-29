@@ -426,7 +426,7 @@ class ExcelReport:
         return name
 
     def _tasks_action_label(self, other_labels: set[str]) -> str:
-        label = term_pgettext('Action model', '[[T]]', self.plan)
+        label = term_pgettext('Action model', '[[action]]', self.plan)
         if label in other_labels:
             # A plan whose word for "action" is another column's name ("State") must not merge the two columns
             return pgettext('Action model', 'Action')
@@ -454,8 +454,8 @@ class ExcelReport:
         plan_names = {p.pk: p.name for p in (self.plan, *self.child_plans)} if self.child_plans else None
         show_assignees = any(p.features.has_action_task_assignees for p in (self.plan, *self.child_plans))
 
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        identifier_label = term_gettext('Identifier ([[T]])', self.plan)
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        identifier_label = term_gettext('Identifier ([[action]])', self.plan)
         plan_label = _('Plan')
         name_label = _('Name')
         due_label = _('Due date')

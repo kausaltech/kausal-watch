@@ -22,8 +22,8 @@ class ActionAttributeTypeReportFieldBlock(ActionReportContentField):
         return formatters.ActionAttributeTypeReportFieldFormatter
 
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext_lazy('Field ([[T]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext_lazy('Field ([[action]])')
 
 
 @register_streamfield_block
@@ -35,8 +35,8 @@ class ActionCategoryReportFieldBlock(ActionReportContentField):
         return formatters.ActionCategoryReportFieldFormatter
 
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext_lazy('Category ([[T]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext_lazy('Category ([[action]])')
 
 
 @register_streamfield_block

@@ -416,10 +416,10 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
     )
     actions_locked = models.BooleanField(
         default=False,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('[[T:pl]] locked'),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Can new [[T:pl]] be added and the official metadata edited?'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('[[action:pl]] locked'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        help_text=admin_term_gettext_lazy('Can new [[action:pl]] be added and the official metadata edited?'),
     )
     organization: FK[Organization] = models.ForeignKey(
         Organization,
@@ -583,10 +583,10 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         on_delete=models.SET_NULL,
         related_name='primary_classification_for_plan',
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('Primary classification ([[T:pl]])'),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Used for primary navigation and to group [[T:pl]]'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('Primary classification ([[action:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        help_text=admin_term_gettext_lazy('Used for primary navigation and to group [[action:pl]]'),
     )
     secondary_action_classification = models.OneToOneField(
         'actions.CategoryType',
@@ -594,8 +594,8 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         on_delete=models.SET_NULL,
         related_name='secondary_classification_for_plan',
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('Secondary classification ([[T:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('Secondary classification ([[action:pl]])'),
         # Translators: no word for "action" on purpose, as plans use their own word.
         help_text=_(
             # Translators: no word for "action" on purpose, as plans use their own word.
@@ -608,11 +608,11 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         blank=True,
         validators=[MaxValueValidator(MAX_ACTION_DAYS_UNTIL_CONSIDERED_STALE)],
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('Days until [[T:pl]] are considered stale'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('Days until [[action:pl]] are considered stale'),
         help_text=help_text_with_default_disclaimer(
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            admin_term_gettext_lazy('[[T:pl]] not updated in this many days are considered stale.'),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            admin_term_gettext_lazy('[[action:pl]] not updated in this many days are considered stale.'),
             DEFAULT_ACTION_DAYS_UNTIL_CONSIDERED_STALE,
         ),
     )
@@ -621,12 +621,12 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         blank=True,
         validators=[MaxValueValidator(365), MinValueValidator(1)],
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('Target interval in days within which [[T:pl]] are updated'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('Target interval in days within which [[action:pl]] are updated'),
         help_text=help_text_with_default_disclaimer(
             admin_term_gettext_lazy(
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                'A desirable time interval in days within which [[T:pl]] should be updated in the optimal case.'
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                'A desirable time interval in days within which [[action:pl]] should be updated in the optimal case.'
             ),
             DEFAULT_ACTION_UPDATE_TARGET_INTERVAL,
         ),
@@ -635,11 +635,11 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         null=True,
         blank=True,
         validators=[MaxValueValidator(730), MinValueValidator(1)],
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('Acceptable interval in days within which [[T:pl]] must be updated'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('Acceptable interval in days within which [[action:pl]] must be updated'),
         help_text=help_text_with_default_disclaimer(
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            admin_term_gettext_lazy('A maximum time interval in days within which [[T:pl]] should always be updated.'),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            admin_term_gettext_lazy('A maximum time interval in days within which [[action:pl]] should always be updated.'),
             DEFAULT_ACTION_UPDATE_ACCEPTABLE_INTERVAL,
         ),
     )
@@ -878,8 +878,8 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
         if self.actions.exists() and self.primary_action_classification is None:
             raise ValidationError({
                 'primary_action_classification': term_gettext(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'You must create and choose a primary category type with which [[T:pl]] are classified.',
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                    'You must create and choose a primary category type with which [[action:pl]] are classified.',
                     self,
                 )
             })
@@ -2344,13 +2344,13 @@ class MonitoringQualityPoint(PlanRelatedModelWithRevision, OrderedModel):
     name = models.CharField(max_length=100, verbose_name=_('name'))
     description_yes = models.CharField(
         max_length=200,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('description when [[T]] fulfills criteria'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('description when [[action]] fulfills criteria'),
     )
     description_no = models.CharField(
         max_length=200,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy("description when [[T]] doesn't fulfill criteria"),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy("description when [[action]] doesn't fulfill criteria"),
     )
 
     plan = models.ForeignKey(

@@ -2,8 +2,10 @@
 Plan terminology: the words a plan uses for "action", "task", "indicator" and "organization".
 
 A plan's term for a concept is a set of named forms (and, later, attributes) per language. Messages
-refer to a form with a placeholder: `[[T]]` is the singular (nominative), `[[T:pl]]` the plural.
-Which concept `T` stands for is given by the code that renders the message (`concept=...`).
+refer to a form with a placeholder that names the concept: `[[action]]` is the singular
+(nominative), `[[action:pl]]` the plural. The names are `action`, `task`, `indicator` and
+`organization` (`PLACEHOLDER_CONCEPTS`), and one message can use several of them. A name without a
+prefix is always a term: any other kind of placeholder must get a prefix (`[[field.identifier]]`).
 
 Where the forms come from, in order:
 
@@ -33,7 +35,7 @@ from django.utils.translation import gettext_lazy as _, pgettext_lazy
 import sentry_sdk
 
 if TYPE_CHECKING:
-    from collections.abc import Generator, Mapping
+    from collections.abc import Callable, Generator, Mapping
 
     from django_stubs_ext import StrOrPromise, StrPromise
 
@@ -314,13 +316,38 @@ def default_term(concept: Concept, language: str | None = None) -> TermForms:
     return preset_term(concept, None, language or translation.get_language() or 'en')
 
 
+def term_lookup(plan: Plan | None, language: str | None = None, *, escape: bool = False) -> Callable[[Concept], TermForms]:
+    """
+    Return a function giving `plan`'s term for a concept, or the default term if there is no plan.
+
+    With `escape`, the forms are HTML-escaped, for inserting them into markup.
+    """
+
+    def get_term(concept: Concept) -> TermForms:
+        term = plan.get_term(concept, language) if plan is not None else default_term(concept, language)
+        return term.html_escaped() if escape else term
+
+    return get_term
+
+
 # --- Rendering ---------------------------------------------------------------------------------
 
-TERM_TOKEN_RE = re.compile(r'\[\[T(?::([a-z.]+))?\]\]')
+# The names of the concepts in placeholders; the same as in the public UI's messages (`{taskTerm}`)
+PLACEHOLDER_CONCEPTS: dict[str, Concept] = {
+    'action': Concept.ACTION,
+    'task': Concept.ACTION_TASK,
+    'indicator': Concept.INDICATOR,
+    'organization': Concept.ORGANIZATION,
+    # The placeholder for actions before placeholders named their concept. Remove it when no
+    # branch of this repository or the extensions uses it any more (plan phase 4.4).
+    'T': Concept.ACTION,
+}
+
+TERM_TOKEN_RE = re.compile(r'\[\[(T|[a-z_]+)(?::([a-z.]+))?\]\]')
 # What may come right before a placeholder that starts a sentence: nothing but whitespace and
 # markup since the start of the message, the last line break, or sentence-ending punctuation.
 # A placeholder starts a sentence, or opens a quotation: one that quotes a label or page title
-# ('set on the page "[[T:pl]]"'), which starts upper-case
+# ('set on the page "[[action:pl]]"'), which starts upper-case
 _SENTENCE_START_RE = re.compile(r'(?:(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*|(?:^|\s)["„“«»\u2018\'])$')
 
 
@@ -333,12 +360,23 @@ def capitalize_first(value: str) -> str:
     return value[:1].upper() + value[1:]
 
 
-def render_term_tokens(text: str, term: TermForms, *, capitalize: bool = True) -> str:
+def _placeholder_value(match: re.Match[str], get_term: Callable[[Concept], TermForms]) -> str | None:
+    """Return the form a placeholder stands for, or None (reported to Sentry) if its concept is unknown."""
+    name, form = match.groups()
+    concept = PLACEHOLDER_CONCEPTS.get(name)
+    if concept is None:
+        sentry_sdk.capture_message('Unknown term concept in message', level='warning', extras={'placeholder': match.group(0)})
+        return None
+    return get_term(concept).get(form or DEFAULT_FORM)
+
+
+def render_term_tokens(text: str, get_term: Callable[[Concept], TermForms], *, capitalize: bool = True) -> str:
     """
-    Replace the term placeholders in `text` with the forms of `term`.
+    Replace the term placeholders in `text` with the forms of the terms that `get_term` returns.
 
     A placeholder that starts a sentence gets an upper-case first character, unless `capitalize`
-    is false (for model and field names, which are lower case by convention).
+    is false (for model and field names, which are lower case by convention). A placeholder with an
+    unknown concept stays as it is: the name comes from a translation, so this never raises.
     """
     if '[[' not in text:
         return text
@@ -348,8 +386,10 @@ def render_term_tokens(text: str, term: TermForms, *, capitalize: bool = True) -
     for match in TERM_TOKEN_RE.finditer(text):
         before = text[pos : match.start()]
         parts.append(before)
-        value = term.get(match.group(1) or DEFAULT_FORM)
-        if capitalize and _starts_sentence(text[: match.start()]):
+        value = _placeholder_value(match, get_term)
+        if value is None:
+            value = match.group(0)
+        elif capitalize and _starts_sentence(text[: match.start()]):
             value = capitalize_first(value)
         parts.append(value)
         pos = match.end()
@@ -366,29 +406,26 @@ def _lookup_override(plan: Plan, message: str, context: str, language: str) -> s
     return None
 
 
-def _render(message: str, plan: Plan, concept: Concept | str, *, capitalize: bool = True) -> str:
+def _render(message: str, plan: Plan, *, capitalize: bool = True) -> str:
     language = translation.get_language() or plan.primary_language
-    return render_term_tokens(message, plan.get_term(Concept(concept), language), capitalize=capitalize)
+    return render_term_tokens(message, term_lookup(plan, language), capitalize=capitalize)
 
 
-# The context, if any, comes first and the concept is keyword-only, as in Django's `pgettext`, so
-# that `makemessages` can tell the message and its context from the other arguments (see
-# `content.management.commands.makemessages`).
+# The context, if any, comes first, as in Django's `pgettext`, so that `makemessages` can tell it from
+# the message (see `content.management.commands.makemessages`).
 
 
-def term_gettext(message: str, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
+def term_gettext(message: str, plan: Plan) -> str:
     """
-    Translate `message` and fill in the plan's term for `concept`.
+    Translate `message` and fill in the plan's terms.
 
     The plan is required: there is no "current plan", so code that has no plan to hand cannot use
-    a plan's term by accident.
+    a plan's terms by accident.
     """
-    return term_pgettext('', message, plan, concept=concept)
+    return term_pgettext('', message, plan)
 
 
-def term_pgettext(
-    context: str, message: str, plan: Plan, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True
-) -> str:
+def term_pgettext(context: str, message: str, plan: Plan, *, capitalize: bool = True) -> str:
     """Like `term_gettext`, for a message with a context."""
     language = translation.get_language() or plan.primary_language
     override = _lookup_override(plan, message, context, language)
@@ -398,23 +435,21 @@ def term_pgettext(
         translated = translation.pgettext(context, message)
     else:
         translated = translation.gettext(message)
-    return _render(translated, plan, concept, capitalize=capitalize)
+    return _render(translated, plan, capitalize=capitalize)
 
 
-def term_ngettext(singular: str, plural: str, number: int, plan: Plan, *, concept: Concept | str = Concept.ACTION) -> str:
+def term_ngettext(singular: str, plural: str, number: int, plan: Plan) -> str:
     """Like `term_gettext`, for a message with singular and plural variants chosen by `number`."""
-    return term_npgettext('', singular, plural, number, plan, concept=concept)
+    return term_npgettext('', singular, plural, number, plan)
 
 
-def term_npgettext(
-    context: str, singular: str, plural: str, number: int, plan: Plan, *, concept: Concept | str = Concept.ACTION
-) -> str:
+def term_npgettext(context: str, singular: str, plural: str, number: int, plan: Plan) -> str:
     """Like `term_ngettext`, for a message with a context."""
     if context:
         translated = translation.npgettext(context, singular, plural, number)
     else:
         translated = translation.ngettext(singular, plural, number)
-    return _render(translated, plan, concept)
+    return _render(translated, plan)
 
 
 term_gettext_lazy = lazy(term_gettext, str)
@@ -467,97 +502,97 @@ def current_admin_plan() -> Plan | None:
     return cache.plan if cache is not None else None
 
 
-def admin_term_gettext(message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True) -> str:
+def admin_term_gettext(message: str, *, capitalize: bool = True) -> str:
     """Translate `message` and fill in the term of the active admin plan, or the default term."""
-    return admin_term_pgettext('', message, concept=concept, capitalize=capitalize)
+    return admin_term_pgettext('', message, capitalize=capitalize)
 
 
-def admin_term_pgettext(context: str, message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True) -> str:
+def admin_term_pgettext(context: str, message: str, *, capitalize: bool = True) -> str:
     """Like `admin_term_gettext`, for a message with a context."""
     plan = current_admin_plan()
     if plan is not None:
-        return term_pgettext(context, message, plan, concept=concept, capitalize=capitalize)
+        return term_pgettext(context, message, plan, capitalize=capitalize)
     translated = translation.pgettext(context, message) if context else translation.gettext(message)
-    return render_term_tokens(translated, default_term(Concept(concept)), capitalize=capitalize)
+    return render_term_tokens(translated, term_lookup(None), capitalize=capitalize)
 
 
-def admin_term_ngettext(singular: str, plural: str, number: int, *, concept: Concept | str = Concept.ACTION) -> str:
+def admin_term_ngettext(singular: str, plural: str, number: int) -> str:
     """Like `admin_term_gettext`, for a message with singular and plural variants chosen by `number`."""
     plan = current_admin_plan()
     if plan is not None:
-        return term_ngettext(singular, plural, number, plan, concept=concept)
+        return term_ngettext(singular, plural, number, plan)
     translated = translation.ngettext(singular, plural, number)
-    return render_term_tokens(translated, default_term(Concept(concept)))
+    return render_term_tokens(translated, term_lookup(None))
 
 
 _admin_term_gettext_lazy = lazy(admin_term_gettext, str)
 _admin_term_pgettext_lazy = lazy(admin_term_pgettext, str)
 
 
-def admin_term_gettext_lazy(message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True) -> StrPromise:
+def admin_term_gettext_lazy(message: str, *, capitalize: bool = True) -> StrPromise:
     """Like `admin_term_gettext`, but evaluated each time the message is shown."""
-    return cast('StrPromise', _admin_term_gettext_lazy(message, concept=concept, capitalize=capitalize))
+    return cast('StrPromise', _admin_term_gettext_lazy(message, capitalize=capitalize))
 
 
-def admin_term_pgettext_lazy(
-    context: str, message: str, *, concept: Concept | str = Concept.ACTION, capitalize: bool = True
-) -> StrPromise:
+def admin_term_pgettext_lazy(context: str, message: str, *, capitalize: bool = True) -> StrPromise:
     """Like `admin_term_pgettext`, but evaluated each time the message is shown."""
-    return cast('StrPromise', _admin_term_pgettext_lazy(context, message, concept=concept, capitalize=capitalize))
+    return cast('StrPromise', _admin_term_pgettext_lazy(context, message, capitalize=capitalize))
 
 
-def render_admin_terms(
-    text: str, *, plan: Plan | None = None, concept: Concept | str = Concept.ACTION, escape: bool = False
-) -> str:
+def render_admin_terms(text: str, *, plan: Plan | None = None, escape: bool = False) -> str:
     """
     Fill in the term placeholders of an already translated `text` (e.g. from a template).
 
-    Uses the term of `plan`, else of the active admin plan, else the default term. With `escape`,
+    Uses the terms of `plan`, else of the active admin plan, else the default terms. With `escape`,
     the forms are HTML-escaped, for inserting them into markup.
     """
     if plan is None:
         plan = current_admin_plan()
     language = translation.get_language() or (plan.primary_language if plan is not None else 'en')
-    term = plan.get_term(Concept(concept), language) if plan is not None else default_term(Concept(concept), language)
-    if escape:
-        term = term.html_escaped()
-    return render_term_tokens(text, term)
+    return render_term_tokens(text, term_lookup(plan, language, escape=escape))
 
 
 # --- Admin support -----------------------------------------------------------------------------
 
 # Sentences in which the term form shows a new term, to judge whether it reads well. Taken from the
 # rewritten strings (plan phase 4), plus constructions known to be risky for some terms. Not
-# translated: each list is in its own language.
-PREVIEW_SENTENCES: dict[str, tuple[str, ...]] = {
-    'default': ('[[T]]', '[[T:pl]]', '…: [[T]]', '…: [[T:pl]]'),
+# translated: each list is in its own language. A sentence may only use the placeholder of its own
+# concept; the page's script fills in every placeholder with the term being edited.
+ACTION_PREVIEW_SENTENCES: dict[str, tuple[str, ...]] = {
+    'default': ('[[action]]', '[[action:pl]]', '…: [[action]]', '…: [[action:pl]]'),
     'en': (
-        '[[T:pl]]',
-        'Choose [[T]]',
-        '[[T]]: not enough in-progress tasks',
-        'Supersede original [[T:pl]]',
-        '[[T]] is late',
-        'Implement [[T]]',
+        '[[action:pl]]',
+        'Choose [[action]]',
+        '[[action]]: not enough in-progress tasks',
+        'Supersede original [[action:pl]]',
+        '[[action]] is late',
+        'Implement [[action]]',
     ),
     'fi': (
-        '[[T:pl]]',
-        'Valitse [[T]]',
-        'Vapautetut [[T:pl]]: 5',
-        'Korvaa alkuperäiset [[T:pl]]',
-        '[[T]] on myöhässä',
+        '[[action:pl]]',
+        'Valitse [[action]]',
+        'Vapautetut [[action:pl]]: 5',
+        'Korvaa alkuperäiset [[action:pl]]',
+        '[[action]] on myöhässä',
     ),
     'de': (
-        '[[T:pl]]',
-        'Auswahl: [[T]]',
-        'Aktive [[T:pl]]',
-        'Kann alle [[T:pl]] verwalten',
-        '5 [[T:pl]] freigegeben.',
+        '[[action:pl]]',
+        'Auswahl: [[action]]',
+        'Aktive [[action:pl]]',
+        'Kann alle [[action:pl]] verwalten',
+        '5 [[action:pl]] freigegeben.',
     ),
 }
 
 
-def preview_sentences(language: str) -> tuple[str, ...]:
-    return _lookup_by_language(PREVIEW_SENTENCES, language)
+# By concept; add a concept's sentences when its strings are rewritten and its term can be edited
+PREVIEW_SENTENCES: dict[Concept, dict[str, tuple[str, ...]]] = {
+    Concept.ACTION: ACTION_PREVIEW_SENTENCES,
+}
+
+
+def preview_sentences(concept: Concept, language: str) -> tuple[str, ...]:
+    return _lookup_by_language(PREVIEW_SENTENCES[concept], language)
 
 
 def needs_compound_warning(language: str, value: str) -> bool:

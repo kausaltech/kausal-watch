@@ -167,8 +167,8 @@ def initialize():
         Field(
             field_name='merged_actions',
             field_type='many',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            custom_label=admin_term_gettext_lazy('Merged [[T:pl]]'),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            custom_label=admin_term_gettext_lazy('Merged [[action:pl]]'),
             has_dashboard_column_block=False,
             has_report_block=False,
         )

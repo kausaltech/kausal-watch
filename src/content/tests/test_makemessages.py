@@ -14,12 +14,11 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 SOURCE = """
-a = term_gettext('Choose [[T]]', plan)
+a = term_gettext('Choose [[action]]', plan)
 b = term_pgettext('menu', 'Open', plan)
-c = term_ngettext('One [[T]]', '%(count)s [[T:pl]]', count, plan)
-d = term_pgettext_lazy('heading', 'Lazy [[T]]', plan, concept='indicator')
-e = term_gettext('Concept [[T]]', plan, concept='indicator')
-f = term_npgettext('list', 'One [[T]] item', '%(count)s [[T:pl]] items', count, plan, concept='indicator')
+c = term_ngettext('One [[action]]', '%(count)s [[action:pl]]', count, plan)
+d = term_pgettext_lazy('heading', 'Lazy [[indicator]]', plan)
+e = term_npgettext('list', 'One [[action]] item', '%(count)s [[action:pl]] items', count, plan)
 """
 
 
@@ -34,10 +33,8 @@ def test_term_helpers_are_extracted(tmp_path: Path):
         check=True,
     )
     pot = result.stdout
-    assert 'msgid "Choose [[T]]"' in pot
+    assert 'msgid "Choose [[action]]"' in pot
     assert 'msgctxt "menu"\nmsgid "Open"' in pot
-    assert 'msgid "One [[T]]"\nmsgid_plural "%(count)s [[T:pl]]"' in pot
-    assert 'msgctxt "heading"\nmsgid "Lazy [[T]]"' in pot
-    assert '"indicator"' not in pot  # The concept is not a context
-    assert 'msgid "Concept [[T]]"' in pot
-    assert 'msgctxt "list"\nmsgid "One [[T]] item"\nmsgid_plural "%(count)s [[T:pl]] items"' in pot
+    assert 'msgid "One [[action]]"\nmsgid_plural "%(count)s [[action:pl]]"' in pot
+    assert 'msgctxt "heading"\nmsgid "Lazy [[indicator]]"' in pot
+    assert 'msgctxt "list"\nmsgid "One [[action]] item"\nmsgid_plural "%(count)s [[action:pl]] items"' in pot

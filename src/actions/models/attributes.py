@@ -248,15 +248,15 @@ class AttributeType(  # type: ignore[django-manager-missing]
         if self.instance_editability_is_action_specific and self.object_content_type != action_ct:
             raise ValidationError({
                 'instances_editable_by': admin_term_gettext_lazy(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'This value is only allowed for fields whose object type is [[T]].'
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                    'This value is only allowed for fields whose object type is [[action]].'
                 )
             })
         if self.instance_visibility_is_action_specific and self.object_content_type != action_ct:
             raise ValidationError({
                 'instances_visible_for': admin_term_gettext_lazy(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'This value is only allowed for fields whose object type is [[T]].'
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                    'This value is only allowed for fields whose object type is [[action]].'
                 )
             })
         if self.icon and not self.icon.filename.endswith('.svg'):

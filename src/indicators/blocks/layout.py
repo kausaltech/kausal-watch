@@ -223,8 +223,8 @@ def initialize():
         ),
         Field(
             field_name='connected_actions',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            custom_label=admin_term_gettext_lazy('Connected [[T:pl]]'),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            custom_label=admin_term_gettext_lazy('Connected [[action:pl]]'),
             has_details_block=True,
             has_report_block=False,
             has_list_filters_block=False,

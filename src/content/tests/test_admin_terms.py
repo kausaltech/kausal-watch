@@ -28,9 +28,9 @@ from pages.models import ActionListPage
 pytestmark = pytest.mark.django_db
 
 # Passed as variables, so that `makemessages` leaves these test messages out of the catalogs
-CHOOSE = 'Choose [[T]]'
-OF_THE_PLAN = '[[T:pl]] of the plan'
-BARE = '[[T]]'
+CHOOSE = 'Choose [[action]]'
+OF_THE_PLAN = '[[action:pl]] of the plan'
+BARE = '[[action]]'
 
 
 def _plan_with_term(sg: str = 'project', pl: str = 'projects', language: str = 'en'):
@@ -75,18 +75,20 @@ class TestPlanTermsFilter:
     def test_fills_in_the_term(self):
         plan = _plan_with_term()
         with translation.override('en'), admin_terms_for(plan):
-            assert self._render('{% translate "Back to [[T:pl]]" as m %}{{ m|plan_terms }}') == 'Back to projects'
+            assert self._render('{% translate "Back to [[action:pl]]" as m %}{{ m|plan_terms }}') == 'Back to projects'
 
     def test_escapes_the_term_in_markup(self):
         plan = _plan_with_term(sg='R&D', pl='R&Ds')
-        source = '{% blocktranslate asvar m with name=name %}<i>{{ name }}</i>: [[T]]{% endblocktranslate %}{{ m|plan_terms }}'
+        source = (
+            '{% blocktranslate asvar m with name=name %}<i>{{ name }}</i>: [[action]]{% endblocktranslate %}{{ m|plan_terms }}'
+        )
         with translation.override('en'), admin_terms_for(plan):
             assert self._render(source, name='<b>') == '<i>&lt;b&gt;</i>: R&amp;D'
 
     def test_escapes_plain_text_as_usual(self):
         plan = _plan_with_term(sg='R&D', pl='R&Ds')
         with translation.override('en'), admin_terms_for(plan):
-            assert self._render('{% translate "Choose [[T]]" as m %}{{ m|plan_terms }}') == 'Choose R&amp;D'
+            assert self._render('{% translate "Choose [[action]]" as m %}{{ m|plan_terms }}') == 'Choose R&amp;D'
 
 
 class TestPlanTermsJsonFilter:

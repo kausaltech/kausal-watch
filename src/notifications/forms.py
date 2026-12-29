@@ -31,15 +31,15 @@ class NotificationPreferencesForm(forms.Form):
         ActionContactPersonNotificationPreferences: [
             (
                 'receive_general_action_notifications',
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                lambda obj: term_gettext("[[T]] '%s': general notifications", _action(obj).plan) % _action(obj),
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                lambda obj: term_gettext("[[action]] '%s': general notifications", _action(obj).plan) % _action(obj),
                 # Translators: no word for "action" on purpose, as plans use their own word.
                 _('These are sent when there is news, such as reminders for deadlines.'),
             ),
             (
                 'receive_action_feedback_notifications',
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                lambda obj: term_gettext("[[T]] '%s': feedback notifications", _action(obj).plan) % _action(obj),
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                lambda obj: term_gettext("[[action]] '%s': feedback notifications", _action(obj).plan) % _action(obj),
                 # Translators: no word for "action" on purpose, as plans use their own word.
                 _('These are sent when a visitor has left feedback.'),
             ),

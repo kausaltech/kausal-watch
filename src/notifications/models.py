@@ -528,8 +528,8 @@ class ManuallyScheduledNotificationTemplate(RichTextEditorCompatibleMixin, Notif
     sent_notifications = GenericRelation('notifications.SentNotification', related_query_name='manually_scheduled_notifications')
 
     send_to_action_contact_persons = models.BooleanField(
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('send to contact persons ([[T:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('send to contact persons ([[action:pl]])'),
         default=True,
     )
     send_to_indicator_contact_persons = models.BooleanField(verbose_name=_('send to indicator contact persons'), default=True)

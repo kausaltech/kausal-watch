@@ -49,11 +49,11 @@ msgstr ""
 msgid "You are receiving this because you can approve access requests for %(plan_name)s."
 msgstr ""
 
-#. [[T]]: the plan's word for "action", singular (nominative).
+#. [[action]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/action_not_updated.mjml
 #: src/notifications/mjml-templates/not_enough_tasks.mjml
 #, fuzzy, python-format
-msgid "[[T]] %(identifier)s. %(name)s"
+msgid "[[action]] %(identifier)s. %(name)s"
 msgstr "Rīcība %(identifier)s. %(name)s"
 
 #: src/notifications/mjml-templates/action_not_updated.mjml
@@ -117,11 +117,11 @@ msgstr ""
 msgid "If you didn't request this code, you can ignore this email."
 msgstr ""
 
-#. [[T]]: the plan's word for "action", singular (nominative).
+#. [[action]]: the plan's word for "action", singular (nominative).
 #: src/notifications/mjml-templates/task_due_soon.mjml
 #: src/notifications/mjml-templates/task_late.mjml
 #, fuzzy, python-format
-msgid "[[T]] %(identifier)s"
+msgid "[[action]] %(identifier)s"
 msgstr "Rīcība %(identifier)s"
 
 #: src/notifications/mjml-templates/task_due_soon.mjml

@@ -12,8 +12,8 @@ from content.terms import admin_term_gettext_lazy
 @register_streamfield_block
 class ActionHighlightsBlock(blocks.StaticBlock):
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext_lazy('Highlights ([[T:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext_lazy('Highlights ([[action:pl]])')
 
 
 @register_streamfield_block
@@ -41,8 +41,8 @@ class ActionListBlock(blocks.StructBlock):
     )
 
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext_lazy('List: [[T:pl]]')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext_lazy('List: [[action:pl]]')
 
     graphql_fields = [
         GraphQLForeignKey('category_filter', Category),

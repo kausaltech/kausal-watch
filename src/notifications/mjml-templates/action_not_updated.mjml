@@ -5,8 +5,8 @@
     <mj-column>
         {% for item in items %}{% with action=item.action %}
         <mj-text align="left">
-            {# Translators: [[T]]: the plan's word for "action", singular (nominative). #}
-            <strong>{% trans identifier=action.identifier, name=action.name %}[[T]] {{ identifier }}. {{ name }}{% endtrans %}</strong>
+            {# Translators: [[action]] (keep as is): the plan's word for "action", nominative sg. #}
+            <strong>{% trans identifier=action.identifier, name=action.name %}[[action]] {{ identifier }}. {{ name }}{% endtrans %}</strong>
             {% trans updated_at=action.updated_at|format_date %} (last updated at {{ updated_at }}){% endtrans %}
         </mj-text>
         {% include 'includes/modify_action_button.mjml' %}
