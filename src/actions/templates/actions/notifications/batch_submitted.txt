@@ -1,0 +1,13 @@
+{% extends 'wagtailadmin/notifications/base.txt' %}
+{% load wagtailadmin_tags i18n plan_terms %}
+{% base_url_setting default="" as base_url %}
+
+{% block content %}{# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+{% blocktrans trimmed count count=actions|length with task=step_name|safe name=submitter.get_full_name|default:submitter.email|safe asvar message %}
+    {{ name }} has submitted {{ count }} [[T]] for approval to moderation stage "{{ task }}". You can edit it here:
+{% plural %}
+    {{ name }} has submitted {{ count }} [[T:pl]] for approval to moderation stage "{{ task }}". You can edit them here:
+{% endblocktrans %}{{ message|plan_terms:plan|safe }}
+{% for action in actions %}{% admin_edit_url action user as edit_url %}
+- {{ action|safe }}{% if edit_url %}: {{ base_url }}{{ edit_url }}{% endif %}{% endfor %}
+{% endblock %}

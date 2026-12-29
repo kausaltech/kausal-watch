@@ -1,0 +1,6 @@
+{% load i18n plan_terms %}{# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+{% blocktrans trimmed count count=actions|length asvar message %}
+    Your {{ count }} [[T]] has been submitted for moderation
+{% plural %}
+    Your {{ count }} [[T:pl]] have been submitted for moderation
+{% endblocktrans %}{{ message|plan_terms:plan|safe }}
