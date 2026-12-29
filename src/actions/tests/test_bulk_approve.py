@@ -2,13 +2,16 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
+from django.test import RequestFactory
 from django.urls import reverse
+from django.utils.translation import override
 from wagtail.log_actions import registry as log_registry
 from wagtail.models import TaskState, WorkflowState
 from wagtail.signals import task_submitted, workflow_approved
 
 import pytest
 
+from actions.bulk_approve import BulkApproveView
 from actions.tests.factories import ActionFactory, PlanFactory
 from actions.tests.test_change_log_graphql import make_plan_admin
 
@@ -320,3 +323,26 @@ def test_bulk_release_leaves_no_partial_state_on_failure(client, multi_task_mode
     # No task state may be left marked skipped or approved when the release did not go through.
     statuses = {ts.status for ts in TaskState.objects.filter(workflow_state=ws)}
     assert statuses == {TaskState.STATUS_IN_PROGRESS}
+
+
+@pytest.mark.parametrize(
+    ('language', 'count', 'expected'),
+    [
+        ('en', 1, '1 item released.'),
+        ('en', 2, '2 items released.'),
+        ('de', 1, '1 Eintrag freigegeben.'),
+        ('de', 2, '2 Einträge freigegeben.'),
+        ('fi', 1, '1 kohde vapautettu.'),
+        ('fi', 2, '2 kohdetta vapautettu.'),
+    ],
+)
+def test_bulk_release_message_agrees_with_count(moderation_plan, superuser, bulk_approve_url, language, count, expected):
+    actions = [moderation_plan.actions.first(), *ActionFactory.create_batch(count - 1, plan=moderation_plan)]
+    states = [_submit_to_moderation(moderation_plan, action, superuser) for action in actions]
+
+    with patch('actions.bulk_approve.messages.success') as success, override(language):
+        request = RequestFactory().post(bulk_approve_url, data={'workflow_state_pks': [str(ws.pk) for ws in states]})
+        request.user = superuser
+        BulkApproveView.as_view()(request)
+
+    assert str(success.call_args.args[1]) == expected

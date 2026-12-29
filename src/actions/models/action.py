@@ -530,7 +530,7 @@ class Action(
         # Translators: no word for "action" on purpose, as plans use their own word.
         verbose_name=_('merged into'),
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Set if this item has been merged into another one'),
+        help_text=admin_term_gettext_lazy('Set if this item has been merged into another item'),
         related_name='merged_actions',
     )
     completion = models.PositiveIntegerField(
@@ -656,7 +656,7 @@ class Action(
         on_delete=models.SET_NULL,
         related_name='superseded_actions',
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Set if another item has replaced this one'),
+        help_text=admin_term_gettext_lazy('Set if another item has replaced this item'),
     )
     copy_of: FK[Action | None] = models.ForeignKey(
         'self',
@@ -667,7 +667,7 @@ class Action(
         on_delete=models.SET_NULL,
         related_name='copies',
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Set if this item has been created by copying another one'),
+        help_text=admin_term_gettext_lazy('Set if this item has been created by copying another item'),
     )
     dependency_role: FK[ActionDependencyRole | None] = models.ForeignKey(
         'actions.ActionDependencyRole',
@@ -1010,7 +1010,7 @@ class Action(
             if other.merged_with == self:
                 raise ValidationError({
                     # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'merged_with': term_gettext('Another item has already been merged into this one', self.plan)
+                    'merged_with': term_gettext('Another item has already been merged into this item.', self.plan)
                 })
         # FIXME: Make sure FKs and M2Ms point to objects that are within the
         # same action plan.

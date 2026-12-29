@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 15:34+0200\n"
 "PO-Revision-Date: 2026-03-11 10:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Swedish <https://weblate.kausal.tech/projects/watch/django/sv/>\n"
@@ -329,11 +329,11 @@ msgstr "%s anges flera gånger i åtgärden."
 msgid "%s has been added in the meantime. Please reload the page and try again."
 msgstr "Fälten kunde inte läsas. Ladda om sidan och försök igen."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, fuzzy, python-format
 #| msgid "While editing this action you have switched to a different plan. This action was still saved with the original plan \"%s\"."
-msgid "While editing, you switched to a different plan. This [[T]] was still saved with the original plan \"%s\"."
+msgid "While editing, you switched to a different plan. The item was still saved with the original plan \"%s\"."
 msgstr "När du redigerade denna åtgärd bytte du till en annan plan. Åtgärden sparades ändå med den ursprungliga planen ”%s”."
 
 #: src/actions/action_admin.py src/actions/models/action.py
@@ -1230,25 +1230,33 @@ msgstr "Släpp åtgärder från moderering"
 msgid "No releasable items were selected."
 msgstr "Inga åtgärder som kan släppas valdes."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Released %(count)d actions."
-msgid "Released [[T:pl]]: %(count)d"
-msgstr "%(count)d åtgärder släpptes."
+#| msgid "%(count)d pledge"
+#| msgid_plural "%(count)d pledges"
+msgid "%(count)d item released."
+msgid_plural "%(count)d items released."
+msgstr[0] "%(count)d löfte"
+msgstr[1] "%(count)d löften"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-#: src/actions/bulk_approve.py
-#, python-format
-msgid "Skipped [[T:pl]] (no permission): %(count)d"
-msgstr ""
-
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "%(count)d actions failed to release; see logs for details."
-msgid "Release failed: %(count)d; see logs for details."
-msgstr "%(count)d åtgärder kunde inte släppas; se loggarna för detaljer."
+#| msgid "%(count)d actions skipped (no permission)."
+msgid "%(count)d item skipped (no permission)."
+msgid_plural "%(count)d items skipped (no permission)."
+msgstr[0] "%(count)d åtgärder hoppades över (behörighet saknas)."
+msgstr[1] "%(count)d åtgärder hoppades över (behörighet saknas)."
+
+#. Translators: no word for "action" on purpose, as plans use their own word.
+#: src/actions/bulk_approve.py
+#, fuzzy, python-format
+#| msgid "%s could not be created due to errors."
+msgid "%(count)d item could not be released; see the logs for details."
+msgid_plural "%(count)d items could not be released; see the logs for details."
+msgstr[0] "%s kunde inte skapas på grund av fel."
+msgstr[1] "%s kunde inte skapas på grund av fel."
 
 #: src/actions/category_admin.py
 msgid "There is already a category type with this identifier."
@@ -1478,7 +1486,7 @@ msgstr "slogs samman med åtgärd"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is merged with another action"
-msgid "Set if this item has been merged into another one"
+msgid "Set if this item has been merged into another item"
 msgstr "Ange om den här åtgärden slås samman med en annan åtgärd"
 
 #: src/actions/models/action.py
@@ -1596,7 +1604,7 @@ msgstr "ersatt av"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if the category has a theme color"
-msgid "Set if another item has replaced this one"
+msgid "Set if another item has replaced this item"
 msgstr "Ange om kategorin har en temafärg"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -1609,7 +1617,7 @@ msgstr "kopia av åtgärden"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action has been created by copying another action"
-msgid "Set if this item has been created by copying another one"
+msgid "Set if this item has been created by copying another item"
 msgstr "Ange om denna åtgärd har skapats genom att kopiera en annan åtgärd"
 
 #: src/actions/models/action.py
@@ -1639,7 +1647,7 @@ msgstr "Kan administrera alla åtgärder"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "The action has already been submitted to the report %s."
-msgid "Another item has already been merged into this one"
+msgid "Another item has already been merged into this item."
 msgstr "Åtgärden har redan skickats in till rapporten %s."
 
 #: src/actions/models/action.py
@@ -2439,7 +2447,7 @@ msgstr ""
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images"
+msgid "Should individual [[T:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2534,7 +2542,7 @@ msgstr "Minimala åtgärdsstatusar"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
+msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this plan"
 msgstr "Ställ in för att förhindra visning av statusspecifika grafer och andra element om statusar inte används systematiskt i denna handlingsplan"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -3089,12 +3097,12 @@ msgstr "Kategorityp måste tillhöra plan"
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "You must create and choose a primary category type for classifying actions"
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified"
+msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
 msgstr "Du måste skapa och välja en primär kategorityp för att klassificera åtgärder"
 
 #: src/actions/models/plan.py
-msgid "Primary and secondary classification cannot be the same"
-msgstr "Primär och sekundär klassificering kan inte vara samma"
+msgid "Primary and secondary classification cannot be the same."
+msgstr "Primär och sekundär klassificering kan inte vara samma."
 
 #: src/actions/models/plan.py
 msgid "This short identifier is already in use within the parent plan."
@@ -4489,9 +4497,9 @@ msgid "In use: \"%(instance)s\"."
 msgstr "I bruk: \"%(instance)s\"."
 
 #: src/admin_site/viewsets.py
-#, fuzzy, python-format
+#, fuzzy
 #| msgid "%s could not be created due to errors."
-msgid "%s could not be saved due to errors."
+msgid "The item could not be saved due to errors."
 msgstr "%s kunde inte skapas på grund av fel."
 
 #: src/admin_site/viewsets.py
@@ -5682,11 +5690,11 @@ msgstr "Välj ett annat värde"
 msgid "effect type"
 msgstr "effekttyp"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "What type of effect should the action cause?"
-msgid "What type of effect is the [[T]] meant to cause?"
+msgid "What type of effect is expected?"
 msgstr "Vilken typ av effekt ska åtgärden orsaka?"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -7850,7 +7858,7 @@ msgstr "Ställ in för att hålla reda på vilka som har deltagit i träningspas
 #: src/people/models.py src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "contact form"
-msgid "contact for: [[T:pl]]"
+msgid "contact for [[T:pl]]"
 msgstr "kontaktformulär"
 
 #: src/people/override_django_translations.py
@@ -8018,7 +8026,7 @@ msgstr "Visa webbplatsen som den ser ut för denna användare"
 #: src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgid "This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or indicators) is assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
 msgstr "Den här personen har ingen åtkomst till administratörsgränssnittet. Detta beror vanligtvis på att inga åtgärder eller indikatorer har tilldelats dem."
 
 #: src/people/wagtail_admin.py
@@ -8466,9 +8474,10 @@ msgstr "Inte inskickad"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
+#: src/reports/views.py
 #, fuzzy
-#| msgid "Submit action for report"
-msgid "Submit for report"
+#| msgid "Submit action to report"
+msgid "Submit to report"
 msgstr "Skicka in åtgärd till rapport"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
@@ -8589,13 +8598,6 @@ msgstr "%(template)s • %(report)s"
 #| msgid "Resubmit action to report"
 msgid "Resubmit to report"
 msgstr "Skicka in åtgärd till rapport igen"
-
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-#: src/reports/views.py
-#, fuzzy
-#| msgid "Submit action to report"
-msgid "Submit to report"
-msgstr "Skicka in åtgärd till rapport"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
@@ -8935,6 +8937,21 @@ msgstr "Kopiera identifierare %(identifier)s"
 msgid "Copy identifier"
 msgstr "Kopiera identifierare"
 
+#, fuzzy, python-format
+#~| msgid "Released %(count)d actions."
+#~ msgid "Released [[T:pl]]: %(count)d"
+#~ msgstr "%(count)d åtgärder släpptes."
+
+#, fuzzy, python-format
+#~| msgid "%(count)d actions failed to release; see logs for details."
+#~ msgid "Release failed: %(count)d; see logs for details."
+#~ msgstr "%(count)d åtgärder kunde inte släppas; se loggarna för detaljer."
+
+#, fuzzy
+#~| msgid "Submit action for report"
+#~ msgid "Submit for report"
+#~ msgstr "Skicka in åtgärd till rapport"
+
 #~ msgid "Action dependencies"
 #~ msgstr "Åtgärdens beroenden"
 
@@ -8972,10 +8989,6 @@ msgstr "Kopiera identifierare"
 
 #~ msgid "Continuous Action"
 #~ msgstr "Kontinuerlig åtgärd"
-
-#, python-format
-#~ msgid "%(count)d actions skipped (no permission)."
-#~ msgstr "%(count)d åtgärder hoppades över (behörighet saknas)."
 
 #~ msgid "Action and indicator categorization"
 #~ msgstr "Åtgärd och indikator kategorisering"

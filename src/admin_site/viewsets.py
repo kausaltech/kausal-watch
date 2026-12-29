@@ -8,7 +8,6 @@ from django.db.models import Model, ProtectedError, QuerySet
 from django.forms.models import ModelForm
 from django.urls import reverse
 from django.utils.functional import cached_property, classproperty
-from django.utils.text import capfirst
 from django.utils.translation import gettext as _, pgettext_lazy
 from wagtail.admin import messages
 from wagtail.admin.forms.models import WagtailAdminModelForm
@@ -89,7 +88,7 @@ class WatchEditView[ModelT: Model, FormT: WagtailAdminModelForm = WagtailAdminMo
             return self.render_to_response(self.get_context_data(form=form))
 
     def get_error_message(self):
-        return _('%s could not be saved due to errors.') % capfirst(self.object._meta.verbose_name)
+        return _('The item could not be saved due to errors.')
 
 
 class WatchCreateView[ModelT: Model, FormT: ModelForm[Any] = WagtailAdminModelForm](

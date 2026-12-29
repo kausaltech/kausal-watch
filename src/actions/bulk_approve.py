@@ -13,7 +13,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.functional import cached_property
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, ngettext
 from django.views.decorators.cache import never_cache
 from django.views.generic import TemplateView
 from wagtail.admin import messages
@@ -227,20 +227,35 @@ class BulkApproveView(WagtailAdminTemplateMixin, TemplateView):
         if released:
             messages.success(
                 request,
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                admin_term_gettext_lazy('Released [[T:pl]]: %(count)d') % {'count': len(released)},
+                ngettext(
+                    # Translators: no word for "action" on purpose, as plans use their own word.
+                    '%(count)d item released.',
+                    '%(count)d items released.',
+                    len(released),
+                )
+                % {'count': len(released)},
             )
         if skipped:
             messages.warning(
                 request,
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                admin_term_gettext_lazy('Skipped [[T:pl]] (no permission): %(count)d') % {'count': len(skipped)},
+                ngettext(
+                    # Translators: no word for "action" on purpose, as plans use their own word.
+                    '%(count)d item skipped (no permission).',
+                    '%(count)d items skipped (no permission).',
+                    len(skipped),
+                )
+                % {'count': len(skipped)},
             )
         if errors:
             messages.error(
                 request,
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                admin_term_gettext_lazy('Release failed: %(count)d; see logs for details.') % {'count': len(errors)},
+                ngettext(
+                    # Translators: no word for "action" on purpose, as plans use their own word.
+                    '%(count)d item could not be released; see the logs for details.',
+                    '%(count)d items could not be released; see the logs for details.',
+                    len(errors),
+                )
+                % {'count': len(errors)},
             )
 
         return redirect(self.get_index_url())

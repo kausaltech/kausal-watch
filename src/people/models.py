@@ -140,7 +140,7 @@ class Person(SearchableModel[PersonQuerySet], BasePerson, IndirectPlanRelatedMod
         through='actions.ActionContactPerson',
         blank=True,
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('contact for: [[T:pl]]'),
+        verbose_name=admin_term_gettext_lazy('contact for [[T:pl]]'),
     )
 
     objects: ClassVar[PersonManager] = PersonManager()

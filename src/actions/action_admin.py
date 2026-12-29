@@ -89,7 +89,7 @@ from admin_site.wagtail import (
     get_translation_tabs,
     insert_model_translation_panels,
 )
-from content.terms import PLURAL, Concept, admin_term_gettext_lazy, admin_term_pgettext_lazy, term_gettext
+from content.terms import PLURAL, Concept, admin_term_gettext_lazy, admin_term_pgettext_lazy
 from orgs.models import Organization
 from people.chooser import TaskPersonChooser
 from people.models import Person
@@ -320,11 +320,8 @@ class ActionAdminForm(CustomizedFieldAccessMixin[Action], WagtailAdminModelForm[
             django_messages.add_message(
                 request,
                 django_messages.WARNING,
-                term_gettext(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'While editing, you switched to a different plan. This [[T]] was still saved with the original plan "%s".',
-                    initial_plan,
-                )
+                # Translators: no word for "action" on purpose, as plans use their own word.
+                _('While editing, you switched to a different plan. The item was still saved with the original plan "%s".')
                 % initial_plan.name,
             )
             self.instance.plan = initial_plan

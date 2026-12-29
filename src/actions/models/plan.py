@@ -879,14 +879,14 @@ class Plan(ClusterableModel, ModelWithPrimaryLanguage, PermissionedModel, Search
             raise ValidationError({
                 'primary_action_classification': term_gettext(
                     # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'You must create and choose a primary category type with which [[T:pl]] are classified',
+                    'You must create and choose a primary category type with which [[T:pl]] are classified.',
                     self,
                 )
             })
 
         if self.secondary_action_classification and self.secondary_action_classification == self.primary_action_classification:
             raise ValidationError({
-                'secondary_action_classification': _('Primary and secondary classification cannot be the same')
+                'secondary_action_classification': _('Primary and secondary classification cannot be the same.')
             })
 
         if self.short_identifier:

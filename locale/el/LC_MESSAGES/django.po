@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 15:34+0200\n"
 "PO-Revision-Date: 2026-09-28 07:51+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Greek <https://weblate.kausal.tech/projects/watch/django/el/>\n"
@@ -357,10 +357,10 @@ msgstr "%s αναφέρεται πολλές φορές στη δράση."
 msgid "%s has been added in the meantime. Please reload the page and try again."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "While editing, you switched to a different plan. This [[T]] was still saved with the original plan \"%s\"."
+msgid "While editing, you switched to a different plan. The item was still saved with the original plan \"%s\"."
 msgstr ""
 
 #: src/actions/action_admin.py src/actions/models/action.py
@@ -1312,25 +1312,31 @@ msgstr "Επανυποβολή για έλεγχο"
 msgid "No releasable items were selected."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Related actions"
-msgid "Released [[T:pl]]: %(count)d"
-msgstr "Σχετικές ενέργειες"
+#| msgid "common category"
+msgid "%(count)d item released."
+msgid_plural "%(count)d items released."
+msgstr[0] "κοινή κατηγορία"
+msgstr[1] "κοινή κατηγορία"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, python-format
-msgid "Skipped [[T:pl]] (no permission): %(count)d"
-msgstr ""
+msgid "%(count)d item skipped (no permission)."
+msgid_plural "%(count)d items skipped (no permission)."
+msgstr[0] ""
+msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Related actions"
-msgid "Release failed: %(count)d; see logs for details."
-msgstr "Σχετικές ενέργειες"
+#| msgid "%s could not be created due to errors."
+msgid "%(count)d item could not be released; see the logs for details."
+msgid_plural "%(count)d items could not be released; see the logs for details."
+msgstr[0] "%s δεν μπόρεσε να δημιουργηθεί λόγω σφαλμάτων."
+msgstr[1] "%s δεν μπόρεσε να δημιουργηθεί λόγω σφαλμάτων."
 
 #: src/actions/category_admin.py
 #, fuzzy
@@ -1565,7 +1571,7 @@ msgstr "συγχωνεύθηκε με τη δράση"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is merged with another action"
-msgid "Set if this item has been merged into another one"
+msgid "Set if this item has been merged into another item"
 msgstr "Ορίζεται εάν αυτή η ενέργεια συγχωνεύεται με άλλη ενέργεια"
 
 #: src/actions/models/action.py
@@ -1685,7 +1691,7 @@ msgstr "αντικαταστάθηκε από"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if the category has a theme color"
-msgid "Set if another item has replaced this one"
+msgid "Set if another item has replaced this item"
 msgstr "Ορίζει αν η κατηγορία έχει χρώμα θέματος"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -1698,7 +1704,7 @@ msgstr ""
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is superseded by another action"
-msgid "Set if this item has been created by copying another one"
+msgid "Set if this item has been created by copying another item"
 msgstr "Ορίζεται εάν αυτή η ενέργεια αντικαθίσταται από άλλη ενέργεια"
 
 #: src/actions/models/action.py
@@ -1728,7 +1734,7 @@ msgstr "Μπορεί να διαχειρίζεται όλες τις δράσε�
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "The action is already marked as complete for report %s."
-msgid "Another item has already been merged into this one"
+msgid "Another item has already been merged into this item."
 msgstr "Η ενέργεια έχει ήδη επισημανθεί ως ολοκληρωμένη για την έκθεση %s."
 
 #: src/actions/models/action.py
@@ -2560,7 +2566,7 @@ msgstr ""
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images"
+msgid "Should individual [[T:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2657,7 +2663,7 @@ msgstr "Ελάχιστες καταστάσεις"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
+msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this plan"
 msgstr "Ρύθμιση για να μην εμφανίζονται γραφήματα και άλλα στοιχεία που αφορούν την κατάσταση, εάν οι καταστάσεις δεν χρησιμοποιούνται συστηματικά σε αυτό το σχέδιο δράσης"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -3226,12 +3232,12 @@ msgstr "Ο τύπος κατηγορίας πρέπει να ανήκει σε �
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "You must create and choose a primary category type for classifying actions"
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified"
+msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
 msgstr "Πρέπει να δημιουργήσετε και να επιλέξετε έναν πρωτεύοντα τύπο κατηγορίας για την ταξινόμηση των ενεργειών"
 
 #: src/actions/models/plan.py
-msgid "Primary and secondary classification cannot be the same"
-msgstr "Η πρωτογενής και δευτερογενής ταξινόμηση δεν μπορεί να είναι η ίδια"
+msgid "Primary and secondary classification cannot be the same."
+msgstr "Η πρωτογενής και δευτερογενής ταξινόμηση δεν μπορεί να είναι η ίδια."
 
 #: src/actions/models/plan.py
 #, fuzzy
@@ -4775,9 +4781,9 @@ msgid "In use: \"%(instance)s\"."
 msgstr "Σε χρήση: \"%(instance)s\"."
 
 #: src/admin_site/viewsets.py
-#, fuzzy, python-format
+#, fuzzy
 #| msgid "%s could not be created due to errors."
-msgid "%s could not be saved due to errors."
+msgid "The item could not be saved due to errors."
 msgstr "%s δεν μπόρεσε να δημιουργηθεί λόγω σφαλμάτων."
 
 #: src/admin_site/viewsets.py
@@ -6092,11 +6098,11 @@ msgstr "Επιλέξτε έναν άλλο πελάτη"
 msgid "effect type"
 msgstr "τύπος αποτελέσματος"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "What type of effect should the action cause?"
-msgid "What type of effect is the [[T]] meant to cause?"
+msgid "What type of effect is expected?"
 msgstr "Τι είδους αποτέλεσμα πρέπει να προκαλέσει η δράση;"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8431,7 +8437,7 @@ msgstr "Ρύθμιση για να παρακολουθείτε ποιοι έχ�
 #: src/people/models.py src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "Contact form"
-msgid "contact for: [[T:pl]]"
+msgid "contact for [[T:pl]]"
 msgstr "Φόρμα επικοινωνίας"
 
 #: src/people/override_django_translations.py
@@ -8607,7 +8613,7 @@ msgstr "Προβολή του ιστότοπου όπως φαίνεται γι�
 #: src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgid "This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or indicators) is assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
 msgstr "Αυτό το άτομο δεν έχει πρόσβαση στη διεπαφή διαχειριστή. Αυτό συμβαίνει συνήθως επειδή δεν του έχουν εκχωρηθεί ενέργειες ή δείκτες."
 
 #: src/people/wagtail_admin.py
@@ -9077,10 +9083,11 @@ msgstr "Δεν έχει ξεκινήσει"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
+#: src/reports/views.py
 #, fuzzy
-#| msgid "Field for %s"
-msgid "Submit for report"
-msgstr "Πεδίο για %s"
+#| msgid "Resubmit for moderation"
+msgid "Submit to report"
+msgstr "Επανυποβολή για έλεγχο"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #: src/reports/templates/reports/submit_action_confirmation.html
@@ -9200,13 +9207,6 @@ msgstr ""
 #, fuzzy
 #| msgid "Resubmit for moderation"
 msgid "Resubmit to report"
-msgstr "Επανυποβολή για έλεγχο"
-
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-#: src/reports/views.py
-#, fuzzy
-#| msgid "Resubmit for moderation"
-msgid "Submit to report"
 msgstr "Επανυποβολή για έλεγχο"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -9576,6 +9576,21 @@ msgstr "απόκρυψη αναγνωριστικών κατηγοριών"
 #| msgid "identifier"
 msgid "Copy identifier"
 msgstr "αναγνωριστικό"
+
+#, fuzzy, python-format
+#~| msgid "Related actions"
+#~ msgid "Released [[T:pl]]: %(count)d"
+#~ msgstr "Σχετικές ενέργειες"
+
+#, fuzzy, python-format
+#~| msgid "Related actions"
+#~ msgid "Release failed: %(count)d; see logs for details."
+#~ msgstr "Σχετικές ενέργειες"
+
+#, fuzzy
+#~| msgid "Field for %s"
+#~ msgid "Submit for report"
+#~ msgstr "Πεδίο για %s"
 
 #~ msgid "Action dependencies"
 #~ msgstr "Εξαρτήσεις δράσης"
