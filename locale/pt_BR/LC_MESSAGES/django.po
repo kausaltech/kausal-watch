@@ -5850,6 +5850,10 @@ msgstr "Marcar este feedback do usuário como não processado"
 msgid "User feedback"
 msgstr "Feedback do usuário"
 
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Feedback do usuário (há feedback não processado)"
+
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
 msgid "Receive feedback"

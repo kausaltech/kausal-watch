@@ -5748,6 +5748,10 @@ msgstr "Atzīmējiet šo lietotāja atsauksmi kā neapstrādātu"
 msgid "User feedback"
 msgstr "Lietotāju atsauksmes"
 
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Lietotāju atsauksmes (ir neapstrādātas atsauksmes)"
+
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
 #| msgid "user feedback"

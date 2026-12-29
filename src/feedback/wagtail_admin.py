@@ -7,6 +7,7 @@ from django.contrib.admin.utils import quote
 from django.urls import path, reverse
 from django.utils.translation import gettext, gettext_lazy as _
 from wagtail.admin.forms import WagtailAdminModelForm
+from wagtail.admin.menu import MenuItem
 from wagtail.admin.ui.tables import BooleanColumn
 from wagtail.admin.widgets.button import ListingButton
 from wagtail.coreutils import multigetattr
@@ -27,9 +28,33 @@ from .views import SetUserFeedbackProcessedView
 if TYPE_CHECKING:
     from django.db.models.query import QuerySet
     from django.http.request import HttpRequest
-    from wagtail.admin.menu import MenuItem
+    from wagtail.admin.ui.sidebar import MenuItem as MenuItemComponent
 
     from feedback.permissions import UserFeedbackPermissionPolicy
+
+
+class UserFeedbackMenuItem(MenuItem):
+    """Show a red dot on the icon when the plan has feedback that the user could mark as processed."""
+
+    def is_shown(self, request: HttpRequest) -> bool:
+        # Everyone may view the feedback, but Wagtail hides the item from users who can't add, change or delete it
+        return True
+
+    def has_unprocessed_feedback(self, request: HttpRequest) -> bool:
+        user = user_or_bust(request.user)
+        plan = user.get_active_admin_plan(required=False)
+        # Others couldn't get rid of the dot
+        if plan is None or not user.is_general_admin_for_plan(plan):
+            return False
+        return UserFeedback.objects.filter(plan=plan, is_processed=False).exists()
+
+    def render_component(self, request: HttpRequest) -> MenuItemComponent:
+        # The menu item is shared between requests, so change only the component
+        component = super().render_component(request)
+        if self.has_unprocessed_feedback(request):
+            component.classname = f'{component.classname} sidebar-menu-item__link--attention'.strip()
+            component.attrs = {**component.attrs, 'aria-label': _('User feedback (includes unprocessed feedback)')}
+        return component
 
 
 class UserFeedbackDeleteView(DeleteView[UserFeedback]):
@@ -188,6 +213,7 @@ class UserFeedbackViewSet(SnippetViewSet[UserFeedback, WagtailAdminModelForm[Use
     icon = 'mail'
     menu_label = _('User feedback')
     menu_order = 240
+    menu_item_class = UserFeedbackMenuItem
     list_display = ['created_at', 'type', 'action', 'category', 'pledge', 'name', 'comment', BooleanColumn('is_processed')]
     list_filter = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
     inspect_view_enabled = True
@@ -204,18 +230,6 @@ class UserFeedbackViewSet(SnippetViewSet[UserFeedback, WagtailAdminModelForm[Use
     @property
     def set_user_feedback_unprocessed_view(self):
         return self.construct_view(SetUserFeedbackProcessedView, set_processed=False)
-
-    # FIXME: As of writing this latest Wagtail (6.1.X) has a bug which only
-    # shows the menu item when user has "add", "change" or "delete" permission,
-    # while "view" should be enough. (See
-    # https://github.com/wagtail/wagtail/blob/747d70e0656b86e3e8c8d123ecae82fa61cd1438/wagtail/admin/viewsets/model.py#L521C16-L521C58
-    # for the specific line of code). This seems to be fixed in the latest
-    # still unreleased Wagtail code, so when upgraded to Wagtail 6.2.X this
-    # workaround should be safe to delete.
-    def get_menu_item(self, order: int | None = None) -> MenuItem:
-        menu_item = super().get_menu_item(order)
-        menu_item.is_shown = lambda request: True  # type: ignore[assignment]  # noqa: ARG005
-        return menu_item
 
     def get_common_view_kwargs(self, **kwargs):
         return super().get_common_view_kwargs(

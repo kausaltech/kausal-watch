@@ -399,6 +399,28 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   padding-top: 1rem;
 }
 
+/* A red dot on the icon of a sidebar menu item, for something that waits for the user */
+.sidebar-menu-item__link--attention {
+  position: relative;
+}
+
+.sidebar-menu-item__link--attention::after {
+  content: "";
+  position: absolute;
+  top: 0.625rem;
+  inset-inline-start: 1.9375rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--kausal-color-sidebar-attention);
+}
+
+@media (forced-colors: active) {
+  .sidebar-menu-item__link--attention::after {
+    border: 0.25rem solid;
+  }
+}
+
 /* The fields of a report's template, listed on the report's form */
 .report-template-fields {
   list-style: disc;

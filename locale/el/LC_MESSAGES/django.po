@@ -5731,6 +5731,10 @@ msgstr "Σημειώστε αυτό το σχόλιο χρήστη ως μη ε�
 msgid "User feedback"
 msgstr "Ανατροφοδότηση χρηστών"
 
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Ανατροφοδότηση χρηστών (περιλαμβάνει μη επεξεργασμένη ανατροφοδότηση)"
+
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
 #| msgid "user feedback"

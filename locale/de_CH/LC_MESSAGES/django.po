@@ -5255,6 +5255,10 @@ msgstr ""
 msgid "User feedback"
 msgstr ""
 
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr ""
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr ""

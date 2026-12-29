@@ -5486,6 +5486,10 @@ msgstr "Markere denne brugerfeedback som ubehandlet"
 msgid "User feedback"
 msgstr "Brugerfeedback"
 
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Brugerfeedback (indeholder ubehandlet feedback)"
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr "Modtag feedback"

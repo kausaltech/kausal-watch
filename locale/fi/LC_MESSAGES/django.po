@@ -5143,6 +5143,10 @@ msgstr "Merkitse tämä käyttäjäpalaute käsittelemättömäksi"
 msgid "User feedback"
 msgstr "Käyttäjien palautteet"
 
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Käyttäjien palautteet (sisältää käsittelemättömiä palautteita)"
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr "Vastaanota palaute"
