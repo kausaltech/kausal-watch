@@ -343,8 +343,18 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [BASE_DIR / Path('templates')],
-        'APP_DIRS': True,
         'OPTIONS': {
+            # Django's defaults, preceded by our loader. Setting these rules out `APP_DIRS`.
+            'loaders': [
+                (
+                    'django.template.loaders.cached.Loader',
+                    [
+                        'admin_site.tabler_icons.Loader',
+                        'django.template.loaders.filesystem.Loader',
+                        'django.template.loaders.app_directories.Loader',
+                    ],
+                ),
+            ],
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
@@ -395,6 +405,9 @@ STATICFILES_FINDERS = [
 STATICFILES_DIRS = [
     ('fontsource/inter', root('node_modules/@fontsource-variable/inter')),
 ]
+
+# Icons of the admin UI, installed from npm. See `admin_site.tabler_icons`.
+TABLER_ICONS_DIR = root('node_modules/@tabler/icons/icons')
 
 WSGI_APPLICATION = f'{PROJECT_NAME}.wsgi.application'
 ASGI_APPLICATION = f'{PROJECT_NAME}.asgi.application'

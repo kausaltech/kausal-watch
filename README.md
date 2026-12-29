@@ -59,7 +59,7 @@ Install the required Python packages:
 uv sync
 ```
 
-Install the required Node packages (the font of the admin UI, and MJML for the emails):
+Install the required Node packages (the fonts and icons of the admin UI, and MJML for the emails):
 
 ```shell
 pnpm install

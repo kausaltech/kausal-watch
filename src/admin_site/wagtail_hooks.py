@@ -320,6 +320,7 @@ def add_documentation_to_help_menu(request, items: list[MenuItem]):
 
 @hooks.register('register_icons')
 def register_icons(icons):
+    # Only the names that Wagtail doesn't have. The icons themselves are chosen in `admin_site.tabler_icons`.
     basenames = [
         'kausal-action',
         'kausal-attribute',
@@ -330,9 +331,7 @@ def register_icons(icons):
         'kausal-plan',
         'kausal-pledge',
         'kausal-spreadsheet',
-        # Icons we copied from Font Awesome have a `fontawesome-` prefix. We also override some icons shipped with
-        # Wagtail, but they don't have a prefix even though some of them also come from Font Awesome and they don't need
-        # to be registered here.
+        # These have a `fontawesome-` prefix because they used to come from Font Awesome.
         # It would be tempting to use `fa-` instead of `fontawesome-`, but the modeladmin package checks in
         # `ModelAdminMenuItem` and `GroupMenuItem` for this hard-coded prefix, and if it's there, it uses
         # CSS-classname-based icons for the menu items. This doesn't work anymore with newer versions of Wagtail.
