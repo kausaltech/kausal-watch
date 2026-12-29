@@ -207,7 +207,7 @@ TABLER_ICONS = {
 VIEW_BOX = '2 2 20 20'
 
 # Line width of outline icons; Tabler's own is 2. The React views set theirs in `utils/icons.tsx` of the extensions.
-STROKE_WIDTH = '1.5'
+STROKE_WIDTH = '1.25'
 
 # The icon with the prefix `common/` is smaller, to leave room for the corner at the top left.
 COMMON_PREFIX = 'common/'

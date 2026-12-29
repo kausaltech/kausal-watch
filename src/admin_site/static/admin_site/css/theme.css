@@ -5,6 +5,7 @@
 :root {
   --w-font-sans: "Inter Variable", sans-serif;
   /*--w-font-mono: Inconsolata;*/
+  --kausal-font-weight-heading: 600;
   --w-color-primary-hue: 160;
   --w-color-secondary-hue: 160;
   --w-color-grey-50: #eceae6;

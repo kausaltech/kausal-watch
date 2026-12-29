@@ -3,8 +3,27 @@
  * so check them after each Wagtail upgrade.
  */
 
-.w-header h1 {
-  font-weight: 600;
+/* Wagtail has 700 or 800 for these, which is too heavy next to our thin icons */
+h1,
+.w-h1,
+.w-h2,
+.w-h3,
+.w-h4,
+.w-label-1,
+.login h1,
+.w-header h1,
+.w-header .w-header__title,
+.modal-body .w-header .w-header__title,
+.w-dialog--userbar .w-dialog__title,
+.w-breadcrumbs li.w-font-bold,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) li:only-child a,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) li[hidden] ~ li:last-child a,
+.w-panel__heading,
+.w-panel__heading--label,
+.w-drilldown__submenu .w-field__label,
+.login .w-field__label,
+.w-minimap-item--h2 {
+  font-weight: var(--kausal-font-weight-heading);
 }
 
 /*
