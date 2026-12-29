@@ -169,8 +169,12 @@ TABLER_ICONS = {
 # Tabler's icons are 24 units wide with at least 2 empty units on each side. Without them, the icons are as big as Wagtail's.
 VIEW_BOX = '2 2 20 20'
 
+# Line width of outline icons; Tabler's own is 2. The React views set theirs in `utils/icons.tsx` of the extensions.
+STROKE_WIDTH = '1.5'
+
 _TEMPLATE_NAME = re.compile(r'(?:wagtailadmin|wagtail_localize)/icons/([\w-]+)\.svg')
 _SVG_TAG = re.compile(r'<svg\b[^>]*>')
+_STROKE_WIDTH = re.compile(r'(?<=\sstroke-width=")[^"]*')
 _UNWANTED_ATTRIBUTES = re.compile(r'\s(?:xmlns|class|width|height|viewBox)="[^"]*"')
 
 
@@ -191,6 +195,7 @@ def convert_icon(name: str, svg: str) -> str:
 
     def convert_tag(match: re.Match[str]) -> str:
         attributes = _UNWANTED_ATTRIBUTES.sub('', match[0].removeprefix('<svg').removesuffix('>'))
+        attributes = _STROKE_WIDTH.sub(STROKE_WIDTH, attributes)
         attributes = ' '.join(attributes.split())
         return f'<svg id="icon-{name}" xmlns="http://www.w3.org/2000/svg" viewBox="{VIEW_BOX}" {attributes}>'
 
