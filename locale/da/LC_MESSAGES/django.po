@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-06-09 11:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Danish <https://weblate.kausal.tech/projects/watch/django/da/>\n"
@@ -4533,6 +4533,18 @@ msgstr "Ser siden som en anden bruger"
 #: src/admin_site/templates/admin_site/release_impersonation.html
 msgid "Back to own user"
 msgstr "Tilbage til egen bruger"
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Gå til Kausal admin"
 
 #: src/admin_site/templates/wagtailadmin/base.html
 msgid "Administration"

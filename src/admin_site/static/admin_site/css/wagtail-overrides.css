@@ -72,11 +72,20 @@ h1.w-h1,
   max-width: 90vw;
 }
 
+.page404__code {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
 .page404__header {
   color: var(--kausal-color-heading);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin: 0 0 2rem;
 }
 
 a.button.page404__button {
+  font-size: 1rem;
   background-color: var(--w-color-surface-button-default);
   border-color: transparent;
   color: var(--w-color-text-button);

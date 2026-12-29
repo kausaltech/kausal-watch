@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-09-28 07:54+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: English (Australia) <https://weblate.kausal.tech/projects/watch/django/en_AU/>\n"
@@ -4336,6 +4336,18 @@ msgstr ""
 
 #: src/admin_site/templates/admin_site/release_impersonation.html
 msgid "Back to own user"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
 msgstr ""
 
 #: src/admin_site/templates/wagtailadmin/base.html

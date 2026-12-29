@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-09-28 07:51+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Greek <https://weblate.kausal.tech/projects/watch/django/el/>\n"
@@ -4725,6 +4725,18 @@ msgstr "Προβολή του ιστότοπου όπως φαίνεται γι�
 #: src/admin_site/templates/admin_site/release_impersonation.html
 msgid "Back to own user"
 msgstr "Πίσω στο δικό σας χρήστη"
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Μετάβαση στη διαχείριση Kausal"
 
 #: src/admin_site/templates/wagtailadmin/base.html
 msgid "Administration"

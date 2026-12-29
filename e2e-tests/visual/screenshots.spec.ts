@@ -91,7 +91,7 @@ test.describe('Signed in', () => {
 
   test('Page not found', async ({ page }) => {
     await page.goto('/admin/nonexistent/');
-    await expect(page.getByRole('heading', { name: 'Error 404' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The requested page could not be found.' })).toBeVisible();
     await takeScreenshot(page, 'not-found');
   });
 });

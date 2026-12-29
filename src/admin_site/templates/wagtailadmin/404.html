@@ -1,6 +1,17 @@
 {% extends "wagtailadmin/404.html" %}
-{% load static %}
+{% load i18n static %}
 
-{% block branding_logo %}
-    <img class="page404__kausal-logo" src="{% static 'images/kausal-avatar-dark-green.svg' %}" alt="Kausal Logo" width="80" />
+{% comment %} A copy of Wagtail's block, as the texts aren't in blocks of their own. The message is the heading here, not the error code {% endcomment %}
+{% block furniture %}
+    <main class="page404__bg">
+        <div class="w-w-full w-h-full w-max-w-6xl w-mx-auto w-flex w-items-center w-justify-center">
+            <img class="page404__kausal-logo" src="{% static 'images/kausal-avatar-dark-green.svg' %}" alt="Kausal Logo" width="80" />
+
+            <div class="page404__text-container">
+                <p class="page404__code">{% trans "Error 404" %}</p>
+                <h1 class="page404__header">{% trans "The requested page could not be found." %}</h1>
+                <a class="page404__button button" href="{% url 'wagtailadmin_home' %}">{% trans "Go to Kausal admin" %}</a>
+            </div>
+        </div>
+    </main>
 {% endblock %}
