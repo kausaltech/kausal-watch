@@ -128,7 +128,7 @@ class ReportMenu(Menu):
                 MenuItem(
                     _('Report templates'),
                     reverse('wagtailsnippets_reports_reporttype:list'),
-                    icon_name='cog',
+                    icon_name='kausal-report-template',
                     # Set it apart from the menu items of the templates above it, if there are any
                     classname='sidebar-menu-item__link--separated' if items else '',
                 )
@@ -401,6 +401,7 @@ def register_icons(icons):
         'kausal-progress',
         'kausal-quantity',
         'kausal-report',
+        'kausal-report-template',
         'kausal-section',
         'kausal-site-settings',
         'kausal-spreadsheet',

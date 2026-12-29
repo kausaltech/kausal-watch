@@ -110,7 +110,7 @@ class ReportTypeViewSet(WatchViewSet[ReportType]):
     # Listed at the end of the Reports menu (see admin_site.wagtail_hooks.ReportMenu) instead of a menu of its own
     add_to_admin_menu = False
     menu_item_is_registered = True
-    icon = 'kausal-report'
+    icon = 'kausal-report-template'
     url_prefix = 'plan_reports/report_type'
     delete_view_class = ReportTypeDeleteView
     bulk_delete_enabled = False

@@ -39,7 +39,7 @@ class ReportTypeChooserMixin(ChosenFromOfferedObjectsMixin[ReportType], ModelCho
 class ReportTypeChooserViewSet(ModelChooserViewSet):
     chooser_mixin_class = ReportTypeChooserMixin
 
-    icon = 'kausal-report'
+    icon = 'kausal-report-template'
     model = ReportType
     page_title = _('Choose a report template')
     per_page = 30

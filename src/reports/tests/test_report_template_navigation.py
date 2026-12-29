@@ -64,7 +64,7 @@ def test_reports_menu_offers_templates_before_any_exist(rf, plan, plan_admin_use
 def test_report_templates_item_is_set_apart_only_below_templates(rf, plan, plan_admin_user):
     request = _menu_request(rf, plan_admin_user, plan)
     [templates_item] = report_menu.menu_items_for_request(request)
-    assert templates_item.icon_name == 'cog'
+    assert templates_item.icon_name == 'kausal-report-template'
     assert 'sidebar-menu-item__link--separated' not in templates_item.classname
 
     ReportTypeFactory.create(plan=plan)
