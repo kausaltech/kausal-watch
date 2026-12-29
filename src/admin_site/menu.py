@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from bisect import bisect_right
+from copy import copy
 from typing import TYPE_CHECKING
 
 from django.urls import reverse
@@ -44,6 +46,24 @@ class GroupedMenu(Menu):
                 first.classname = f'{first.classname} {SEPARATED_MENU_ITEM_CLASS}'.strip()
             components.extend(group_components)
         return components
+
+
+def separate_menu_items(items: list[MenuItem], group_starts: Sequence[int]) -> None:
+    """
+    Add a line between groups of items, for a menu whose items come from hooks.
+
+    `items` are the items shown to the user, as passed to Wagtail's `construct_…_menu` hooks. A new group
+    starts at each `order` value in `group_starts`, which must be ascending.
+    """
+    previous_group: int | None = None
+    for item in sorted(items, key=lambda item: item.order):
+        group = bisect_right(group_starts, item.order)
+        if previous_group is not None and group != previous_group:
+            # Menu items are shared between requests, so change a copy
+            separated_item = copy(item)
+            separated_item.classname = f'{item.classname} {SEPARATED_MENU_ITEM_CLASS}'.strip()
+            items[items.index(item)] = separated_item
+        previous_group = group
 
 
 class PlanSpecificSingletonModelMenuItem(MenuItem):

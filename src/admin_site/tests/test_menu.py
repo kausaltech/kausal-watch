@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from wagtail.admin.menu import MenuItem
+from wagtail.admin.menu import MenuItem, settings_menu
 
 import pytest
 
-from admin_site.menu import SEPARATED_MENU_ITEM_CLASS, GroupedMenu
+from admin_site.menu import SEPARATED_MENU_ITEM_CLASS, GroupedMenu, separate_menu_items
+from admin_site.tests.factories import ClientPlanFactory
 
 
 class HiddenMenuItem(MenuItem):
@@ -52,3 +53,33 @@ def test_line_keeps_the_classes_of_the_item(rf):
     menu = GroupedMenu([[_item('a')], [_item('b', classname='custom')]])
     [_, component] = menu.render_component(rf.get('/admin/'))
     assert component.classname == f'custom {SEPARATED_MENU_ITEM_CLASS}'
+
+
+@pytest.mark.parametrize(
+    ('orders', 'separated'),
+    [
+        pytest.param([1, 2, 10, 11, 20], [10, 20], id='each-group'),
+        pytest.param([20, 11, 1], [11, 20], id='unsorted-and-first-item-missing'),
+        pytest.param([1, 20], [20], id='middle-group-missing'),
+        pytest.param([10, 11], [], id='nothing-above'),
+        pytest.param([], [], id='empty'),
+    ],
+)
+def test_separate_menu_items(orders, separated):
+    original = [_item(str(order), order) for order in orders]
+    items = list(original)
+    separate_menu_items(items, group_starts=[10, 20])
+    assert [item.order for item in items] == orders
+    assert sorted(item.order for item in items if item.classname == SEPARATED_MENU_ITEM_CLASS) == separated
+    # The items are reused in the next request
+    assert not any(item.classname for item in original)
+
+
+@pytest.mark.django_db
+def test_settings_menu_groups(client, plan_with_pages, superuser):
+    ClientPlanFactory.create(plan=plan_with_pages)
+    client.force_login(superuser)
+    request = client.get('/admin/account/').wsgi_request
+    components = settings_menu.render_component(request)
+    separated = [str(c.label) for c in components if SEPARATED_MENU_ITEM_CLASS in c.classname]
+    assert separated == ['Plan', 'Locales', 'Fields (Action)']

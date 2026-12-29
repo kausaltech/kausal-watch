@@ -18,7 +18,7 @@ from kausal_common.users import user_or_bust
 from aplans.context_vars import get_admin_cache
 
 from actions.models import CommonCategoryType
-from admin_site.menu import SEPARATED_MENU_ITEM_CLASS
+from admin_site.menu import SEPARATED_MENU_ITEM_CLASS, separate_menu_items
 from admin_site.viewsets import PlanAwareSnippetDeleteBulkAction
 
 if TYPE_CHECKING:
@@ -312,6 +312,19 @@ def set_menu_icons(request, items: list[MenuItem]):
     }
     for item in items:
         item.icon_name = icons.get(item.url, item.icon_name)
+
+
+# Run after the hooks that add and remove items
+@hooks.register('construct_settings_menu', order=1000)
+def separate_settings_menu_items(request, items: list[MenuItem]):
+    separate_menu_items(
+        items,
+        group_starts=[
+            500,  # The plan and its settings, below data sources and workflows
+            600,  # Locales and collections
+            1000,  # Fields and category types
+        ],
+    )
 
 
 @hooks.register('construct_main_menu')

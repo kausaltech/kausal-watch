@@ -394,9 +394,9 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 
 /* A faint line above a sidebar menu item that starts a new group (see GroupedMenu in admin_site/menu.py) */
 .sidebar-menu-item__link--separated {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   border-top: 1px solid var(--kausal-color-sidebar-separator);
-  padding-top: 0.5rem;
+  padding-top: 1rem;
 }
 
 /* The fields of a report's template, listed on the report's form */
