@@ -438,7 +438,7 @@ class PlanDetailsFeatures(ObjectBaseModel):
     enable_indicator_comparison: bool = Field(alias='enableIndicatorComparison')
     'Set to enable comparing indicators between organizations'
     minimal_statuses: bool = Field(alias='minimalStatuses')
-    "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
+    "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this plan"
     contact_persons_public_data: PlanFeaturesContactPersonsPublicData = Field(alias='contactPersonsPublicData')
     'Choose which information about contact persons is visible in the public UI'
 

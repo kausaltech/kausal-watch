@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 15:34+0200\n"
 "PO-Revision-Date: 2026-06-09 11:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Danish <https://weblate.kausal.tech/projects/watch/django/da/>\n"
@@ -361,11 +361,11 @@ msgstr "%s er anført flere gange i handlingen."
 msgid "%s has been added in the meantime. Please reload the page and try again."
 msgstr "Felterne kunne ikke læses. Genindlæs siden, og prøv igen."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, fuzzy, python-format
 #| msgid "While editing this action you have switched to a different plan. This action was still saved with the original plan \"%s\"."
-msgid "While editing, you switched to a different plan. This [[T]] was still saved with the original plan \"%s\"."
+msgid "While editing, you switched to a different plan. The item was still saved with the original plan \"%s\"."
 msgstr "Du har skiftet til en anden plan, mens du redigerede denne handling. Handlingen blev alligevel gemt med den oprindelige plan \"%s\"."
 
 #: src/actions/action_admin.py src/actions/models/action.py
@@ -1267,25 +1267,32 @@ msgstr "Send igen til moderation"
 msgid "No releasable items were selected."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "related actions"
-msgid "Released [[T:pl]]: %(count)d"
-msgstr "relaterede handlinger"
+#| msgid "%(count)d pledge"
+#| msgid_plural "%(count)d pledges"
+msgid "%(count)d item released."
+msgid_plural "%(count)d items released."
+msgstr[0] "%(count)d løfte"
+msgstr[1] "%(count)d løfter"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, python-format
-msgid "Skipped [[T:pl]] (no permission): %(count)d"
-msgstr ""
+msgid "%(count)d item skipped (no permission)."
+msgid_plural "%(count)d items skipped (no permission)."
+msgstr[0] ""
+msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "related actions"
-msgid "Release failed: %(count)d; see logs for details."
-msgstr "relaterede handlinger"
+#| msgid "%s could not be created due to errors."
+msgid "%(count)d item could not be released; see the logs for details."
+msgid_plural "%(count)d items could not be released; see the logs for details."
+msgstr[0] "%s kunne ikke oprettes på grund af fejl."
+msgstr[1] "%s kunne ikke oprettes på grund af fejl."
 
 #: src/actions/category_admin.py
 msgid "There is already a category type with this identifier."
@@ -1515,7 +1522,7 @@ msgstr "sammenkoblet med handling"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is merged with another action"
-msgid "Set if this item has been merged into another one"
+msgid "Set if this item has been merged into another item"
 msgstr "Indstil hvis denne handling er sammenkoblet med en anden handling"
 
 #: src/actions/models/action.py
@@ -1633,7 +1640,7 @@ msgstr "afløst af"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if the category has a theme color"
-msgid "Set if another item has replaced this one"
+msgid "Set if another item has replaced this item"
 msgstr "Indstil hvis kategorien har en temafarve"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -1646,7 +1653,7 @@ msgstr "kopi af handlingen"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action has been created by copying another action"
-msgid "Set if this item has been created by copying another one"
+msgid "Set if this item has been created by copying another item"
 msgstr "Indstil, hvis denne handling er oprettet ved at kopiere en anden handling"
 
 #: src/actions/models/action.py
@@ -1676,7 +1683,7 @@ msgstr "Kan administrere alle handlinger"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "The action has already been submitted to the report %s."
-msgid "Another item has already been merged into this one"
+msgid "Another item has already been merged into this item."
 msgstr "Handlingen er allerede indsendt til rapporten %s."
 
 #: src/actions/models/action.py
@@ -2476,7 +2483,7 @@ msgstr ""
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images"
+msgid "Should individual [[T:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2573,7 +2580,7 @@ msgstr "Minimale statusser"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
+msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this plan"
 msgstr "Indstillet til at forhindre visning af statusspecifikke grafer og andre elementer, hvis statusser ikke bruges systematisk i denne handlingsplan"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -3132,12 +3139,12 @@ msgstr "Kategoritype skal tilhøre planen"
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "You must create and choose a primary category type for classifying actions"
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified"
+msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
 msgstr "Du skal oprette og vælge en primær kategoritype til klassificering af handlinger"
 
 #: src/actions/models/plan.py
-msgid "Primary and secondary classification cannot be the same"
-msgstr "Primær og sekundær klassifikation kan ikke være den samme"
+msgid "Primary and secondary classification cannot be the same."
+msgstr "Primær og sekundær klassifikation kan ikke være den samme."
 
 #: src/actions/models/plan.py
 msgid "This short identifier is already in use within the parent plan."
@@ -4578,9 +4585,9 @@ msgid "In use: \"%(instance)s\"."
 msgstr "I brug: \"%(instance)s\"."
 
 #: src/admin_site/viewsets.py
-#, fuzzy, python-format
+#, fuzzy
 #| msgid "%s could not be created due to errors."
-msgid "%s could not be saved due to errors."
+msgid "The item could not be saved due to errors."
 msgstr "%s kunne ikke oprettes på grund af fejl."
 
 #: src/admin_site/viewsets.py
@@ -5775,11 +5782,11 @@ msgstr "Vælg en anden værdi"
 msgid "effect type"
 msgstr "effekttype"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "What type of effect should the action cause?"
-msgid "What type of effect is the [[T]] meant to cause?"
+msgid "What type of effect is expected?"
 msgstr "Hvilken type effekt skal handlingen forårsage?"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -7949,7 +7956,7 @@ msgstr "Indstil til at holde styr på, hvem der har deltaget i træningssessione
 #: src/people/models.py src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "contact form"
-msgid "contact for: [[T:pl]]"
+msgid "contact for [[T:pl]]"
 msgstr "kontaktformular"
 
 #: src/people/override_django_translations.py
@@ -8125,7 +8132,7 @@ msgstr "Se siden, som den ser ud for denne bruger"
 #: src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgid "This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or indicators) is assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
 msgstr "Denne person har ikke adgang til administrationsgrænsefladen. Det skyldes typisk, at der ikke er tildelt personen nogen handlinger eller indikatorer."
 
 #: src/people/wagtail_admin.py
@@ -8575,9 +8582,10 @@ msgstr "Ikke indsendt"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
+#: src/reports/views.py
 #, fuzzy
-#| msgid "Submit action for report"
-msgid "Submit for report"
+#| msgid "Submit action to report"
+msgid "Submit to report"
 msgstr "Indsend handling til rapport"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
@@ -8697,13 +8705,6 @@ msgstr "%(template)s • %(report)s"
 #| msgid "Resubmit action to report"
 msgid "Resubmit to report"
 msgstr "Indsend handling til rapport igen"
-
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-#: src/reports/views.py
-#, fuzzy
-#| msgid "Submit action to report"
-msgid "Submit to report"
-msgstr "Indsend handling til rapport"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
@@ -9044,6 +9045,21 @@ msgstr "Kopiér identifikator %(identifier)s"
 #: templates/aplans/plan_title_cell.html
 msgid "Copy identifier"
 msgstr "Kopiér identifikator"
+
+#, fuzzy, python-format
+#~| msgid "related actions"
+#~ msgid "Released [[T:pl]]: %(count)d"
+#~ msgstr "relaterede handlinger"
+
+#, fuzzy, python-format
+#~| msgid "related actions"
+#~ msgid "Release failed: %(count)d; see logs for details."
+#~ msgstr "relaterede handlinger"
+
+#, fuzzy
+#~| msgid "Submit action for report"
+#~ msgid "Submit for report"
+#~ msgstr "Indsend handling til rapport"
 
 #~ msgid "Action dependencies"
 #~ msgstr "Handlingens afhængigheder"

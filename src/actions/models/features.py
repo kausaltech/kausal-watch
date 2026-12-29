@@ -38,7 +38,7 @@ class PlanFeatures(PlanRelatedModelWithRevision):
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
         verbose_name=admin_term_gettext_lazy('[[T:pl]] can have images'),
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Should individual [[T:pl]] be allowed to have custom images'),
+        help_text=admin_term_gettext_lazy('Should individual [[T:pl]] be allowed to have custom images?'),
     )
     show_admin_link = models.BooleanField(
         default=False,
@@ -107,7 +107,7 @@ class PlanFeatures(PlanRelatedModelWithRevision):
         help_text=_(
             # Translators: no word for "action" on purpose, as plans use their own word.
             'Set to prevent showing status-specific graphs '
-            "and other elements if statuses aren't systematically used in this action plan",
+            "and other elements if statuses aren't systematically used in this plan",
         ),
     )
     has_action_official_name = models.BooleanField(

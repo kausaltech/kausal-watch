@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 15:34+0200\n"
 "PO-Revision-Date: 2026-09-28 07:53+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Spanish <https://weblate.kausal.tech/projects/watch/django/es/>\n"
@@ -358,10 +358,10 @@ msgstr "%s aparece varias veces en la acción."
 msgid "%s has been added in the meantime. Please reload the page and try again."
 msgstr "No se pudieron leer los campos. Vuelva a cargar la página e inténtelo de nuevo."
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "While editing, you switched to a different plan. This [[T]] was still saved with the original plan \"%s\"."
+msgid "While editing, you switched to a different plan. The item was still saved with the original plan \"%s\"."
 msgstr ""
 
 #: src/actions/action_admin.py src/actions/models/action.py
@@ -1293,25 +1293,31 @@ msgstr "Volver a enviar para moderación"
 msgid "No releasable items were selected."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Related actions"
-msgid "Released [[T:pl]]: %(count)d"
-msgstr "Acciones relacionadas"
+#| msgid "common category"
+msgid "%(count)d item released."
+msgid_plural "%(count)d items released."
+msgstr[0] "categoría común"
+msgstr[1] "categoría común"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, python-format
-msgid "Skipped [[T:pl]] (no permission): %(count)d"
-msgstr ""
+msgid "%(count)d item skipped (no permission)."
+msgid_plural "%(count)d items skipped (no permission)."
+msgstr[0] ""
+msgstr[1] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Related actions"
-msgid "Release failed: %(count)d; see logs for details."
-msgstr "Acciones relacionadas"
+#| msgid "%s could not be created due to errors."
+msgid "%(count)d item could not be released; see the logs for details."
+msgid_plural "%(count)d items could not be released; see the logs for details."
+msgstr[0] "%s no se ha podido crear debido a errores."
+msgstr[1] "%s no se ha podido crear debido a errores."
 
 #: src/actions/category_admin.py
 #, fuzzy
@@ -1542,7 +1548,7 @@ msgstr "Fusionado con la acción"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is merged with another action"
-msgid "Set if this item has been merged into another one"
+msgid "Set if this item has been merged into another item"
 msgstr "Establecer si esta acción se fusiona con otra acción"
 
 #: src/actions/models/action.py
@@ -1660,7 +1666,7 @@ msgstr "sustituido por"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if the category has a theme color"
-msgid "Set if another item has replaced this one"
+msgid "Set if another item has replaced this item"
 msgstr "Establecer si la categoría tiene un color de tema"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -1673,7 +1679,7 @@ msgstr ""
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is superseded by another action"
-msgid "Set if this item has been created by copying another one"
+msgid "Set if this item has been created by copying another item"
 msgstr "Establecer si esta acción es sustituida por otra acción"
 
 #: src/actions/models/action.py
@@ -1703,7 +1709,7 @@ msgstr "Puede administrar todas las acciones"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "The action has already been submitted to the report %s."
-msgid "Another item has already been merged into this one"
+msgid "Another item has already been merged into this item."
 msgstr "La acción ya se ha enviado al informe %s."
 
 #: src/actions/models/action.py
@@ -2533,7 +2539,7 @@ msgstr ""
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images"
+msgid "Should individual [[T:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2630,7 +2636,7 @@ msgstr "Estados mínimos"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
+msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this plan"
 msgstr "Establecer para evitar mostrar gráficos específicos de estado y otros elementos si los estados no se utilizan sistemáticamente en este plan de acción."
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -3195,12 +3201,12 @@ msgstr "El tipo de categoría debe pertenecer al plan"
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "You must create and choose a primary category type for classifying actions"
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified"
+msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
 msgstr "Debe crear y elegir un tipo de categoría principal para clasificar las acciones"
 
 #: src/actions/models/plan.py
-msgid "Primary and secondary classification cannot be the same"
-msgstr "La clasificación primaria y secundaria no pueden ser la misma"
+msgid "Primary and secondary classification cannot be the same."
+msgstr "La clasificación primaria y secundaria no pueden ser la misma."
 
 #: src/actions/models/plan.py
 #, fuzzy
@@ -4733,9 +4739,9 @@ msgid "In use: \"%(instance)s\"."
 msgstr "En uso: \"%(instance)s\"."
 
 #: src/admin_site/viewsets.py
-#, fuzzy, python-format
+#, fuzzy
 #| msgid "%s could not be created due to errors."
-msgid "%s could not be saved due to errors."
+msgid "The item could not be saved due to errors."
 msgstr "%s no se ha podido crear debido a errores."
 
 #: src/admin_site/viewsets.py
@@ -6044,11 +6050,11 @@ msgstr "Elegir otro cliente"
 msgid "effect type"
 msgstr "tipo de efecto"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "What type of effect should the action cause?"
-msgid "What type of effect is the [[T]] meant to cause?"
+msgid "What type of effect is expected?"
 msgstr "¿Qué tipo de efecto debe causar la acción?"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8335,7 +8341,7 @@ msgstr "Establecer un seguimiento de los asistentes a las sesiones de formación
 #: src/people/models.py src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "Contact form"
-msgid "contact for: [[T:pl]]"
+msgid "contact for [[T:pl]]"
 msgstr "Formulario de contacto"
 
 #: src/people/override_django_translations.py
@@ -8513,7 +8519,7 @@ msgstr "Ver el sitio tal y como lo ve este usuario"
 #: src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgid "This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or indicators) is assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
 msgstr "Esta persona no tiene acceso a la interfaz de administración. Esto se debe normalmente a que no se le han asignado acciones ni indicadores."
 
 #: src/people/wagtail_admin.py
@@ -8961,9 +8967,10 @@ msgstr "No enviada"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
+#: src/reports/views.py
 #, fuzzy
-#| msgid "Submit action for report"
-msgid "Submit for report"
+#| msgid "Submit action to report"
+msgid "Submit to report"
 msgstr "Enviar acción al informe"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
@@ -9083,13 +9090,6 @@ msgstr "%(template)s • %(report)s"
 #| msgid "Resubmit action to report"
 msgid "Resubmit to report"
 msgstr "Volver a enviar la acción al informe"
-
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-#: src/reports/views.py
-#, fuzzy
-#| msgid "Submit action to report"
-msgid "Submit to report"
-msgstr "Enviar acción al informe"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/views.py
@@ -9450,6 +9450,21 @@ msgstr "Copiar identificador %(identifier)s"
 #: templates/aplans/plan_title_cell.html
 msgid "Copy identifier"
 msgstr "Copiar identificador"
+
+#, fuzzy, python-format
+#~| msgid "Related actions"
+#~ msgid "Released [[T:pl]]: %(count)d"
+#~ msgstr "Acciones relacionadas"
+
+#, fuzzy, python-format
+#~| msgid "Related actions"
+#~ msgid "Release failed: %(count)d; see logs for details."
+#~ msgstr "Acciones relacionadas"
+
+#, fuzzy
+#~| msgid "Submit action for report"
+#~ msgid "Submit for report"
+#~ msgstr "Enviar acción al informe"
 
 #~ msgid "Action dependencies"
 #~ msgstr "Dependencias de acción"

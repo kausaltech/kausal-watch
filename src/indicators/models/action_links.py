@@ -87,8 +87,8 @@ class ActionIndicator(models.Model):
         max_length=40,
         choices=[(val, name) for val, name in IndicatorRelationship.EFFECT_TYPES if val != 'part_of'],
         verbose_name=_('effect type'),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('What type of effect is the [[T]] meant to cause?'),
+        # Translators: no word for "action" on purpose, as plans use their own word.
+        help_text=_('What type of effect is expected?'),
     )
     indicates_action_progress = models.BooleanField(
         default=False,

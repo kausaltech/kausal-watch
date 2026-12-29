@@ -570,8 +570,8 @@ class PersonIndexView(WatchIndexView[Person]):
                 return ''
             tooltip = term_gettext(
                 # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                'This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or '
-                'indicators) is assigned to them.',
+                'This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or '
+                'indicators assigned to them.',
                 plan,
             )
             return format_html(
@@ -647,7 +647,7 @@ class PersonIndexView(WatchIndexView[Person]):
                 HTMLColumn(
                     'contact_for_actions',
                     # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    label=capfirst(admin_term_gettext_lazy('contact for: [[T:pl]]')),
+                    label=capfirst(admin_term_gettext_lazy('contact for [[T:pl]]')),
                     accessor=lambda obj: '; '.join([smart_truncate(str(act), 40) for act in obj.plan_contact_for_actions]),
                 )
             )

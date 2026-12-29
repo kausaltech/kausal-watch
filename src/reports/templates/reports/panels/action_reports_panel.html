@@ -44,7 +44,7 @@
                     <td>
                         {% if column.submit_url %}
                             {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
-                            {% translate "Submit for report" as submit_label %}
+                            {% translate "Submit to report" as submit_label %}
                             <a href="{{ column.submit_url }}" class="button button-small">{{ submit_label|plan_terms }}</a>
                         {% elif column.resubmit_url %}
                             <a href="{{ column.resubmit_url }}" class="button button-small button-secondary">{% translate "Resubmit" %}</a>

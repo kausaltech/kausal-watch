@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 15:34+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Latvian <https://weblate.kausal.tech/projects/watch/django/lv/>\n"
@@ -360,10 +360,10 @@ msgstr "%s ir minēts vairākkārt."
 msgid "%s has been added in the meantime. Please reload the page and try again."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py
 #, python-format
-msgid "While editing, you switched to a different plan. This [[T]] was still saved with the original plan \"%s\"."
+msgid "While editing, you switched to a different plan. The item was still saved with the original plan \"%s\"."
 msgstr ""
 
 #: src/actions/action_admin.py src/actions/models/action.py
@@ -1317,25 +1317,34 @@ msgstr "Atkārtoti iesniedziet moderēšanai"
 msgid "No releasable items were selected."
 msgstr ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Related actions"
-msgid "Released [[T:pl]]: %(count)d"
-msgstr "Saistītās rīcības"
+#| msgid "common category"
+msgid "%(count)d item released."
+msgid_plural "%(count)d items released."
+msgstr[0] "kopējā kategorija"
+msgstr[1] "kopējā kategorija"
+msgstr[2] "kopējā kategorija"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, python-format
-msgid "Skipped [[T:pl]] (no permission): %(count)d"
-msgstr ""
+msgid "%(count)d item skipped (no permission)."
+msgid_plural "%(count)d items skipped (no permission)."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/bulk_approve.py
 #, fuzzy, python-format
-#| msgid "Related actions"
-msgid "Release failed: %(count)d; see logs for details."
-msgstr "Saistītās rīcības"
+#| msgid "%s could not be created due to errors."
+msgid "%(count)d item could not be released; see the logs for details."
+msgid_plural "%(count)d items could not be released; see the logs for details."
+msgstr[0] "%s nevarēja izveidot kļūdu dēļ."
+msgstr[1] "%s nevarēja izveidot kļūdu dēļ."
+msgstr[2] "%s nevarēja izveidot kļūdu dēļ."
 
 #: src/actions/category_admin.py
 #, fuzzy
@@ -1570,7 +1579,7 @@ msgstr "apvienots ar rīcību"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is merged with another action"
-msgid "Set if this item has been merged into another one"
+msgid "Set if this item has been merged into another item"
 msgstr "Iestatīt, ja šī rīcība ir apvienota ar citu rīcību"
 
 #: src/actions/models/action.py
@@ -1692,7 +1701,7 @@ msgstr "aizstāts ar"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if the category has a theme color"
-msgid "Set if another item has replaced this one"
+msgid "Set if another item has replaced this item"
 msgstr "Iestatīts, ja kategorijai ir tēmas krāsa"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -1705,7 +1714,7 @@ msgstr ""
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "Set if this action is superseded by another action"
-msgid "Set if this item has been created by copying another one"
+msgid "Set if this item has been created by copying another item"
 msgstr "Iestatīts, ja šo rīcību aizstāj cita rīcība"
 
 #: src/actions/models/action.py
@@ -1735,7 +1744,7 @@ msgstr "Var pārvaldīt visas rīcības"
 #: src/actions/models/action.py
 #, fuzzy
 #| msgid "The action is already marked as complete for report %s."
-msgid "Another item has already been merged into this one"
+msgid "Another item has already been merged into this item."
 msgstr "Rīcība jau ir atzīmēta kā pabeigta ziņojumam %s."
 
 #: src/actions/models/action.py
@@ -2573,7 +2582,7 @@ msgstr ""
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/actions/models/features.py
-msgid "Should individual [[T:pl]] be allowed to have custom images"
+msgid "Should individual [[T:pl]] be allowed to have custom images?"
 msgstr ""
 
 #: src/actions/models/features.py
@@ -2678,7 +2687,7 @@ msgstr "Minimālie statusi"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/models/features.py
-msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this action plan"
+msgid "Set to prevent showing status-specific graphs and other elements if statuses aren't systematically used in this plan"
 msgstr "Iestatīts, lai nepieļautu statusam specifisku grafiku un citu elementu rādīšanu, ja šajā rīcības plānā statusi netiek sistemātiski izmantoti"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -3249,12 +3258,12 @@ msgstr "Kategorijas tipam jābūt piederīgam plānam"
 #: src/actions/models/plan.py
 #, fuzzy
 #| msgid "You must create and choose a primary category type for classifying actions"
-msgid "You must create and choose a primary category type with which [[T:pl]] are classified"
+msgid "You must create and choose a primary category type with which [[T:pl]] are classified."
 msgstr "Jums ir jāizveido un jāizvēlas primārais kategorijas tips rīcību klasificēšanai"
 
 #: src/actions/models/plan.py
-msgid "Primary and secondary classification cannot be the same"
-msgstr "Primārā un sekundārā klasifikācija nevar būt viena un tā pati"
+msgid "Primary and secondary classification cannot be the same."
+msgstr "Primārā un sekundārā klasifikācija nevar būt viena un tā pati."
 
 #: src/actions/models/plan.py
 #, fuzzy
@@ -4788,9 +4797,9 @@ msgid "In use: \"%(instance)s\"."
 msgstr "Lietošanā: \"%(instance)s\"."
 
 #: src/admin_site/viewsets.py
-#, fuzzy, python-format
+#, fuzzy
 #| msgid "%s could not be created due to errors."
-msgid "%s could not be saved due to errors."
+msgid "The item could not be saved due to errors."
 msgstr "%s nevarēja izveidot kļūdu dēļ."
 
 #: src/admin_site/viewsets.py
@@ -6101,11 +6110,11 @@ msgstr "Izvēlieties citu klientu"
 msgid "effect type"
 msgstr "efekta veids"
 
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+#. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/indicators/models/action_links.py
 #, fuzzy
 #| msgid "What type of effect should the action cause?"
-msgid "What type of effect is the [[T]] meant to cause?"
+msgid "What type of effect is expected?"
 msgstr "Kāda veida iedarbībai vajadzētu izraisīt rīcību?"
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
@@ -8449,7 +8458,7 @@ msgstr "Uzstādīts, lai sekotu līdzi tam, kas apmeklējuši mācību sesijas"
 #: src/people/models.py src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "Contact form"
-msgid "contact for: [[T:pl]]"
+msgid "contact for [[T:pl]]"
 msgstr "Kontaktinformācija"
 
 #: src/people/override_django_translations.py
@@ -8629,7 +8638,7 @@ msgstr ""
 #: src/people/wagtail_admin.py
 #, fuzzy
 #| msgid "This person has no access to the admin interface. This is commonly because no actions or indicators are assigned to them."
-msgid "This person has no access to the admin interface. This is commonly because nothing ([[T:pl]] or indicators) is assigned to them."
+msgid "This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or indicators assigned to them."
 msgstr "Šai personai nav piekļuves administratora saskarnei. Parasti tas ir tāpēc, ka viņiem nav piešķirtas nekādas rīcības vai rādītāji."
 
 #: src/people/wagtail_admin.py
@@ -9100,10 +9109,11 @@ msgstr "Nav uzsākta"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
 #: src/reports/templates/reports/panels/action_reports_panel.html
+#: src/reports/views.py
 #, fuzzy
-#| msgid "Field for %s"
-msgid "Submit for report"
-msgstr "Lauks %s"
+#| msgid "Resubmit for moderation"
+msgid "Submit to report"
+msgstr "Atkārtoti iesniedziet moderēšanai"
 
 #: src/reports/templates/reports/panels/action_reports_panel.html
 #: src/reports/templates/reports/submit_action_confirmation.html
@@ -9226,13 +9236,6 @@ msgstr ""
 #, fuzzy
 #| msgid "Resubmit for moderation"
 msgid "Resubmit to report"
-msgstr "Atkārtoti iesniedziet moderēšanai"
-
-#. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-#: src/reports/views.py
-#, fuzzy
-#| msgid "Resubmit for moderation"
-msgid "Submit to report"
 msgstr "Atkārtoti iesniedziet moderēšanai"
 
 #. Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
@@ -9596,6 +9599,21 @@ msgstr "paslēpt kategorijas identifikatorus"
 #| msgid "identifier"
 msgid "Copy identifier"
 msgstr "identifikators"
+
+#, fuzzy, python-format
+#~| msgid "Related actions"
+#~ msgid "Released [[T:pl]]: %(count)d"
+#~ msgstr "Saistītās rīcības"
+
+#, fuzzy, python-format
+#~| msgid "Related actions"
+#~ msgid "Release failed: %(count)d; see logs for details."
+#~ msgstr "Saistītās rīcības"
+
+#, fuzzy
+#~| msgid "Field for %s"
+#~ msgid "Submit for report"
+#~ msgstr "Lauks %s"
 
 #, fuzzy
 #~| msgid "Action schedules"
