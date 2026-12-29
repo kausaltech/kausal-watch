@@ -25,9 +25,10 @@ STREAM_FIELDS = [
 
 
 def _stream_children(block: Block, path: str = '') -> Iterator[tuple[str, Block]]:
-    """Return the blocks that users can choose from the menus of `block` and of the blocks inside it."""
+    """Return the blocks shown with an icon: those in stream blocks and list blocks, on any level."""
     if isinstance(block, ListBlock):
-        yield from _stream_children(block.child_block, path)
+        yield f'{path}[]', block.child_block
+        yield from _stream_children(block.child_block, f'{path}[]')
     for name, child in getattr(block, 'child_blocks', {}).items():
         child_path = f'{path}.{name}'
         if isinstance(block, BaseStreamBlock):

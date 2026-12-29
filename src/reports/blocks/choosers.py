@@ -31,6 +31,7 @@ class ReportTypeChooserBlock(blocks.ChooserBlock):
 class ReportChooserBlock(blocks.ChooserBlock):
     class Meta:
         label = _('Report')
+        icon = 'doc-full'
 
     @cached_property
     def target_model(self):

@@ -96,6 +96,7 @@ class IndicatorBlock(StructBlock):
 
     class Meta:
         label = _('Indicator')
+        icon = 'kausal-indicator'
 
 
 @register_streamfield_block

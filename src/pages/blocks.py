@@ -66,6 +66,7 @@ class QuestionBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Question')
+        icon = 'help'
 
     graphql_fields = [
         GraphQLString('question', required=True),
@@ -330,6 +331,7 @@ class CardBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Card')
+        icon = 'kausal-cards'
 
     graphql_fields = [
         GraphQLImage('image'),
@@ -366,6 +368,7 @@ class ActionCategoryFilterCardBlock(blocks.StructBlock):
         # FIXME: The label (and class name) is probably misleading
         # Translators: no word for "action" on purpose, as plans use their own word.
         label = _('Category filter card')
+        icon = 'link'
 
     graphql_fields = [
         GraphQLString('heading'),

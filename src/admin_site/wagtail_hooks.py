@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 from django.db.models import Q
 from django.templatetags.static import static
 from django.urls import reverse
-from django.utils.html import format_html_join
+from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
@@ -388,6 +388,11 @@ def hack_wagtail_rich_text_fields():
         });
         </script>
         """)
+
+
+@hooks.register('insert_editor_js')
+def block_labels_js():
+    return format_html('<script src="{}"></script>', static('admin_site/js/block-labels.js'))
 
 
 @hooks.register('insert_editor_js')
