@@ -425,8 +425,8 @@ class AccessibilityStatementContactFormBlock(blocks.StaticBlock):
 @register_streamfield_block
 class ActionStatusGraphsBlock(blocks.StaticBlock):
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext_lazy('Status pie charts ([[T:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext_lazy('Status pie charts ([[action:pl]])')
 
 
 @register_streamfield_block

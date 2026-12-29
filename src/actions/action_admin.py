@@ -1316,8 +1316,8 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
     url_prefix = 'actions/action'
     icon = 'kausal-action'
     menu_order = 10
-    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-    menu_label = admin_term_pgettext_lazy('Action model', '[[T:pl]]')
+    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+    menu_label = admin_term_pgettext_lazy('Action model', '[[action:pl]]')
     # The label depends on the plan, so it must not name the menu item
     menu_name = 'actions'
     add_to_admin_menu = True
@@ -1601,8 +1601,8 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
                     panels=[
                         FieldPanel('dependent', widget=ActionChooser),
                     ],
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    heading=admin_term_gettext_lazy('Dependent [[T:pl]]'),
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                    heading=admin_term_gettext_lazy('Dependent [[action:pl]]'),
                 ),
             ]
             all_tabs.append(ObjectList(dependency_panels, heading=_('Dependencies')))

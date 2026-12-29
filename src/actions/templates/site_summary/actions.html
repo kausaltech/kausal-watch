@@ -3,11 +3,11 @@
 <li>
     {% icon name="kausal-action" %}
     <a href="{% url 'wagtailsnippets_actions_action:list' %}">
-    {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+    {# Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl. #}
     {% blocktranslate trimmed count counter=active_actions with n=active_actions|intcomma plan=plan.name asvar message %}
-        <span>{{ n }}</span> active [[T]] <span class="w-sr-only">monitored in {{ plan }}</span>
+        <span>{{ n }}</span> active [[action]] <span class="w-sr-only">monitored in {{ plan }}</span>
     {% plural %}
-        <span>{{ n }}</span> active [[T:pl]] <span class="w-sr-only">monitored in {{ plan }}</span>
+        <span>{{ n }}</span> active [[action:pl]] <span class="w-sr-only">monitored in {{ plan }}</span>
     {% endblocktranslate %}
     {{ message|plan_terms }}
     </a>

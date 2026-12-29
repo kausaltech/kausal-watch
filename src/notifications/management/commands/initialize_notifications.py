@@ -63,8 +63,8 @@ def _create_templates_for_plan(plan) -> None:
     default_shared_texts = {
         'motivation': admin_term_pgettext(
             'motivation',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            'Thank you for keeping the plan updated. Up-to-date information about how the [[T:pl]] are progressing '
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            'Thank you for keeping the plan updated. Up-to-date information about how the [[action:pl]] are progressing '
             'is essential for us to achieve our goals.',
         ),
         'outro': pgettext(

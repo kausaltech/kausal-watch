@@ -1,17 +1,17 @@
 """
-Template filter for messages with plan-term placeholders (`[[T]]`, `[[T:pl]]`).
+Template filter for messages with plan-term placeholders (`[[action]]`, `[[action:pl]]`).
 
 `{% translate %}` and `{% blocktranslate %}` return the placeholders as they are; pass the result
 through `plan_terms` to fill in the term of the active admin plan (or the default term):
 
-    {% blocktranslate asvar message %}…[[T:pl]]…{% endblocktranslate %}{{ message|plan_terms }}
+    {% blocktranslate asvar message %}…[[action:pl]]…{% endblocktranslate %}{{ message|plan_terms }}
 
 A page about another plan's object passes that plan: `{{ message|plan_terms:action.plan }}`.
 
 `plan_terms_json` gives the admin's React client the forms it fills into its own messages:
 `planTerms: {{ active_plan|plan_terms_json }},`.
 
-The term is filled in after the block's variables, so a `[[T]]` typed into a substituted value
+The term is filled in after the block's variables, so a `[[action]]` typed into a substituted value
 (an action name, say) is replaced too.
 """
 

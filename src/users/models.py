@@ -62,12 +62,12 @@ class ActionReadOnlyReason(StrEnum):
                 return str(_('You do not have permission to edit this item.'))
             case ActionReadOnlyReason.NEEDS_MODERATION:
                 return admin_term_gettext(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
                     'Moderation is enabled for this item. Edit it in the full editor to submit your changes for review.'
                 )
             case ActionReadOnlyReason.PENDING_DRAFT:
                 return admin_term_gettext(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
                     'This item has unpublished changes. Edit it in the full editor, so that your changes are not lost '
                     'when the draft is published.'
                 )

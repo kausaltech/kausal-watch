@@ -87,8 +87,8 @@ class CategoryTypeLevelListBlock(blocks.StructBlock):
         required=False,
         verbose_name=_('Kausal Paths target node ID'),
         help_text=admin_term_gettext_lazy(
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            'Kausal Paths target node used to calculate how the [[T:pl]] contribute. If not set, the default outcome '
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            'Kausal Paths target node used to calculate how the [[action:pl]] contribute. If not set, the default outcome '
             'node will be used.'
         ),
     )

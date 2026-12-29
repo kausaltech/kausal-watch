@@ -47,10 +47,10 @@ class ActionDependencyRole(OrderedModel):
         return qs.filter(plan=self.plan)
 
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name = admin_term_gettext_lazy('dependency role ([[T:pl]])')
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name_plural = admin_term_gettext_lazy('dependency roles ([[T:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name = admin_term_gettext_lazy('dependency role ([[action:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name_plural = admin_term_gettext_lazy('dependency roles ([[action:pl]])')
         constraints = [
             models.UniqueConstraint(name='unique_plan_order', fields=['plan', 'order']),
             models.UniqueConstraint(name='unique_plan_name', fields=['plan', 'name']),
@@ -105,15 +105,15 @@ class ActionDependencyRelationship(models.Model):
         'actions.Action',
         on_delete=models.CASCADE,
         related_name='dependent_relationships',
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('[[T]] (preceding)'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('[[action]] (preceding)'),
     )
     dependent: FK[Action] = ForeignKey(
         'actions.Action',
         on_delete=models.CASCADE,
         related_name='preceding_relationships',
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('[[T]] (dependent)'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('[[action]] (dependent)'),
     )
 
     objects: ActionDependencyRelationshipManager = ActionDependencyRelationshipManager()
@@ -129,10 +129,10 @@ class ActionDependencyRelationship(models.Model):
     dependent_id: int
 
     class Meta:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name = admin_term_gettext_lazy('dependency ([[T:pl]])')
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name_plural = admin_term_gettext_lazy('dependencies ([[T:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name = admin_term_gettext_lazy('dependency ([[action:pl]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name_plural = admin_term_gettext_lazy('dependencies ([[action:pl]])')
         constraints = [
             models.UniqueConstraint(fields=['preceding', 'dependent'], name='unique_pairs'),  # , nulls_distinct=False)
         ]

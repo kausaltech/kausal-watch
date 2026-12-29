@@ -154,9 +154,9 @@ class TaskLateNotification(DeadlinePassedNotification):
     def get_default_intro_text(cls) -> str:
         return admin_term_pgettext(
             'task_late',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
             'This is an automatic reminder about updating your tasks in the plan. There is a task whose deadline '
-            'has passed. Affected [[T:pl]] are shown as late until you mark the task as done and fill in some '
+            'has passed. Affected [[action:pl]] are shown as late until you mark the task as done and fill in some '
             'details.',
         )
 
@@ -233,10 +233,10 @@ class TaskDueSoonNotification(DeadlineSoonNotification):
     def get_default_intro_text(cls) -> str:
         return admin_term_pgettext(
             'task_due_soon',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
             'This is an automatic reminder about updating your tasks in the plan. There is a task with a deadline '
             'approaching. Please remember to mark the task as done as soon as it has been completed. After the '
-            'deadline has passed, the affected [[T:pl]] will be marked as late. You can edit the task details from '
+            'deadline has passed, the affected [[action:pl]] will be marked as late. You can edit the task details from '
             'the link below.',
         )
 
@@ -288,17 +288,17 @@ class NotEnoughTasksNotification(Notification):
 
     @classmethod
     def get_verbose_name(cls) -> StrPromise:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        return admin_term_gettext_lazy('[[T]]: not enough in-progress tasks')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        return admin_term_gettext_lazy('[[action]]: not enough in-progress tasks')
 
     @classmethod
     def get_default_intro_text(cls) -> str:
         return admin_term_pgettext(
             'not_enough_tasks',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
             'This is an automatic reminder about updating the details in the plan. You can see on the plan watch '
-            'site what has already been done to further the [[T:pl]] and what has been planned for the future. '
-            'This means that all [[T:pl]] should preferably have at least one upcoming task within the next year. '
+            'site what has already been done to further the [[action:pl]] and what has been planned for the future. '
+            'This means that all [[action:pl]] should preferably have at least one upcoming task within the next year. '
             'Please add tasks that show what the next planned steps are.',
         )
 
@@ -325,17 +325,17 @@ class ActionNotUpdatedNotification(Notification):
 
     @classmethod
     def get_verbose_name(cls) -> StrPromise:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        return admin_term_gettext_lazy('[[T]]: metadata has not been updated recently')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        return admin_term_gettext_lazy('[[action]]: metadata has not been updated recently')
 
     @classmethod
     def get_default_intro_text(cls) -> str:
         return admin_term_pgettext(
             'action_not_updated',
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
             'This is an automatic reminder about updating the details in the plan. You can see on the plan watch '
-            'site what has already been done to further the [[T:pl]] and what has been planned for the future. '
-            'It is already six months since the [[T]] was last updated. Please go and update it with the latest '
+            'site what has already been done to further the [[action:pl]] and what has been planned for the future. '
+            'It is already six months since the [[action]] was last updated. Please go and update it with the latest '
             'information. You can add an upcoming task at the same time.',
         )
 

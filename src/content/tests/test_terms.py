@@ -26,6 +26,11 @@ from notifications.mjml import make_jinja_environment
 pytestmark = pytest.mark.django_db
 
 
+def _render(text: str, *terms: TermForms) -> str:
+    by_concept = {term.concept: term for term in terms}
+    return render_term_tokens(text, lambda concept: by_concept[concept])
+
+
 def _term(sg: str = 'hanke', pl: str | None = 'hankkeet', language='fi', concept=Concept.ACTION) -> TermForms:
     return TermForms(concept=concept, language=language, forms={'sg': sg, 'pl': pl} if pl else {'sg': sg})
 
@@ -41,39 +46,58 @@ class TestRenderTermTokens:
     @pytest.mark.parametrize(
         ('text', 'expected'),
         [
-            ('Valitse [[T]]', 'Valitse hanke'),
-            ('Vapautetut [[T:pl]]: 5', 'Vapautetut hankkeet: 5'),
-            ('[[T:pl]]', 'Hankkeet'),
-            ('  [[T]] on myöhässä', '  Hanke on myöhässä'),
-            ('Valmis. [[T]] on myöhässä', 'Valmis. Hanke on myöhässä'),
-            ('Ensimmäinen rivi,\n[[T]]', 'Ensimmäinen rivi,\nHanke'),
-            ('<strong>[[T]]</strong>: 3', '<strong>Hanke</strong>: 3'),
-            ('Luokittelu: [[T:pl]] ja mittarit', 'Luokittelu: hankkeet ja mittarit'),
+            ('Valitse [[action]]', 'Valitse hanke'),
+            ('Vapautetut [[action:pl]]: 5', 'Vapautetut hankkeet: 5'),
+            ('[[action:pl]]', 'Hankkeet'),
+            ('  [[action]] on myöhässä', '  Hanke on myöhässä'),
+            ('Valmis. [[action]] on myöhässä', 'Valmis. Hanke on myöhässä'),
+            ('Ensimmäinen rivi,\n[[action]]', 'Ensimmäinen rivi,\nHanke'),
+            ('<strong>[[action]]</strong>: 3', '<strong>Hanke</strong>: 3'),
+            ('Luokittelu: [[action:pl]] ja mittarit', 'Luokittelu: hankkeet ja mittarit'),
             ('Ei paikkamerkkiä', 'Ei paikkamerkkiä'),
             # A quoted placeholder names a label or page title
-            ('Oletuksen voi asettaa sivulla "[[T:pl]]".', 'Oletuksen voi asettaa sivulla "Hankkeet".'),
-            ("Sivu '[[T:pl]]'", "Sivu 'Hankkeet'"),
-            ("Hankkeen '%(action)s' [[T]]", "Hankkeen '%(action)s' hanke"),
+            ('Oletuksen voi asettaa sivulla "[[action:pl]]".', 'Oletuksen voi asettaa sivulla "Hankkeet".'),
+            ("Sivu '[[action:pl]]'", "Sivu 'Hankkeet'"),
+            ("Hankkeen '%(action)s' [[action]]", "Hankkeen '%(action)s' hanke"),
             ('Merkit [[X]] ja [[T:pl', 'Merkit [[X]] ja [[T:pl'),
         ],
     )
     def test_renders_forms_and_capitalizes_only_at_sentence_start(self, text, expected):
-        assert render_term_tokens(text, _term()) == expected
+        assert _render(text, _term()) == expected
 
     def test_capitalizes_only_the_first_character(self):
         term = _term(sg='eKPI', pl='eKPI:t')
-        assert render_term_tokens('[[T]] ja [[T:pl]]', term) == 'EKPI ja eKPI:t'
+        assert _render('[[action]] ja [[action:pl]]', term) == 'EKPI ja eKPI:t'
 
     def test_missing_plural_falls_back_to_singular(self):
-        assert render_term_tokens('Kaikki [[T:pl]]', _term(sg='KPI', pl=None)) == 'Kaikki KPI'
+        assert _render('Kaikki [[action:pl]]', _term(sg='KPI', pl=None)) == 'Kaikki KPI'
 
     def test_unknown_form_renders_singular_and_reports(self):
         with patch('content.terms.sentry_sdk.capture_message') as capture:
-            assert render_term_tokens('Tillbaka till [[T:def.pl]]', _term(language='sv')) == 'Tillbaka till hanke'
+            assert _render('Tillbaka till [[action:def.pl]]', _term(language='sv')) == 'Tillbaka till hanke'
         capture.assert_called_once()
 
+    def test_message_with_several_concepts(self):
+        text = '[[action:pl]] and [[indicator:pl]] of the [[organization]]. [[task]]'
+        rendered = _render(
+            text,
+            _term('project', 'projects', 'en'),
+            _term('measure', 'measures', 'en', Concept.INDICATOR),
+            _term('division', 'divisions', 'en', Concept.ORGANIZATION),
+            _term('milestone', 'milestones', 'en', Concept.ACTION_TASK),
+        )
+        assert rendered == 'Projects and measures of the division. Milestone'
+
+    def test_unknown_concept_stays_and_is_reported(self):
+        with patch('content.terms.sentry_sdk.capture_message') as capture:
+            assert _render('Kaikki [[toimenpide:pl]] ja [[action:pl]]', _term()) == 'Kaikki [[toimenpide:pl]] ja hankkeet'
+        capture.assert_called_once()
+
+    def test_placeholder_without_a_concept_still_means_action(self):
+        assert _render('[[T]] / [[T:pl]]', _term()) == 'Hanke / hankkeet'
+
     def test_percent_and_braces_in_the_message_survive(self):
-        rendered = render_term_tokens('%(count)d [[T:pl]] {name}', _term(language='de', sg='Projekt', pl='Projekte'))
+        rendered = _render('%(count)d [[action:pl]] {name}', _term(language='de', sg='Projekt', pl='Projekte'))
         assert rendered % {'count': 3} == '3 Projekte {name}'
 
 
@@ -130,10 +154,11 @@ class TestPlanGetTerm:
 
 
 # Passed as variables, so that `makemessages` does not put these test messages in the catalogs
-CHOOSE = 'Choose [[T]]'
-OF_THE_PLAN = '[[T:pl]] of the plan'
-ONE = 'One [[T]]'
-MANY = '%(n)d [[T:pl]]'
+CHOOSE = 'Choose [[action]]'
+OF_THE_PLAN = '[[action:pl]] of the plan'
+TASKS_OF_THE_PLAN = '[[task:pl]] of the plan'
+ONE = 'One [[action]]'
+MANY = '%(n)d [[action:pl]]'
 PRESET_CONTEXT = 'term action sg'
 PRESET = 'action'
 
@@ -143,7 +168,7 @@ class TestTermGettext:
         plan = _plan(action_term='strategy')
         with translation.override('en'):
             assert term_gettext(CHOOSE, plan) == 'Choose strategy'
-            assert term_gettext(OF_THE_PLAN, plan, concept=Concept.ACTION_TASK) == 'Tasks of the plan'
+            assert term_gettext(TASKS_OF_THE_PLAN, plan) == 'Tasks of the plan'
 
     def test_ngettext(self):
         plan = _plan(other_languages=['en'])
@@ -174,7 +199,7 @@ class TestPlanTermModel:
             {'sg': ''},
             {'sg': 'hanke', 'def.pl': 'hankkeet'},
             {'sg': 'han%ke'},
-            {'sg': '[[T]]'},
+            {'sg': '[[action]]'},
             {'sg': '<b>hanke</b>'},
             {'sg': ' hanke'},
             {'sg': 'x' * 61},
@@ -214,28 +239,31 @@ class TestEmailTemplates:
         plan = _plan(action_term='strategy')
         with translation.override('en'):
             env = make_jinja_environment(plan)
-            rendered = env.from_string('{% trans name=name %}[[T]] {{ name }}: all [[T:pl]]{% endtrans %}').render(
-                name='[[T]] in a name stays'
+            rendered = env.from_string('{% trans name=name %}[[action]] {{ name }}: all [[action:pl]]{% endtrans %}').render(
+                name='[[action]] in a name stays'
             )
-        assert rendered == 'Strategy [[T]] in a name stays: all strategies'
+        assert rendered == 'Strategy [[action]] in a name stays: all strategies'
 
     def test_term_is_escaped_for_the_markup(self):
         plan = _plan(other_languages=['en'])
         PlanTerm.objects.create(plan=plan, concept='action', language='en', forms={'sg': 'R&D &copy;', 'pl': 'R&Ds'})
         with translation.override('en'):
             env = make_jinja_environment(plan)
-            assert env.from_string('{% trans %}All [[T:pl]]: [[T]]{% endtrans %}').render() == 'All R&amp;Ds: R&amp;D &amp;copy;'
+            assert (
+                env.from_string('{% trans %}All [[action:pl]]: [[action]]{% endtrans %}').render()
+                == 'All R&amp;Ds: R&amp;D &amp;copy;'
+            )
 
     def test_without_plan_the_default_term_is_used(self):
         with translation.override('en'):
             env = make_jinja_environment()
-            assert env.from_string('{% trans %}All [[T:pl]]{% endtrans %}').render() == 'All actions'
+            assert env.from_string('{% trans %}All [[action:pl]]{% endtrans %}').render() == 'All actions'
 
-    def test_concept_can_be_chosen(self):
+    def test_message_can_use_other_concepts(self):
         plan = _plan()
         with translation.override('fi'):
-            env = make_jinja_environment(plan, Concept.ACTION_TASK)
-            assert env.from_string('{% trans %}[[T:pl]]{% endtrans %}').render() == 'Tehtävät'
+            env = make_jinja_environment(plan)
+            assert env.from_string('{% trans %}[[task:pl]]: [[action:pl]]{% endtrans %}').render() == 'Tehtävät: toimenpiteet'
 
 
 @pytest.mark.parametrize(

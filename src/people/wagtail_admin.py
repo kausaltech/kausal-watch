@@ -151,8 +151,8 @@ class PersonFormForGeneralAdmin(PersonForm):
     contact_person_role = ChoiceField(
         choices=[('', '---------'), *ActionContactPerson.Role.choices],
         required=False,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label=admin_term_gettext_lazy('Contact person role (newly added [[T:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label=admin_term_gettext_lazy('Contact person role (newly added [[action:pl]])'),
     )
 
     def __init__(self, *args, **kwargs):
@@ -197,8 +197,8 @@ class PersonFormForGeneralAdmin(PersonForm):
             del self.fields['contact_person_role']
             return
         help_text = term_gettext(
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            'Required if you add [[T:pl]] above. Moderators can choose the editors and, if there is moderation, '
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            'Required if you add [[action:pl]] above. Moderators can choose the editors and, if there is moderation, '
             "approve changes; editors can't. You can change the roles later on each item's own page.",
             self.plan,
         )
@@ -569,8 +569,8 @@ class PersonIndexView(WatchIndexView[Person]):
             if not _warn_about_missing_admin_access(obj, plan):
                 return ''
             tooltip = term_gettext(
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                'This person has no access to the admin interface. This is commonly because they have no [[T:pl]] or '
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                'This person has no access to the admin interface. This is commonly because they have no [[action:pl]] or '
                 'indicators assigned to them.',
                 plan,
             )
@@ -646,8 +646,8 @@ class PersonIndexView(WatchIndexView[Person]):
             columns.append(
                 HTMLColumn(
                     'contact_for_actions',
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    label=capfirst(admin_term_gettext_lazy('contact for [[T:pl]]')),
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                    label=capfirst(admin_term_gettext_lazy('contact for [[action:pl]]')),
                     accessor=lambda obj: '; '.join([smart_truncate(str(act), 40) for act in obj.plan_contact_for_actions]),
                 )
             )

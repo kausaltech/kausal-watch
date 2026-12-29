@@ -85,8 +85,8 @@ class CategoryTypeBase(ModelWithAdminHelpText):
     lead_paragraph = models.TextField(verbose_name=_('lead paragraph'), null=True, blank=True)
     usable_for_actions = models.BooleanField(
         default=False,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('usable for categorization ([[T:pl]])'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('usable for categorization ([[action:pl]])'),
     )
     usable_for_indicators = models.BooleanField(
         default=False,
@@ -94,8 +94,8 @@ class CategoryTypeBase(ModelWithAdminHelpText):
     )
     editable_for_actions = models.BooleanField(
         default=False,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('editable for [[T:pl]]'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('editable for [[action:pl]]'),
     )
     editable_for_indicators = models.BooleanField(
         default=False,

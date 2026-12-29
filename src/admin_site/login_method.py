@@ -55,8 +55,8 @@ def resolve_login_method(email: str, next_url: str | None) -> LoginMethod:
     elif not user.can_access_admin(plan=None):
         # The user has no plan to take the term from, so this uses the default term.
         msg = admin_term_gettext(
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            'You do not have admin access. Your administrator may need to make you a contact person for [[T:pl]] or '
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            'You do not have admin access. Your administrator may need to make you a contact person for [[action:pl]] or '
             'indicators, or grant you plan admin status.',
         )
         raise LoginMethodError('no_admin_access', msg)

@@ -67,8 +67,8 @@ class ReportTypeDeleteView(WatchDeleteView[ReportType]):
             messages.error(
                 request,
                 admin_term_gettext_lazy(
-                    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                    'The report template is still used on the pages that show the [[T:pl]]. Remove the report comparison '
+                    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                    'The report template is still used on the pages that show the [[action:pl]]. Remove the report comparison '
                     'blocks first.'
                 ),
             )
@@ -430,8 +430,8 @@ class ReportViewSet(WatchViewSet[Report]):
             accessor=lambda report: _('Complete') if report.is_complete else _('Open'),
             primary=lambda report: report.is_complete,
         ),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        Column('submitted_actions', label=admin_term_gettext_lazy('Submitted [[T:pl]]'), accessor=report_submission_count),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        Column('submitted_actions', label=admin_term_gettext_lazy('Submitted [[action:pl]]'), accessor=report_submission_count),
     ]
     index_view_class = ReportIndexView
     add_view_class = ReportCreateView
@@ -457,8 +457,8 @@ class ReportViewSet(WatchViewSet[Report]):
             heading=_('Report details'),
         ),
         MultiFieldPanel([FieldPanel('show_in_reporting_tab')], heading=_('Visibility')),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        ReportSubmissionsPanel(heading=admin_term_gettext_lazy('Submitted [[T:pl]]')),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        ReportSubmissionsPanel(heading=admin_term_gettext_lazy('Submitted [[action:pl]]')),
     ]
 
     def get_queryset(self, request: HttpRequest):

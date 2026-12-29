@@ -24,8 +24,8 @@ class UserFeedback(PlanRelatedModelWithRevision):
     class FeedbackType(models.TextChoices):
         GENERAL = '', _('General')
         ACCESSIBILITY = 'accessibility', _('Accessibility')
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        ACTION = 'action', admin_term_pgettext_lazy('Action model', '[[T]]')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        ACTION = 'action', admin_term_pgettext_lazy('Action model', '[[action]]')
         CATEGORY = 'category', _('Category')
         PLEDGE = 'pledge', _('Pledge')
 
@@ -42,8 +42,8 @@ class UserFeedback(PlanRelatedModelWithRevision):
         null=True,
         on_delete=models.SET_NULL,
         related_name='user_feedbacks',
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('[[T]]', capitalize=False),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('[[action]]', capitalize=False),
     )
     category = models.ForeignKey(
         Category,

@@ -174,15 +174,15 @@ class ActionChooserViewSet(ModelChooserViewSet[Action]):
 
     icon = 'kausal-action'
     model = Action
-    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-    page_title = admin_term_gettext_lazy('Choose [[T]]')
+    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+    page_title = admin_term_gettext_lazy('Choose [[action]]')
     per_page = 30
     fields = ['identifier', 'name']
 
 
 class ActionChooser(AdminChooser):
-    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-    choose_one_text = admin_term_gettext_lazy('Choose [[T]]')
+    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+    choose_one_text = admin_term_gettext_lazy('Choose [[action]]')
     # Translators: no word for "action" on purpose, as plans use their own word.
     choose_another_text = _('Change selection')
     model = Action

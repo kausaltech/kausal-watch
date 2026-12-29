@@ -64,10 +64,10 @@ class PlanCopyForm(forms.Form):
             required=False,
         )
         self.fields['supersede_original_actions'] = forms.BooleanField(
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            label=term_gettext('Supersede original [[T:pl]]', self.plan),
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            help_text=term_gettext('Set if copies should supersede the original [[T:pl]]', self.plan),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            label=term_gettext('Supersede original [[action:pl]]', self.plan),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            help_text=term_gettext('Set if copies should supersede the original [[action:pl]]', self.plan),
             initial=False,
             required=False,
         )

@@ -565,35 +565,35 @@ def get_plan_edit_handler():
                     FieldPanel('primary_action_classification', widget=CategoryTypeChooser),
                     CondensedInlinePanel(
                         'action_statuses',
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        label=term_gettext('status ([[T]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        label=term_gettext('status ([[action]])', instance),
                         panels=action_status_panels,
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        heading=term_gettext('Statuses ([[T:pl]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        heading=term_gettext('Statuses ([[action:pl]])', instance),
                     ),
                     CondensedInlinePanel(
                         'action_implementation_phases',
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        label=term_gettext('implementation phase ([[T]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        label=term_gettext('implementation phase ([[action]])', instance),
                         panels=action_implementation_phase_panels,
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        heading=term_gettext('Implementation phases ([[T:pl]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        heading=term_gettext('Implementation phases ([[action:pl]])', instance),
                     ),
                     CondensedInlinePanel(
                         'action_impacts',
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        label=term_gettext('impact class ([[T]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        label=term_gettext('impact class ([[action]])', instance),
                         panels=action_impact_panels,
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        heading=term_gettext('Impacts ([[T:pl]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        heading=term_gettext('Impacts ([[action:pl]])', instance),
                     ),
                     CondensedInlinePanel(
                         'action_schedules',
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        label=term_gettext('schedule ([[T:pl]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        label=term_gettext('schedule ([[action:pl]])', instance),
                         panels=action_schedule_panels,
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        heading=term_gettext('Schedules ([[T:pl]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        heading=term_gettext('Schedules ([[action:pl]])', instance),
                     ),
                     FieldPanel(
                         'common_category_types',
@@ -608,12 +608,12 @@ def get_plan_edit_handler():
                         panels=[
                             FieldPanel('name'),
                         ],
-                        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                        heading=term_gettext('Dependency roles ([[T:pl]])', instance),
+                        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                        heading=term_gettext('Dependency roles ([[action:pl]])', instance),
                     ),
                 ],
-                # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-                heading=term_gettext('Classifications ([[T:pl]])', instance),
+                # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+                heading=term_gettext('Classifications ([[action:pl]])', instance),
             ),
         )
 
@@ -1710,8 +1710,8 @@ class ActionChangeLogMessageDeleteView(
 
 class ActionChangeLogMessageViewSet(BaseChangeLogMessageViewSet[ActionChangeLogMessage]):
     model = ActionChangeLogMessage
-    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-    menu_label = admin_term_pgettext_lazy('menu label', 'Change history messages ([[T:pl]])')
+    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+    menu_label = admin_term_pgettext_lazy('menu label', 'Change history messages ([[action:pl]])')
     plan_filter_path = 'plan'
     add_view_class = ActionChangeLogMessageCreateView
     edit_view_class = ActionChangeLogMessageEditView

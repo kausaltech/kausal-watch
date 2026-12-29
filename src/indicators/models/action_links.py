@@ -73,8 +73,8 @@ class ActionIndicator(models.Model):
         'actions.Action',
         related_name='related_indicators',
         on_delete=models.CASCADE,
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name=admin_term_gettext_lazy('[[T]]', capitalize=False),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name=admin_term_gettext_lazy('[[action]]', capitalize=False),
     )
     indicator: ParentalKey[Indicator, Indicator] = ParentalKey(
         'indicators.Indicator',
@@ -94,8 +94,8 @@ class ActionIndicator(models.Model):
         default=False,
         # Translators: no word for "action" on purpose, as plans use their own word.
         verbose_name=_('indicates progress'),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        help_text=admin_term_gettext_lazy('Set if the indicator should be used to measure how the [[T]] progresses'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        help_text=admin_term_gettext_lazy('Set if the indicator should be used to measure how the [[action]] progresses'),
     )
 
     public_fields: ClassVar = ['id', 'action', 'indicator', 'effect_type', 'indicates_action_progress']
@@ -104,10 +104,10 @@ class ActionIndicator(models.Model):
 
     class Meta:
         unique_together = (('action', 'indicator'),)
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name = admin_term_gettext_lazy('indicator ([[T]])')
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        verbose_name_plural = admin_term_gettext_lazy('indicators ([[T]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name = admin_term_gettext_lazy('indicator ([[action]])')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        verbose_name_plural = admin_term_gettext_lazy('indicators ([[action]])')
         ordering = ['indicator']
 
     get_effect_type_display: Callable[[], str]

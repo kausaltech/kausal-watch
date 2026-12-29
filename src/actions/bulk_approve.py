@@ -45,8 +45,8 @@ SKIP_LOG_ACTION = 'actions.workflow.skip'
 class BulkApproveView(WagtailAdminTemplateMixin, TemplateView):
     template_name = 'actions/bulk_approve.html'
     header_icon = 'kausal-action'
-    # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-    page_title = admin_term_gettext_lazy('Release [[T:pl]] from moderation')
+    # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+    page_title = admin_term_gettext_lazy('Release [[action:pl]] from moderation')
     model: type[Action] = Action
 
     def get_page_title(self):

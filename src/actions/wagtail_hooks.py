@@ -246,8 +246,8 @@ class ActionsSearchArea(SearchArea):
 @hooks.register('register_admin_search_area')
 def register_documents_search_area():
     return ActionsSearchArea(
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        admin_term_pgettext_lazy('Action model', '[[T:pl]]'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        admin_term_pgettext_lazy('Action model', '[[action:pl]]'),
         reverse('wagtailsnippets_actions_action:list'),
         name='actions',
         icon_name='kausal-action',
@@ -269,8 +269,8 @@ class BulkApproveMenuItem(MenuItem):
 @hooks.register('register_settings_menu_item')
 def register_bulk_approve_menu_item():
     return BulkApproveMenuItem(
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        admin_term_gettext_lazy('Release [[T:pl]] from moderation'),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        admin_term_gettext_lazy('Release [[action:pl]] from moderation'),
         reverse('wagtailsnippets_actions_action:bulk_approve_in_moderation'),
         name='bulk-approve',
         icon_name='lock-open',

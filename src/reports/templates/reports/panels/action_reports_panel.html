@@ -13,9 +13,9 @@
                             {% status completed_label %}
                         {% endif %}
                         {% if column.submitted_at %}
-                            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                            {# Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl. #}
                             {% blocktranslate trimmed with date=column.submitted_at|date:"SHORT_DATE_FORMAT" asvar submitted_label %}
-                                [[T]] submitted {{ date }}
+                                [[action]] submitted {{ date }}
                             {% endblocktranslate %}
                             {% status submitted_label|plan_terms classname="w-status--primary" %}
                         {% elif not column.report.is_complete %}
@@ -43,7 +43,7 @@
                 {% for column in table.columns %}
                     <td>
                         {% if column.submit_url %}
-                            {# Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative). #}
+                            {# Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl. #}
                             {% translate "Submit to report" as submit_label %}
                             <a href="{{ column.submit_url }}" class="button button-small">{{ submit_label|plan_terms }}</a>
                         {% elif column.resubmit_url %}

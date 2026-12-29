@@ -366,8 +366,8 @@ def _collect_drafts_for_attribute_type(attribute_type: AttributeType) -> list[st
 def _published_label(model: type[ModelWithAttributes], count: int) -> str:
     """Return a translatable label for the number of published objects of a given model."""
     if model is Action:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext('Published [[T:pl]]: %(count)d')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext('Published [[action:pl]]: %(count)d')
     elif model is Category:
         label = ngettext_lazy(
             '%(count)d category',
@@ -390,8 +390,8 @@ def _published_label(model: type[ModelWithAttributes], count: int) -> str:
 def _draft_label(model: type[ModelWithAttributes], count: int) -> str:
     """Return a translatable label for the number of unpublished draft objects of a given model."""
     if model is Action:
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        label = admin_term_gettext('Drafts ([[T:pl]]): %(count)d')
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        label = admin_term_gettext('Drafts ([[action:pl]]): %(count)d')
     else:
         # So far the models above are the only ones that support attributes and drafts. Here we catch the issue of
         # forgetting to update this function if at some point we create a new model that supports attributes and drafts.

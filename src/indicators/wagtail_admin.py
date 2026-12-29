@@ -1062,8 +1062,8 @@ def _get_relationships_tab(instance: Indicator | None = None) -> ObjectList:
                 CustomizableBuiltInFieldPanel('effect_type'),
                 CustomizableBuiltInFieldPanel('indicates_action_progress'),
             ],
-            # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-            heading=admin_term_gettext_lazy('Indicator for [[T:pl]]'),
+            # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+            heading=admin_term_gettext_lazy('Indicator for [[action:pl]]'),
         ),
     ]
 
@@ -1090,8 +1090,8 @@ def _get_relationships_tab(instance: Indicator | None = None) -> ObjectList:
 
     panels: list[Panel] = [
         FieldPanel('common', widget=autocomplete.ModelSelect2(url='common-indicator-autocomplete')),
-        # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
-        MultiFieldPanel(actions_panels, heading=admin_term_pgettext_lazy('Action model', '[[T:pl]]')),
+        # Translators: [[action]] / [[action:pl]] (keep as is): the plan's word for "action", nominative sg. / pl.
+        MultiFieldPanel(actions_panels, heading=admin_term_pgettext_lazy('Action model', '[[action:pl]]')),
         MultiFieldPanel(other_indicators_panels, heading=_('Other indicators')),
     ]
 

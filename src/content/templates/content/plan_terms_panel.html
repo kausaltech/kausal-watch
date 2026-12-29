@@ -60,9 +60,10 @@
 {{ script_data|json_script:"plan-terms-data" }}
 <script>
   (function () {
-    // Mirrors content.terms.render_term_tokens: fill in [[T]] / [[T:<form>]], capitalizing the first
-    // character only at the start of a sentence. Forms without a value fall back to the singular.
-    var TOKEN = /\[\[T(?::([a-z.]+))?\]\]/g;
+    // Mirrors content.terms.render_term_tokens: fill in [[action]] / [[action:<form>]], capitalizing
+    // the first character only at the start of a sentence. Forms without a value fall back to the
+    // singular. A preview only has placeholders of its own row's concept, so their name is ignored.
+    var TOKEN = /\[\[[a-z_]+(?::([a-z.]+))?\]\]/g;
     var SENTENCE_START = /(?:^|\n|[.!?]\s)(?:\s|<[^>]*>)*$/;
     var data = JSON.parse(document.getElementById('plan-terms-data').textContent);
     var root = document.querySelector('[data-plan-terms]');
