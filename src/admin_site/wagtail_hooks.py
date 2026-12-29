@@ -107,7 +107,7 @@ class ReportMenuItem(MenuItem):
         self.base_url = reverse('wagtailsnippets_reports_report:list')
         url = f'{self.base_url}?report_type={report_type.id}'
         label = report_type.name
-        super().__init__(label, url, icon_name='doc-full', **kwargs)
+        super().__init__(label, url, icon_name='kausal-report', **kwargs)
 
     def is_active(self, request):
         report_type = request.GET.get('report_type')
@@ -145,7 +145,7 @@ def register_report_menu():
         _('Reports'),
         report_menu,
         order=40,
-        icon_name='doc-full',
+        icon_name='kausal-report',
     )
 
 
@@ -386,6 +386,7 @@ def register_icons(icons):
         'kausal-pledge',
         'kausal-progress',
         'kausal-quantity',
+        'kausal-report',
         'kausal-section',
         'kausal-site-settings',
         'kausal-spreadsheet',

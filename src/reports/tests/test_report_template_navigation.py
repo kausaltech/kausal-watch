@@ -45,7 +45,7 @@ def test_reports_menu_lists_the_templates_after_their_reports(rf, plan, plan_adm
     request = _menu_request(rf, plan_admin_user, plan)
     assert _labels(report_menu, request) == [report_type.name, 'Report templates']
     # The same icon as the Reports menu itself
-    assert report_menu.menu_items_for_request(request)[0].icon_name == 'doc-full'
+    assert report_menu.menu_items_for_request(request)[0].icon_name == 'kausal-report'
 
 
 def test_report_templates_are_not_in_the_settings_menu(rf, plan, plan_admin_user):

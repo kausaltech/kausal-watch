@@ -190,6 +190,7 @@ TABLER_ICONS = {
     'kausal-pledge': 'heart-handshake',
     'kausal-progress': 'progress',
     'kausal-quantity': 'scale',
+    'kausal-report': 'report',
     'kausal-section': 'section',
     'kausal-site-settings': 'world-cog',
     'kausal-spreadsheet': 'table',

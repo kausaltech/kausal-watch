@@ -39,7 +39,7 @@ class ReportTypeChooserMixin(ChosenFromOfferedObjectsMixin[ReportType], ModelCho
 class ReportTypeChooserViewSet(ModelChooserViewSet):
     chooser_mixin_class = ReportTypeChooserMixin
 
-    icon = 'doc-full'
+    icon = 'kausal-report'
     model = ReportType
     page_title = _('Choose a report template')
     per_page = 30
@@ -83,7 +83,7 @@ class ReportChooserMixin(ChosenFromOfferedObjectsMixin[Report], ModelChooserMixi
 class ReportChooserViewSet(ModelChooserViewSet):
     chooser_mixin_class = ReportChooserMixin
 
-    icon = 'doc-full'
+    icon = 'kausal-report'
     model = Report
     page_title = _('Choose a report')
     per_page = 30
