@@ -528,12 +528,6 @@ def get_attribute_types_index_url(content_type: ContentType) -> str:
     return f'{url}?content_type={content_type.pk}'
 
 
-def get_attribute_type_icon(content_type: ContentType | None) -> str:
-    if content_type is not None and content_type.model == 'action':
-        return 'kausal-form-field'
-    return 'kausal-attribute'
-
-
 def with_content_type(request: HttpRequest, url: str | None) -> str | None:
     if url is None or '?' in url:
         return url
@@ -560,7 +554,7 @@ class AttributeTypeMenuItem(MenuItem):
         assert model is not None
         model_name = capfirst(model._meta.verbose_name)
         label = _('Fields (%(model)s)') % {'model': model_name}
-        super().__init__(label, url, icon_name=get_attribute_type_icon(content_type), **kwargs)
+        super().__init__(label, url, icon_name='kausal-form-field', **kwargs)
 
     def is_active(self, request):
         content_type = request.GET.get('content_type')
@@ -694,9 +688,6 @@ def get_attribute_type_panel(request: HttpRequest, instance: AttributeType) -> A
 
 
 class AttributeTypeIndexView(WatchIndexView[AttributeType]):
-    def get_header_icon(self):
-        return get_attribute_type_icon(get_object_content_type_from_request(self.request))
-
     # The menu links to one object type's fields. Scoping the queryset instead of filtering keeps reordering available.
     def get_base_queryset(self):
         qs = super().get_base_queryset()
@@ -740,9 +731,6 @@ class AttributeTypeIndexView(WatchIndexView[AttributeType]):
 
 
 class AttributeTypeCreateView(PanelFormMixin, WatchCreateView[AttributeType]):
-    def get_header_icon(self):
-        return get_attribute_type_icon(get_object_content_type_from_request(self.request))
-
     def get_panel(self):
         content_type = get_object_content_type_from_request(self.request)
         if content_type is None:
@@ -795,9 +783,6 @@ class AttributeTypeCreateView(PanelFormMixin, WatchCreateView[AttributeType]):
 
 
 class AttributeTypeEditView(PanelFormMixin, WatchEditView[AttributeType]):
-    def get_header_icon(self):
-        return get_attribute_type_icon(self.object.object_content_type)
-
     def get_panel(self):
         return get_attribute_type_panel(self.request, self.object)
 
@@ -830,9 +815,6 @@ class AttributeTypeEditView(PanelFormMixin, WatchEditView[AttributeType]):
 
 
 class AttributeTypeDeleteView(WatchDeleteView[AttributeType]):
-    def get_header_icon(self):
-        return get_attribute_type_icon(self.object.object_content_type)
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['usage_info'] = _get_attribute_type_usage(self.object)
@@ -859,7 +841,7 @@ class AttributeTypeReorderView(snippet_views.ReorderView):  # type: ignore[name-
 class AttributeTypeViewSet(WatchViewSet[AttributeType]):
     model = AttributeType
     list_per_page = 100
-    icon = 'kausal-attribute'
+    icon = 'kausal-form-field'
     menu_label = _('Fields')
     # The settings menu has one item per object type instead
     add_to_admin_menu = False

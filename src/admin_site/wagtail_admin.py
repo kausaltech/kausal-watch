@@ -10,7 +10,7 @@ from .models import Client
 
 class ClientViewSet(SnippetViewSet[Client]):
     model = Client
-    icon = 'globe'
+    icon = 'kausal-client'
     menu_order = 520
     list_display = ('name',)
     search_fields = ('name',)

@@ -57,7 +57,7 @@ class ClientForm(forms.ModelForm):
 class ClientChooserViewSet(ModelChooserViewSet):
     chooser_mixin_class = ClientChooserMixin
 
-    icon = 'globe'
+    icon = 'kausal-client'
     model = Client
     page_title = _('Choose a client')
     per_page = 30

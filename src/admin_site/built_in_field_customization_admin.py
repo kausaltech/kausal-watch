@@ -190,7 +190,7 @@ class BuiltInFieldCustomizationViewSet(WatchViewSet[BuiltInFieldCustomization, B
     """Admin interface for customizing built-in fields of the active plan."""
 
     model = BuiltInFieldCustomization
-    icon = 'form'
+    icon = 'kausal-field-customization'
     menu_label = _('Field customizations')
     # The attribute type items ("Fields (Action)" and friends) are appended by
     # `add_attribute_types_to_settings_menu()` with the default order of 1000, and category types
