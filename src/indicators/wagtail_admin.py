@@ -225,7 +225,7 @@ def _make_factor_formset(  # noqa: ANN202
 
 
 class QuantityChooserViewSet(ModelChooserViewSet[Quantity]):
-    icon = 'kausal-dimension'  # FIXME
+    icon = 'kausal-quantity'
     model = Quantity
     page_title = _('Choose a quantity')
     per_page = 10
@@ -342,7 +342,7 @@ class QuantityForm(AplansAdminModelForm[Quantity]):
 class QuantityViewSet(WatchViewSet[Quantity]):
     model = Quantity
     list_per_page = 100
-    icon = 'kausal-dimension'  # FIXME
+    icon = 'kausal-quantity'
     menu_label = _('Quantities')
     add_to_admin_menu = False
     menu_item_is_registered = True
@@ -370,7 +370,7 @@ class UnitForm(AplansAdminModelForm[Unit]):
 class UnitViewSet(WatchViewSet[Unit]):
     model = Unit
     list_per_page = 100
-    icon = 'kausal-dimension'  # FIXME
+    icon = 'kausal-unit'
     menu_label = _('Units')
     add_to_admin_menu = False
     menu_item_is_registered = True
@@ -1405,7 +1405,7 @@ class CommonIndicatorEditView(PanelFormMixin, WatchEditView[CommonIndicator]):
 class CommonIndicatorViewSet(WatchViewSet[CommonIndicator]):
     model = CommonIndicator
     list_per_page = 100
-    icon = 'kausal-indicator'  # FIXME
+    icon = 'kausal-common-indicator'
     menu_label = _('Common indicators')
     # The "Indicators" menu adds the menu item
     add_to_admin_menu = False

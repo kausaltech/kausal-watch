@@ -8,7 +8,7 @@ from wagtail import hooks
 
 import pytest
 
-from admin_site.tabler_icons import STROKE_WIDTH, TABLER_ICONS, get_icon_path
+from admin_site.tabler_icons import COMMON_CORNER, STROKE_WIDTH, TABLER_ICONS, get_icon_path
 
 
 @pytest.fixture(scope='module')
@@ -37,6 +37,14 @@ def test_icon_is_converted_for_wagtail(name: str, fill: str, stroke_width: str |
     assert attributes['fill'] == fill
     assert attributes.get('stroke-width') == stroke_width
     assert not attributes.keys() & {'class', 'width', 'height'}
+
+
+def test_common_icon_has_a_corner_behind_the_plain_icon():
+    plain = render_to_string('wagtailadmin/icons/kausal-indicator.svg')
+    common = render_to_string('wagtailadmin/icons/kausal-common-indicator.svg')
+    shapes = re.findall(r'<path [^>]*>', plain)
+    assert shapes
+    assert re.findall(r'<path [^>]*>', common) == [*shapes, COMMON_CORNER]
 
 
 def test_other_icons_come_from_the_template_directories():

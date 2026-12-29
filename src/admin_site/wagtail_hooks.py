@@ -72,7 +72,7 @@ class CommonCategoryMenuItem(MenuItem):
         self.base_url = reverse('wagtailsnippets_actions_commoncategory:list')
         url = f'{self.base_url}?common_category_type={common_category_type.id}'
         label = common_category_type.name
-        super().__init__(label, url, icon_name='kausal-category', **kwargs)
+        super().__init__(label, url, icon_name='kausal-common-category', **kwargs)
 
     def is_active(self, request):
         _path, _ = self.url.split('?', maxsplit=1)
@@ -96,7 +96,7 @@ def register_common_category_menu():
     return SubmenuMenuItem(
         _('Common categories'),
         common_category_menu,
-        icon_name='kausal-category',
+        icon_name='kausal-common-category',
         order=40,
     )
 
@@ -360,6 +360,7 @@ def register_icons(icons):
         'kausal-category',
         'kausal-causal-chain',
         'kausal-common-category',
+        'kausal-common-indicator',
         'kausal-comparison',
         'kausal-contact',
         'kausal-continuous',
@@ -382,6 +383,7 @@ def register_icons(icons):
         'kausal-plan',
         'kausal-pledge',
         'kausal-progress',
+        'kausal-quantity',
         'kausal-section',
         'kausal-site-settings',
         'kausal-spreadsheet',

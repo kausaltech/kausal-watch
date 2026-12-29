@@ -22,6 +22,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
 # Our name for the icon -> Tabler's name, as in https://tabler.io/icons. Prefix the name with `filled/` for a filled icon.
+# The prefix `common/` draws a corner behind an outline icon. It's for things that are shared between plans.
 TABLER_ICONS = {
     # Wagtail's icons
     'arrow-down': 'chevron-down',
@@ -162,7 +163,8 @@ TABLER_ICONS = {
     'kausal-cards': 'layout-cards',
     'kausal-category': 'category',
     'kausal-causal-chain': 'route',
-    'kausal-common-category': 'versions',
+    'kausal-common-category': 'common/category',
+    'kausal-common-indicator': 'common/gauge',
     'kausal-comparison': 'arrows-diff',
     'kausal-contact': 'address-book',
     'kausal-continuous': 'infinity',
@@ -185,6 +187,7 @@ TABLER_ICONS = {
     'kausal-plan': 'clipboard-list',
     'kausal-pledge': 'heart-handshake',
     'kausal-progress': 'progress',
+    'kausal-quantity': 'scale',
     'kausal-section': 'section',
     'kausal-site-settings': 'world-cog',
     'kausal-spreadsheet': 'table',
@@ -204,13 +207,21 @@ VIEW_BOX = '2 2 20 20'
 # Line width of outline icons; Tabler's own is 2. The React views set theirs in `utils/icons.tsx` of the extensions.
 STROKE_WIDTH = '1.5'
 
+# The icon with the prefix `common/` is smaller, to leave room for the corner at the top left.
+COMMON_PREFIX = 'common/'
+COMMON_SCALE = 0.78
+COMMON_OFFSET = 5.1
+COMMON_CORNER = '<path d="M3 15v-10a2 2 0 0 1 2 -2h10"/>'
+
 _TEMPLATE_NAME = re.compile(r'(?:wagtailadmin|wagtail_localize)/icons/([\w-]+)\.svg')
 _SVG_TAG = re.compile(r'<svg\b[^>]*>')
 _STROKE_WIDTH = re.compile(r'(?<=\sstroke-width=")[^"]*')
+_SVG_CONTENT = re.compile(r'(<svg\b[^>]*>)(.*)(</svg>)', re.DOTALL)
 _UNWANTED_ATTRIBUTES = re.compile(r'\s(?:xmlns|class|width|height|viewBox)="[^"]*"')
 
 
 def get_icon_path(tabler_name: str) -> Path:
+    tabler_name = tabler_name.removeprefix(COMMON_PREFIX)
     if '/' not in tabler_name:
         tabler_name = f'outline/{tabler_name}'
     return Path(settings.TABLER_ICONS_DIR) / f'{tabler_name}.svg'
@@ -234,6 +245,14 @@ def convert_icon(name: str, svg: str) -> str:
     return _SVG_TAG.sub(convert_tag, svg, count=1)
 
 
+def add_common_corner(svg: str) -> str:
+    """Shrink the icon and draw a corner behind it, like in the usual icon for copying."""
+    # Scaling makes the lines thinner, too
+    stroke_width = round(float(STROKE_WIDTH) / COMMON_SCALE, 2)
+    group = f'<g transform="translate({COMMON_OFFSET} {COMMON_OFFSET}) scale({COMMON_SCALE})" stroke-width="{stroke_width}">'
+    return _SVG_CONTENT.sub(rf'\1{group}\2</g>{COMMON_CORNER}\3', svg, count=1)
+
+
 class Loader(BaseLoader):
     """Template loader for the icons in `TABLER_ICONS`."""
 
@@ -251,4 +270,8 @@ class Loader(BaseLoader):
             svg = Path(origin.name).read_text(encoding='utf-8')
         except FileNotFoundError as e:
             raise TemplateDoesNotExist(origin) from e
-        return convert_icon(Path(origin.template_name).stem, svg)
+        name = Path(origin.template_name).stem
+        svg = convert_icon(name, svg)
+        if TABLER_ICONS[name].startswith(COMMON_PREFIX):
+            svg = add_common_corner(svg)
+        return svg
