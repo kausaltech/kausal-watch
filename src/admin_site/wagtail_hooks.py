@@ -12,6 +12,7 @@ from wagtail import hooks
 from wagtail.admin.menu import DismissibleMenuItem, Menu, MenuItem, SubmenuMenuItem
 from wagtail.admin.ui.components import Component
 
+from kausal_common.datasets.wagtail_hooks import DataSourceViewSet
 from kausal_common.users import user_or_bust
 
 from aplans.context_vars import get_admin_cache
@@ -271,6 +272,35 @@ def remove_settings_menu_items(request, items: list[MenuItem]):
     remove_menu_items(items, item_classes_to_remove, names_to_remove)
 
 
+def set_view_icons():
+    """Replace the icons in the headings of pages that aren't defined in this repository."""
+    from wagtail.admin.views.workflows import CreateTask, DisableTask, EditTask, TaskIndex
+
+    from wagtail_localize.locales.views import LocaleViewSet
+
+    # `DataSourceViewSet` is shared with Kausal Paths. Its menu item gets the icon from here, too.
+    DataSourceViewSet.icon = 'kausal-dataset'
+    LocaleViewSet.icon = 'wagtail-localize-language'
+    for view in (TaskIndex, CreateTask, EditTask, DisableTask):
+        view.header_icon = 'kausal-workflow-task'
+
+
+# The views get their icons when Wagtail builds the URLs, which is after it has imported this module.
+set_view_icons()
+
+
+@hooks.register('construct_settings_menu')
+def set_settings_menu_icons(request, items: list[MenuItem]):
+    """Give Wagtail's menu items the same icons as `set_view_icons` gives to their pages."""
+    # Find the items by URL, as some of them get their name from the translated label.
+    icons = {
+        reverse('wagtailadmin_workflows:task_index'): 'kausal-workflow-task',
+        reverse('wagtaillocales:index'): 'wagtail-localize-language',
+    }
+    for item in items:
+        item.icon_name = icons.get(item.url, item.icon_name)
+
+
 @hooks.register('construct_main_menu')
 def remove_main_menu_items(request, items: list[MenuItem]):
     from wagtail.snippets.wagtail_hooks import (
@@ -329,6 +359,7 @@ def register_icons(icons):
         'kausal-cards',
         'kausal-category',
         'kausal-causal-chain',
+        'kausal-common-category',
         'kausal-comparison',
         'kausal-contact',
         'kausal-continuous',
@@ -336,6 +367,7 @@ def register_icons(icons):
         'kausal-dependencies',
         'kausal-description',
         'kausal-dimension',
+        'kausal-features',
         'kausal-form-field',
         'kausal-hero',
         'kausal-identifier',
@@ -351,13 +383,16 @@ def register_icons(icons):
         'kausal-pledge',
         'kausal-progress',
         'kausal-section',
+        'kausal-site-settings',
         'kausal-spreadsheet',
         'kausal-status',
         'kausal-target',
+        'kausal-tasks',
         'kausal-tree',
         'kausal-tree-map',
         'kausal-trend',
         'kausal-unit',
+        'kausal-workflow-task',
         # These have a `fontawesome-` prefix because they used to come from Font Awesome.
         # It would be tempting to use `fa-` instead of `fontawesome-`, but the modeladmin package checks in
         # `ModelAdminMenuItem` and `GroupMenuItem` for this hard-coded prefix, and if it's there, it uses

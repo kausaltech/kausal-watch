@@ -592,7 +592,7 @@ class CommonCategoryTypeEditView(PanelFormMixin, WatchEditView[CommonCategoryTyp
 class CommonCategoryTypeViewSet(WatchViewSet[CommonCategoryType]):
     model = CommonCategoryType
     list_per_page = 100
-    icon = 'kausal-category'
+    icon = 'kausal-common-category'
     menu_label = _('Common category types')
     menu_order = 1101
     add_to_settings_menu = True

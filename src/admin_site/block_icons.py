@@ -52,7 +52,7 @@ FIELD_ICONS = {
     'schedule_continuous': 'kausal-continuous',
     'start_date': 'date',
     'status': 'kausal-status',
-    'tasks': 'tasks',
+    'tasks': 'kausal-tasks',
     'unit': 'kausal-unit',
     'updated_at': 'time',
     'value': 'decimal',

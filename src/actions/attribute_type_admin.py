@@ -528,6 +528,12 @@ def get_attribute_types_index_url(content_type: ContentType) -> str:
     return f'{url}?content_type={content_type.pk}'
 
 
+def get_attribute_type_icon(content_type: ContentType | None) -> str:
+    if content_type is not None and content_type.model == 'action':
+        return 'kausal-form-field'
+    return 'kausal-attribute'
+
+
 def with_content_type(request: HttpRequest, url: str | None) -> str | None:
     if url is None or '?' in url:
         return url
@@ -546,13 +552,15 @@ def scope_breadcrumbs_to_content_type(
 
 
 class AttributeTypeMenuItem(MenuItem):
-    def __init__(self, content_type, **kwargs):
+    def __init__(self, content_type: ContentType, **kwargs):
         self.content_type = content_type
         self.base_url = reverse('wagtailsnippets_actions_attributetype:list')
         url = f'{self.base_url}?content_type={content_type.id}'
-        model_name = capfirst(content_type.model_class()._meta.verbose_name)
+        model = content_type.model_class()
+        assert model is not None
+        model_name = capfirst(model._meta.verbose_name)
         label = _('Fields (%(model)s)') % {'model': model_name}
-        super().__init__(label, url, **kwargs)
+        super().__init__(label, url, icon_name=get_attribute_type_icon(content_type), **kwargs)
 
     def is_active(self, request):
         content_type = request.GET.get('content_type')
@@ -566,13 +574,13 @@ def add_attribute_types_to_settings_menu(request, items: list):
     if user.is_general_admin_for_plan(plan):
         action_ct = ContentType.objects.get_for_model(Action)
         category_ct = ContentType.objects.get_for_model(Category)
-        items.append(AttributeTypeMenuItem(action_ct, icon_name='kausal-attribute'))
-        items.append(AttributeTypeMenuItem(category_ct, icon_name='kausal-attribute'))
+        items.append(AttributeTypeMenuItem(action_ct))
+        items.append(AttributeTypeMenuItem(category_ct))
 
         # Only show pledge attribute types if community engagement is enabled
         if plan.features.enable_community_engagement:
             pledge_ct = ContentType.objects.get_for_model(Pledge)
-            items.append(AttributeTypeMenuItem(pledge_ct, icon_name='kausal-attribute'))
+            items.append(AttributeTypeMenuItem(pledge_ct))
 
 
 class AttributeTypeForm(AplansAdminModelForm[AttributeType]):
@@ -686,6 +694,9 @@ def get_attribute_type_panel(request: HttpRequest, instance: AttributeType) -> A
 
 
 class AttributeTypeIndexView(WatchIndexView[AttributeType]):
+    def get_header_icon(self):
+        return get_attribute_type_icon(get_object_content_type_from_request(self.request))
+
     # The menu links to one object type's fields. Scoping the queryset instead of filtering keeps reordering available.
     def get_base_queryset(self):
         qs = super().get_base_queryset()
@@ -729,6 +740,9 @@ class AttributeTypeIndexView(WatchIndexView[AttributeType]):
 
 
 class AttributeTypeCreateView(PanelFormMixin, WatchCreateView[AttributeType]):
+    def get_header_icon(self):
+        return get_attribute_type_icon(get_object_content_type_from_request(self.request))
+
     def get_panel(self):
         content_type = get_object_content_type_from_request(self.request)
         if content_type is None:
@@ -781,6 +795,9 @@ class AttributeTypeCreateView(PanelFormMixin, WatchCreateView[AttributeType]):
 
 
 class AttributeTypeEditView(PanelFormMixin, WatchEditView[AttributeType]):
+    def get_header_icon(self):
+        return get_attribute_type_icon(self.object.object_content_type)
+
     def get_panel(self):
         return get_attribute_type_panel(self.request, self.object)
 
@@ -813,6 +830,9 @@ class AttributeTypeEditView(PanelFormMixin, WatchEditView[AttributeType]):
 
 
 class AttributeTypeDeleteView(WatchDeleteView[AttributeType]):
+    def get_header_icon(self):
+        return get_attribute_type_icon(self.object.object_content_type)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['usage_info'] = _get_attribute_type_usage(self.object)

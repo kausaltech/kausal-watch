@@ -723,7 +723,7 @@ class PlanEditView(
 
 class PlanFeaturesViewSet(WatchViewSet[PlanFeatures]):
     model = PlanFeatures
-    icon = 'tasks'
+    icon = 'kausal-features'
     menu_label = _('Plan features')
     menu_order = 501
 
