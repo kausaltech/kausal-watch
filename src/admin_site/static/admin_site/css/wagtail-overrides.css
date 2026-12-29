@@ -115,11 +115,11 @@ a.button.page404__button:hover {
 }
 
 .w-tabs__tab {
-  color: var(--w-color-grey-600);
+  color: var(--kausal-color-text-secondary);
 }
 
 .w-field__help .help {
-  color: var(--w-color-grey-600);
+  color: var(--kausal-color-text-secondary);
 }
 
 /* Modeladmin fixes */

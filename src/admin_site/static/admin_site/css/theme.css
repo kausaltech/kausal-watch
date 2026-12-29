@@ -28,8 +28,12 @@
 
   /* Kausal's own variables, for colors that Wagtail has no variable for */
   --kausal-color-ink: #1a1817; /* our black */
+  --kausal-color-grey-95: #232120; /* between Wagtail's darkest steps */
+  --kausal-color-grey-85: #3b3734;
   --kausal-color-heading: var(--kausal-color-ink);
   --kausal-color-heading-icon: var(--w-color-grey-600);
+  --kausal-color-text-secondary: var(--w-color-grey-600);
+  --kausal-color-visibility-label: var(--w-color-grey-800);
   --kausal-color-status-live-bg: #fef08a;
   --kausal-color-status-live-text: #854d0e;
   --kausal-color-status-scheduled-bg: #d8b4fe;
@@ -40,43 +44,77 @@
   --kausal-color-sidebar-separator: rgb(255 255 255 / 0.15);
   --kausal-color-dropdown-shadow: rgba(0, 0, 0, 0.05);
 
-  &.w-theme-dark {
-    --w-color-text-link-default: #c0f5d2;
-    --w-color-secondary-100: #c0f5d2;
-    --w-color-critical-200: #e37d7d;
-  }
-
   /*
-   * The values above apply to the dark theme, too, so set these back to Wagtail's own values for it. The login
-   * background is an exception: Wagtail has none for the dark theme.
+   * The dark theme. The variables set above need values here, too, as they would otherwise override Wagtail's own dark
+   * values. The second block is for users whose theme follows their operating system; keep the two the same.
    */
   &.w-theme-dark {
     --w-login-fullscreen-background: var(--w-color-grey-800);
-    --kausal-color-heading: var(--w-color-text-label);
-    --kausal-color-heading-icon: var(--w-color-text-label);
-    --w-color-text-meta: var(--w-color-grey-150);
+    --w-color-secondary-100: #c0f5d2;
+    --w-color-critical-200: #e37d7d;
+
+    /* Surfaces are lighter the closer they are to the user: page, headers and panels, menus, tooltips */
+    --w-color-surface-page: var(--kausal-color-ink);
+    --w-color-surface-field: var(--kausal-color-ink);
+    --w-color-surface-field-inactive: var(--kausal-color-grey-95);
+    --w-color-surface-header: var(--kausal-color-grey-95);
+    --w-color-surface-dashboard-panel: var(--kausal-color-grey-95);
+    --w-color-surface-status-label: var(--kausal-color-grey-95);
+    --w-color-surface-button-outline-hover: var(--w-color-grey-800);
+    --w-color-surface-button-critical-hover: var(--w-color-grey-800);
+    --w-color-surface-button-inactive: var(--w-color-grey-600);
+    --w-color-surface-menu-item-active: var(--kausal-color-grey-85);
+    --w-color-surface-tooltip: var(--w-color-grey-700);
+
+    --w-color-border-furniture: var(--w-color-grey-700);
+    --w-color-border-field-inactive: var(--w-color-grey-700);
+    /* The darkest grey with enough contrast for the edges of fields and buttons (3:1) */
+    --w-color-border-field-default: var(--w-color-grey-500);
+    --w-color-border-button-small-outline-default: var(--w-color-grey-500);
+
+    --w-color-text-label: var(--w-color-grey-50);
+    --w-color-text-meta: var(--w-color-grey-200);
     --w-color-text-placeholder: var(--w-color-grey-200);
 
-    /* Wagtail's dark theme has a mid-grey here */
-    & .login {
-      --w-color-surface-page: var(--kausal-color-ink);
-      --w-color-surface-field: var(--kausal-color-ink);
-    }
+    --kausal-color-heading: var(--w-color-text-label);
+    --kausal-color-heading-icon: var(--w-color-text-meta);
+    --kausal-color-text-secondary: var(--w-color-text-meta);
+    --kausal-color-visibility-label: var(--w-color-text-label);
   }
 
   @media (prefers-color-scheme: dark) {
     &.w-theme-system {
       --w-login-fullscreen-background: var(--w-color-grey-800);
-      --kausal-color-heading: var(--w-color-text-label);
-      --kausal-color-heading-icon: var(--w-color-text-label);
-      --w-color-text-meta: var(--w-color-grey-150);
+      --w-color-secondary-100: #c0f5d2;
+      --w-color-critical-200: #e37d7d;
+
+      /* Surfaces are lighter the closer they are to the user: page, headers and panels, menus, tooltips */
+      --w-color-surface-page: var(--kausal-color-ink);
+      --w-color-surface-field: var(--kausal-color-ink);
+      --w-color-surface-field-inactive: var(--kausal-color-grey-95);
+      --w-color-surface-header: var(--kausal-color-grey-95);
+      --w-color-surface-dashboard-panel: var(--kausal-color-grey-95);
+      --w-color-surface-status-label: var(--kausal-color-grey-95);
+      --w-color-surface-button-outline-hover: var(--w-color-grey-800);
+      --w-color-surface-button-critical-hover: var(--w-color-grey-800);
+      --w-color-surface-button-inactive: var(--w-color-grey-600);
+      --w-color-surface-menu-item-active: var(--kausal-color-grey-85);
+      --w-color-surface-tooltip: var(--w-color-grey-700);
+
+      --w-color-border-furniture: var(--w-color-grey-700);
+      --w-color-border-field-inactive: var(--w-color-grey-700);
+      /* The darkest grey with enough contrast for the edges of fields and buttons (3:1) */
+      --w-color-border-field-default: var(--w-color-grey-500);
+      --w-color-border-button-small-outline-default: var(--w-color-grey-500);
+
+      --w-color-text-label: var(--w-color-grey-50);
+      --w-color-text-meta: var(--w-color-grey-200);
       --w-color-text-placeholder: var(--w-color-grey-200);
 
-      /* Wagtail's dark theme has a mid-grey here */
-      & .login {
-        --w-color-surface-page: var(--kausal-color-ink);
-        --w-color-surface-field: var(--kausal-color-ink);
-      }
+      --kausal-color-heading: var(--w-color-text-label);
+      --kausal-color-heading-icon: var(--w-color-text-meta);
+      --kausal-color-text-secondary: var(--w-color-text-meta);
+      --kausal-color-visibility-label: var(--w-color-text-label);
     }
   }
 }

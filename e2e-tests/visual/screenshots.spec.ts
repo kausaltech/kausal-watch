@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 // Created by seed.py
 const EMAIL = 'admin@visual.test';
+const DARK_THEME_EMAIL = 'dark@visual.test';
 const PASSWORD = 'visual-test-password';
 
 async function takeScreenshot(page: Page, name: string) {
@@ -10,9 +11,9 @@ async function takeScreenshot(page: Page, name: string) {
   await expect(page).toHaveScreenshot(`${name}.png`);
 }
 
-async function signIn(page: Page) {
+async function signIn(page: Page, email = EMAIL) {
   await page.goto('/admin/login/');
-  await page.getByLabel('Email address').fill(EMAIL);
+  await page.getByLabel('Email address').fill(email);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.getByLabel('Password').fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
@@ -93,5 +94,30 @@ test.describe('Signed in', () => {
     await page.goto('/admin/nonexistent/');
     await expect(page.getByRole('heading', { name: 'The requested page could not be found.' })).toBeVisible();
     await takeScreenshot(page, 'not-found');
+  });
+});
+
+test.describe('Signed in with the dark theme', () => {
+  test.beforeEach(async ({ page }) => {
+    await signIn(page, DARK_THEME_EMAIL);
+  });
+
+  test('Action form', async ({ page }) => {
+    await page.goto('/admin/actions/action/');
+    await page.getByRole('link', { name: 'Extend the cycling network' }).click();
+    await expect(page.getByRole('tab', { name: 'Basic information' })).toBeVisible();
+    await takeScreenshot(page, 'action-form-dark');
+  });
+
+  test('Action table view', async ({ page }) => {
+    await page.goto('/admin/actions/action-grid/');
+    await expect(page.getByRole('gridcell', { name: 'Restore wetlands' }).first()).toBeVisible();
+    await takeScreenshot(page, 'action-table-view-dark');
+  });
+
+  test('Plan list', async ({ page }) => {
+    await page.goto('/admin/actions/plan/');
+    await expect(page.getByRole('link', { name: 'Scheduled Plan' }).first()).toBeVisible();
+    await takeScreenshot(page, 'plan-list-dark');
   });
 });

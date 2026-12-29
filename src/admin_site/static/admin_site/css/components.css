@@ -84,7 +84,7 @@
 }
 
 .w-panel span.field-visibility-label.w-status--primary {
-  color: var(--w-color-grey-800);
+  color: var(--kausal-color-visibility-label);
 }
 
 section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
@@ -100,7 +100,7 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   background-color: inherit;
   padding-left: 0;
   span.field-visibility-label.w-status--primary {
-    color: var(--w-color-grey-800);
+    color: var(--kausal-color-visibility-label);
     font-size: 0.8rem;
     font-weight: bold;
   }
@@ -523,4 +523,15 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 body .ag-theme-alpine,
 body .ag-theme-alpine-dark {
   --ag-font-family: var(--w-font-sans);
+}
+
+body .ag-theme-alpine-dark {
+  --ag-background-color: var(--w-color-surface-page);
+  --ag-foreground-color: var(--w-color-text-label);
+  --ag-border-color: var(--w-color-border-furniture);
+  --ag-secondary-border-color: var(--w-color-border-furniture);
+  --ag-header-background-color: var(--w-color-surface-header);
+  --ag-odd-row-background-color: var(--w-color-surface-header);
+  --ag-control-panel-background-color: var(--w-color-surface-header);
+  --ag-tooltip-background-color: var(--w-color-surface-tooltip);
 }

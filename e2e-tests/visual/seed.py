@@ -11,11 +11,16 @@ from __future__ import annotations
 import datetime
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import django
 
+if TYPE_CHECKING:
+    from people.models import Person
+
 DATABASE_NAME = 'watch_visual'
 EMAIL = 'admin@visual.test'
+DARK_THEME_EMAIL = 'dark@visual.test'
 PASSWORD = 'visual-test-password'  # noqa: S105
 TIMESTAMP = datetime.datetime(2024, 1, 15, 12, 0, tzinfo=datetime.UTC)
 
@@ -24,6 +29,8 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'aplans.settings')
 
 
 def seed() -> None:
+    from wagtail.users.models import UserProfile
+
     from actions.models import Action, ActionTask, Plan
     from actions.tests.factories import (
         ActionContactFactory,
@@ -68,15 +75,21 @@ def seed() -> None:
         published_at=datetime.datetime(2099, 1, 1, tzinfo=datetime.UTC),
     )
 
-    person = PersonFactory.create(
-        first_name='Alex', last_name='Admin', email=EMAIL, organization=city, general_admin_plans=[plan]
-    )
-    user = person.user
-    assert user is not None
-    user.is_superuser = True
-    user.set_password(PASSWORD)
-    user.selected_admin_plan = plan
-    user.save()
+    def create_admin(first_name: str, email: str) -> Person:
+        person = PersonFactory.create(
+            first_name=first_name, last_name='Admin', email=email, organization=city, general_admin_plans=[plan]
+        )
+        user = person.user
+        assert user is not None
+        user.is_superuser = True
+        user.set_password(PASSWORD)
+        user.selected_admin_plan = plan
+        user.save()
+        return person
+
+    person = create_admin('Alex', EMAIL)
+    dark_theme_person = create_admin('Robin', DARK_THEME_EMAIL)
+    UserProfile.objects.filter(user=dark_theme_person.user).update(theme=UserProfile.AdminColorThemes.DARK)
     colleague = PersonFactory.create(first_name='Kim', last_name='Contact', email='kim@visual.test', organization=departments[0])
 
     statuses = [
