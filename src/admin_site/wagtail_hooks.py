@@ -18,6 +18,7 @@ from kausal_common.users import user_or_bust
 from aplans.context_vars import get_admin_cache
 
 from actions.models import CommonCategoryType
+from admin_site.menu import SEPARATED_MENU_ITEM_CLASS
 from admin_site.viewsets import PlanAwareSnippetDeleteBulkAction
 
 if TYPE_CHECKING:
@@ -130,7 +131,7 @@ class ReportMenu(Menu):
                     reverse('wagtailsnippets_reports_reporttype:list'),
                     icon_name='kausal-report-template',
                     # Set it apart from the menu items of the templates above it, if there are any
-                    classname='sidebar-menu-item__link--separated' if items else '',
+                    classname=SEPARATED_MENU_ITEM_CLASS if items else '',
                 )
             )
         return items

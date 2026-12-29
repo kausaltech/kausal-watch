@@ -392,7 +392,7 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   color: var(--w-color-text-context);
 }
 
-/* A faint line above a sidebar menu item that starts a new group, e.g. "Report templates" in the Reports menu */
+/* A faint line above a sidebar menu item that starts a new group (see GroupedMenu in admin_site/menu.py) */
 .sidebar-menu-item__link--separated {
   margin-top: 0.5rem;
   border-top: 1px solid var(--kausal-color-sidebar-separator);

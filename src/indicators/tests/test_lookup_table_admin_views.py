@@ -10,6 +10,7 @@ from wagtail.models import ModelLogEntry
 import pytest
 
 from actions.tests.factories import PlanFactory
+from admin_site.menu import SEPARATED_MENU_ITEM_CLASS
 from admin_site.tests.factories import ClientPlanFactory
 from admin_site.tests.utils import submenu_links
 from indicators.models import Dimension, PlanDimension, Quantity, Unit
@@ -21,6 +22,7 @@ from indicators.tests.factories import (
     QuantityFactory,
     UnitFactory,
 )
+from indicators.wagtail_admin import IndicatorGroup
 
 pytestmark = pytest.mark.django_db
 
@@ -64,6 +66,13 @@ def test_indicator_menu_links_lookup_tables(admin_client):
         ('Units', UNITS_PATH),
         ('Quantities', QUANTITIES_PATH),
     ]
+
+
+def test_indicator_menu_sets_the_lookup_tables_apart(admin_client):
+    request = admin_client.get('/admin/account/').wsgi_request
+    submenu = IndicatorGroup().get_menu_item().render_component(request)
+    separated = [str(item.label) for item in submenu.menu_items if SEPARATED_MENU_ITEM_CLASS in item.classname]
+    assert separated == ['Indicator dimensions']
 
 
 def test_contact_person_has_no_lookup_table_access(client, action_contact_person_user, own_dimension):

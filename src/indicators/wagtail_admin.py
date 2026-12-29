@@ -56,6 +56,7 @@ from aplans.wagtail_utils import _get_category_fields
 from actions.category_admin import InitialPlanFormMixin, PanelFormMixin
 from actions.models.plan import Plan
 from admin_site.field_customization import register_customizable_fields
+from admin_site.menu import GroupedMenu
 from admin_site.utils import admin_req
 from admin_site.viewsets import (
     InstancePermissionCheckedMixin,
@@ -91,6 +92,7 @@ if TYPE_CHECKING:
 
     from django.forms import ModelChoiceField
     from django.http import HttpRequest
+    from wagtail.admin.menu import SubmenuMenuItem
     from wagtail.admin.panels.base import Panel
 
     from users.models import User
@@ -1425,6 +1427,13 @@ class IndicatorGroup(SnippetViewSetGroup):
     menu_icon = 'kausal-indicator'
     menu_order = 20
     items = (IndicatorViewSet, CommonIndicatorViewSet, DimensionViewSet, UnitViewSet, QuantityViewSet)
+
+    def get_menu_item(self, order: int | None = None) -> SubmenuMenuItem:
+        menu_item = cast('SubmenuMenuItem', super().get_menu_item(order))
+        items = menu_item.menu.registered_menu_items
+        # Set the indicators apart from the things that are used to describe them
+        menu_item.menu = GroupedMenu([items[:2], items[2:]])
+        return menu_item
 
 
 register_snippet(IndicatorGroup)
