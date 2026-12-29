@@ -343,6 +343,7 @@ def register_icons(icons):
         'kausal-level',
         'kausal-map',
         'kausal-merge',
+        'kausal-notification-settings',
         'kausal-organization',
         'kausal-outcome',
         'kausal-phase',

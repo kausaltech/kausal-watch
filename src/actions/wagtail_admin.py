@@ -843,7 +843,7 @@ class NotificationSettingsForm(WatchAdminModelForm[NotificationSettings]):
 
 class NotificationSettingsViewSet(WatchViewSet[NotificationSettings]):
     model = NotificationSettings
-    icon = 'fontawesome-bell'
+    icon = 'kausal-notification-settings'
     menu_label = _('Plan notification settings')
     menu_order = 503
 

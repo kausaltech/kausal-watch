@@ -146,7 +146,7 @@ TABLER_ICONS = {
     'wagtail-localize-language': 'language',
     # Our own
     'fontawesome-bars-progress': 'layout-list',
-    'fontawesome-bell': 'filled/bell',
+    'fontawesome-bell': 'bell',
     'fontawesome-bell-regular': 'bell',
     'fontawesome-chart-area': 'chart-area',
     'fontawesome-chart-line': 'chart-line',
@@ -176,6 +176,7 @@ TABLER_ICONS = {
     'kausal-level': 'stack-2',
     'kausal-map': 'map-2',
     'kausal-merge': 'git-merge',
+    'kausal-notification-settings': 'bell-cog',
     'kausal-organization': 'sitemap',
     'kausal-outcome': 'chart-dots-3',
     'kausal-phase': 'timeline',
