@@ -102,6 +102,12 @@ test.describe('Signed in with the dark theme', () => {
     await signIn(page, DARK_THEME_EMAIL);
   });
 
+  test('Action list', async ({ page }) => {
+    await page.goto('/admin/actions/action/');
+    await expect(page.getByRole('link', { name: 'Restore wetlands' })).toBeVisible();
+    await takeScreenshot(page, 'action-list-dark');
+  });
+
   test('Action form', async ({ page }) => {
     await page.goto('/admin/actions/action/');
     await page.getByRole('link', { name: 'Extend the cycling network' }).click();
