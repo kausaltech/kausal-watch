@@ -275,6 +275,10 @@ def remove_settings_menu_items(request, items: list[MenuItem]):
 def set_view_icons():
     """Replace the icons in the headings of pages that aren't defined in this repository."""
     from wagtail.admin.views.workflows import CreateTask, DisableTask, EditTask, TaskIndex
+    from wagtail.documents.views.documents import IndexView as DocumentIndexView
+    from wagtail.documents.views.multiple import AddView as DocumentUploadView
+    from wagtail.images.views.images import IndexView as ImageIndexView
+    from wagtail.images.views.multiple import AddView as ImageUploadView
 
     from wagtail_localize.locales.views import LocaleViewSet
 
@@ -283,19 +287,27 @@ def set_view_icons():
     LocaleViewSet.icon = 'wagtail-localize-language'
     for view in (TaskIndex, CreateTask, EditTask, DisableTask):
         view.header_icon = 'kausal-workflow-task'
+    # The pages of a single image or document keep the icon of a single one
+    for view in (ImageIndexView, ImageUploadView):
+        view.header_icon = 'kausal-image-library'
+    for view in (DocumentIndexView, DocumentUploadView):
+        view.header_icon = 'kausal-document-library'
 
 
 # The views get their icons when Wagtail builds the URLs, which is after it has imported this module.
 set_view_icons()
 
 
+@hooks.register('construct_main_menu')
 @hooks.register('construct_settings_menu')
-def set_settings_menu_icons(request, items: list[MenuItem]):
+def set_menu_icons(request, items: list[MenuItem]):
     """Give Wagtail's menu items the same icons as `set_view_icons` gives to their pages."""
     # Find the items by URL, as some of them get their name from the translated label.
     icons = {
         reverse('wagtailadmin_workflows:task_index'): 'kausal-workflow-task',
         reverse('wagtaillocales:index'): 'wagtail-localize-language',
+        reverse('wagtailimages:index'): 'kausal-image-library',
+        reverse('wagtaildocs:index'): 'kausal-document-library',
     }
     for item in items:
         item.icon_name = icons.get(item.url, item.icon_name)
@@ -369,11 +381,13 @@ def register_icons(icons):
         'kausal-dependencies',
         'kausal-description',
         'kausal-dimension',
+        'kausal-document-library',
         'kausal-features',
         'kausal-field-customization',
         'kausal-form-field',
         'kausal-hero',
         'kausal-identifier',
+        'kausal-image-library',
         'kausal-indicator',
         'kausal-level',
         'kausal-map',
