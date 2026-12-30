@@ -1,0 +1,26 @@
+{% load wagtailadmin_tags i18n %}
+{% comment %}
+    A copy of Wagtail's template that links to our user handbook instead of the Wagtail editor guide. The name and the URL
+    are the same as in the help menu (see `register_video_tutorials_menu_item()`).
+{% endcomment %}
+<div class="w-hidden lg:w-flex w-gap-5 w-pt-4 w-mb-[3.5rem] w-px-[3.75rem] w-border-l w-border-border-furniture">
+    {% avatar user size="large" edit_link=True %}
+    <div>
+        <h2 class="w-label-1 w-mt-0 w-mb-1">{{ user|user_display_name }}</h2>
+        <ul class="w-list-none w-p-0 w-m-0 w-flex w-flex-col w-gap-1">
+            <li>
+                <a class="w-underline w-underline-offset-[3px]"
+                   href="{% url 'wagtailadmin_account' %}">{% trans "Account" %}</a>
+            </li>
+            <li>
+                <a class="w-underline w-underline-offset-[3px] w-flex w-items-center w-gap-1"
+                   href="{% trans 'https://kausal.gitbook.io/watch' %}"
+                   target="_blank"
+                   rel="noreferrer">
+                    {% trans "User handbook" %}
+                    {% icon name="link-external" classname="initial" %}
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

@@ -26,3 +26,14 @@ def test_dashboard_heading_has_version_name_of_plan(client, plan, plan_admin_use
     assert plan.name in heading
     assert ('dashboard-plan-version-name' in heading) == bool(version_name)
     assert version_name in heading
+
+
+def test_dashboard_links_to_user_handbook(client, plan, plan_admin_user):
+    client.force_login(plan_admin_user)
+
+    content = client.get(reverse('wagtailadmin_home')).content.decode()
+
+    summary = content.split('<h1', 1)[1]
+    assert 'href="https://kausal.gitbook.io/watch"' in summary
+    assert 'User handbook' in summary
+    assert 'guide.wagtail.org' not in summary
