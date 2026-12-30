@@ -212,6 +212,8 @@ VIEW_BOX = '2 2 20 20'
 
 # Line width of outline icons; Tabler's own is 2. The React views set theirs in `utils/icons.tsx` of the extensions.
 STROKE_WIDTH = '1.25'
+# With thin lines the dots become tiny rings, which are easy to miss although they open an important menu
+STROKE_WIDTH_OVERRIDES = {'dots-horizontal': '2.5'}
 
 # The icon with the prefix `common/` is smaller, to leave room for the corner at the top left.
 COMMON_PREFIX = 'common/'
@@ -244,7 +246,7 @@ def convert_icon(name: str, svg: str) -> str:
 
     def convert_tag(match: re.Match[str]) -> str:
         attributes = _UNWANTED_ATTRIBUTES.sub('', match[0].removeprefix('<svg').removesuffix('>'))
-        attributes = _STROKE_WIDTH.sub(STROKE_WIDTH, attributes)
+        attributes = _STROKE_WIDTH.sub(STROKE_WIDTH_OVERRIDES.get(name, STROKE_WIDTH), attributes)
         attributes = ' '.join(attributes.split())
         return f'<svg id="icon-{name}" xmlns="http://www.w3.org/2000/svg" viewBox="{VIEW_BOX}" {attributes}>'
 

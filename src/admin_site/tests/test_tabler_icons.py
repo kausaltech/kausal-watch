@@ -8,7 +8,7 @@ from wagtail import hooks
 
 import pytest
 
-from admin_site.tabler_icons import COMMON_CORNER, STROKE_WIDTH, TABLER_ICONS, get_icon_path
+from admin_site.tabler_icons import COMMON_CORNER, STROKE_WIDTH, STROKE_WIDTH_OVERRIDES, TABLER_ICONS, get_icon_path
 
 
 @pytest.fixture(scope='module')
@@ -26,7 +26,14 @@ def test_icon_is_registered_and_exists_in_tabler(name: str, registered_icons: se
     assert get_icon_path(TABLER_ICONS[name]).is_file()
 
 
-@pytest.mark.parametrize(('name', 'fill', 'stroke_width'), [('bin', 'none', STROKE_WIDTH), ('success', 'currentColor', None)])
+@pytest.mark.parametrize(
+    ('name', 'fill', 'stroke_width'),
+    [
+        ('bin', 'none', STROKE_WIDTH),
+        ('dots-horizontal', 'none', STROKE_WIDTH_OVERRIDES['dots-horizontal']),
+        ('success', 'currentColor', None),
+    ],
+)
 def test_icon_is_converted_for_wagtail(name: str, fill: str, stroke_width: str | None):
     svg = render_to_string(f'wagtailadmin/icons/{name}.svg')
     tag = re.match(r'<svg [^>]*>', svg)

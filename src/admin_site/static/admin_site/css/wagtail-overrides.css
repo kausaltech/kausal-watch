@@ -141,6 +141,15 @@ a.button.page404__button:hover {
   color: var(--kausal-color-text-secondary);
 }
 
+/* Show that the three dots of a list item are a button, also while its menu is open */
+.listing .w-dropdown__toggle--icon {
+  border-radius: 0.25rem;
+}
+
+.listing .w-dropdown__toggle--icon:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color: var(--kausal-color-list-menu-hover);
+}
+
 /* Modeladmin fixes */
 .modeladmin .listing tbody tr ul.actions {
   visibility: hidden;
