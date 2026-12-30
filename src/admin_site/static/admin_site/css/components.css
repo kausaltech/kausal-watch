@@ -160,6 +160,23 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   font-weight: 400;
 }
 
+/* The links next to the heading of the dashboard look like the names in lists */
+.w-dashboard > header li a {
+  color: var(--kausal-color-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--w-color-border-field-default);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.w-dashboard > header li a:hover {
+  text-decoration-color: currentColor;
+}
+
+.w-dashboard > header li .icon {
+  color: var(--kausal-color-heading-icon);
+}
+
 /*
  * The active filters above a list, and their number on the button that opens the filters. Wagtail's are blue. The bar
  * behind them is as light as the badges, so they are a bit darker.
