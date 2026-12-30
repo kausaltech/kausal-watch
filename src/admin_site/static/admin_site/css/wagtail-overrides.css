@@ -87,6 +87,25 @@ h1.w-h1,
   vertical-align: middle;
 }
 
+/* The tasks of a workflow are links in boxes; Wagtail makes the boxes and their text green */
+.listing .workflow-tasks__task {
+  border: 1px solid var(--w-color-border-furniture);
+  border-radius: 0.25rem;
+  height: auto;
+  padding-block: 0.25rem 0.375rem;
+  color: var(--kausal-color-text-secondary);
+}
+
+.listing .workflow-tasks__name {
+  color: var(--kausal-color-heading);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.listing a:is(:hover, :focus-visible) > .workflow-tasks__task {
+  border-color: var(--w-color-border-field-hover);
+}
+
 /* The headings of modals are on a dark background */
 .modal-body .w-header .w-header__title > .w-header__glyph {
   color: inherit;
