@@ -14,9 +14,21 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.mark.parametrize('url_name', ['wagtailadmin_login', 'wagtailadmin_password_reset'])
-def test_signed_out_pages_have_kausal_favicon(client, url_name):
+@pytest.mark.parametrize(
+    ('environment', 'name'),
+    [
+        ('production', 'favicon'),
+        ('staging', 'favicon-staging'),
+        ('development', 'favicon-local'),
+        ('testing', 'favicon-testing'),
+        ('ci', 'favicon'),
+    ],
+)
+def test_signed_out_pages_have_kausal_favicon_of_environment(client, settings, url_name, environment, name):
+    settings.DEPLOYMENT_TYPE = environment
     content = client.get(reverse(url_name)).content.decode()
-    assert 'admin_site/favicon/favicon.svg' in content
+    for extension in ('ico', 'svg'):
+        assert f'admin_site/favicon/{name}.{extension}"' in content
     assert 'wagtailadmin/images/favicon.ico' not in content
 
 

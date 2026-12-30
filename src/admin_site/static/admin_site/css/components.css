@@ -37,6 +37,11 @@
   color: var(--kausal-color-ink);
 }
 
+/* The same blue as in the favicon of this environment */
+.environment-badge--testing {
+  background: #2563eb;
+}
+
 .sidebar--slim .environment-badge {
   padding: 0.125rem 0.25rem;
   font-size: 0.625rem;

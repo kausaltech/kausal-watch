@@ -4,6 +4,7 @@ from typing import TypedDict
 
 from django import template
 from django.conf import settings
+from django.templatetags.static import static
 
 from kausal_common.deployment.types import DeploymentEnvironmentType
 
@@ -24,6 +25,21 @@ ENVIRONMENT_LABELS = {
     DeploymentEnvironmentType.DEV.value: 'Local',
     DeploymentEnvironmentType.CI.value: 'CI',
 }
+
+
+# The same icon with another background color, to tell browser tabs apart
+ENVIRONMENT_FAVICONS = {
+    DeploymentEnvironmentType.STAGING.value: 'favicon-staging',
+    DeploymentEnvironmentType.TESTING.value: 'favicon-testing',
+    DeploymentEnvironmentType.DEV.value: 'favicon-local',
+}
+
+
+@register.simple_tag
+def environment_favicon(extension: str) -> str:
+    """Return the URL of the favicon of this environment."""
+    name = ENVIRONMENT_FAVICONS.get(settings.DEPLOYMENT_TYPE, 'favicon')
+    return static(f'admin_site/favicon/{name}.{extension}')
 
 
 @register.inclusion_tag('admin_site/environment_badge.html')
