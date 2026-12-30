@@ -59,16 +59,15 @@
 }
 
 .active-plan-live {
-  text-transform: uppercase;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .active-plan-live.live {
-  color: var(--w-color-warning-100);
+  color: var(--kausal-color-sidebar-live);
 }
 
 .active-plan-live.scheduled {
-  color: var(--kausal-color-status-scheduled-bg);
+  color: var(--kausal-color-sidebar-scheduled);
 }
 
 .sidebar--slim .active-plan-info {
@@ -121,17 +120,33 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   border: 0 !important;
 }
 
-.w-status--not-live {
-  background-color: var(--w-color-grey-500);
-  color: var(--w-color-white);
+/*
+ * Badges: Wagtail's have capital letters, a border and a striped background. Its texts can start with a small letter,
+ * e.g. "live". The labels of form fields are also badges, but have their own style above.
+ */
+.w-status:not(.field-visibility-label, .w-status--label) {
+  border-color: transparent;
+  border-radius: 0.25rem;
+  background: var(--kausal-color-badge-bg);
+  color: var(--kausal-color-badge-text);
+  font-weight: 500;
+  text-transform: none;
 }
 
-.w-status--live {
+.w-status:not(.field-visibility-label, .w-status--label)::first-letter {
+  text-transform: uppercase;
+}
+
+.w-status.w-status--label {
+  border-radius: 0.25rem;
+}
+
+.w-status.w-status--live.w-status--live {
   background-color: var(--kausal-color-status-live-bg);
   color: var(--kausal-color-status-live-text);
 }
 
-.w-status--scheduled {
+.w-status.w-status--scheduled.w-status--scheduled {
   background-color: var(--kausal-color-status-scheduled-bg);
   color: var(--kausal-color-status-scheduled-text);
 }

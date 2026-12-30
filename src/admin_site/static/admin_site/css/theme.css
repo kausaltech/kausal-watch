@@ -35,10 +35,16 @@
   --kausal-color-heading-icon: var(--w-color-grey-600);
   --kausal-color-text-secondary: var(--w-color-grey-600);
   --kausal-color-visibility-label: var(--w-color-grey-800);
-  --kausal-color-status-live-bg: #fef08a;
-  --kausal-color-status-live-text: #854d0e;
-  --kausal-color-status-scheduled-bg: #d8b4fe;
-  --kausal-color-status-scheduled-text: #6b21a8;
+  /* Badges: a pale background with dark text; in the dark theme, the other way around */
+  --kausal-color-badge-bg: var(--w-color-grey-50);
+  --kausal-color-badge-text: var(--w-color-grey-700);
+  --kausal-color-status-live-bg: #d5efe1;
+  --kausal-color-status-live-text: #0c4f37;
+  --kausal-color-status-scheduled-bg: #fae8c3;
+  --kausal-color-status-scheduled-text: #6b4700;
+  /* The sidebar is dark in both themes */
+  --kausal-color-sidebar-live: #b5ebcf;
+  --kausal-color-sidebar-scheduled: #f8dda6;
   --kausal-color-impersonation-bg: #faa500;
   --kausal-color-impersonation-bg-hover: #fdd074;
   --kausal-color-impersonation-text: #2e1f5e;
@@ -84,6 +90,12 @@
     --kausal-color-text-secondary: var(--w-color-text-meta);
     --kausal-color-visibility-label: var(--w-color-text-label);
     --kausal-color-list-menu-hover: var(--w-color-grey-800);
+    --kausal-color-badge-bg: var(--w-color-grey-700);
+    --kausal-color-badge-text: var(--w-color-grey-50);
+    --kausal-color-status-live-bg: #1b4534;
+    --kausal-color-status-live-text: #b5ebcf;
+    --kausal-color-status-scheduled-bg: #55400f;
+    --kausal-color-status-scheduled-text: #f8dda6;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -120,6 +132,12 @@
       --kausal-color-text-secondary: var(--w-color-text-meta);
       --kausal-color-visibility-label: var(--w-color-text-label);
       --kausal-color-list-menu-hover: var(--w-color-grey-800);
+      --kausal-color-badge-bg: var(--w-color-grey-700);
+      --kausal-color-badge-text: var(--w-color-grey-50);
+      --kausal-color-status-live-bg: #1b4534;
+      --kausal-color-status-live-text: #b5ebcf;
+      --kausal-color-status-scheduled-bg: #55400f;
+      --kausal-color-status-scheduled-text: #f8dda6;
     }
   }
 }
