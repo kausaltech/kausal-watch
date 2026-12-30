@@ -43,7 +43,11 @@ h1.w-h1,
 .w-panel__heading,
 .w-panel--nested .w-panel .w-panel__heading--label,
 .w-field__label,
-.w-drilldown__submenu .w-field__label {
+.w-drilldown__submenu .w-field__label,
+/* The names of filters, and the number of results above the list, also in choosers */
+.w-drilldown .w-drilldown__toggle:not(:hover),
+.w-drilldown .w-drilldown__back:not(:hover),
+h2[role="alert"] {
   color: var(--kausal-color-heading);
 }
 
