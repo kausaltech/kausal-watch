@@ -338,7 +338,7 @@ msgstr "Määrittelemätön"
 
 #: src/actions/action_admin.py
 msgid "Changes to contact persons take effect immediately, without waiting for the draft to be published."
-msgstr ""
+msgstr "Yhteyshenkilöiden muutokset tulevat voimaan heti, eivätkä odota luonnoksen julkaisua."
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
@@ -4108,33 +4108,37 @@ msgid "Moderation task skipped"
 msgstr "Moderointitehtävä ohitettu"
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy
-#| msgid "Has contact persons"
 msgid "Change contact persons"
-msgstr "Yhteyshenkilöt nimetty"
+msgstr "Muuta yhteyshenkilöitä"
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy
-#| msgid "Contact persons"
 msgid "Contact persons changed."
-msgstr "Yhteyshenkilöt"
+msgstr "Yhteyshenkilöitä muutettu."
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy, python-format
-#| msgid "Add %(schema_name)s"
+#, python-format
 msgid "Added: %(names)s"
-msgstr "Lisää: %(schema_name)s"
+msgstr "Lisätty: %(names)s"
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy, python-format
-#| msgid "by %(name)s"
+#, python-format
 msgid "Removed: %(names)s"
-msgstr "Kirjoittanut %(name)s"
+msgstr "Poistettu: %(names)s"
 
 #: src/actions/wagtail_hooks.py
 #, python-format
 msgid "Role changed: %(names)s"
-msgstr ""
+msgstr "Roolia muutettu: %(names)s"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Made primary contact: %(names)s"
+msgstr "Asetettu ensisijaiseksi yhteyshenkilöksi: %(names)s"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "No longer primary contact: %(names)s"
+msgstr "Ei enää ensisijainen yhteyshenkilö: %(names)s"
 
 #: src/admin_site/api.py src/admin_site/login_method.py
 msgid "Invalid email address"

@@ -335,7 +335,7 @@ msgstr "Unspezifiziert"
 
 #: src/actions/action_admin.py
 msgid "Changes to contact persons take effect immediately, without waiting for the draft to be published."
-msgstr ""
+msgstr "Änderungen an den Ansprechpersonen gelten sofort, ohne auf die Veröffentlichung des Entwurfs zu warten."
 
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
@@ -4082,33 +4082,37 @@ msgid "Moderation task skipped"
 msgstr "Moderationsaufgabe übersprungen"
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy
-#| msgid "Has contact persons"
 msgid "Change contact persons"
-msgstr "Hat Ansprechpersonen"
+msgstr "Ansprechpersonen ändern"
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy
-#| msgid "Contact persons"
 msgid "Contact persons changed."
-msgstr "Ansprechpersonen"
+msgstr "Ansprechpersonen geändert."
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy, python-format
-#| msgid "Add %(schema_name)s"
+#, python-format
 msgid "Added: %(names)s"
-msgstr "Füge %(schema_name)s hinzu"
+msgstr "Hinzugefügt: %(names)s"
 
 #: src/actions/wagtail_hooks.py
-#, fuzzy, python-format
-#| msgid "by %(name)s"
+#, python-format
 msgid "Removed: %(names)s"
-msgstr "von %(name)s"
+msgstr "Entfernt: %(names)s"
 
 #: src/actions/wagtail_hooks.py
 #, python-format
 msgid "Role changed: %(names)s"
-msgstr ""
+msgstr "Rolle geändert: %(names)s"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Made primary contact: %(names)s"
+msgstr "Zur Hauptansprechperson gemacht: %(names)s"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "No longer primary contact: %(names)s"
+msgstr "Nicht mehr Hauptansprechperson: %(names)s"
 
 #: src/admin_site/api.py src/admin_site/login_method.py
 msgid "Invalid email address"
