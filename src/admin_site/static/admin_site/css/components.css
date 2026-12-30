@@ -19,6 +19,33 @@
   max-height: 3rem;
 }
 
+/* Shows that this is not production. The sidebar is dark in both themes, so the colors are the same, too. */
+.environment-badge {
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--w-color-grey-600);
+  color: var(--w-color-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.environment-badge--staging {
+  background: var(--kausal-color-sidebar-scheduled);
+  color: var(--kausal-color-ink);
+}
+
+.sidebar--slim .environment-badge {
+  padding: 0.125rem 0.25rem;
+  font-size: 0.625rem;
+}
+
+.sidebar--slim .environment-badge-region {
+  display: none;
+}
+
 .active-plan-info {
   display: flex;
   flex-direction: column;

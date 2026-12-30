@@ -4,6 +4,7 @@ from datetime import timedelta
 
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import strip_tags
 
 import pytest
 
@@ -88,3 +89,28 @@ def test_dashboard_heading_has_status_of_plan(client, plan, plan_admin_user, day
     heading = ' '.join(content.split('<h1', 1)[1].split('</h1>', 1)[0].split())
     assert f'> {label} </span>' in heading
     assert ('plan-status-internal' in heading) == (visibility == 'internal')
+
+
+def _get_environment_badge(client) -> str | None:
+    content = client.get(reverse('wagtailadmin_home')).content.decode()
+    if 'class="environment-badge ' not in content:
+        return None
+    badge = content.split('class="environment-badge ', 1)[1].split('>', 1)[1].split('</div>', 1)[0]
+    return ' '.join(strip_tags(badge).split())
+
+
+@pytest.mark.parametrize(
+    ('environment', 'region', 'expected'),
+    [
+        ('staging', 'de', 'Staging (DE)'),
+        ('staging', None, 'Staging'),
+        ('development', None, 'Local'),
+        ('stagign', None, 'stagign'),
+        ('production', 'de', None),
+    ],
+)
+def test_sidebar_shows_environment_unless_production(client, plan_admin_user, settings, environment, region, expected):
+    settings.DEPLOYMENT_TYPE = environment
+    settings.DEPLOYMENT_REGION = region
+    client.force_login(plan_admin_user)
+    assert _get_environment_badge(client) == expected
