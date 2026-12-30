@@ -152,6 +152,26 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 }
 
 /*
+ * The active filters above a list, and their number on the button that opens the filters. Wagtail's are blue. The bar
+ * behind them is as light as the badges, so they are a bit darker.
+ */
+.w-pill :is(.w-pill__content, .w-pill__remove) {
+  border-color: transparent;
+  background-color: var(--kausal-color-filter-bg);
+  color: var(--kausal-color-heading);
+}
+
+.w-pill :is(.w-pill__content, .w-pill__remove):hover {
+  background-color: var(--kausal-color-filter-bg-hover);
+}
+
+.w-drilldown__count {
+  border-color: var(--kausal-color-filter-count-bg);
+  background-color: var(--kausal-color-filter-count-bg);
+  color: var(--kausal-color-filter-count-text);
+}
+
+/*
  * The names in lists: black text with a thin underline, which stands out less than a list full of green links, in the
  * size of the other columns. Choosers have no links to other pages, so they keep Wagtail's style.
  *

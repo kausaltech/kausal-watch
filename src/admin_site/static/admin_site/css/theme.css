@@ -38,6 +38,10 @@
   /* Badges: a pale background with dark text; in the dark theme, the other way around */
   --kausal-color-badge-bg: var(--w-color-grey-50);
   --kausal-color-badge-text: var(--w-color-grey-700);
+  --kausal-color-filter-bg: var(--w-color-grey-150);
+  --kausal-color-filter-bg-hover: var(--w-color-grey-200);
+  --kausal-color-filter-count-bg: var(--w-color-grey-600);
+  --kausal-color-filter-count-text: var(--w-color-white);
   --kausal-color-status-live-bg: #d5efe1;
   --kausal-color-status-live-text: #0c4f37;
   --kausal-color-status-scheduled-bg: #fae8c3;
@@ -92,6 +96,10 @@
     --kausal-color-list-menu-hover: var(--w-color-grey-800);
     --kausal-color-badge-bg: var(--w-color-grey-700);
     --kausal-color-badge-text: var(--w-color-grey-50);
+    --kausal-color-filter-bg: var(--w-color-grey-700);
+    --kausal-color-filter-bg-hover: var(--w-color-grey-600);
+    --kausal-color-filter-count-bg: var(--w-color-grey-200);
+    --kausal-color-filter-count-text: var(--w-color-grey-800);
     --kausal-color-status-live-bg: #1b4534;
     --kausal-color-status-live-text: #b5ebcf;
     --kausal-color-status-scheduled-bg: #55400f;
@@ -134,6 +142,10 @@
       --kausal-color-list-menu-hover: var(--w-color-grey-800);
       --kausal-color-badge-bg: var(--w-color-grey-700);
       --kausal-color-badge-text: var(--w-color-grey-50);
+      --kausal-color-filter-bg: var(--w-color-grey-700);
+      --kausal-color-filter-bg-hover: var(--w-color-grey-600);
+      --kausal-color-filter-count-bg: var(--w-color-grey-200);
+      --kausal-color-filter-count-text: var(--w-color-grey-800);
       --kausal-color-status-live-bg: #1b4534;
       --kausal-color-status-live-text: #b5ebcf;
       --kausal-color-status-scheduled-bg: #55400f;
