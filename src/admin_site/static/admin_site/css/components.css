@@ -151,6 +151,15 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   color: var(--kausal-color-status-scheduled-text);
 }
 
+/* The name of the plan's version under the plan's name on the dashboard */
+.dashboard-plan-version-name {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--kausal-color-text-secondary);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
 /*
  * The active filters above a list, and their number on the button that opens the filters. Wagtail's are blue. The bar
  * behind them is as light as the badges, so they are a bit darker.

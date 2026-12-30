@@ -1,4 +1,9 @@
 {% extends "wagtailadmin/home.html" %}
 {% load i18n %}
 
-{% block branding_welcome %}{{ active_plan.name }}{% endblock %}
+{% block branding_welcome %}
+    {{ active_plan.name_i18n }}
+    {% with version_name=active_plan.version_name_i18n %}
+        {% if version_name %}<span class="dashboard-plan-version-name">{{ version_name }}</span>{% endif %}
+    {% endwith %}
+{% endblock %}
