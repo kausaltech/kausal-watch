@@ -367,6 +367,10 @@ msgstr ""
 msgid "Unspecified"
 msgstr "Απροσδιόριστο"
 
+#: src/actions/action_admin.py
+msgid "Changes to contact persons take effect immediately, without waiting for the draft to be published."
+msgstr ""
+
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
 #: src/actions/blocks/action_content_blocks.py
@@ -4624,6 +4628,47 @@ msgstr "εργασία δράσης"
 #| msgid "action tasks"
 msgid "Moderation task skipped"
 msgstr "καθήκοντα δράσης"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "Has contact persons"
+msgid "Change contact persons"
+msgstr "Διαθέτει πρόσωπα επαφής"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "Contact persons"
+msgid "Contact persons changed."
+msgstr "Πρόσωπα επικοινωνίας"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "Add %(schema_name)s"
+msgid "Added: %(names)s"
+msgstr "Προσθέστε %(schema_name)s"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "Add %(schema_name)s"
+msgid "Removed: %(names)s"
+msgstr "Προσθέστε %(schema_name)s"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Role changed: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "primary contact person"
+msgid "Made primary contact: %(names)s"
+msgstr "κύριο πρόσωπο επικοινωνίας"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "primary contact person"
+msgid "No longer primary contact: %(names)s"
+msgstr "κύριο πρόσωπο επικοινωνίας"
 
 #: src/admin_site/api.py src/admin_site/login_method.py
 msgid "Invalid email address"

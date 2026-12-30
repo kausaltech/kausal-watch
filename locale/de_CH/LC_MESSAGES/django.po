@@ -340,6 +340,10 @@ msgstr ""
 msgid "Unspecified"
 msgstr ""
 
+#: src/actions/action_admin.py
+msgid "Changes to contact persons take effect immediately, without waiting for the draft to be published."
+msgstr ""
+
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
 #: src/actions/blocks/action_content_blocks.py
@@ -4189,6 +4193,43 @@ msgstr "Massnahmenaufgabe"
 #| msgid "action tasks"
 msgid "Moderation task skipped"
 msgstr "Massnahmenaufgaben"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "action contact persons"
+msgid "Change contact persons"
+msgstr "Massnahmenansprechpersonen"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "action contact person"
+msgid "Contact persons changed."
+msgstr "Massnahmenansprechperson"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Added: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Removed: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Role changed: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Made primary contact: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "No longer primary contact: %(names)s"
+msgstr ""
 
 #: src/admin_site/api.py src/admin_site/login_method.py
 msgid "Invalid email address"
@@ -9065,9 +9106,6 @@ msgstr "Zeige Massnahmenkennungen"
 
 #~ msgid "action contact person"
 #~ msgstr "Massnahmenansprechperson"
-
-#~ msgid "action contact persons"
-#~ msgstr "Massnahmenansprechpersonen"
 
 #~ msgid "action schedule"
 #~ msgstr "Massnahmenzeitplan"
