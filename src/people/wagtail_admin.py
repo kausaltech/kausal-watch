@@ -5,7 +5,7 @@ import typing
 from datetime import timedelta
 from typing import Any, TypedDict, cast
 
-from django.contrib.admin.utils import display_for_value, quote
+from django.contrib.admin.utils import quote
 from django.contrib.admin.widgets import AdminFileWidget
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.db import models, transaction
@@ -19,7 +19,7 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.html import format_html, format_html_join
 from django.utils.text import capfirst, format_lazy
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext_lazy as _, pgettext, pgettext_lazy
 from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.forms.choosers import BaseFilterForm
 from wagtail.admin.panels import FieldPanel, ObjectList, TabbedInterface
@@ -597,7 +597,7 @@ class PersonIndexView(WatchIndexView[Person]):
         def last_logged_in(obj: Person) -> str | date:
             user = obj.user
             if not user or not user.last_login:
-                return display_for_value(value=False, empty_value_display='', boolean=True)
+                return pgettext('last login', 'Never')
             delta = timezone.now() - user.last_login
             if delta > timedelta(days=30):
                 return user.last_login.date()

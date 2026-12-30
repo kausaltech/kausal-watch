@@ -8165,6 +8165,11 @@ msgid "Attended training"
 msgstr "deltaget i træning"
 
 #: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Aldrig"
+
+#: src/people/wagtail_admin.py
 msgid "contact for indicators"
 msgstr "kontakt for indikatorer"
 

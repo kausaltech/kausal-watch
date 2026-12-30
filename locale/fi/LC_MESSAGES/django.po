@@ -7745,6 +7745,11 @@ msgid "Attended training"
 msgstr "Osallistunut koulutukseen"
 
 #: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Ei koskaan"
+
+#: src/people/wagtail_admin.py
 msgid "contact for indicators"
 msgstr "yhteyshenkilönä mittareille"
 

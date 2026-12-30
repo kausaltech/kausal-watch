@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from urllib.parse import urlencode
 
 from django.urls import reverse
@@ -401,3 +402,16 @@ class TestCsvExportEndpoint:
         assert response.status_code == 200
         body = response.content.decode('utf-8')
         assert body.strip() == 'Email'  # header only; no opted-in users
+
+
+def test_pledge_page_shows_marketing_opt_in_as_a_badge(client, plan_admin_user, active_plan):
+    pledge = PledgeFactory.create(plan=active_plan)
+    for email, marketing in (('alice@example.com', True), ('bob@example.com', False)):
+        PledgeCommitment.objects.create(pledge=pledge, public_user=_make_participant(email, marketing=marketing))
+    client.force_login(plan_admin_user)
+
+    response = client.get(reverse('wagtailsnippets_actions_pledge:edit', args=[pledge.pk]))
+
+    html = ' '.join(response.content.decode().split())
+    assert re.search(r'alice@example\.com</td> <td> <span class="w-status w-status--live"> ?Yes ?</span>', html)
+    assert re.search(r'bob@example\.com</td> <td> <span class="w-status"> ?No ?</span>', html)

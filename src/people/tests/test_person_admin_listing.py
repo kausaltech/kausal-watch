@@ -242,6 +242,14 @@ class TestEmailColumn:
         assert get_cell(rf, action_contact_person_user, person, 'email') == 'listed@example.com'
 
 
+class TestLastLoginColumn:
+    def test_says_never_for_people_who_have_not_logged_in(self, rf: RequestFactory, plan: Plan, plan_admin_user: User):
+        person = PersonFactory.create(organization=plan.organization)
+        assert person.user is not None
+        person.user.last_login = None
+        assert get_cell(rf, plan_admin_user, person, 'last_logged_in') == 'Never'
+
+
 class TestAttendedTrainingColumn:
     def test_replaces_participated_in_training(self, rf: RequestFactory, plan_admin_user: User):
         columns = get_column_names(rf, plan_admin_user)

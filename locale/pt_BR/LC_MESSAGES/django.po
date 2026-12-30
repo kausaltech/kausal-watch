@@ -8848,6 +8848,11 @@ msgid "Attended training"
 msgstr "participaram de treinamentos"
 
 #: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Nunca"
+
+#: src/people/wagtail_admin.py
 #, fuzzy
 msgid "contact for indicators"
 msgstr "contato para indicadores"

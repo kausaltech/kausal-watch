@@ -7708,6 +7708,11 @@ msgid "Attended training"
 msgstr "An Schulung teilgenommen"
 
 #: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Nie"
+
+#: src/people/wagtail_admin.py
 msgid "contact for indicators"
 msgstr "Ansprechperson für Indikatoren"
 

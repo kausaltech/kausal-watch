@@ -7730,6 +7730,11 @@ msgid "Attended training"
 msgstr ""
 
 #: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr ""
+
+#: src/people/wagtail_admin.py
 msgid "contact for indicators"
 msgstr ""
 

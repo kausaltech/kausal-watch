@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n wagtailadmin_tags %}
 <div class="panel">
     <section>
         <h2>{% trans "Participants" %}</h2>
@@ -33,9 +33,11 @@
                             <td>{{ participant.email }}</td>
                             <td>
                                 {% if participant.marketing_consented_at %}
-                                    <span aria-label="{% trans 'Opted in' %}" title="{% trans 'Opted in' %}">&#10003;</span>
+                                    {% trans "Yes" as yes %}
+                                    {% status yes classname="w-status--live" %}
                                 {% else %}
-                                    <span aria-label="{% trans 'Not opted in' %}" title="{% trans 'Not opted in' %}">&mdash;</span>
+                                    {% trans "No" as no %}
+                                    {% status no %}
                                 {% endif %}
                             </td>
                         </tr>
