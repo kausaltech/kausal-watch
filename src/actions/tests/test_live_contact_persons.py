@@ -9,12 +9,14 @@ import pytest
 from aplans.cache import PlanSpecificCache
 from aplans.graphql_types import WorkflowStateEnum
 
-from actions.drafts import ActionChanges, ContactPersonChange, save_action_changes
+from actions.drafts import ActionChanges, AttributeChange, ContactPersonChange, save_action_changes
 from actions.models import Action, ActionContactPerson
+from actions.models.attributes import AttributeText, AttributeType
 from actions.schema import Query
 from actions.tests import action_admin_helpers as h
-from actions.tests.factories import ActionContactFactory, ActionFactory, PlanFactory
+from actions.tests.factories import ActionContactFactory, ActionFactory, AttributeTextFactory, PlanFactory
 from actions.tests.test_draft_references import edit_post_data
+from actions.tests.test_drafts import action_attribute_type
 from actions.wagtail_hooks import ContactPersonsChangeFormatter
 from admin_site.tests.factories import ClientPlanFactory
 from audit_logging.models import PlanScopedModelLogEntry
@@ -86,7 +88,6 @@ def test_added_contact_person_may_edit_at_once(action: Action):
     set_contact_persons(action, (person, EDITOR))
 
     assert can_edit(person.user, action)
-    assert Action.objects.get(pk=action.pk).has_unpublished_changes
 
 
 def test_removed_contact_person_loses_rights_at_once(action: Action):
@@ -128,6 +129,194 @@ def test_edit_form_writes_contact_persons_live(action: Action, client: django.te
     assert response.status_code == 302
     assert live_contact_persons(action) == [(person.pk, EDITOR)]
     assert can_edit(person.user, action)
+
+
+def has_draft(action: Action) -> bool:
+    return Action.objects.get(pk=action.pk).has_unpublished_changes
+
+
+def test_contact_person_change_alone_leaves_no_draft(action: Action):
+    person = person_with_user(action.plan)
+
+    set_contact_persons(action, (person, MODERATOR))
+
+    live = Action.objects.get(pk=action.pk)
+    assert not live.has_unpublished_changes
+    assert live.live_revision_id == live.latest_revision_id
+    assert draft_contact_persons(action) == [(person.pk, MODERATOR)]
+
+
+def test_contact_person_change_with_other_changes_leaves_a_draft(action: Action):
+    person = person_with_user(action.plan)
+    action.refresh_from_db()
+
+    save_action_changes(
+        h.plan_admin_for(action),
+        action.plan,
+        [
+            ActionChanges(
+                action.pk,
+                action.version,
+                fields={'name': 'Draft name'},
+                contact_persons=[ContactPersonChange(person.pk, MODERATOR)],
+            )
+        ],
+    )
+
+    assert has_draft(action)
+    assert live_contact_persons(action) == [(person.pk, MODERATOR)]
+    assert Action.objects.get(pk=action.pk).name != 'Draft name'
+
+
+@pytest.mark.parametrize('has_live_revision', [False, True])
+def test_zero_saved_with_contact_persons_leaves_a_draft(moderated_plan: Plan, has_live_revision: bool):
+    action = ActionFactory.create(plan=moderated_plan, internal_priority=None)
+    if has_live_revision:
+        action.save_revision().publish(skip_permission_checks=True)
+    person = person_with_user(moderated_plan)
+    draft = Action.objects.get(pk=action.pk).get_latest_revision_as_object()
+    draft.internal_priority = 0
+    draft.contact_persons = [ActionContactPerson(person=person, role=MODERATOR)]
+
+    draft.save_revision()
+
+    assert has_draft(action)
+    assert live_contact_persons(action) == [(person.pk, MODERATOR)]
+
+
+def test_contact_person_change_keeps_an_existing_draft(action: Action):
+    action.refresh_from_db()
+    save_action_changes(
+        h.plan_admin_for(action), action.plan, [ActionChanges(action.pk, action.version, fields={'name': 'Draft name'})]
+    )
+    person = person_with_user(action.plan)
+
+    set_contact_persons(action, (person, MODERATOR))
+
+    assert has_draft(action)
+    assert Action.objects.get(pk=action.pk).get_latest_revision_as_object().name == 'Draft name'
+
+
+def test_edit_form_contact_person_change_alone_leaves_no_draft(action: Action, client: django.test.client.Client):
+    person = person_with_user(action.plan)
+
+    response = h.post_edit(
+        client,
+        h.plan_admin_for(action),
+        action,
+        None,
+        **{
+            'contact_persons_editor-TOTAL_FORMS': '1',
+            'contact_persons_editor-0-id': '',
+            'contact_persons_editor-0-person': person.pk,
+            'contact_persons_editor-0-ORDER': '1',
+        },
+    )
+
+    assert response.status_code == 302
+    assert live_contact_persons(action) == [(person.pk, EDITOR)]
+    assert not has_draft(action)
+
+
+def contact_person_post_data(person: Person) -> dict[str, object]:
+    return {
+        'contact_persons_editor-TOTAL_FORMS': '1',
+        'contact_persons_editor-0-id': '',
+        'contact_persons_editor-0-person': person.pk,
+        'contact_persons_editor-0-ORDER': '1',
+    }
+
+
+def publish_draft(action: Action, **fields: object) -> None:
+    action.refresh_from_db()
+    save_action_changes(h.plan_admin_for(action), action.plan, [ActionChanges(action.pk, action.version, fields=fields)])
+    revision = Action.objects.get(pk=action.pk).latest_revision
+    assert revision is not None
+    revision.publish(user=h.plan_admin_for(action), skip_permission_checks=True)
+
+
+def test_edit_form_keeps_a_change_back_to_an_outdated_live_revision(action: Action, client: django.test.client.Client):
+    publish_draft(action, name='Published')
+    # As saves without a revision, such as through the REST API, do
+    Action.objects.filter(pk=action.pk).update(name='Changed live')
+    person = person_with_user(action.plan)
+
+    response = h.post_edit(client, h.plan_admin_for(action), action, None, name='Published', **contact_person_post_data(person))
+
+    assert response.status_code == 302
+    assert live_contact_persons(action) == [(person.pk, EDITOR)]
+    assert has_draft(action)
+    assert Action.objects.get(pk=action.pk).name == 'Changed live'
+    assert Action.objects.get(pk=action.pk).get_latest_revision_as_object().name == 'Published'
+
+
+def test_table_keeps_a_change_back_to_an_outdated_live_revision(action: Action):
+    publish_draft(action, name='Published')
+    Action.objects.filter(pk=action.pk).update(name='Changed live')
+    person = person_with_user(action.plan)
+    action.refresh_from_db()
+
+    save_action_changes(
+        h.plan_admin_for(action),
+        action.plan,
+        [
+            ActionChanges(
+                action.pk,
+                action.version,
+                fields={'name': 'Published'},
+                contact_persons=[ContactPersonChange(person.pk, MODERATOR)],
+            )
+        ],
+    )
+
+    assert has_draft(action)
+    assert Action.objects.get(pk=action.pk).get_latest_revision_as_object().name == 'Published'
+
+
+def test_edit_form_keeps_an_attribute_change_back_to_an_outdated_live_revision(action: Action, client: django.test.client.Client):
+    attribute_type = action_attribute_type(action.plan, AttributeType.AttributeFormat.TEXT)
+    action.refresh_from_db()
+    save_action_changes(
+        h.plan_admin_for(action),
+        action.plan,
+        [ActionChanges(action.pk, action.version, attributes=[AttributeChange(attribute_type.pk, text='Published')])],
+    )
+    revision = Action.objects.get(pk=action.pk).latest_revision
+    assert revision is not None
+    revision.publish(user=h.plan_admin_for(action), skip_permission_checks=True)
+    AttributeText.objects.filter(type=attribute_type, object_id=action.pk).update(text='Changed live')
+    person = person_with_user(action.plan)
+
+    response = h.post_edit(
+        client,
+        h.plan_admin_for(action),
+        action,
+        None,
+        **{f'attribute_type_{attribute_type.pk}': 'Published'},
+        **contact_person_post_data(person),
+    )
+
+    assert response.status_code == 302
+    assert has_draft(action)
+    assert AttributeText.objects.get(type=attribute_type, object_id=action.pk).text == 'Changed live'
+
+
+@pytest.mark.parametrize('has_live_revision', [False, True])
+def test_edit_form_contact_person_change_alone_leaves_no_draft_with_attributes(
+    moderated_plan: Plan, has_live_revision: bool, client: django.test.client.Client
+):
+    action = ActionFactory.create(plan=moderated_plan)
+    attribute_type = action_attribute_type(moderated_plan, AttributeType.AttributeFormat.TEXT)
+    AttributeTextFactory.create(type=attribute_type, content_object=action, text='Stored')
+    if has_live_revision:
+        action.save_revision().publish(skip_permission_checks=True)
+    person = person_with_user(moderated_plan)
+
+    response = h.post_edit(client, h.plan_admin_for(action), action, None, **contact_person_post_data(person))
+
+    assert response.status_code == 302
+    assert live_contact_persons(action) == [(person.pk, EDITOR)]
+    assert not has_draft(action)
 
 
 def test_edit_form_swaps_contact_persons_between_roles(action: Action, client: django.test.client.Client):

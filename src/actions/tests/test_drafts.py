@@ -255,7 +255,6 @@ class TestSaving:
         expected = [(kept.person_id, ActionContactPerson.Role.EDITOR), (person.pk, ActionContactPerson.Role.MODERATOR)]
         assert list(live(action).contact_persons.values_list('person_id', 'role')) == expected
         assert [(c.person_id, c.role) for c in draft(action).contact_persons.all()] == expected
-        assert live(action).has_unpublished_changes
 
     @pytest.mark.parametrize('field', ['identifier', 'official_name'])
     def test_locked_actions_keep_their_identifier_and_official_name(self, plan, field):
