@@ -72,30 +72,39 @@ h1.w-h1,
  * The direction of the sorting. Wagtail has chevrons, which elsewhere mean that something opens. These are the Tabler
  * icons `arrow-up` and `arrow-down`.
  */
-.listing thead th a:is(.icon-arrow-up-after, .icon-arrow-down-after)::after {
+.listing thead th a:is(.icon-arrow-up-after, .icon-arrow-down-after, .kw-sort-hint)::after {
   margin-inline-start: 0.25em;
   mask: var(--kausal-sort-icon) center / contain no-repeat;
   vertical-align: -0.125em;
 }
 
-.listing thead th a.icon-arrow-up-after,
+.listing thead th a:is(.icon-arrow-up-after, .kw-sort-hint--asc),
 .listing thead th a.label:not(.teal) {
   --kausal-sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M18 11l-6-6M6 11l6-6'/%3E%3C/svg%3E");
 }
 
-.listing thead th a.icon-arrow-down-after:not(.label:not(.teal)) {
+.listing thead th a:is(.icon-arrow-down-after, .kw-sort-hint--desc):not(.label:not(.teal)) {
   --kausal-sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M18 13l-6 6M6 13l6 6'/%3E%3C/svg%3E");
 }
 
 /*
  * Wagtail shows an arrow for all columns that can be sorted. Show it only for the sorted one, and as a hint of what a
- * click does, i.e. sort in ascending order.
+ * click does, i.e. sort in ascending order. In our React tables (`kw-sort-hint`), a click can also sort in descending
+ * order first.
  */
-.listing thead th a.label:not(.teal)::after {
+.listing thead th a.kw-sort-hint::after {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  content: "";
+}
+
+.listing thead th a:is(.label:not(.teal), .kw-sort-hint)::after {
   opacity: 0;
 }
 
-.listing thead th a.label:not(.teal):is(:hover, :focus-visible)::after {
+.listing thead th a:is(.label:not(.teal), .kw-sort-hint):is(:hover, :focus-visible)::after {
   opacity: 0.6;
 }
 
