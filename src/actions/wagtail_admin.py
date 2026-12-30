@@ -1034,7 +1034,7 @@ class PlanIndexView(IndexView[Plan, 'PlanQuerySet']):
         column.cell_template_name = 'aplans/plan_title_cell.html'
         # Pin the name column (with its identifier and hamburger menu) to the left (see
         # scrollable-table.css); the Plans column widths/offsets live in plan-identifier.css.
-        column.classname = 'kw-col kw-col--pin kw-col-plan-name kw-quiet-names'
+        column.classname = 'kw-col kw-col--pin kw-col-plan-name'
         original_get_cell_context_data = column.get_cell_context_data
 
         def get_cell_context_data(instance: Plan, parent_context):  # noqa: ANN202

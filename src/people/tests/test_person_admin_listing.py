@@ -234,7 +234,8 @@ class TestEmailColumn:
     def test_links_to_the_edit_view(self, rf: RequestFactory, plan: Plan, plan_admin_user: User):
         person = PersonFactory.create(email='listed@example.com', organization=plan.organization)
         edit_url = reverse('wagtailsnippets_people_person:edit', args=[person.pk])
-        assert get_cell(rf, plan_admin_user, person, 'email') == f'<a href="{edit_url}">listed@example.com</a>'
+        link = f'<a href="{edit_url}" class="kw-quiet-link">listed@example.com</a>'
+        assert get_cell(rf, plan_admin_user, person, 'email') == link
 
     def test_is_plain_text_without_edit_rights(self, rf: RequestFactory, plan: Plan, action_contact_person_user: User):
         person = PersonFactory.create(email='listed@example.com', organization=plan.organization)

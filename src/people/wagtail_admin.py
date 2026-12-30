@@ -548,7 +548,7 @@ class PersonIndexView(WatchIndexView[Person]):
         def link_to_edit(obj: Person, content: str) -> str:
             url = self.get_edit_url(obj)
             if url:
-                return format_html('<a href="{}">{}</a>', url, content)
+                return format_html('<a href="{}" class="kw-quiet-link">{}</a>', url, content)
             return content
 
         def avatar(obj: Person) -> str:

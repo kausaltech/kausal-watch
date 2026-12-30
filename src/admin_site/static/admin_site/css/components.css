@@ -138,24 +138,27 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 
 /*
  * The names in lists: black text with a thin underline, which stands out less than a list full of green links, in the
- * size of the other columns. The class goes on the cell. `kw-quiet-link` is for other links and buttons in lists.
+ * size of the other columns. Choosers have no links to other pages, so they keep Wagtail's style.
+ *
+ * Our React lists use `kw-quiet-names` around the name, as their cells don't have Wagtail's `title` class.
+ * `kw-quiet-link` is for other links and buttons in lists.
  */
-.listing .kw-quiet-names .title-wrapper {
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper {
   font-size: inherit;
   font-weight: inherit;
 }
 
 /*
  * Line the name up with the other columns. Wagtail floats the taller button of the row's menu next to it, which would
- * leave the name at the top. The Plans list (`kw-col`) places its menu in another way.
+ * leave the name at the top.
  */
-.listing td.kw-quiet-names:not(.kw-col) .title-wrapper {
+.listing:not(.chooser) td.title .title-wrapper:has(+ .actions) {
   display: inline-block;
   max-width: calc(100% - 3rem);
   padding-block: calc((2.4rem - 1.3em) / 2);
 }
 
-.listing .kw-quiet-names .title-wrapper a:is(:link, :visited),
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited),
 .listing .kw-quiet-link.kw-quiet-link {
   color: var(--kausal-color-heading);
   text-decoration: underline;
@@ -164,12 +167,13 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   text-underline-offset: 0.2em;
 }
 
-.listing .kw-quiet-names .title-wrapper a:is(:link, :visited) {
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited) {
+  font-weight: inherit;
   /* Overrides the inline style of our React lists */
   font-size: inherit !important;
 }
 
-.listing .kw-quiet-names .title-wrapper a:is(:link, :visited):hover,
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited):hover,
 .listing .kw-quiet-link.kw-quiet-link:hover {
   text-decoration-color: currentColor;
 }
