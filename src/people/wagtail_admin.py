@@ -23,7 +23,7 @@ from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.forms.choosers import BaseFilterForm
 from wagtail.admin.panels import FieldPanel, ObjectList, TabbedInterface
-from wagtail.admin.ui.tables import BooleanColumn, Column, Table
+from wagtail.admin.ui.tables import Column, Table
 from wagtail.log_actions import log
 from wagtail.snippets.models import register_snippet
 
@@ -43,6 +43,7 @@ from admin_site.scoped_choosers import (
     PermissionScopedChooseView,
     PermissionScopedSnippetChooserViewSet,
 )
+from admin_site.tables import YesNoBadgeColumn
 from admin_site.viewsets import (
     InstancePermissionCheckedMixin,
     WatchCreateView,
@@ -634,7 +635,7 @@ class PersonIndexView(WatchIndexView[Person]):
                 )
             )
             columns.append(
-                BooleanColumn(
+                YesNoBadgeColumn(
                     'attended_training',
                     # The header wraps onto two lines to keep the column narrow
                     label=format_html('<span class="person-listing-wrapped-header">{}</span>', _('Attended training')),
