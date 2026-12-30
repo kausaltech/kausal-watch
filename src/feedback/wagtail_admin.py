@@ -3,9 +3,11 @@ from __future__ import annotations
 from collections import OrderedDict
 from typing import TYPE_CHECKING
 
+from django import forms
 from django.contrib.admin.utils import quote
 from django.urls import path, reverse
 from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
+from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.forms import WagtailAdminModelForm
 from wagtail.admin.menu import MenuItem
 from wagtail.admin.ui.tables import Column
@@ -18,6 +20,8 @@ from wagtail.snippets.views.snippets import (
     InspectView,
     SnippetViewSet,
 )
+
+import django_filters
 
 from kausal_common.models.types import QS
 from kausal_common.users import user_or_bust, user_or_none
@@ -57,15 +61,35 @@ class UserFeedbackMenuItem(MenuItem):
         return component
 
 
+PROCESSED_LABEL = pgettext_lazy('status of user feedback', 'Processed')
+UNPROCESSED_LABEL = pgettext_lazy('status of user feedback', 'Unprocessed')
+
+
+class UserFeedbackFilterSet(WagtailFilterSet):
+    # A boolean filter would have "Yes" and "No" instead of the texts of the badges
+    is_processed = django_filters.ChoiceFilter(
+        label=_('Status'),
+        choices=(('false', UNPROCESSED_LABEL), ('true', PROCESSED_LABEL)),
+        empty_label=_('All'),
+        widget=forms.RadioSelect,
+        method='filter_is_processed',
+    )
+
+    class Meta:
+        model = UserFeedback
+        fields = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
+
+    def filter_is_processed(self, queryset: QS[UserFeedback], name: str, value: str) -> QS[UserFeedback]:
+        return queryset.filter(is_processed=value == 'true')
+
+
 class ProcessedStatusColumn(Column):
     """Show as a badge whether the feedback has been processed."""
 
     cell_template_name = 'feedback/tables/processed_status_cell.html'
 
     def get_value(self, instance: UserFeedback):
-        if instance.is_processed:
-            return pgettext_lazy('status of user feedback', 'Processed')
-        return pgettext_lazy('status of user feedback', 'Unprocessed')
+        return PROCESSED_LABEL if instance.is_processed else UNPROCESSED_LABEL
 
     def get_cell_context_data(self, instance: UserFeedback, parent_context):
         context = super().get_cell_context_data(instance, parent_context)
@@ -245,7 +269,7 @@ class UserFeedbackViewSet(SnippetViewSet[UserFeedback, WagtailAdminModelForm[Use
         'comment',
         ProcessedStatusColumn('is_processed', label=_('Status')),
     ]
-    list_filter = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
+    filterset_class = UserFeedbackFilterSet
     inspect_view_enabled = True
     index_view_class = UserFeedbackIndexView
     delete_view_class = UserFeedbackDeleteView

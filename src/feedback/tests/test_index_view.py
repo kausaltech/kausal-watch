@@ -54,3 +54,24 @@ def test_no_red_dot_for_users_who_cannot_process_feedback(client: Client, plan: 
     html = response.content.decode()
     assert 'Unprocessed' in html
     assert 'kw-attention' not in html
+
+
+@pytest.mark.parametrize(
+    ('value', 'label', 'shown', 'hidden'),
+    [('false', 'Unprocessed', 'New idea', 'Old idea'), ('true', 'Processed', 'Old idea', 'New idea')],
+)
+def test_filter_by_status(
+    client: Client, plan: Plan, plan_admin_person: Person, value: str, label: str, shown: str, hidden: str
+) -> None:
+    assert plan_admin_person.user is not None
+    client.force_login(plan_admin_person.user)
+    UserFeedbackFactory.create(plan=plan, comment='New idea')
+    UserFeedbackFactory.create(plan=plan, comment='Old idea', is_processed=True)
+
+    response = client.get(reverse('wagtailsnippets_feedback_userfeedback:list'), {'is_processed': value})
+
+    html = response.content.decode()
+    assert shown in html
+    assert hidden not in html
+    # The filter in use, which is shown above the list
+    assert [(f.field_label, f.value) for f in response.context['active_filters']] == [('Status', label)]
