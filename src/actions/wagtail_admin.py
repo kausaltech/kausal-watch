@@ -907,7 +907,7 @@ class LiveStateColumn(Column):
         }
         context['status_class'] = status_class_map[state]
         context['status_label'] = state.label
-        # Flag internal-visibility plans with a small key icon beside the status badge — internal
+        # Flag internal-visibility plans with a small crossed-out eye beside the status badge — internal
         # is a visibility concept, so it reads naturally next to the site status.
         context['is_internal'] = instance.visibility == RestrictedVisibilityModel.VisibilityState.INTERNAL
         context['internal_tooltip'] = str(_('This plan is internal: only signed-in users may read it.'))
@@ -953,7 +953,7 @@ class PlanFlagsColumn(Column):
     Leftmost pinned column that flags special plans with small stacked icons.
 
     Shows a warning icon for inactive plans and marks the row of the currently active admin plan
-    (the CSS draws its arrow and highlight). The internal-visibility key icon lives next to the
+    (the CSS draws its arrow and highlight). The internal-visibility eye icon lives next to the
     site-status badge instead; see LiveStateColumn.
     """
 

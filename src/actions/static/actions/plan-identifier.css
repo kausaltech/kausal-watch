@@ -11,7 +11,7 @@
 .kw-scroll-table {
   --kw-plan-warning-w: 2.25rem;
   --kw-plan-name-w: clamp(16rem, 100vw - 57rem, 44rem);
-  /* Wide enough to keep the longest status badge (plus the internal key icon) on one line. */
+  /* Wide enough to keep the longest status badge (plus the internal eye icon) on one line. */
   --kw-plan-status-w: 9rem;
   /* Fits the short usage labels (e.g. "Sales / demo") on one line. */
   --kw-plan-usage-w: 8rem;
@@ -55,7 +55,7 @@
 /*
  * Plan flags column: a small warning icon for inactive plans, plus the currently-active-plan
  * arrow/border. State classes (is-inactive / is-active-plan) are set on the cell by
- * templates/aplans/warning_cell.html. (The internal-visibility key icon sits next to the
+ * templates/aplans/warning_cell.html. (The internal-visibility eye icon sits next to the
  * site-status badge instead — see .plan-status-internal below.)
  */
 .kw-scroll-table .kw-col-plan-warning .plan-flags {
@@ -77,7 +77,7 @@
 }
 
 /*
- * Internal-visibility marker: a small key icon beside the site-status badge (see
+ * Internal-visibility marker: a small crossed-out eye beside the site-status badge (see
  * plan_publication_status_cell.html).
  */
 .plan-status {
@@ -91,8 +91,8 @@
   color: var(--w-color-text-meta, #5c5c5c);
 }
 .plan-status-internal .icon {
-  width: 0.9em;
-  height: 0.9em;
+  width: 1.2em;
+  height: 1.2em;
 }
 
 /* Inactive plans look greyed-out and ghostly — faded and desaturated, as if nearly deleted. The

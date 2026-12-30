@@ -184,7 +184,7 @@ def test_inactive_plan_hidden_by_default_but_flagged_when_shown(superuser, clien
     assertContains(response, 'icon-warning')
 
 
-def test_internal_plan_flagged_with_key_icon_not_site_status_text(superuser, client):
+def test_internal_plan_flagged_with_eye_icon_not_site_status_text(superuser, client):
     PlanFactory.create(
         visibility='internal',
         identifier='uniq-internal-plan',
@@ -194,7 +194,7 @@ def test_internal_plan_flagged_with_key_icon_not_site_status_text(superuser, cli
     response = client.get(index_url)
     assert response.status_code == 200
     assertContains(response, 'data-copy-identifier="uniq-internal-plan"')
-    # Internal plans are flagged with a key icon next to the Site status badge...
+    # Internal plans are flagged with an eye icon next to the Site status badge...
     assertContains(response, 'plan-status-internal')
     # ...no longer in the left plan-flags column...
     assertNotContains(response, 'plan-flag--internal')
