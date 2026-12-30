@@ -56,6 +56,7 @@
   --kausal-color-attention: #ff5a52;
   --kausal-color-dropdown-shadow: rgba(0, 0, 0, 0.05);
   --kausal-color-list-menu-hover: var(--w-color-grey-50);
+  --kausal-color-surface-nested: #f7f6f4; /* rows opened inside a list; red text needs it this light (4.5:1) */
 
   /*
    * The dark theme. The variables set above need values here, too, as they would otherwise override Wagtail's own dark
@@ -94,6 +95,7 @@
     --kausal-color-text-secondary: var(--w-color-text-meta);
     --kausal-color-visibility-label: var(--w-color-text-label);
     --kausal-color-list-menu-hover: var(--w-color-grey-800);
+    --kausal-color-surface-nested: var(--kausal-color-grey-95);
     --kausal-color-badge-bg: var(--w-color-grey-700);
     --kausal-color-badge-text: var(--w-color-grey-50);
     --kausal-color-filter-bg: var(--w-color-grey-700);
@@ -140,6 +142,7 @@
       --kausal-color-text-secondary: var(--w-color-text-meta);
       --kausal-color-visibility-label: var(--w-color-text-label);
       --kausal-color-list-menu-hover: var(--w-color-grey-800);
+      --kausal-color-surface-nested: var(--kausal-color-grey-95);
       --kausal-color-badge-bg: var(--w-color-grey-700);
       --kausal-color-badge-text: var(--w-color-grey-50);
       --kausal-color-filter-bg: var(--w-color-grey-700);
