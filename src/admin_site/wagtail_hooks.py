@@ -5,12 +5,17 @@ from typing import TYPE_CHECKING, Any
 from django.db.models import Q
 from django.templatetags.static import static
 from django.urls import reverse
+from django.utils import timezone
+from django.utils.formats import date_format
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
+from wagtail.admin.active_filters import BaseFilterAdapter, register_filter_adapter_class
 from wagtail.admin.menu import DismissibleMenuItem, Menu, MenuItem, SubmenuMenuItem
 from wagtail.admin.ui.components import Component
+
+import django_filters
 
 from kausal_common.datasets.wagtail_hooks import DataSourceViewSet
 from kausal_common.users import user_or_bust
@@ -25,6 +30,21 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from aplans.types import WatchAdminRequest
+
+
+class DateTimeFilterAdapter(BaseFilterAdapter):
+    """
+    Show the date of an active filter as in the lists.
+
+    Wagtail would show it as, e.g., "2024-01-16 00:00:00+02:00". The user only chooses a date, so leave out the time.
+    """
+
+    def get_active_filters(self):
+        for active_filter in super().get_active_filters():
+            yield active_filter._replace(value=date_format(timezone.localtime(self.value)))
+
+
+register_filter_adapter_class(django_filters.DateTimeFilter, DateTimeFilterAdapter)
 
 
 # FIXME: Refactor duplicated code for categories, common categories, attribute types and reports

@@ -92,4 +92,4 @@ def test_filter_by_date(client: Client, plan: Plan, plan_admin_person: Person) -
     html = response.content.decode()
     assert 'Same day idea' in html
     assert 'Old idea' not in html
-    assert [f.field_label for f in response.context['active_filters']] == ['Created after']
+    assert [(f.field_label, f.value) for f in response.context['active_filters']] == [('Created after', 'Jan. 16, 2024')]
