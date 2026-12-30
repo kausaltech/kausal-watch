@@ -28,7 +28,8 @@ from actions.models import Plan
 from actions.models.plan import PlanDomain, PublicationStatus
 from actions.tests.factories import PlanDomainFactory, PlanFactory
 from actions.tests.test_change_log_graphql import make_plan_admin
-from actions.wagtail_admin import LiveStateColumn, PlanPublishView
+from actions.wagtail_admin import PlanPublishView
+from admin_site.templatetags.plan_tags import plan_status
 
 pytestmark = pytest.mark.django_db
 
@@ -209,19 +210,20 @@ class TestLiveState:
         assert str(state.label) not in visibility_labels
 
     @pytest.mark.parametrize(
-        'published_at_offset',
-        [timedelta(minutes=-5), None, timedelta(days=1)],
+        ('published_at_offset', 'has_color'),
+        # The badge is grey by default
+        [(timedelta(minutes=-5), True), (None, False), (timedelta(days=1), True)],
         ids=['live', 'not-live', 'scheduled'],
     )
-    def test_the_plan_listing_colours_every_state(self, plan_factory, published_at_offset):
+    def test_the_badge_is_grey_only_for_plans_that_are_not_live(self, plan_factory, published_at_offset, has_color):
         published_at = timezone.now() + published_at_offset if published_at_offset is not None else None
         plan = plan_factory(published_at=published_at)
 
-        status_class = LiveStateColumn().get_cell_context_data(plan, {'row': None, 'table': None})['status_class']
+        status_class = plan_status(plan)['status_class']
 
         stylesheet = finders.find('admin_site/css/components.css')
         assert isinstance(stylesheet, str)
-        assert f'.{status_class} {{' in Path(stylesheet).read_text(encoding='utf-8')
+        assert (f'.{status_class} {{' in Path(stylesheet).read_text(encoding='utf-8')) == has_color
 
 
 def _preview_url(plan: Plan) -> str | None:

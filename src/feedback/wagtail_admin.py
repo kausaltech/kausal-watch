@@ -3,12 +3,15 @@ from __future__ import annotations
 from collections import OrderedDict
 from typing import TYPE_CHECKING
 
+from django import forms
 from django.contrib.admin.utils import quote
 from django.urls import path, reverse
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
+from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.forms import WagtailAdminModelForm
-from wagtail.admin.ui.tables import BooleanColumn
-from wagtail.admin.widgets.button import ListingButton
+from wagtail.admin.menu import MenuItem
+from wagtail.admin.ui.tables import Column
+from wagtail.admin.widgets.button import Button
 from wagtail.coreutils import multigetattr
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import (
@@ -17,6 +20,8 @@ from wagtail.snippets.views.snippets import (
     InspectView,
     SnippetViewSet,
 )
+
+import django_filters
 
 from kausal_common.models.types import QS
 from kausal_common.users import user_or_bust, user_or_none
@@ -27,9 +32,76 @@ from .views import SetUserFeedbackProcessedView
 if TYPE_CHECKING:
     from django.db.models.query import QuerySet
     from django.http.request import HttpRequest
-    from wagtail.admin.menu import MenuItem
+    from wagtail.admin.ui.sidebar import MenuItem as MenuItemComponent
 
     from feedback.permissions import UserFeedbackPermissionPolicy
+
+
+class UserFeedbackMenuItem(MenuItem):
+    """Show a red dot on the icon when the plan has feedback that the user could mark as processed."""
+
+    def is_shown(self, request: HttpRequest) -> bool:
+        # Everyone may view the feedback, but Wagtail hides the item from users who can't add, change or delete it
+        return True
+
+    def has_unprocessed_feedback(self, request: HttpRequest) -> bool:
+        user = user_or_bust(request.user)
+        plan = user.get_active_admin_plan(required=False)
+        # Others couldn't get rid of the dot
+        if plan is None or not user.is_general_admin_for_plan(plan):
+            return False
+        return UserFeedback.objects.filter(plan=plan, is_processed=False).exists()
+
+    def render_component(self, request: HttpRequest) -> MenuItemComponent:
+        # The menu item is shared between requests, so change only the component
+        component = super().render_component(request)
+        if self.has_unprocessed_feedback(request):
+            component.classname = f'{component.classname} sidebar-menu-item__link--attention'.strip()
+            component.attrs = {**component.attrs, 'aria-label': _('User feedback (includes unprocessed feedback)')}
+        return component
+
+
+PROCESSED_LABEL = pgettext_lazy('status of user feedback', 'Processed')
+UNPROCESSED_LABEL = pgettext_lazy('status of user feedback', 'Unprocessed')
+
+
+class UserFeedbackFilterSet(WagtailFilterSet):
+    # A boolean filter would have "Yes" and "No" instead of the texts of the badges
+    is_processed = django_filters.ChoiceFilter(
+        label=_('Status'),
+        choices=(('false', UNPROCESSED_LABEL), ('true', PROCESSED_LABEL)),
+        empty_label=_('All'),
+        widget=forms.RadioSelect,
+        method='filter_is_processed',
+    )
+
+    class Meta:
+        model = UserFeedback
+        fields = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Translators: a filter of the list of user feedback, followed by a date
+        self.filters['created_at__gte'].label = _('Created after')
+
+    def filter_is_processed(self, queryset: QS[UserFeedback], name: str, value: str) -> QS[UserFeedback]:
+        return queryset.filter(is_processed=value == 'true')
+
+
+class ProcessedStatusColumn(Column):
+    """Show as a badge whether the feedback has been processed."""
+
+    cell_template_name = 'feedback/tables/processed_status_cell.html'
+
+    def get_value(self, instance: UserFeedback):
+        return PROCESSED_LABEL if instance.is_processed else UNPROCESSED_LABEL
+
+    def get_cell_context_data(self, instance: UserFeedback, parent_context):
+        context = super().get_cell_context_data(instance, parent_context)
+        # Mark the feedback that causes the red dot in the menu
+        user = user_or_bust(parent_context['request'].user)
+        context['needs_attention'] = not instance.is_processed and instance.user_can_change_is_processed(user)
+        return context
 
 
 class UserFeedbackDeleteView(DeleteView[UserFeedback]):
@@ -145,23 +217,26 @@ class UserFeedbackIndexView(IndexView[UserFeedback, QS[UserFeedback]]):
         return reverse(self.set_user_feedback_unprocessed_url_name, kwargs={'pk': quote(instance.pk)})
 
     def set_processed_button(self, instance: UserFeedback):
-        return ListingButton(
+        return Button(
             url=self.get_user_feedback_processed_url(instance),
             label=_('Mark as processed'),
             icon_name='check',
             attrs={'aria-label': _('Mark this user feedback as processed')},
+            priority=25,
         )
 
     def set_unprocessed_button(self, instance: UserFeedback):
-        return ListingButton(
+        return Button(
             url=self.get_user_feedback_unprocessed_url(instance),
             label=_('Mark as unprocessed'),
             icon_name='cross',
             attrs={'aria-label': _('Mark this user feedback as unprocessed')},
+            priority=25,
         )
 
     def get_list_more_buttons(self, instance: UserFeedback):
-        buttons = super().get_list_more_buttons(instance)
+        # Feedback can't be edited, so the item would open the same page as "Inspect" (see `get_edit_url()`)
+        buttons = [button for button in super().get_list_more_buttons(instance) if button.icon_name != 'edit']
 
         # Hide delete button if user has no delete permission
         if not self.permission_policy.user_has_permission_for_instance(user_or_bust(self.request.user), 'delete', instance):
@@ -188,8 +263,18 @@ class UserFeedbackViewSet(SnippetViewSet[UserFeedback, WagtailAdminModelForm[Use
     icon = 'mail'
     menu_label = _('User feedback')
     menu_order = 240
-    list_display = ['created_at', 'type', 'action', 'category', 'pledge', 'name', 'comment', BooleanColumn('is_processed')]
-    list_filter = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
+    menu_item_class = UserFeedbackMenuItem
+    list_display = [
+        'created_at',
+        'type',
+        'action',
+        'category',
+        'pledge',
+        'name',
+        'comment',
+        ProcessedStatusColumn('is_processed', label=_('Status')),
+    ]
+    filterset_class = UserFeedbackFilterSet
     inspect_view_enabled = True
     index_view_class = UserFeedbackIndexView
     delete_view_class = UserFeedbackDeleteView
@@ -204,18 +289,6 @@ class UserFeedbackViewSet(SnippetViewSet[UserFeedback, WagtailAdminModelForm[Use
     @property
     def set_user_feedback_unprocessed_view(self):
         return self.construct_view(SetUserFeedbackProcessedView, set_processed=False)
-
-    # FIXME: As of writing this latest Wagtail (6.1.X) has a bug which only
-    # shows the menu item when user has "add", "change" or "delete" permission,
-    # while "view" should be enough. (See
-    # https://github.com/wagtail/wagtail/blob/747d70e0656b86e3e8c8d123ecae82fa61cd1438/wagtail/admin/viewsets/model.py#L521C16-L521C58
-    # for the specific line of code). This seems to be fixed in the latest
-    # still unreleased Wagtail code, so when upgraded to Wagtail 6.2.X this
-    # workaround should be safe to delete.
-    def get_menu_item(self, order: int | None = None) -> MenuItem:
-        menu_item = super().get_menu_item(order)
-        menu_item.is_shown = lambda request: True  # type: ignore[assignment]  # noqa: ARG005
-        return menu_item
 
     def get_common_view_kwargs(self, **kwargs):
         return super().get_common_view_kwargs(

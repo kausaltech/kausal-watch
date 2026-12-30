@@ -130,6 +130,7 @@ class RelatedPlanListBlock(blocks.StructBlock):  # type: ignore[misc]
 
     class Meta:
         label = _('Related plans')
+        icon = 'kausal-plan'
 
     graphql_fields = [
         GraphQLString('heading'),

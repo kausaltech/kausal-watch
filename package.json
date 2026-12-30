@@ -11,6 +11,7 @@
   "license": "AGPL-3.0-or-later",
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
+    "@tabler/icons": "^3.62.0",
     "mjml": "^4.15.3"
   },
   "packageManager": "pnpm@12.8.1",

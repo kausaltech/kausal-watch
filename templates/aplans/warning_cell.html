@@ -2,7 +2,7 @@
 {% comment %}
 Leftmost pinned "plan flags" cell. Shows a warning icon for inactive plans and marks the
 currently active admin plan's row. The state classes on the <td> drive the row highlight and the
-active-plan arrow in actions/plan-identifier.css. The internal-visibility key icon lives next to
+active-plan arrow in actions/plan-identifier.css. The internal-visibility eye icon lives next to
 the site-status badge (see plan_publication_status_cell.html).
 {% endcomment %}
 <td class="{{ column.classname }}{% if is_inactive %} is-inactive{% endif %}{% if is_active_plan %} is-active-plan{% endif %}"{% if is_active_plan %} data-controller="w-tooltip" data-w-tooltip-content-value="{{ active_plan_tooltip }}"{% endif %}>

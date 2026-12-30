@@ -33,6 +33,7 @@ class CategoryListBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Category list')
+        icon = 'kausal-category'
 
     graphql_fields = [
         GraphQLForeignKey('category_type', CategoryType),
@@ -53,6 +54,7 @@ class CategoryTreeMapBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Category tree map')
+        icon = 'kausal-tree-map'
 
     graphql_fields = [
         GraphQLForeignKey('category_type', CategoryType, required=True),
@@ -95,6 +97,7 @@ class CategoryTypeLevelListBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Category level list')
+        icon = 'kausal-tree'
 
     graphql_fields = [
         GraphQLString('heading', required=False),

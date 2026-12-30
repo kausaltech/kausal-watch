@@ -3,8 +3,209 @@
  * so check them after each Wagtail upgrade.
  */
 
-.w-header h1 {
-  font-weight: 600;
+/* Wagtail has 700 or 800 for these, which is too heavy next to our thin icons */
+h1,
+.w-h1,
+.w-h2,
+.w-h3,
+.w-h4,
+.w-label-1,
+.login h1,
+.w-header h1,
+.w-header .w-header__title,
+.modal-body .w-header .w-header__title,
+.w-dialog--userbar .w-dialog__title,
+.w-breadcrumbs li.w-font-bold,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) li:only-child a,
+.w-breadcrumbs:not(.editor-view .w-breadcrumbs) li[hidden] ~ li:last-child a,
+.w-panel__heading,
+.w-panel__heading--label,
+.w-drilldown__submenu .w-field__label,
+.login .w-field__label,
+.w-minimap-item--h2 {
+  font-weight: var(--kausal-font-weight-heading);
+}
+
+/*
+ * Headings and field labels are black, which leaves the brand green mostly for things that can be clicked.
+ * Wagtail has the same variable for all of these and for, e.g., the selected tab, so we can't just change that.
+ */
+
+/* The main heading of a page. In listings, it is the last breadcrumb; in forms, an h2. */
+h1.w-h1,
+.w-h1[id="header-title"],
+.w-header .w-header__title,
+.login h1,
+.w-breadcrumbs li a[href],
+/* Smaller headings */
+.w-dashboard :is(h2, h3),
+/* Labels of form fields and the headings of field groups */
+.w-panel__heading,
+.w-panel--nested .w-panel .w-panel__heading--label,
+.w-field__label,
+.w-drilldown__submenu .w-field__label,
+/* The names of filters, and the number of results above the list, also in choosers */
+.w-drilldown .w-drilldown__toggle:not(:hover),
+.w-drilldown .w-drilldown__back:not(:hover),
+h2[role="alert"] {
+  color: var(--kausal-color-heading);
+}
+
+.w-h1[id="header-title"] > .icon,
+.w-header .w-header__title > .w-header__glyph,
+.w-breadcrumbs .w-breadcrumbs__icon,
+.w-panel__toggle {
+  color: var(--kausal-color-heading-icon);
+}
+
+/*
+ * The column headings are grey, also in our React tables (`sortable`). The one that the list is sorted by is bold, where
+ * Wagtail makes it green.
+ */
+.listing thead th.sortable a,
+.listing thead th a.teal {
+  color: inherit;
+}
+
+.listing thead th.sortable a.icon,
+.listing thead th a.teal {
+  font-weight: var(--kausal-font-weight-heading);
+}
+
+/*
+ * The direction of the sorting. Wagtail has chevrons, which elsewhere mean that something opens. These are the Tabler
+ * icons `arrow-up` and `arrow-down`.
+ */
+.listing thead th a:is(.icon-arrow-up-after, .icon-arrow-down-after, .kw-sort-hint)::after {
+  margin-inline-start: 0.25em;
+  mask: var(--kausal-sort-icon) center / contain no-repeat;
+  vertical-align: -0.125em;
+}
+
+.listing thead th a:is(.icon-arrow-up-after, .kw-sort-hint--asc),
+.listing thead th a.label:not(.teal) {
+  --kausal-sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M18 11l-6-6M6 11l6-6'/%3E%3C/svg%3E");
+}
+
+.listing thead th a:is(.icon-arrow-down-after, .kw-sort-hint--desc):not(.label:not(.teal)) {
+  --kausal-sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M18 13l-6 6M6 13l6 6'/%3E%3C/svg%3E");
+}
+
+/*
+ * Wagtail shows an arrow for all columns that can be sorted. Show it only for the sorted one, and as a hint of what a
+ * click does, i.e. sort in ascending order. In our React tables (`kw-sort-hint`), a click can also sort in descending
+ * order first.
+ */
+.listing thead th a.kw-sort-hint::after {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  content: "";
+}
+
+.listing thead th a:is(.label:not(.teal), .kw-sort-hint)::after {
+  opacity: 0;
+}
+
+.listing thead th a:is(.label:not(.teal), .kw-sort-hint):is(:hover, :focus-visible)::after {
+  opacity: 0.6;
+}
+
+/*
+ * The heading above the drag handles is just an icon, as in our list of actions. It is a link that leaves the custom
+ * order. The font size hides its text ("Sort"), but not from screen readers.
+ */
+.listing th.ord a {
+  display: inline-block;
+  font-size: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.listing th.ord a:not(:hover) {
+  color: inherit;
+}
+
+.listing th.ord .icon {
+  display: block;
+  margin-inline-end: 0;
+}
+
+.listing td.ord {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* The tasks of a workflow are links in boxes; Wagtail makes the boxes and their text green */
+.listing .workflow-tasks__task {
+  border: 1px solid var(--w-color-border-furniture);
+  border-radius: 0.25rem;
+  height: auto;
+  padding-block: 0.25rem 0.375rem;
+  color: var(--kausal-color-text-secondary);
+}
+
+.listing .workflow-tasks__name {
+  color: var(--kausal-color-heading);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.listing a:is(:hover, :focus-visible) > .workflow-tasks__task {
+  border-color: var(--w-color-border-field-hover);
+}
+
+/* The headings of modals are on a dark background */
+.modal-body .w-header .w-header__title > .w-header__glyph {
+  color: inherit;
+}
+
+/* Wagtail's shadow is meant for a dark background */
+.login .content-wrapper {
+  box-shadow: 0 0.25rem 1.5rem var(--w-color-black-10);
+}
+
+/* The "page not found" page has the same background as the login page, and our logo above the text */
+.page404__bg {
+  background: var(--w-login-fullscreen-background);
+  color: var(--w-color-text-context);
+}
+
+.page404__bg > div {
+  flex-direction: column;
+}
+
+.page404__kausal-logo {
+  margin-bottom: 2rem;
+}
+
+.page404__text-container {
+  height: auto;
+  max-width: 90vw;
+}
+
+.page404__code {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
+.page404__header {
+  color: var(--kausal-color-heading);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin: 0 0 2rem;
+}
+
+a.button.page404__button {
+  font-size: 1rem;
+  background-color: var(--w-color-surface-button-default);
+  border-color: transparent;
+  color: var(--w-color-text-button);
+}
+
+a.button.page404__button:hover {
+  background-color: var(--w-color-surface-button-hover);
 }
 
 .page-explorer .w-breadcrumb li:only-child a,
@@ -27,11 +228,20 @@
 }
 
 .w-tabs__tab {
-  color: var(--w-color-grey-600);
+  color: var(--kausal-color-text-secondary);
 }
 
 .w-field__help .help {
-  color: var(--w-color-grey-600);
+  color: var(--kausal-color-text-secondary);
+}
+
+/* Show that the three dots of a list item are a button, also while its menu is open */
+.listing .w-dropdown__toggle--icon {
+  border-radius: 0.25rem;
+}
+
+.listing .w-dropdown__toggle--icon:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background-color: var(--kausal-color-list-menu-hover);
 }
 
 /* Modeladmin fixes */
@@ -131,4 +341,23 @@ with Wagtail's styles but so far these are required.
 #objects-in-workflow-section .listing--dashboard col:nth-child(2),
 #objects-in-workflow-section .listing--dashboard col:nth-child(3) {
   width: 0;
+}
+
+/*
+ * Line up the search of the sidebar with the menu items below it, which are 43.5px high. Wagtail's own sizes come from
+ * utility classes, some of them with !important.
+ */
+.sidebar__inner > form {
+  height: 43.5px;
+}
+
+.sidebar__inner > form button {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 22px;
+}
+
+.sidebar__inner > form input {
+  height: 100%;
+  padding-inline-start: 52px !important;
 }

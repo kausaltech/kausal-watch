@@ -3,12 +3,56 @@
  * Colors come from the variables in theme.css.
  */
 
-.sidebar-custom-branding {
-  margin: 1rem auto;
+/* The button above and the text below the logo have some space around them already */
+.sidebar .sidebar-custom-branding {
+  margin: 0 auto;
+  padding: 0.25rem 0 0;
 }
 
-.sidebar--slim .sidebar-custom-branding {
-  padding: 10px 0;
+/* The collapsed sidebar shows only the logo */
+.sidebar--slim .sidebar-custom-branding.sidebar-custom-branding {
+  margin-bottom: 1rem;
+  padding-bottom: 10px;
+}
+
+/* Limit the height rather than the width, so that wide client logos stay legible */
+.sidebar-custom-branding img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 5rem);
+  max-height: 3rem;
+}
+
+/* Shows that this is not production. The sidebar is dark in both themes, so the colors are the same, too. */
+.environment-badge {
+  width: fit-content;
+  margin: 0 auto 1rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--w-color-grey-600);
+  color: var(--w-color-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.environment-badge--staging {
+  background: var(--kausal-color-sidebar-scheduled);
+  color: var(--kausal-color-ink);
+}
+
+/* The same blue as in the favicon of this environment */
+.environment-badge--testing {
+  background: #2563eb;
+}
+
+.sidebar--slim .environment-badge {
+  padding: 0.125rem 0.25rem;
+  font-size: 0.625rem;
+}
+
+.sidebar--slim .environment-badge-region {
+  display: none;
 }
 
 .active-plan-info {
@@ -51,16 +95,15 @@
 }
 
 .active-plan-live {
-  text-transform: uppercase;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .active-plan-live.live {
-  color: var(--w-color-warning-100);
+  color: var(--kausal-color-sidebar-live);
 }
 
 .active-plan-live.scheduled {
-  color: var(--kausal-color-status-scheduled-bg);
+  color: var(--kausal-color-sidebar-scheduled);
 }
 
 .sidebar--slim .active-plan-info {
@@ -76,7 +119,7 @@
 }
 
 .w-panel span.field-visibility-label.w-status--primary {
-  color: var(--w-color-grey-800);
+  color: var(--kausal-color-visibility-label);
 }
 
 section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
@@ -92,7 +135,7 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   background-color: inherit;
   padding-left: 0;
   span.field-visibility-label.w-status--primary {
-    color: var(--w-color-grey-800);
+    color: var(--kausal-color-visibility-label);
     font-size: 0.8rem;
     font-weight: bold;
   }
@@ -113,19 +156,198 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   border: 0 !important;
 }
 
-.w-status--not-live {
-  background-color: var(--w-color-grey-400);
-  color: var(--w-color-white);
+/*
+ * Badges: Wagtail's have capital letters, a border and a striped background. Its texts can start with a small letter,
+ * e.g. "live". The labels of form fields are also badges, but have their own style above.
+ */
+.w-status:not(.field-visibility-label, .w-status--label) {
+  border-color: transparent;
+  border-radius: 0.25rem;
+  background: var(--kausal-color-badge-bg);
+  color: var(--kausal-color-badge-text);
+  font-weight: 500;
+  text-transform: none;
 }
 
-.w-status--live {
+.w-status:not(.field-visibility-label, .w-status--label)::first-letter {
+  text-transform: uppercase;
+}
+
+.w-status.w-status--label {
+  border-radius: 0.25rem;
+}
+
+.w-status.w-status--live.w-status--live {
   background-color: var(--kausal-color-status-live-bg);
   color: var(--kausal-color-status-live-text);
 }
 
-.w-status--scheduled {
+.w-status.w-status--scheduled.w-status--scheduled {
   background-color: var(--kausal-color-status-scheduled-bg);
   color: var(--kausal-color-status-scheduled-text);
+}
+
+/* The status of a plan's site, with a small crossed-out eye for internal plans (see plan_status.html) */
+.plan-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.plan-status-internal {
+  display: inline-flex;
+  line-height: 0;
+  color: var(--w-color-text-meta);
+}
+
+.plan-status-internal .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Outside lists, Wagtail's badges have a margin, which would indent the badge */
+.plan-status .w-status {
+  margin: 0;
+}
+
+/* The name of the plan's version and the status of its site, under the plan's name on the dashboard */
+.dashboard-parent-plan-name {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--kausal-color-text-secondary);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+.dashboard-plan-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.25rem;
+  color: var(--kausal-color-text-secondary);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
+/* The links next to the heading of the dashboard look like the names in lists */
+.w-dashboard > header li a {
+  color: var(--kausal-color-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--w-color-border-field-default);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.w-dashboard > header li a:hover {
+  text-decoration-color: currentColor;
+}
+
+.w-dashboard > header li .icon {
+  color: var(--kausal-color-heading-icon);
+}
+
+/*
+ * The active filters above a list, and their number on the button that opens the filters. Wagtail's are blue. The bar
+ * behind them is as light as the badges, so they are a bit darker.
+ */
+.w-pill :is(.w-pill__content, .w-pill__remove) {
+  border-color: transparent;
+  background-color: var(--kausal-color-filter-bg);
+  color: var(--kausal-color-heading);
+}
+
+.w-pill :is(.w-pill__content, .w-pill__remove):hover {
+  background-color: var(--kausal-color-filter-bg-hover);
+}
+
+.w-drilldown__count {
+  border-color: var(--kausal-color-filter-count-bg);
+  background-color: var(--kausal-color-filter-count-bg);
+  color: var(--kausal-color-filter-count-text);
+}
+
+/*
+ * The names in lists: black text with a thin underline, which stands out less than a list full of green links, in the
+ * size of the other columns. Choosers have no links to other pages, so they keep Wagtail's style.
+ *
+ * Our React lists use `kw-quiet-names` around the name, as their cells don't have Wagtail's `title` class.
+ * Plain links in other cells, e.g. what a workflow task is used on, look the same. `kw-quiet-link` is for links with a
+ * class of their own and for buttons.
+ */
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+ * Line the name up with the other columns. Wagtail floats the taller button of the row's menu next to it, which would
+ * leave the name at the top.
+ */
+.listing:not(.chooser) td.title .title-wrapper:has(+ .actions) {
+  display: inline-block;
+  max-width: calc(100% - 3rem);
+  padding-block: calc((2.4rem - 1.3em) / 2);
+}
+
+/* Center the buttons (2rem) in the same height */
+.listing:not(.chooser) td.title .title-wrapper + .actions > li {
+  margin-block: 0.2rem;
+}
+
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited),
+.listing:not(.chooser) :is(td:not(.children), td h2, td > ul:not(.actions) > li) > a:not([class]),
+.listing .kw-quiet-link.kw-quiet-link {
+  color: var(--kausal-color-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--w-color-border-field-default);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited) {
+  font-weight: inherit;
+  /* Overrides the inline style of our React lists */
+  font-size: inherit !important;
+}
+
+.listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited):hover,
+.listing:not(.chooser) :is(td:not(.children), td h2, td > ul:not(.actions) > li) > a:not([class]):hover,
+.listing .kw-quiet-link.kw-quiet-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/*
+ * The buttons next to the names: grey text without a border, as they are repeated on every row. They are as tall as the
+ * button of the row's menu, and have the same background on hover.
+ */
+.listing .actions > li > .button.button-small.button-secondary {
+  min-height: 2rem;
+  padding-inline: 0.5rem;
+  border-color: transparent;
+  color: var(--w-color-text-meta);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.listing .actions > li > .button.button-small.button-secondary .icon {
+  margin-inline-end: 0.375rem;
+}
+
+.listing .actions > li > .button.button-small.button-secondary:is(:hover, :focus-visible) {
+  background-color: var(--kausal-color-list-menu-hover);
+  color: var(--kausal-color-heading);
+}
+
+/* Several links in one cell of a list, each on its own line */
+.listing .kw-cell-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing .kw-cell-list > li + li {
+  margin-top: 0.25rem;
 }
 
 /*
@@ -384,11 +606,47 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   color: var(--w-color-text-context);
 }
 
-/* A faint line above a sidebar menu item that starts a new group, e.g. "Report templates" in the Reports menu */
+/* A faint line above a sidebar menu item that starts a new group (see GroupedMenu in admin_site/menu.py) */
 .sidebar-menu-item__link--separated {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   border-top: 1px solid var(--kausal-color-sidebar-separator);
-  padding-top: 0.5rem;
+  padding-top: 1rem;
+}
+
+/*
+ * A red dot for something that waits for the user: on the icon of a sidebar menu item, and after the badge of the things
+ * in a list that cause it (`kw-attention`)
+ */
+.sidebar-menu-item__link--attention {
+  position: relative;
+}
+
+.sidebar-menu-item__link--attention::after,
+.kw-attention::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--kausal-color-attention);
+}
+
+.sidebar-menu-item__link--attention::after {
+  position: absolute;
+  top: 0.625rem;
+  inset-inline-start: 1.9375rem;
+}
+
+.kw-attention {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (forced-colors: active) {
+  .sidebar-menu-item__link--attention::after,
+  .kw-attention::after {
+    border: 0.25rem solid;
+  }
 }
 
 /* The fields of a report's template, listed on the report's form */
@@ -509,4 +767,21 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 .w-form-width:has(.w-field--report_template_fields_widget),
 .w-field__wrapper:has(> .w-field--report_template_fields_widget) {
   max-width: 75rem;
+}
+
+/* AG Grid sets a font of its own. `body` makes this take precedence, as AG Grid's stylesheet may be loaded later. */
+body .ag-theme-alpine,
+body .ag-theme-alpine-dark {
+  --ag-font-family: var(--w-font-sans);
+}
+
+body .ag-theme-alpine-dark {
+  --ag-background-color: var(--w-color-surface-page);
+  --ag-foreground-color: var(--w-color-text-label);
+  --ag-border-color: var(--w-color-border-furniture);
+  --ag-secondary-border-color: var(--w-color-border-furniture);
+  --ag-header-background-color: var(--w-color-surface-header);
+  --ag-odd-row-background-color: var(--w-color-surface-header);
+  --ag-control-panel-background-color: var(--w-color-surface-header);
+  --ag-tooltip-background-color: var(--w-color-surface-tooltip);
 }

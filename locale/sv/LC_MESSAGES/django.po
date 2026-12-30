@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-03-11 10:21+0000\n"
 "Last-Translator: Ida Sihvonen <ida.sihvonen@kausal.tech>\n"
 "Language-Team: Swedish <https://weblate.kausal.tech/projects/watch/django/sv/>\n"
@@ -4445,6 +4445,18 @@ msgstr "Visar webbplatsen som en annan användare"
 msgid "Back to own user"
 msgstr "Tillbaka till egen användare"
 
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Gå till Kausal admin"
+
 #: src/admin_site/templates/wagtailadmin/base.html
 msgid "Administration"
 msgstr "Administration"
@@ -4545,6 +4557,21 @@ msgstr "Användarhandbok"
 #: src/admin_site/wagtail_hooks.py
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr ""
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Listan ”%(model_name)s” är tom."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Listan ”%(model_name)s” är tom. <a href=\"%(add_url)s\">Lägg till det första objektet</a>."
 
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
@@ -5380,6 +5407,25 @@ msgstr "Markera denna användarfeedback som obehandlad"
 #: src/feedback/wagtail_admin.py
 msgid "User feedback"
 msgstr "Användarfeedback"
+
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Användarfeedback (innehåller obearbetad feedback)"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Obearbetad"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Bearbetad"
+
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr "Skapad efter"
 
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
@@ -8028,6 +8074,11 @@ msgstr "senaste inloggning"
 #: src/people/wagtail_admin.py
 msgid "Attended training"
 msgstr "Deltagit i utbildning"
+
+#: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Aldrig"
 
 #: src/people/wagtail_admin.py
 msgid "contact for indicators"

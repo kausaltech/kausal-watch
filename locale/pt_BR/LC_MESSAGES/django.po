@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-09-28 07:47+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Portuguese (Brazil) <https://weblate.kausal.tech/projects/watch/django/pt_BR/>\n"
@@ -4787,6 +4787,18 @@ msgstr "Veja %s ao vivo"
 msgid "Back to own user"
 msgstr ""
 
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Ir para a administração Kausal"
+
 #: src/admin_site/templates/wagtailadmin/base.html
 #, fuzzy
 msgid "Administration"
@@ -4894,6 +4906,21 @@ msgstr "Manual do usuário"
 #, fuzzy
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr ""
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr ""
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr ""
 
 #: src/aplans/fields.py
 #, fuzzy
@@ -5837,6 +5864,25 @@ msgstr "Marcar este feedback do usuário como não processado"
 #, fuzzy
 msgid "User feedback"
 msgstr "Feedback do usuário"
+
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Feedback do usuário (há feedback não processado)"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Não processado"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Processado"
+
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr "Criado após"
 
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
@@ -8820,6 +8866,11 @@ msgstr "último login"
 #, fuzzy
 msgid "Attended training"
 msgstr "participaram de treinamentos"
+
+#: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Nunca"
 
 #: src/people/wagtail_admin.py
 #, fuzzy

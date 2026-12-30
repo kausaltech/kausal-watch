@@ -5,7 +5,7 @@ import typing
 from datetime import timedelta
 from typing import Any, TypedDict, cast
 
-from django.contrib.admin.utils import display_for_value, quote
+from django.contrib.admin.utils import quote
 from django.contrib.admin.widgets import AdminFileWidget
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.db import models, transaction
@@ -19,11 +19,11 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.html import format_html, format_html_join
 from django.utils.text import capfirst, format_lazy
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext_lazy as _, pgettext, pgettext_lazy
 from wagtail.admin.filters import WagtailFilterSet
 from wagtail.admin.forms.choosers import BaseFilterForm
 from wagtail.admin.panels import FieldPanel, ObjectList, TabbedInterface
-from wagtail.admin.ui.tables import BooleanColumn, Column, Table
+from wagtail.admin.ui.tables import Column, Table
 from wagtail.log_actions import log
 from wagtail.snippets.models import register_snippet
 
@@ -43,6 +43,7 @@ from admin_site.scoped_choosers import (
     PermissionScopedChooseView,
     PermissionScopedSnippetChooserViewSet,
 )
+from admin_site.tables import YesNoBadgeColumn
 from admin_site.viewsets import (
     InstancePermissionCheckedMixin,
     WatchCreateView,
@@ -548,7 +549,7 @@ class PersonIndexView(WatchIndexView[Person]):
         def link_to_edit(obj: Person, content: str) -> str:
             url = self.get_edit_url(obj)
             if url:
-                return format_html('<a href="{}">{}</a>', url, content)
+                return format_html('<a href="{}" class="kw-quiet-link">{}</a>', url, content)
             return content
 
         def avatar(obj: Person) -> str:
@@ -596,7 +597,7 @@ class PersonIndexView(WatchIndexView[Person]):
         def last_logged_in(obj: Person) -> str | date:
             user = obj.user
             if not user or not user.last_login:
-                return display_for_value(value=False, empty_value_display='', boolean=True)
+                return pgettext('last login', 'Never')
             delta = timezone.now() - user.last_login
             if delta > timedelta(days=30):
                 return user.last_login.date()
@@ -634,7 +635,7 @@ class PersonIndexView(WatchIndexView[Person]):
                 )
             )
             columns.append(
-                BooleanColumn(
+                YesNoBadgeColumn(
                     'attended_training',
                     # The header wraps onto two lines to keep the column narrow
                     label=format_html('<span class="person-listing-wrapped-header">{}</span>', _('Attended training')),

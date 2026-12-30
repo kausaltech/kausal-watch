@@ -107,6 +107,19 @@ def test_listing_columns(admin_client, plan_with_pages):
     assert 'Mass' in content
 
 
+@pytest.mark.parametrize(
+    ('has_data', 'badge_class', 'label'),
+    [(True, 'w-status w-status--live', 'Yes'), (False, 'w-status', 'No')],
+)
+def test_listing_shows_as_a_badge_whether_there_is_data(admin_client, plan_with_pages, has_data, badge_class, label):
+    indicator = _indicator(plan_with_pages)
+    if has_data:
+        IndicatorValueFactory.create(indicator=indicator)
+        indicator.handle_values_update()
+    content = admin_client.get(INDICATORS_PATH).content.decode()
+    assert re.search(rf'<span class="{badge_class}">\s*{label}\s*</span>', content)
+
+
 def test_listing_can_be_searched_by_name(admin_client, plan_with_pages):
     match = _indicator(plan_with_pages, name='Emissions')
     other = _indicator(plan_with_pages, name='Energy')

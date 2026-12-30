@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-09-28 07:51+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Greek <https://weblate.kausal.tech/projects/watch/django/el/>\n"
@@ -4726,6 +4726,18 @@ msgstr "Προβολή του ιστότοπου όπως φαίνεται γι�
 msgid "Back to own user"
 msgstr "Πίσω στο δικό σας χρήστη"
 
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Μετάβαση στη διαχείριση Kausal"
+
 #: src/admin_site/templates/wagtailadmin/base.html
 msgid "Administration"
 msgstr "Διοίκηση"
@@ -4838,6 +4850,21 @@ msgstr "Εγχειρίδιο χρήστη"
 #: src/admin_site/wagtail_hooks.py
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Κανένα στοιχείο της λίστας «%(model_name)s» δεν ταιριάζει με την αναζήτησή σας."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Η λίστα «%(model_name)s» είναι κενή."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Η λίστα «%(model_name)s» είναι κενή. <a href=\"%(add_url)s\">Προσθέστε το πρώτο στοιχείο</a>."
 
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
@@ -5718,6 +5745,25 @@ msgstr "Σημειώστε αυτό το σχόλιο χρήστη ως μη ε�
 #: src/feedback/wagtail_admin.py
 msgid "User feedback"
 msgstr "Ανατροφοδότηση χρηστών"
+
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Ανατροφοδότηση χρηστών (περιλαμβάνει μη επεξεργασμένη ανατροφοδότηση)"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Μη επεξεργασμένο"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Επεξεργασμένο"
+
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr "Δημιουργήθηκε μετά από"
 
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
@@ -8619,6 +8665,11 @@ msgstr "τελευταία σύνδεση"
 #| msgid "participated in training"
 msgid "Attended training"
 msgstr "συμμετείχε σε εκπαίδευση"
+
+#: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Ποτέ"
 
 #: src/people/wagtail_admin.py
 msgid "contact for indicators"

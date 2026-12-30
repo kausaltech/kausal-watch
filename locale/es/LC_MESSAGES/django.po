@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-09-28 07:53+0000\n"
 "Last-Translator: Deleted User <noreply+11@weblate.org>\n"
 "Language-Team: Spanish <https://weblate.kausal.tech/projects/watch/django/es/>\n"
@@ -4687,6 +4687,18 @@ msgstr "Ver el sitio tal y como lo ve este usuario"
 msgid "Back to own user"
 msgstr "Volver al propio usuario"
 
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Ir a la administración Kausal"
+
 #: src/admin_site/templates/wagtailadmin/base.html
 msgid "Administration"
 msgstr "Administración"
@@ -4794,6 +4806,21 @@ msgstr "Manual de usuario"
 #: src/admin_site/wagtail_hooks.py
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Ningún elemento de la lista «%(model_name)s» coincide con la búsqueda."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "La lista «%(model_name)s» está vacía."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "La lista «%(model_name)s» está vacía. <a href=\"%(add_url)s\">Añada el primer elemento</a>."
 
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
@@ -5670,6 +5697,25 @@ msgstr "Marcar esta opinión como no procesada"
 #: src/feedback/wagtail_admin.py
 msgid "User feedback"
 msgstr "Comentarios de los usuarios"
+
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Comentarios de los usuarios (hay comentarios sin procesar)"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "No procesado"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Procesado"
+
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr "Creado después del"
 
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
@@ -8525,6 +8571,11 @@ msgstr "último acceso"
 #| msgid "participated in training"
 msgid "Attended training"
 msgstr "participó en la formación"
+
+#: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Nunca"
 
 #: src/people/wagtail_admin.py
 msgid "contact for indicators"

@@ -1,16 +1,69 @@
 from __future__ import annotations
 
+from bisect import bisect_right
+from copy import copy
 from typing import TYPE_CHECKING
 
 from django.urls import reverse
-from wagtail.admin.menu import MenuItem
+from wagtail.admin.menu import Menu, MenuItem
 
 from kausal_common.users import user_or_bust
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from django.http.request import HttpRequest
+    from wagtail.admin.ui.sidebar import MenuItem as MenuItemComponent
 
     from actions.models.plan import Plan
+
+
+# Draws a line above the menu item
+SEPARATED_MENU_ITEM_CLASS = 'sidebar-menu-item__link--separated'
+
+
+class GroupedMenu(Menu):
+    """
+    A menu with a line between its groups of items.
+
+    The groups are shown in the given order, and the items of each group by their `order`. A group whose
+    items are all hidden from the user leaves no line behind.
+    """
+
+    def __init__(self, groups: Sequence[Sequence[MenuItem]]):
+        super().__init__(items=[item for group in groups for item in group])
+        self.groups = groups
+
+    def render_component(self, request: HttpRequest) -> list[MenuItemComponent]:
+        shown_items = self.menu_items_for_request(request)
+        components: list[MenuItemComponent] = []
+        for group in self.groups:
+            items = sorted((item for item in group if item in shown_items), key=lambda item: item.order)
+            group_components = [item.render_component(request) for item in items]
+            if components and group_components:
+                # Menu items are shared between requests, so set the class on the component and not on the item
+                first = group_components[0]
+                first.classname = f'{first.classname} {SEPARATED_MENU_ITEM_CLASS}'.strip()
+            components.extend(group_components)
+        return components
+
+
+def separate_menu_items(items: list[MenuItem], group_starts: Sequence[int]) -> None:
+    """
+    Add a line between groups of items, for a menu whose items come from hooks.
+
+    `items` are the items shown to the user, as passed to Wagtail's `construct_…_menu` hooks. A new group
+    starts at each `order` value in `group_starts`, which must be ascending.
+    """
+    previous_group: int | None = None
+    for item in sorted(items, key=lambda item: item.order):
+        group = bisect_right(group_starts, item.order)
+        if previous_group is not None and group != previous_group:
+            # Menu items are shared between requests, so change a copy
+            separated_item = copy(item)
+            separated_item.classname = f'{item.classname} {SEPARATED_MENU_ITEM_CLASS}'.strip()
+            items[items.index(item)] = separated_item
+        previous_group = group
 
 
 class PlanSpecificSingletonModelMenuItem(MenuItem):

@@ -14,6 +14,7 @@ class ActionHighlightsBlock(blocks.StaticBlock):
     class Meta:
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
         label = admin_term_gettext_lazy('Highlights ([[T:pl]])')
+        icon = 'pick'
 
 
 @register_streamfield_block
@@ -43,6 +44,7 @@ class ActionListBlock(blocks.StructBlock):
     class Meta:
         # Translators: [[T]] / [[T:pl]]: the plan's word for "action", singular / plural (nominative).
         label = admin_term_gettext_lazy('List: [[T:pl]]')
+        icon = 'kausal-action'
 
     graphql_fields = [
         GraphQLForeignKey('category_filter', Category),

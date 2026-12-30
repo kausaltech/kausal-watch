@@ -5,6 +5,7 @@
 :root {
   --w-font-sans: "Inter Variable", sans-serif;
   /*--w-font-mono: Inconsolata;*/
+  --kausal-font-weight-heading: 600;
   --w-color-primary-hue: 160;
   --w-color-secondary-hue: 160;
   --w-color-grey-50: #eceae6;
@@ -17,33 +18,141 @@
   --w-color-grey-700: #46423e;
   --w-color-grey-800: #302d2b;
 
-  --w-login-fullscreen-background: radial-gradient(
-    100% 300.28% at 100% 0%,
-    var(--w-color-primary) 0%,
-    var(--w-color-primary) 32.94%,
-    var(--w-color-primary) 49.9%,
-    var(--w-color-primary) 50.2%,
-    var(--w-color-secondary) 100%
-  );
-  --w-color-surface-menus: var(--w-color-grey-700);
-  --w-color-surface-menu-item-active: var(--w-color-grey-800);
+  --w-login-fullscreen-background: var(--w-color-grey-50);
+  --w-color-surface-menus: var(--w-color-grey-800);
+  --w-color-surface-menu-item-active: var(--kausal-color-ink);
   --w-color-text-label-menus-default: var(--w-color-white);
   --w-color-text-label-menus-active: var(--w-color-grey-50);
+  /* Wagtail's grey-400 has too little contrast on white (3.7:1) */
+  --w-color-text-meta: var(--w-color-grey-500);
+  --w-color-text-placeholder: var(--w-color-grey-500);
 
   /* Kausal's own variables, for colors that Wagtail has no variable for */
-  --kausal-color-status-live-bg: #fef08a;
-  --kausal-color-status-live-text: #854d0e;
-  --kausal-color-status-scheduled-bg: #d8b4fe;
-  --kausal-color-status-scheduled-text: #6b21a8;
+  --kausal-color-ink: #1a1817; /* our black */
+  --kausal-color-grey-95: #232120; /* between Wagtail's darkest steps */
+  --kausal-color-grey-85: #3b3734;
+  --kausal-color-heading: var(--kausal-color-ink);
+  --kausal-color-heading-icon: var(--w-color-grey-600);
+  --kausal-color-text-secondary: var(--w-color-grey-600);
+  --kausal-color-visibility-label: var(--w-color-grey-800);
+  /* Badges: a pale background with dark text; in the dark theme, the other way around */
+  --kausal-color-badge-bg: var(--w-color-grey-50);
+  --kausal-color-badge-text: var(--w-color-grey-700);
+  --kausal-color-filter-bg: var(--w-color-grey-150);
+  --kausal-color-filter-bg-hover: var(--w-color-grey-200);
+  --kausal-color-filter-count-bg: var(--w-color-grey-600);
+  --kausal-color-filter-count-text: var(--w-color-white);
+  --kausal-color-status-live-bg: #d5efe1;
+  --kausal-color-status-live-text: #0c4f37;
+  --kausal-color-status-scheduled-bg: #fae8c3;
+  --kausal-color-status-scheduled-text: #6b4700;
+  /* The sidebar is dark in both themes */
+  --kausal-color-sidebar-live: #b5ebcf;
+  --kausal-color-sidebar-scheduled: #f8dda6;
   --kausal-color-impersonation-bg: #faa500;
   --kausal-color-impersonation-bg-hover: #fdd074;
   --kausal-color-impersonation-text: #2e1f5e;
   --kausal-color-sidebar-separator: rgb(255 255 255 / 0.15);
+  --kausal-color-attention: #ff5a52;
   --kausal-color-dropdown-shadow: rgba(0, 0, 0, 0.05);
+  --kausal-color-list-menu-hover: var(--w-color-grey-50);
+  --kausal-color-surface-nested: #f7f6f4; /* rows opened inside a list; red text needs it this light (4.5:1) */
 
+  /*
+   * The dark theme. The variables set above need values here, too, as they would otherwise override Wagtail's own dark
+   * values. The second block is for users whose theme follows their operating system; keep the two the same.
+   */
   &.w-theme-dark {
-    --w-color-text-link-default: #c0f5d2;
+    --w-login-fullscreen-background: var(--w-color-grey-800);
     --w-color-secondary-100: #c0f5d2;
     --w-color-critical-200: #e37d7d;
+
+    /* Surfaces are lighter the closer they are to the user: page, headers and panels, menus, tooltips */
+    --w-color-surface-page: var(--kausal-color-ink);
+    --w-color-surface-field: var(--kausal-color-ink);
+    --w-color-surface-field-inactive: var(--kausal-color-grey-95);
+    --w-color-surface-header: var(--kausal-color-grey-95);
+    --w-color-surface-dashboard-panel: var(--kausal-color-grey-95);
+    --w-color-surface-status-label: var(--kausal-color-grey-95);
+    --w-color-surface-button-outline-hover: var(--w-color-grey-800);
+    --w-color-surface-button-critical-hover: var(--w-color-grey-800);
+    --w-color-surface-button-inactive: var(--w-color-grey-600);
+    --w-color-surface-menu-item-active: var(--kausal-color-grey-85);
+    --w-color-surface-tooltip: var(--w-color-grey-700);
+
+    --w-color-border-furniture: var(--w-color-grey-700);
+    --w-color-border-field-inactive: var(--w-color-grey-700);
+    /* The darkest grey with enough contrast for the edges of fields and buttons (3:1) */
+    --w-color-border-field-default: var(--w-color-grey-500);
+    --w-color-border-button-small-outline-default: var(--w-color-grey-500);
+
+    --w-color-text-label: var(--w-color-grey-50);
+    --w-color-text-meta: var(--w-color-grey-200);
+    --w-color-text-placeholder: var(--w-color-grey-200);
+
+    --kausal-color-heading: var(--w-color-text-label);
+    --kausal-color-heading-icon: var(--w-color-text-meta);
+    --kausal-color-text-secondary: var(--w-color-text-meta);
+    --kausal-color-visibility-label: var(--w-color-text-label);
+    --kausal-color-list-menu-hover: var(--w-color-grey-800);
+    --kausal-color-surface-nested: var(--kausal-color-grey-95);
+    --kausal-color-badge-bg: var(--w-color-grey-700);
+    --kausal-color-badge-text: var(--w-color-grey-50);
+    --kausal-color-filter-bg: var(--w-color-grey-700);
+    --kausal-color-filter-bg-hover: var(--w-color-grey-600);
+    --kausal-color-filter-count-bg: var(--w-color-grey-200);
+    --kausal-color-filter-count-text: var(--w-color-grey-800);
+    --kausal-color-status-live-bg: #1b4534;
+    --kausal-color-status-live-text: #b5ebcf;
+    --kausal-color-status-scheduled-bg: #55400f;
+    --kausal-color-status-scheduled-text: #f8dda6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &.w-theme-system {
+      --w-login-fullscreen-background: var(--w-color-grey-800);
+      --w-color-secondary-100: #c0f5d2;
+      --w-color-critical-200: #e37d7d;
+
+      /* Surfaces are lighter the closer they are to the user: page, headers and panels, menus, tooltips */
+      --w-color-surface-page: var(--kausal-color-ink);
+      --w-color-surface-field: var(--kausal-color-ink);
+      --w-color-surface-field-inactive: var(--kausal-color-grey-95);
+      --w-color-surface-header: var(--kausal-color-grey-95);
+      --w-color-surface-dashboard-panel: var(--kausal-color-grey-95);
+      --w-color-surface-status-label: var(--kausal-color-grey-95);
+      --w-color-surface-button-outline-hover: var(--w-color-grey-800);
+      --w-color-surface-button-critical-hover: var(--w-color-grey-800);
+      --w-color-surface-button-inactive: var(--w-color-grey-600);
+      --w-color-surface-menu-item-active: var(--kausal-color-grey-85);
+      --w-color-surface-tooltip: var(--w-color-grey-700);
+
+      --w-color-border-furniture: var(--w-color-grey-700);
+      --w-color-border-field-inactive: var(--w-color-grey-700);
+      /* The darkest grey with enough contrast for the edges of fields and buttons (3:1) */
+      --w-color-border-field-default: var(--w-color-grey-500);
+      --w-color-border-button-small-outline-default: var(--w-color-grey-500);
+
+      --w-color-text-label: var(--w-color-grey-50);
+      --w-color-text-meta: var(--w-color-grey-200);
+      --w-color-text-placeholder: var(--w-color-grey-200);
+
+      --kausal-color-heading: var(--w-color-text-label);
+      --kausal-color-heading-icon: var(--w-color-text-meta);
+      --kausal-color-text-secondary: var(--w-color-text-meta);
+      --kausal-color-visibility-label: var(--w-color-text-label);
+      --kausal-color-list-menu-hover: var(--w-color-grey-800);
+      --kausal-color-surface-nested: var(--kausal-color-grey-95);
+      --kausal-color-badge-bg: var(--w-color-grey-700);
+      --kausal-color-badge-text: var(--w-color-grey-50);
+      --kausal-color-filter-bg: var(--w-color-grey-700);
+      --kausal-color-filter-bg-hover: var(--w-color-grey-600);
+      --kausal-color-filter-count-bg: var(--w-color-grey-200);
+      --kausal-color-filter-count-text: var(--w-color-grey-800);
+      --kausal-color-status-live-bg: #1b4534;
+      --kausal-color-status-live-text: #b5ebcf;
+      --kausal-color-status-scheduled-bg: #55400f;
+      --kausal-color-status-scheduled-text: #f8dda6;
+    }
   }
 }

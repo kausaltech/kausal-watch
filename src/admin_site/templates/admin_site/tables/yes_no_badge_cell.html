@@ -1,0 +1,8 @@
+{% load wagtailadmin_tags %}
+<td{% if column.classname %} class="{{ column.classname }}"{% endif %}>
+    {% if is_true %}
+        {% status value classname="w-status--live" %}
+    {% else %}
+        {% status value %}
+    {% endif %}
+</td>

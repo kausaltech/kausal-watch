@@ -592,7 +592,7 @@ class CommonCategoryTypeEditView(PanelFormMixin, WatchEditView[CommonCategoryTyp
 class CommonCategoryTypeViewSet(WatchViewSet[CommonCategoryType]):
     model = CommonCategoryType
     list_per_page = 100
-    icon = 'kausal-category'
+    icon = 'kausal-common-category'
     menu_label = _('Common category types')
     menu_order = 1101
     add_to_settings_menu = True
@@ -797,7 +797,7 @@ class CommonCategoryReorderView(snippet_views.ReorderView):  # type: ignore[name
 class CommonCategoryViewSet(WatchViewSet[CommonCategory]):
     model = CommonCategory
     list_per_page = 100
-    icon = 'kausal-category'
+    icon = 'kausal-common-category'
     menu_label = _('Common categories')
     # The "Common categories" menu in `admin_site.wagtail_hooks` has one item per type
     add_to_admin_menu = False

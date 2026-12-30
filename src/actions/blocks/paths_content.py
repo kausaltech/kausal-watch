@@ -31,6 +31,7 @@ class PathsOutcomeBlock(blocks.StructBlock):
 
     class Meta:
         label = _('Paths outcome')
+        icon = 'kausal-outcome'
 
     graphql_fields = [
         GraphQLString('heading'),

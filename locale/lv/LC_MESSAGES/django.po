@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-09-28 07:50+0000\n"
 "Last-Translator: Matias Wargelin <matias.wargelin@kausal.tech>\n"
 "Language-Team: Latvian <https://weblate.kausal.tech/projects/watch/django/lv/>\n"
@@ -4736,6 +4736,18 @@ msgstr "Skatīt %s tiešraidē"
 msgid "Back to own user"
 msgstr ""
 
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Doties uz Kausal administrāciju"
+
 #: src/admin_site/templates/wagtailadmin/base.html
 #, fuzzy
 #| msgid "Can administrate all actions"
@@ -4851,6 +4863,21 @@ msgstr "Lietotāja rokasgrāmata"
 #: src/admin_site/wagtail_hooks.py
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Sarakstā “%(model_name)s” nav vienumu, kas atbilst jūsu vaicājumam."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Saraksts “%(model_name)s” ir tukšs."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Saraksts “%(model_name)s” ir tukšs. <a href=\"%(add_url)s\">Pievienojiet pirmo vienumu</a>."
 
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
@@ -5735,6 +5762,25 @@ msgstr "Atzīmējiet šo lietotāja atsauksmi kā neapstrādātu"
 #: src/feedback/wagtail_admin.py
 msgid "User feedback"
 msgstr "Lietotāju atsauksmes"
+
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Lietotāju atsauksmes (ir neapstrādātas atsauksmes)"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Neapstrādāta"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Apstrādāta"
+
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr "Izveidots pēc"
 
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
@@ -8641,6 +8687,11 @@ msgstr "pēdējā pieteikšanās"
 #| msgid "participated in training"
 msgid "Attended training"
 msgstr "piedalījās apmācībās"
+
+#: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Nekad"
 
 #: src/people/wagtail_admin.py
 msgid "contact for indicators"

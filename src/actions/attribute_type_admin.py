@@ -546,13 +546,15 @@ def scope_breadcrumbs_to_content_type(
 
 
 class AttributeTypeMenuItem(MenuItem):
-    def __init__(self, content_type, **kwargs):
+    def __init__(self, content_type: ContentType, **kwargs):
         self.content_type = content_type
         self.base_url = reverse('wagtailsnippets_actions_attributetype:list')
         url = f'{self.base_url}?content_type={content_type.id}'
-        model_name = capfirst(content_type.model_class()._meta.verbose_name)
+        model = content_type.model_class()
+        assert model is not None
+        model_name = capfirst(model._meta.verbose_name)
         label = _('Fields (%(model)s)') % {'model': model_name}
-        super().__init__(label, url, **kwargs)
+        super().__init__(label, url, icon_name='kausal-form-field', **kwargs)
 
     def is_active(self, request):
         content_type = request.GET.get('content_type')
@@ -566,13 +568,13 @@ def add_attribute_types_to_settings_menu(request, items: list):
     if user.is_general_admin_for_plan(plan):
         action_ct = ContentType.objects.get_for_model(Action)
         category_ct = ContentType.objects.get_for_model(Category)
-        items.append(AttributeTypeMenuItem(action_ct, icon_name='kausal-attribute'))
-        items.append(AttributeTypeMenuItem(category_ct, icon_name='kausal-attribute'))
+        items.append(AttributeTypeMenuItem(action_ct))
+        items.append(AttributeTypeMenuItem(category_ct))
 
         # Only show pledge attribute types if community engagement is enabled
         if plan.features.enable_community_engagement:
             pledge_ct = ContentType.objects.get_for_model(Pledge)
-            items.append(AttributeTypeMenuItem(pledge_ct, icon_name='kausal-attribute'))
+            items.append(AttributeTypeMenuItem(pledge_ct))
 
 
 class AttributeTypeForm(AplansAdminModelForm[AttributeType]):
@@ -839,7 +841,7 @@ class AttributeTypeReorderView(snippet_views.ReorderView):  # type: ignore[name-
 class AttributeTypeViewSet(WatchViewSet[AttributeType]):
     model = AttributeType
     list_per_page = 100
-    icon = 'kausal-attribute'
+    icon = 'kausal-form-field'
     menu_label = _('Fields')
     # The settings menu has one item per object type instead
     add_to_admin_menu = False

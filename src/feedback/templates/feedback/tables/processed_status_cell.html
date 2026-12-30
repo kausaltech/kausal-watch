@@ -1,0 +1,10 @@
+{% load wagtailadmin_tags %}
+<td{% if column.classname %} class="{{ column.classname }}"{% endif %}>
+    {% if instance.is_processed %}
+        {% status value classname="w-status--live" %}
+    {% elif needs_attention %}
+        <span class="kw-attention">{% status value %}</span>
+    {% else %}
+        {% status value %}
+    {% endif %}
+</td>

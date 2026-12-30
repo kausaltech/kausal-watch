@@ -723,7 +723,7 @@ class PlanEditView(
 
 class PlanFeaturesViewSet(WatchViewSet[PlanFeatures]):
     model = PlanFeatures
-    icon = 'tasks'
+    icon = 'kausal-features'
     menu_label = _('Plan features')
     menu_order = 501
 
@@ -843,7 +843,7 @@ class NotificationSettingsForm(WatchAdminModelForm[NotificationSettings]):
 
 class NotificationSettingsViewSet(WatchViewSet[NotificationSettings]):
     model = NotificationSettings
-    icon = 'fontawesome-bell'
+    icon = 'kausal-notification-settings'
     menu_label = _('Plan notification settings')
     menu_order = 503
 
@@ -895,25 +895,6 @@ class LiveStateColumn(Column):
         kwargs.setdefault('sort_key', 'live_state')
         super().__init__(name, label=_('Site status'), **kwargs)
 
-    def get_cell_context_data(self, instance: Plan, parent_context):
-        context = super().get_cell_context_data(instance, parent_context)
-        state = instance.live_state
-        tooltip = instance.live_state_description
-
-        status_class_map = {
-            Plan.LiveState.NOT_LIVE: 'w-status--not-live',
-            Plan.LiveState.LIVE: 'w-status--live',
-            Plan.LiveState.SCHEDULED: 'w-status--scheduled',
-        }
-        context['status_class'] = status_class_map[state]
-        context['status_label'] = state.label
-        # Flag internal-visibility plans with a small key icon beside the status badge — internal
-        # is a visibility concept, so it reads naturally next to the site status.
-        context['is_internal'] = instance.visibility == RestrictedVisibilityModel.VisibilityState.INTERNAL
-        context['internal_tooltip'] = str(_('This plan is internal: only signed-in users may read it.'))
-        context['tooltip'] = tooltip
-        return context
-
 
 class UsageStatusColumn(Column):
     """
@@ -953,7 +934,7 @@ class PlanFlagsColumn(Column):
     Leftmost pinned column that flags special plans with small stacked icons.
 
     Shows a warning icon for inactive plans and marks the row of the currently active admin plan
-    (the CSS draws its arrow and highlight). The internal-visibility key icon lives next to the
+    (the CSS draws its arrow and highlight). The internal-visibility eye icon lives next to the
     site-status badge instead; see LiveStateColumn.
     """
 

@@ -48,7 +48,7 @@ test.describe('Test organization admin', () => {
     await expect(page.getByText(testData.organization1)).toBeVisible();
     await expect(page.getByText(testData.suborganization1)).toBeVisible();
 
-    await page.getByRole('cell', { name: testData.organization1 }).getByText('▼').click();
+    await page.getByRole('button', { name: testData.organization1, exact: true }).click();
     await expect(page.getByText(testData.organization1)).toBeVisible();
     await expect(page.getByText(testData.suborganization1)).toBeHidden();
   });
@@ -68,7 +68,7 @@ test.describe('Test organization admin', () => {
       // Test that the suborganization was added to the correct parent
       // organization by toggling the parent organization's suborganization
       // visibility
-      await page.getByRole('cell', { name: parentName }).getByText('▼').click();
+      await page.getByRole('button', { name: parentName, exact: true }).click();
       await expect(page.getByRole('table').getByText(name)).toBeHidden();
     } else {
       await page.getByRole('link', { name: 'Add organization' }).click();

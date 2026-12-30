@@ -5,24 +5,46 @@ from typing import TYPE_CHECKING, Any
 from django.db.models import Q
 from django.templatetags.static import static
 from django.urls import reverse
-from django.utils.html import format_html_join
+from django.utils import timezone
+from django.utils.formats import date_format
+from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
+from wagtail.admin.active_filters import BaseFilterAdapter, register_filter_adapter_class
 from wagtail.admin.menu import DismissibleMenuItem, Menu, MenuItem, SubmenuMenuItem
 from wagtail.admin.ui.components import Component
 
+import django_filters
+
+from kausal_common.datasets.wagtail_hooks import DataSourceViewSet
 from kausal_common.users import user_or_bust
 
 from aplans.context_vars import get_admin_cache
 
 from actions.models import CommonCategoryType
+from admin_site.menu import SEPARATED_MENU_ITEM_CLASS, separate_menu_items
 from admin_site.viewsets import PlanAwareSnippetDeleteBulkAction
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from aplans.types import WatchAdminRequest
+
+
+class DateTimeFilterAdapter(BaseFilterAdapter):
+    """
+    Show the date of an active filter as in the lists.
+
+    Wagtail would show it as, e.g., "2024-01-16 00:00:00+02:00". The user only chooses a date, so leave out the time.
+    """
+
+    def get_active_filters(self):
+        for active_filter in super().get_active_filters():
+            yield active_filter._replace(value=date_format(timezone.localtime(self.value)))
+
+
+register_filter_adapter_class(django_filters.DateTimeFilter, DateTimeFilterAdapter)
 
 
 # FIXME: Refactor duplicated code for categories, common categories, attribute types and reports
@@ -71,7 +93,7 @@ class CommonCategoryMenuItem(MenuItem):
         self.base_url = reverse('wagtailsnippets_actions_commoncategory:list')
         url = f'{self.base_url}?common_category_type={common_category_type.id}'
         label = common_category_type.name
-        super().__init__(label, url, icon_name='kausal-category', **kwargs)
+        super().__init__(label, url, icon_name='kausal-common-category', **kwargs)
 
     def is_active(self, request):
         _path, _ = self.url.split('?', maxsplit=1)
@@ -95,7 +117,7 @@ def register_common_category_menu():
     return SubmenuMenuItem(
         _('Common categories'),
         common_category_menu,
-        icon_name='kausal-category',
+        icon_name='kausal-common-category',
         order=40,
     )
 
@@ -106,7 +128,7 @@ class ReportMenuItem(MenuItem):
         self.base_url = reverse('wagtailsnippets_reports_report:list')
         url = f'{self.base_url}?report_type={report_type.id}'
         label = report_type.name
-        super().__init__(label, url, icon_name='doc-full', **kwargs)
+        super().__init__(label, url, icon_name='kausal-report', **kwargs)
 
     def is_active(self, request):
         report_type = request.GET.get('report_type')
@@ -127,9 +149,9 @@ class ReportMenu(Menu):
                 MenuItem(
                     _('Report templates'),
                     reverse('wagtailsnippets_reports_reporttype:list'),
-                    icon_name='cog',
+                    icon_name='kausal-report-template',
                     # Set it apart from the menu items of the templates above it, if there are any
-                    classname='sidebar-menu-item__link--separated' if items else '',
+                    classname=SEPARATED_MENU_ITEM_CLASS if items else '',
                 )
             )
         return items
@@ -144,7 +166,7 @@ def register_report_menu():
         _('Reports'),
         report_menu,
         order=40,
-        icon_name='doc-full',
+        icon_name='kausal-report',
     )
 
 
@@ -271,6 +293,67 @@ def remove_settings_menu_items(request, items: list[MenuItem]):
     remove_menu_items(items, item_classes_to_remove, names_to_remove)
 
 
+def set_view_icons():
+    """Replace the icons in the headings of pages that aren't defined in this repository."""
+    from wagtail.admin.views.workflows import CreateTask, DisableTask, EditTask, TaskIndex
+    from wagtail.documents.views.documents import IndexView as DocumentIndexView
+    from wagtail.documents.views.multiple import AddView as DocumentUploadView
+    from wagtail.images.views.images import IndexView as ImageIndexView
+    from wagtail.images.views.multiple import AddView as ImageUploadView
+
+    from wagtail_localize.locales.views import LocaleViewSet
+
+    # `DataSourceViewSet` is shared with Kausal Paths. Its menu item gets the icon from here, too.
+    DataSourceViewSet.icon = 'kausal-dataset'
+    LocaleViewSet.icon = 'wagtail-localize-language'
+    for view in (TaskIndex, CreateTask, EditTask, DisableTask):
+        view.header_icon = 'kausal-workflow-task'
+    # The pages of a single image or document keep the icon of a single one
+    for view in (ImageIndexView, ImageUploadView):
+        view.header_icon = 'kausal-image-library'
+    for view in (DocumentIndexView, DocumentUploadView):
+        view.header_icon = 'kausal-document-library'
+
+
+# The views get their icons when Wagtail builds the URLs, which is after it has imported this module.
+set_view_icons()
+
+
+@hooks.register('construct_main_menu')
+@hooks.register('construct_settings_menu')
+def set_menu_icons(request, items: list[MenuItem]):
+    """Give Wagtail's menu items the same icons as `set_view_icons` gives to their pages."""
+    # Find the items by URL, as some of them get their name from the translated label.
+    icons = {
+        reverse('wagtailadmin_workflows:task_index'): 'kausal-workflow-task',
+        reverse('wagtaillocales:index'): 'wagtail-localize-language',
+        reverse('wagtailimages:index'): 'kausal-image-library',
+        reverse('wagtaildocs:index'): 'kausal-document-library',
+    }
+    for item in items:
+        item.icon_name = icons.get(item.url, item.icon_name)
+
+
+# The hooks that add lines between items run after the ones that add and remove items
+@hooks.register('construct_main_menu', order=1000)
+def separate_main_menu_items(request, items: list[MenuItem]):
+    # Set the content of the plan apart from clients, plans, settings and other tools. Users who can't see
+    # clients or plans get the line above the first tool.
+    separate_menu_items(items, group_starts=[520])
+
+
+@hooks.register('construct_settings_menu', order=1000)
+def separate_settings_menu_items(request, items: list[MenuItem]):
+    separate_menu_items(
+        items,
+        group_starts=[
+            500,  # The plan and its settings, below data sources and workflows
+            600,  # Locales and collections
+            1000,  # Fields and category types
+        ],
+    )
+
+
 @hooks.register('construct_main_menu')
 def remove_main_menu_items(request, items: list[MenuItem]):
     from wagtail.snippets.wagtail_hooks import (
@@ -320,19 +403,58 @@ def add_documentation_to_help_menu(request, items: list[MenuItem]):
 
 @hooks.register('register_icons')
 def register_icons(icons):
+    # Only the names that Wagtail doesn't have. The icons themselves are chosen in `admin_site.tabler_icons`.
     basenames = [
+        'kausal-accessibility',
         'kausal-action',
         'kausal-attribute',
+        'kausal-calculation',
+        'kausal-cards',
         'kausal-category',
+        'kausal-causal-chain',
+        'kausal-client',
+        'kausal-common-category',
+        'kausal-common-indicator',
+        'kausal-comparison',
+        'kausal-contact',
+        'kausal-continuous',
+        'kausal-dataset',
+        'kausal-dependencies',
+        'kausal-description',
         'kausal-dimension',
+        'kausal-document-library',
+        'kausal-features',
+        'kausal-field-customization',
+        'kausal-form-field',
+        'kausal-hero',
+        'kausal-identifier',
+        'kausal-image-library',
         'kausal-indicator',
+        'kausal-level',
+        'kausal-map',
+        'kausal-merge',
+        'kausal-notification-settings',
         'kausal-organization',
+        'kausal-outcome',
+        'kausal-phase',
         'kausal-plan',
         'kausal-pledge',
+        'kausal-progress',
+        'kausal-quantity',
+        'kausal-report',
+        'kausal-report-template',
+        'kausal-section',
+        'kausal-site-settings',
         'kausal-spreadsheet',
-        # Icons we copied from Font Awesome have a `fontawesome-` prefix. We also override some icons shipped with
-        # Wagtail, but they don't have a prefix even though some of them also come from Font Awesome and they don't need
-        # to be registered here.
+        'kausal-status',
+        'kausal-target',
+        'kausal-tasks',
+        'kausal-tree',
+        'kausal-tree-map',
+        'kausal-trend',
+        'kausal-unit',
+        'kausal-workflow-task',
+        # These have a `fontawesome-` prefix because they used to come from Font Awesome.
         # It would be tempting to use `fa-` instead of `fontawesome-`, but the modeladmin package checks in
         # `ModelAdminMenuItem` and `GroupMenuItem` for this hard-coded prefix, and if it's there, it uses
         # CSS-classname-based icons for the menu items. This doesn't work anymore with newer versions of Wagtail.
@@ -363,6 +485,11 @@ def hack_wagtail_rich_text_fields():
         });
         </script>
         """)
+
+
+@hooks.register('insert_editor_js')
+def block_labels_js():
+    return format_html('<script src="{}"></script>', static('admin_site/js/block-labels.js'))
 
 
 @hooks.register('insert_editor_js')

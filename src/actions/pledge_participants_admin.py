@@ -25,12 +25,13 @@ from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import View
 from wagtail.admin.panels import Panel
-from wagtail.admin.ui.tables import BooleanColumn, Column
+from wagtail.admin.ui.tables import Column
 from wagtail.admin.views.mixins import Echo
 from wagtail.snippets.models import register_snippet
 
 from kausal_common.users import user_or_bust
 
+from admin_site.tables import YesNoBadgeColumn
 from admin_site.viewsets import WatchIndexView, WatchViewSet
 from users.models import User
 
@@ -207,7 +208,7 @@ class ParticipantsViewSet(WatchViewSet[PublicUser]):
     list_display = [
         Column('email', label=_('Email'), sort_key='email'),
         Column('commitment_count', label=_('Pledges committed'), sort_key='commitment_count'),
-        BooleanColumn(
+        YesNoBadgeColumn(
             'has_marketing_consent',
             label=_('Marketing opt-in'),
             sort_key='marketing_consented_at',
@@ -227,7 +228,7 @@ class ParticipantsViewSet(WatchViewSet[PublicUser]):
         ]
 
 
-# Wagtail's BooleanColumn reads bool() of the attribute. PublicUser.marketing_consented_at
+# The column reads bool() of the attribute. PublicUser.marketing_consented_at
 # is a datetime-or-None; bool(datetime) is True, bool(None) is False, so the column
 # already does the right thing as long as we expose `has_marketing_consent` as a property.
 def _has_marketing_consent(self: PublicUser) -> bool:

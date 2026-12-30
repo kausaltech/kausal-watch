@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:13+0200\n"
+"POT-Creation-Date: 2026-12-29 10:56+0200\n"
 "PO-Revision-Date: 2026-10-28 14:29+0200\n"
 "Last-Translator: Timo Tuominen <timo.tuominen@kausal.tech>\n"
 "Language-Team: Finnish <https://weblate.kausal.tech/projects/watch/django/fi/>\n"
@@ -4218,6 +4218,18 @@ msgstr "Sivuston käyttö toisena käyttäjänä"
 msgid "Back to own user"
 msgstr "Takaisin omaan tunnukseen"
 
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Error 404"
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "The requested page could not be found."
+msgstr ""
+
+#: src/admin_site/templates/wagtailadmin/404.html
+msgid "Go to Kausal admin"
+msgstr "Siirry Kausal ylläpitoon"
+
 #: src/admin_site/templates/wagtailadmin/base.html
 msgid "Administration"
 msgstr "Ylläpito"
@@ -4317,6 +4329,21 @@ msgstr "Käyttöopas"
 #: src/admin_site/wagtail_hooks.py
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Luettelosta ”%(model_name)s” ei löytynyt hakuasi vastaavia kohteita."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Luettelo ”%(model_name)s” on tyhjä."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Luettelo ”%(model_name)s” on tyhjä. <a href=\"%(add_url)s\">Lisää ensimmäinen kohde</a>."
 
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
@@ -5130,6 +5157,25 @@ msgstr "Merkitse tämä käyttäjäpalaute käsittelemättömäksi"
 #: src/feedback/wagtail_admin.py
 msgid "User feedback"
 msgstr "Käyttäjien palautteet"
+
+#: src/feedback/wagtail_admin.py
+msgid "User feedback (includes unprocessed feedback)"
+msgstr "Käyttäjien palautteet (sisältää käsittelemättömiä palautteita)"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Käsittelemätön"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Käsitelty"
+
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr "Luotu jälkeen"
 
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
@@ -7717,6 +7763,11 @@ msgstr "kirjautunut viimeksi"
 #: src/people/wagtail_admin.py
 msgid "Attended training"
 msgstr "Osallistunut koulutukseen"
+
+#: src/people/wagtail_admin.py
+msgctxt "last login"
+msgid "Never"
+msgstr "Ei koskaan"
 
 #: src/people/wagtail_admin.py
 msgid "contact for indicators"

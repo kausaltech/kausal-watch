@@ -234,11 +234,20 @@ class TestEmailColumn:
     def test_links_to_the_edit_view(self, rf: RequestFactory, plan: Plan, plan_admin_user: User):
         person = PersonFactory.create(email='listed@example.com', organization=plan.organization)
         edit_url = reverse('wagtailsnippets_people_person:edit', args=[person.pk])
-        assert get_cell(rf, plan_admin_user, person, 'email') == f'<a href="{edit_url}">listed@example.com</a>'
+        link = f'<a href="{edit_url}" class="kw-quiet-link">listed@example.com</a>'
+        assert get_cell(rf, plan_admin_user, person, 'email') == link
 
     def test_is_plain_text_without_edit_rights(self, rf: RequestFactory, plan: Plan, action_contact_person_user: User):
         person = PersonFactory.create(email='listed@example.com', organization=plan.organization)
         assert get_cell(rf, action_contact_person_user, person, 'email') == 'listed@example.com'
+
+
+class TestLastLoginColumn:
+    def test_says_never_for_people_who_have_not_logged_in(self, rf: RequestFactory, plan: Plan, plan_admin_user: User):
+        person = PersonFactory.create(organization=plan.organization)
+        assert person.user is not None
+        person.user.last_login = None
+        assert get_cell(rf, plan_admin_user, person, 'last_logged_in') == 'Never'
 
 
 class TestAttendedTrainingColumn:

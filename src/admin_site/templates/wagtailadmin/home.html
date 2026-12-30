@@ -1,4 +1,19 @@
 {% extends "wagtailadmin/home.html" %}
-{% load i18n %}
+{% load i18n plan_tags %}
 
-{% block branding_welcome %}{{ active_plan.name }}{% endblock %}
+{% block branding_welcome %}
+    {% if active_plan %}
+        {% with parent=active_plan|parent_visible_for:request.user %}
+            {% if parent %}<span class="dashboard-parent-plan-name">{{ parent.name_i18n }}</span>{% endif %}
+        {% endwith %}
+    {% endif %}
+    {{ active_plan.name_i18n }}
+    {% if active_plan %}
+        <span class="dashboard-plan-info">
+            {% with version_name=active_plan.version_name_i18n %}
+                {% if version_name %}<span class="dashboard-plan-version-name">{{ version_name }}</span>{% endif %}
+            {% endwith %}
+            {% plan_status active_plan %}
+        </span>
+    {% endif %}
+{% endblock %}

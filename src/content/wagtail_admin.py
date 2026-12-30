@@ -44,7 +44,7 @@ class SiteGeneralContentViewSet(WatchViewSet[SiteGeneralContent]):
     model = SiteGeneralContent
     edit_view_class = SiteGeneralContentEditView
     add_to_settings_menu = True
-    icon = 'cogs'
+    icon = 'kausal-site-settings'
     menu_label = _('Site settings')
     menu_order = 502
 
