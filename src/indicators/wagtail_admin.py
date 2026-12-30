@@ -28,7 +28,7 @@ from wagtail.admin.panels import (
     ObjectList,
     TabbedInterface,
 )
-from wagtail.admin.ui.tables import BooleanColumn, Column
+from wagtail.admin.ui.tables import Column
 from wagtail.admin.widgets.button import Button
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import SnippetViewSetGroup
@@ -57,6 +57,7 @@ from actions.category_admin import InitialPlanFormMixin, PanelFormMixin
 from actions.models.plan import Plan
 from admin_site.field_customization import register_customizable_fields
 from admin_site.menu import GroupedMenu
+from admin_site.tables import YesNoBadgeColumn
 from admin_site.utils import admin_req
 from admin_site.viewsets import (
     InstancePermissionCheckedMixin,
@@ -1314,7 +1315,7 @@ class IndicatorViewSet(WatchViewSet[Indicator]):
         'organization',
         Column('unit', label=_('Unit'), accessor=get_unit_display),
         'quantity',
-        BooleanColumn('has_data', label=_('Has data')),
+        YesNoBadgeColumn('has_data', label=_('Has data')),
     ]
     search_fields = ['name']
     # Search the database like the ModelAdmin did, as the search index cannot filter by plan
