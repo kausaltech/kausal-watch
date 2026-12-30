@@ -79,6 +79,11 @@ class UserFeedbackFilterSet(WagtailFilterSet):
         model = UserFeedback
         fields = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Translators: a filter of the list of user feedback, followed by a date
+        self.filters['created_at__gte'].label = _('Created after')
+
     def filter_is_processed(self, queryset: QS[UserFeedback], name: str, value: str) -> QS[UserFeedback]:
         return queryset.filter(is_processed=value == 'true')
 

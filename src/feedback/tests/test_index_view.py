@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from django.urls import reverse
 
 import pytest
 
+from feedback.models import UserFeedback
 from feedback.tests.factories import UserFeedbackFactory
 
 if TYPE_CHECKING:
@@ -75,3 +77,19 @@ def test_filter_by_status(
     assert hidden not in html
     # The filter in use, which is shown above the list
     assert [(f.field_label, f.value) for f in response.context['active_filters']] == [('Status', label)]
+
+
+def test_filter_by_date(client: Client, plan: Plan, plan_admin_person: Person) -> None:
+    assert plan_admin_person.user is not None
+    client.force_login(plan_admin_person.user)
+    old = UserFeedbackFactory.create(plan=plan, comment='Old idea')
+    UserFeedback.objects.filter(pk=old.pk).update(created_at=datetime(2024, 1, 15, 12, 0, tzinfo=UTC))
+    same_day = UserFeedbackFactory.create(plan=plan, comment='Same day idea')
+    UserFeedback.objects.filter(pk=same_day.pk).update(created_at=datetime(2024, 1, 16, 12, 0, tzinfo=UTC))
+
+    response = client.get(reverse('wagtailsnippets_feedback_userfeedback:list'), {'created_at__gte': '2024-01-16'})
+
+    html = response.content.decode()
+    assert 'Same day idea' in html
+    assert 'Old idea' not in html
+    assert [f.field_label for f in response.context['active_filters']] == ['Created after']

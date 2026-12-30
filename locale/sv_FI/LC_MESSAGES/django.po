@@ -5132,6 +5132,11 @@ msgctxt "status of user feedback"
 msgid "Processed"
 msgstr ""
 
+#. Translators: a filter of the list of user feedback, followed by a date
+#: src/feedback/wagtail_admin.py
+msgid "Created after"
+msgstr ""
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr ""
