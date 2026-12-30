@@ -43,6 +43,7 @@ def seed() -> None:
         CategoryTypeFactory,
         PlanFactory,
     )
+    from admin_site.tests.factories import ClientPlanFactory
     from indicators.models import IndicatorLevel
     from indicators.tests.factories import IndicatorFactory, UnitFactory
     from orgs.tests.factories import OrganizationFactory
@@ -65,6 +66,8 @@ def seed() -> None:
     )
     plan.create_default_site()
     plan.save()
+    # Without a client, the links to edit actions would be missing
+    ClientPlanFactory.create(plan=plan, client__name='City of Example')
     # One plan in each of the other publication states
     PlanFactory.create(name='Unpublished Plan', identifier='unpublished-plan', organization=city, image=None, published_at=None)
     PlanFactory.create(
