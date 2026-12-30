@@ -895,25 +895,6 @@ class LiveStateColumn(Column):
         kwargs.setdefault('sort_key', 'live_state')
         super().__init__(name, label=_('Site status'), **kwargs)
 
-    def get_cell_context_data(self, instance: Plan, parent_context):
-        context = super().get_cell_context_data(instance, parent_context)
-        state = instance.live_state
-        tooltip = instance.live_state_description
-
-        status_class_map = {
-            Plan.LiveState.NOT_LIVE: 'w-status--not-live',
-            Plan.LiveState.LIVE: 'w-status--live',
-            Plan.LiveState.SCHEDULED: 'w-status--scheduled',
-        }
-        context['status_class'] = status_class_map[state]
-        context['status_label'] = state.label
-        # Flag internal-visibility plans with a small crossed-out eye beside the status badge — internal
-        # is a visibility concept, so it reads naturally next to the site status.
-        context['is_internal'] = instance.visibility == RestrictedVisibilityModel.VisibilityState.INTERNAL
-        context['internal_tooltip'] = str(_('This plan is internal: only signed-in users may read it.'))
-        context['tooltip'] = tooltip
-        return context
-
 
 class UsageStatusColumn(Column):
     """

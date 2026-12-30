@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from datetime import timedelta
+
 from django.urls import reverse
+from django.utils import timezone
 
 import pytest
 
@@ -37,3 +40,21 @@ def test_dashboard_links_to_user_handbook(client, plan, plan_admin_user):
     assert 'href="https://kausal.gitbook.io/watch"' in summary
     assert 'User handbook' in summary
     assert 'guide.wagtail.org' not in summary
+
+
+@pytest.mark.parametrize(
+    ('days_since_publishing', 'label'),
+    [(1, 'Live'), (-1, 'Scheduled'), (None, 'Not live')],
+)
+@pytest.mark.parametrize('visibility', ['public', 'internal'])
+def test_dashboard_heading_has_status_of_plan(client, plan, plan_admin_user, days_since_publishing, label, visibility):
+    plan.published_at = None if days_since_publishing is None else timezone.now() - timedelta(days=days_since_publishing)
+    plan.visibility = visibility
+    plan.save()
+    client.force_login(plan_admin_user)
+
+    content = client.get(reverse('wagtailadmin_home')).content.decode()
+
+    heading = ' '.join(content.split('<h1', 1)[1].split('</h1>', 1)[0].split())
+    assert f'> {label} </span>' in heading
+    assert ('plan-status-internal' in heading) == (visibility == 'internal')

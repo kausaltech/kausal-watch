@@ -151,9 +151,35 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   color: var(--kausal-color-status-scheduled-text);
 }
 
-/* The name of the plan's version under the plan's name on the dashboard */
-.dashboard-plan-version-name {
-  display: block;
+/* The status of a plan's site, with a small crossed-out eye for internal plans (see plan_status.html) */
+.plan-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.plan-status-internal {
+  display: inline-flex;
+  line-height: 0;
+  color: var(--w-color-text-meta);
+}
+
+.plan-status-internal .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* Outside lists, Wagtail's badges have a margin, which would indent the badge */
+.plan-status .w-status {
+  margin: 0;
+}
+
+/* The name of the plan's version and the status of its site, under the plan's name on the dashboard */
+.dashboard-plan-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
   margin-top: 0.25rem;
   color: var(--kausal-color-text-secondary);
   font-size: 1.125rem;

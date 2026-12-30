@@ -56,7 +56,7 @@
  * Plan flags column: a small warning icon for inactive plans, plus the currently-active-plan
  * arrow/border. State classes (is-inactive / is-active-plan) are set on the cell by
  * templates/aplans/warning_cell.html. (The internal-visibility eye icon sits next to the
- * site-status badge instead — see .plan-status-internal below.)
+ * site-status badge instead — see templates/admin_site/plan_status.html.)
  */
 .kw-scroll-table .kw-col-plan-warning .plan-flags {
   display: inline-flex;
@@ -74,25 +74,6 @@
 }
 .kw-scroll-table .kw-col-plan-warning .plan-flag--inactive {
   color: var(--w-color-text-warning, #8f5a00);
-}
-
-/*
- * Internal-visibility marker: a small crossed-out eye beside the site-status badge (see
- * plan_publication_status_cell.html).
- */
-.plan-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-}
-.plan-status-internal {
-  display: inline-flex;
-  line-height: 0;
-  color: var(--w-color-text-meta, #5c5c5c);
-}
-.plan-status-internal .icon {
-  width: 1.2em;
-  height: 1.2em;
 }
 
 /* Inactive plans look greyed-out and ghostly — faded and desaturated, as if nearly deleted. The
