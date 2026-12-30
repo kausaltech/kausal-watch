@@ -1,0 +1,21 @@
+{% load i18n wagtailadmin_tags %}
+{% comment %}
+    Overrides Wagtail's template, which separates the workflows by commas inside the links, so that they look like one
+    link. Here, each workflow is on its own line.
+{% endcomment %}
+<td {% if column.classname %}class="{{ column.classname }}"{% endif %}>
+    {% if value %}
+        <ul class="kw-cell-list">
+            {% for workflow_task in value|slice:":5" %}
+                <li><a href="{% url 'wagtailadmin_workflows:edit' workflow_task.workflow.pk %}">{{ workflow_task.workflow.name }}</a></li>
+            {% endfor %}
+            {% if value|length > 5 %}
+                {% with counter_val=value|length|add:-5 %}
+                    <li>{% blocktrans trimmed with counter=counter_val|intcomma count counter_val=counter_val %}+{{ counter }} more{% plural %}+{{ counter }} more{% endblocktrans %}</li>
+                {% endwith %}
+            {% endif %}
+        </ul>
+    {% else %}
+        {% trans "Not used" %}
+    {% endif %}
+</td>

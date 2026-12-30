@@ -156,7 +156,8 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
  * size of the other columns. Choosers have no links to other pages, so they keep Wagtail's style.
  *
  * Our React lists use `kw-quiet-names` around the name, as their cells don't have Wagtail's `title` class.
- * `kw-quiet-link` is for other links and buttons in lists.
+ * Plain links in other cells, e.g. what a workflow task is used on, look the same. `kw-quiet-link` is for links with a
+ * class of their own and for buttons.
  */
 .listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper {
   font-size: inherit;
@@ -174,6 +175,7 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 }
 
 .listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited),
+.listing:not(.chooser) :is(td:not(.children), td h2, td > ul:not(.actions) > li) > a:not([class]),
 .listing .kw-quiet-link.kw-quiet-link {
   color: var(--kausal-color-heading);
   text-decoration: underline;
@@ -189,8 +191,20 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 }
 
 .listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited):hover,
+.listing:not(.chooser) :is(td:not(.children), td h2, td > ul:not(.actions) > li) > a:not([class]):hover,
 .listing .kw-quiet-link.kw-quiet-link:hover {
   text-decoration-color: currentColor;
+}
+
+/* Several links in one cell of a list, each on its own line */
+.listing .kw-cell-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing .kw-cell-list > li + li {
+  margin-top: 0.25rem;
 }
 
 /*
