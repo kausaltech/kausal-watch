@@ -1,39 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap");
-
-:root {
-  --w-font-sans: "Inter";
-  /*--w-font-mono: Inconsolata;*/
-  --w-color-primary-hue: 160;
-  --w-color-secondary-hue: 160;
-  --w-color-grey-50: #eceae6;
-  --w-color-grey-100: #e1dfda;
-  --w-color-grey-150: #d8d5cf;
-  --w-color-grey-200: #cbc7c1;
-  --w-color-grey-400: #88847c;
-  --w-color-grey-500: #726e67;
-  --w-color-grey-600: #5c5853;
-  --w-color-grey-700: #46423e;
-  --w-color-grey-800: #302d2b;
-
-  --w-login-fullscreen-background: radial-gradient(
-    100% 300.28% at 100% 0%,
-    var(--w-color-primary) 0%,
-    var(--w-color-primary) 32.94%,
-    var(--w-color-primary) 49.9%,
-    var(--w-color-primary) 50.2%,
-    var(--w-color-secondary) 100%
-  );
-  --w-color-surface-menus: var(--w-color-grey-700);
-  --w-color-surface-menu-item-active: var(--w-color-grey-800);
-  --w-color-text-label-menus-default: var(--w-color-white);
-  --w-color-text-label-menus-active: var(--w-color-grey-50);
-
-  &.w-theme-dark {
-    --w-color-text-link-default: #c0f5d2;
-    --w-color-secondary-100: #c0f5d2;
-    --w-color-critical-200: #e37d7d;
-  }
-}
+/*
+ * Styles for elements that Kausal adds to the Wagtail admin, and for the Select2 widgets.
+ * Colors come from the variables in theme.css.
+ */
 
 .sidebar-custom-branding {
   margin: 1rem auto;
@@ -92,7 +60,7 @@
 }
 
 .active-plan-live.scheduled {
-  color: #d8b4fe;
+  color: var(--kausal-color-status-scheduled-bg);
 }
 
 .sidebar--slim .active-plan-info {
@@ -101,10 +69,6 @@
 
 .login .login-logo {
   width: 3.5rem;
-}
-
-.w-header h1 {
-  font-weight: 600;
 }
 
 .w-panel span.field-visibility-label {
@@ -137,71 +101,6 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   }
 }
 
-.page-explorer .w-breadcrumb li:only-child a,
-.page-explorer .w-breadcrumb li[hidden] ~ li:last-child a {
-  font-weight: 600;
-}
-
-.chooser__preview {
-  padding: 2px;
-}
-
-.chooser__preview svg {
-  max-width: 100%;
-  max-height: 100%;
-}
-
-/* Wagtail notifications */
-.messages {
-  z-index: 1;
-}
-
-.w-tabs__tab {
-  color: var(--w-color-grey-600);
-}
-
-.w-field__help .help {
-  color: var(--w-color-grey-600);
-}
-
-/* Modeladmin fixes */
-.modeladmin .listing tbody tr ul.actions {
-  visibility: hidden;
-  display: inline-block;
-  min-width: 9em;
-  white-space: normal;
-  overflow-wrap: break-word;
-  height: auto;
-  float: inline-start;
-}
-/* Hack to fix https://app.asana.com/0/1206017643443542/1208668942052483 */
-.modeladmin .result-list ul {
-  width: 100%;
-}
-/* Need to repeat this here from modeladmin's CSS because our custom React-based components won't use that file */
-.modeladmin .listing tbody tr:hover ul.actions {
-  visibility: visible;
-}
-/* Fix footer in, e.g., custom React-based action index view since Wagtail upgrade */
-.footer__container--hidden {
-  display: block;
-}
-/* Fix space between action buttons */
-.listing .actions > li {
-  margin: 0 0 0.5em;
-}
-/* Fix text being cropped when action buttons have long texts */
-.actions .button {
-  height: auto; /* originally 2em */
-  min-height: 2em; /* adding this to make sure things don't change for short texts */
-}
-/* Fix weird inline block issues on, e.g., category list (unfiltered by category type) */
-/*
-.listing .title .title-wrapper,
-.listing .title h2 {
-  display: block;
-}
-*/
 .screen-reader-only {
   position: absolute !important;
   width: 1px !important;
@@ -220,42 +119,13 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 }
 
 .w-status--live {
-  background-color: #fef08a;
-  color: #854d0e;
+  background-color: var(--kausal-color-status-live-bg);
+  color: var(--kausal-color-status-live-text);
 }
 
 .w-status--scheduled {
-  background-color: #d8b4fe;
-  color: #6b21a8;
-}
-
-/* Accessibility: Ensure form fields wrap on narrow or zoomed in screens */
-.w-slim-header__search-form {
-  flex-wrap: wrap;
-}
-
-/* Intrusive accessibility fixes for customers with plan.features.admin_accessibility_conformance_level == 'high'
-
-In the end, we would like to move away from these and provide fixes compatible
-with Wagtail's styles but so far these are required.
-
- */
-
-:root > body.watch-active-accessibility-level-high {
-  a {
-    text-decoration: underline;
-  }
-  button.sidebar-menu-item__link {
-    text-decoration: underline;
-  }
-  a.button {
-    text-decoration: none;
-  }
-  /*
-  .listing .title .title-wrapper a {
-    text-decoration: underline;
-  }
-  */
+  background-color: var(--kausal-color-status-scheduled-bg);
+  color: var(--kausal-color-status-scheduled-text);
 }
 
 /*
@@ -408,7 +278,7 @@ with Wagtail's styles but so far these are required.
   border: 1px solid var(--w-color-border-field-default);
   border-radius: 0.3125rem;
   background-color: var(--w-color-surface-field);
-  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 5px 5px 20px var(--kausal-color-dropdown-shadow);
 }
 
 /* Dropdown: search field */
@@ -517,7 +387,7 @@ with Wagtail's styles but so far these are required.
 /* A faint line above a sidebar menu item that starts a new group, e.g. "Report templates" in the Reports menu */
 .sidebar-menu-item__link--separated {
   margin-top: 0.5rem;
-  border-top: 1px solid rgb(255 255 255 / 0.15);
+  border-top: 1px solid var(--kausal-color-sidebar-separator);
   padding-top: 0.5rem;
 }
 
@@ -530,23 +400,23 @@ with Wagtail's styles but so far these are required.
 /* Impersonation warning styles */
 /* Style the account menu button with warning background when impersonating */
 .sidebar-footer__account--impersonating {
-  background-color: #faa500 !important; /* Wagtail warning-100 color */
-  color: #2e1f5e !important; /* Wagtail primary color for proper contrast */
+  background-color: var(--kausal-color-impersonation-bg) !important;
+  color: var(--kausal-color-impersonation-text) !important;
 }
 
 .sidebar-footer__account--impersonating:hover,
 .sidebar-footer__account--impersonating:focus {
-  background-color: #fdd074 !important; /* Wagtail warning-75 color for hover state */
+  background-color: var(--kausal-color-impersonation-bg-hover) !important;
 }
 
 /* Ensure the account label text also uses the proper contrast color */
 .sidebar-footer__account--impersonating .sidebar-footer__account-label {
-  color: #2e1f5e !important;
+  color: var(--kausal-color-impersonation-text) !important;
 }
 
 /* Ensure the chevron icon also uses the proper contrast color */
 .sidebar-footer__account--impersonating .icon {
-  color: #2e1f5e !important;
+  color: var(--kausal-color-impersonation-text) !important;
 }
 
 /* A field's translations: folded below the field they translate, indented like Wagtail's nested panels */
@@ -634,40 +504,9 @@ with Wagtail's styles but so far these are required.
   }
 }
 
-/* Wagtail clips wide listing tables (body has overflow-x: hidden). Scroll them instead, keep the
-   scrollbar visible on overlay-scrollbar systems, and keep the header row in view when
-   listing-scroll.js caps the height so the scrollbar stays on screen. */
-#listing-results {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--w-color-border-furniture, #c7c7c7) transparent;
-}
-#listing-results.is-capped thead th {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  background: var(--w-color-surface-page, #fff);
-}
-
 /* The report template editor lays out the template next to the field bank, so widen its tab's form and field
    beyond the width Wagtail gives a single input */
 .w-form-width:has(.w-field--report_template_fields_widget),
 .w-field__wrapper:has(> .w-field--report_template_fields_widget) {
   max-width: 75rem;
-}
-
-/* Wagtail floats dashboard labels to the cell's end, meant for its language column */
-.listing--dashboard .title .w-status--label {
-  float: none;
-}
-.listing--dashboard .title .w-status {
-  margin-inline-start: 0.5em;
-}
-
-/* The language and privacy columns stay empty for actions */
-#awaiting-review-section .listing--dashboard col:nth-child(2),
-#awaiting-review-section .listing--dashboard col:nth-child(3),
-#objects-in-workflow-section .listing--dashboard col:nth-child(2),
-#objects-in-workflow-section .listing--dashboard col:nth-child(3) {
-  width: 0;
 }

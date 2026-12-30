@@ -59,6 +59,12 @@ Install the required Python packages:
 uv sync
 ```
 
+Install the required Node packages (the font of the admin UI, and MJML for the emails):
+
+```shell
+pnpm install
+```
+
 The Django apps live under `src/` (a src layout), and `uv sync` installs the project itself in
 editable mode, which is what puts `src/` on the import path. The apps are enumerated in
 `[tool.uv.build-backend] module-name` in `pyproject.toml`, so a newly added app has to be listed

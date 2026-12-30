@@ -1,0 +1,49 @@
+/*
+ * The Kausal theme of the Wagtail admin: only variables, no rules for individual elements.
+ * Loaded before components.css and wagtail-overrides.css, which should take their colors from here.
+ */
+:root {
+  --w-font-sans: "Inter Variable", sans-serif;
+  /*--w-font-mono: Inconsolata;*/
+  --w-color-primary-hue: 160;
+  --w-color-secondary-hue: 160;
+  --w-color-grey-50: #eceae6;
+  --w-color-grey-100: #e1dfda;
+  --w-color-grey-150: #d8d5cf;
+  --w-color-grey-200: #cbc7c1;
+  --w-color-grey-400: #88847c;
+  --w-color-grey-500: #726e67;
+  --w-color-grey-600: #5c5853;
+  --w-color-grey-700: #46423e;
+  --w-color-grey-800: #302d2b;
+
+  --w-login-fullscreen-background: radial-gradient(
+    100% 300.28% at 100% 0%,
+    var(--w-color-primary) 0%,
+    var(--w-color-primary) 32.94%,
+    var(--w-color-primary) 49.9%,
+    var(--w-color-primary) 50.2%,
+    var(--w-color-secondary) 100%
+  );
+  --w-color-surface-menus: var(--w-color-grey-700);
+  --w-color-surface-menu-item-active: var(--w-color-grey-800);
+  --w-color-text-label-menus-default: var(--w-color-white);
+  --w-color-text-label-menus-active: var(--w-color-grey-50);
+
+  /* Kausal's own variables, for colors that Wagtail has no variable for */
+  --kausal-color-status-live-bg: #fef08a;
+  --kausal-color-status-live-text: #854d0e;
+  --kausal-color-status-scheduled-bg: #d8b4fe;
+  --kausal-color-status-scheduled-text: #6b21a8;
+  --kausal-color-impersonation-bg: #faa500;
+  --kausal-color-impersonation-bg-hover: #fdd074;
+  --kausal-color-impersonation-text: #2e1f5e;
+  --kausal-color-sidebar-separator: rgb(255 255 255 / 0.15);
+  --kausal-color-dropdown-shadow: rgba(0, 0, 0, 0.05);
+
+  &.w-theme-dark {
+    --w-color-text-link-default: #c0f5d2;
+    --w-color-secondary-100: #c0f5d2;
+    --w-color-critical-200: #e37d7d;
+  }
+}

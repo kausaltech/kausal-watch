@@ -1,0 +1,134 @@
+/*
+ * Fixes and adjustments to Wagtail's own elements. These depend on Wagtail's internal class names,
+ * so check them after each Wagtail upgrade.
+ */
+
+.w-header h1 {
+  font-weight: 600;
+}
+
+.page-explorer .w-breadcrumb li:only-child a,
+.page-explorer .w-breadcrumb li[hidden] ~ li:last-child a {
+  font-weight: 600;
+}
+
+.chooser__preview {
+  padding: 2px;
+}
+
+.chooser__preview svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Wagtail notifications */
+.messages {
+  z-index: 1;
+}
+
+.w-tabs__tab {
+  color: var(--w-color-grey-600);
+}
+
+.w-field__help .help {
+  color: var(--w-color-grey-600);
+}
+
+/* Modeladmin fixes */
+.modeladmin .listing tbody tr ul.actions {
+  visibility: hidden;
+  display: inline-block;
+  min-width: 9em;
+  white-space: normal;
+  overflow-wrap: break-word;
+  height: auto;
+  float: inline-start;
+}
+/* Hack to fix https://app.asana.com/0/1206017643443542/1208668942052483 */
+.modeladmin .result-list ul {
+  width: 100%;
+}
+/* Need to repeat this here from modeladmin's CSS because our custom React-based components won't use that file */
+.modeladmin .listing tbody tr:hover ul.actions {
+  visibility: visible;
+}
+/* Fix footer in, e.g., custom React-based action index view since Wagtail upgrade */
+.footer__container--hidden {
+  display: block;
+}
+/* Fix space between action buttons */
+.listing .actions > li {
+  margin: 0 0 0.5em;
+}
+/* Fix text being cropped when action buttons have long texts */
+.actions .button {
+  height: auto; /* originally 2em */
+  min-height: 2em; /* adding this to make sure things don't change for short texts */
+}
+/* Fix weird inline block issues on, e.g., category list (unfiltered by category type) */
+/*
+.listing .title .title-wrapper,
+.listing .title h2 {
+  display: block;
+}
+*/
+
+/* Accessibility: Ensure form fields wrap on narrow or zoomed in screens */
+.w-slim-header__search-form {
+  flex-wrap: wrap;
+}
+
+/* Intrusive accessibility fixes for customers with plan.features.admin_accessibility_conformance_level == 'high'
+
+In the end, we would like to move away from these and provide fixes compatible
+with Wagtail's styles but so far these are required.
+
+ */
+
+:root > body.watch-active-accessibility-level-high {
+  a {
+    text-decoration: underline;
+  }
+  button.sidebar-menu-item__link {
+    text-decoration: underline;
+  }
+  a.button {
+    text-decoration: none;
+  }
+  /*
+  .listing .title .title-wrapper a {
+    text-decoration: underline;
+  }
+  */
+}
+
+/* Wagtail clips wide listing tables (body has overflow-x: hidden). Scroll them instead, keep the
+   scrollbar visible on overlay-scrollbar systems, and keep the header row in view when
+   listing-scroll.js caps the height so the scrollbar stays on screen. */
+#listing-results {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--w-color-border-furniture) transparent;
+}
+#listing-results.is-capped thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--w-color-surface-page);
+}
+
+/* Wagtail floats dashboard labels to the cell's end, meant for its language column */
+.listing--dashboard .title .w-status--label {
+  float: none;
+}
+.listing--dashboard .title .w-status {
+  margin-inline-start: 0.5em;
+}
+
+/* The language and privacy columns stay empty for actions */
+#awaiting-review-section .listing--dashboard col:nth-child(2),
+#awaiting-review-section .listing--dashboard col:nth-child(3),
+#objects-in-workflow-section .listing--dashboard col:nth-child(2),
+#objects-in-workflow-section .listing--dashboard col:nth-child(3) {
+  width: 0;
+}

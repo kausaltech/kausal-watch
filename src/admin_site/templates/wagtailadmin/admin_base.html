@@ -1,0 +1,9 @@
+{% extends "wagtailadmin/admin_base.html" %}
+{% load static %}
+
+{% comment %} Unlike base.html, this is also the base of the pages for users who aren't signed in, e.g. login {% endcomment %}
+{% block branding_favicon %}
+    <link rel="icon" href="{% static 'admin_site/favicon/favicon.ico' %}" sizes="32x32" />
+    <link rel="icon" href="{% static 'admin_site/favicon/favicon.svg' %}" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{% static 'admin_site/favicon/apple-touch-icon.png' %}" />
+{% endblock %}
