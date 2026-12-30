@@ -174,6 +174,11 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   padding-block: calc((2.4rem - 1.3em) / 2);
 }
 
+/* Center the buttons (2rem) in the same height */
+.listing:not(.chooser) td.title .title-wrapper + .actions > li {
+  margin-block: 0.2rem;
+}
+
 .listing:not(.chooser) :is(td.title, .kw-quiet-names) .title-wrapper a:is(:link, :visited),
 .listing:not(.chooser) :is(td:not(.children), td h2, td > ul:not(.actions) > li) > a:not([class]),
 .listing .kw-quiet-link.kw-quiet-link {

@@ -374,7 +374,8 @@ def get_dataset_listing_buttons(request: HttpRequest, obj: DatasetScopeType) -> 
             url += f'?dataset_schema_uuid={schema.uuid}&model={obj._meta.label}&object_id={obj.pk}'
             label = _('Add %(schema_name)s') % {'schema_name': schema.name}
             icon_name = 'plus'
-        buttons.append(ListingButton(label, url=url, icon_name=icon_name))
+        # The priority puts the button before the menu of the row
+        buttons.append(ListingButton(label, url=url, icon_name=icon_name, priority=70))
     return buttons
 
 
