@@ -175,6 +175,14 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 }
 
 /* The name of the plan's version and the status of its site, under the plan's name on the dashboard */
+.dashboard-parent-plan-name {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--kausal-color-text-secondary);
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+
 .dashboard-plan-info {
   display: flex;
   flex-wrap: wrap;

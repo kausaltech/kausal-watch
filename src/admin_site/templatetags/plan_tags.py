@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TypedDict
+from typing import TYPE_CHECKING, TypedDict
 
 from django import template
 from django.utils.translation import gettext as _
@@ -8,6 +8,9 @@ from django.utils.translation import gettext as _
 from aplans.utils import RestrictedVisibilityModel
 
 from actions.models.plan import Plan
+
+if TYPE_CHECKING:
+    from kausal_common.users import UserOrAnon
 
 register = template.Library()
 
@@ -30,6 +33,15 @@ STATUS_CLASSES = {
 @register.filter
 def is_scheduled(plan: Plan) -> bool:
     return plan.live_state == Plan.LiveState.SCHEDULED
+
+
+@register.filter
+def parent_visible_for(plan: Plan, user: UserOrAnon) -> Plan | None:
+    """Return the parent of the plan, unless there is none or the user may not see it."""
+    parent = plan.parent
+    if parent is None or not parent.is_visible_for_user(user):
+        return None
+    return parent
 
 
 @register.inclusion_tag('admin_site/plan_status.html')

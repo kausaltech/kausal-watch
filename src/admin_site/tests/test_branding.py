@@ -7,6 +7,8 @@ from django.utils import timezone
 
 import pytest
 
+from actions.tests.factories import PlanFactory
+
 pytestmark = pytest.mark.django_db
 
 
@@ -29,6 +31,34 @@ def test_dashboard_heading_has_version_name_of_plan(client, plan, plan_admin_use
     assert plan.name in heading
     assert ('dashboard-plan-version-name' in heading) == bool(version_name)
     assert version_name in heading
+
+
+def _get_dashboard_heading(client) -> str:
+    content = client.get(reverse('wagtailadmin_home')).content.decode()
+    return content.split('<h1', 1)[1].split('</h1>', 1)[0]
+
+
+def test_dashboard_heading_has_name_of_parent_plan(client, plan, plan_admin_user):
+    plan.parent = PlanFactory.create(name='Regional umbrella plan')
+    plan.save()
+    client.force_login(plan_admin_user)
+
+    heading = _get_dashboard_heading(client)
+
+    assert heading.index('Regional umbrella plan') < heading.index(plan.name)
+
+
+def test_dashboard_heading_without_parent_plan(client, plan_admin_user):
+    client.force_login(plan_admin_user)
+    assert 'dashboard-parent-plan-name' not in _get_dashboard_heading(client)
+
+
+@pytest.mark.parametrize('hidden', [{'visibility': 'internal'}, {'is_active': False}])
+def test_dashboard_heading_hides_parent_plan_user_may_not_see(client, plan, plan_admin_user, hidden):
+    plan.parent = PlanFactory.create(name='Regional umbrella plan', **hidden)
+    plan.save()
+    client.force_login(plan_admin_user)
+    assert 'Regional umbrella plan' not in _get_dashboard_heading(client)
 
 
 def test_dashboard_links_to_user_handbook(client, plan, plan_admin_user):
