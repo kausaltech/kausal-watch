@@ -4558,6 +4558,21 @@ msgstr "Användarhandbok"
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
 
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr ""
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Listan ”%(model_name)s” är tom."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Listan ”%(model_name)s” är tom. <a href=\"%(add_url)s\">Lägg till det första objektet</a>."
+
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
 msgstr "Ange ett giltigt värdnamn."

@@ -4457,6 +4457,21 @@ msgstr ""
 msgid "https://kausal.gitbook.io/watch"
 msgstr ""
 
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr ""
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr ""
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr ""
+
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
 msgstr ""

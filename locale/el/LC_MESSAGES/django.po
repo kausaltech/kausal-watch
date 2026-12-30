@@ -4851,6 +4851,21 @@ msgstr "Εγχειρίδιο χρήστη"
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
 
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Κανένα στοιχείο της λίστας «%(model_name)s» δεν ταιριάζει με την αναζήτησή σας."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Η λίστα «%(model_name)s» είναι κενή."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Η λίστα «%(model_name)s» είναι κενή. <a href=\"%(add_url)s\">Προσθέστε το πρώτο στοιχείο</a>."
+
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
 msgstr "Εισάγετε ένα έγκυρο όνομα κεντρικού υπολογιστή."

@@ -4330,6 +4330,21 @@ msgstr "Käyttöopas"
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
 
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Luettelosta ”%(model_name)s” ei löytynyt hakuasi vastaavia kohteita."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "Luettelo ”%(model_name)s” on tyhjä."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "Luettelo ”%(model_name)s” on tyhjä. <a href=\"%(add_url)s\">Lisää ensimmäinen kohde</a>."
+
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
 msgstr "Syötä sallittu hostname."

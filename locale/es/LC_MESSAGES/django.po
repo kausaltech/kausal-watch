@@ -4807,6 +4807,21 @@ msgstr "Manual de usuario"
 msgid "https://kausal.gitbook.io/watch"
 msgstr "https://kausal.gitbook.io/watch"
 
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "No %(model_name)s match your query."
+msgstr "Ningún elemento de la lista «%(model_name)s» coincide con la búsqueda."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display."
+msgstr "La lista «%(model_name)s» está vacía."
+
+#: src/admin_site/wagtail_strings.py
+#, python-format
+msgid "There are no %(model_name)s to display. Why not <a href=\"%(add_url)s\">add one</a>?"
+msgstr "La lista «%(model_name)s» está vacía. <a href=\"%(add_url)s\">Añada el primer elemento</a>."
+
 #: src/aplans/fields.py
 msgid "Enter a valid hostname."
 msgstr "Introduzca un nombre de host válido."
