@@ -137,6 +137,44 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
 }
 
 /*
+ * The names in lists: black text with a thin underline, which stands out less than a list full of green links, in the
+ * size of the other columns. The class goes on the cell. `kw-quiet-link` is for other links and buttons in lists.
+ */
+.listing .kw-quiet-names .title-wrapper {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+ * Line the name up with the other columns. Wagtail floats the taller button of the row's menu next to it, which would
+ * leave the name at the top. The Plans list (`kw-col`) places its menu in another way.
+ */
+.listing td.kw-quiet-names:not(.kw-col) .title-wrapper {
+  display: inline-block;
+  max-width: calc(100% - 3rem);
+  padding-block: calc((2.4rem - 1.3em) / 2);
+}
+
+.listing .kw-quiet-names .title-wrapper a:is(:link, :visited),
+.listing .kw-quiet-link.kw-quiet-link {
+  color: var(--kausal-color-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--w-color-border-field-default);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.listing .kw-quiet-names .title-wrapper a:is(:link, :visited) {
+  /* Overrides the inline style of our React lists */
+  font-size: inherit !important;
+}
+
+.listing .kw-quiet-names .title-wrapper a:is(:link, :visited):hover,
+.listing .kw-quiet-link.kw-quiet-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/*
  * Select2 / Autocomplete widget styling
  * Harmonize Select2 widgets with Wagtail's native text input styling
  */

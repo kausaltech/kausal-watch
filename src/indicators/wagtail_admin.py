@@ -1228,6 +1228,9 @@ class IndicatorIndexView(WatchIndexView[Indicator]):
             qs = qs.filter(levels__plan=plan)
         return qs.prefetch_related('organization').prefetch_related('plans').prefetch_related('levels')
 
+    def _get_title_column(self, *args, **kwargs) -> Column:
+        return super()._get_title_column(*args, classname='kw-quiet-names', **kwargs)
+
     def _user_has_permission_for(self, action: str, instance: Indicator) -> bool:
         assert self.permission_policy is not None
         return self.permission_policy.user_has_permission_for_instance(self.request.user, action, instance)
