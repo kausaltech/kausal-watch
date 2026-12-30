@@ -281,6 +281,7 @@ class _RowLoader:
         )
         if revision is not None and self.version is TableVersion.DRAFT:
             self._fill_from_content(row, revision.content)
+            row.contact_persons = [RoleRow(p.person_id, p.role) for p in action.contact_persons.all()]
         else:
             self._fill_from_live(row, action)
         if not self.is_admin:

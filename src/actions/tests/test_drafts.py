@@ -237,7 +237,7 @@ class TestSaving:
                 ],
             )
 
-    def test_contact_persons_go_into_the_draft(self, moderated_plan):
+    def test_contact_persons_go_live_with_the_draft(self, moderated_plan):
         action = ActionFactory.create(plan=moderated_plan)
         ActionContactFactory.create(action=action, role=ActionContactPerson.Role.MODERATOR)
         person = PersonFactory.create(organization=moderated_plan.organization)
@@ -252,13 +252,10 @@ class TestSaving:
             ],
         )
 
-        assert list(live(action).contact_persons.values_list('person_id', 'role')) == [
-            (kept.person_id, ActionContactPerson.Role.MODERATOR),
-        ]
-        assert [(c.person_id, c.role) for c in draft(action).contact_persons.all()] == [
-            (kept.person_id, ActionContactPerson.Role.EDITOR),
-            (person.pk, ActionContactPerson.Role.MODERATOR),
-        ]
+        expected = [(kept.person_id, ActionContactPerson.Role.EDITOR), (person.pk, ActionContactPerson.Role.MODERATOR)]
+        assert list(live(action).contact_persons.values_list('person_id', 'role')) == expected
+        assert [(c.person_id, c.role) for c in draft(action).contact_persons.all()] == expected
+        assert live(action).has_unpublished_changes
 
     @pytest.mark.parametrize('field', ['identifier', 'official_name'])
     def test_locked_actions_keep_their_identifier_and_official_name(self, plan, field):

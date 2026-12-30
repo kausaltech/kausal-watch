@@ -155,17 +155,16 @@ def test_action_can_be_saved_after_contact_person_was_deleted(
     # The contact person is removed from the published action, e.g. in the grid editor
     contact_person.delete()
 
-    # Submit the edit form the way the edit view renders it, namely from the draft
-    draft_contact_person = Action.objects.get(pk=action.pk).get_latest_revision_as_object().contact_persons.first()
-    assert draft_contact_person is not None
+    # The draft shows the live contact persons, so the edit form adds the person back as a new row
+    assert not Action.objects.get(pk=action.pk).get_latest_revision_as_object().contact_persons.exists()
     post_data = edit_post_data(
         action,
         **{
             f'{formset}-TOTAL_FORMS': '1',
-            f'{formset}-INITIAL_FORMS': '1',
+            f'{formset}-INITIAL_FORMS': '0',
             f'{formset}-MIN_NUM_FORMS': '0',
             f'{formset}-MAX_NUM_FORMS': '1000',
-            f'{formset}-0-id': draft_contact_person.pk or '',
+            f'{formset}-0-id': '',
             f'{formset}-0-person': person.pk,
             f'{formset}-0-ORDER': '1',
         },
@@ -178,6 +177,7 @@ def test_action_can_be_saved_after_contact_person_was_deleted(
     assert response.status_code == 302
     new_draft = Action.objects.get(pk=action.pk).get_latest_revision_as_object()
     assert [cp.person_id for cp in new_draft.contact_persons.all()] == [person.pk]
+    assert list(ActionContactPerson.objects.filter(action=action).values_list('person_id', flat=True)) == [person.pk]
 
 
 def test_action_can_be_saved_after_child_was_cascade_deleted(

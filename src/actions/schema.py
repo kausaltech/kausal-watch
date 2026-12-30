@@ -2959,6 +2959,8 @@ class Query:
             if action is not None:
                 cache.enrich_action(action)
                 actions.append(action)
+        if plan.features.enable_moderation_workflow:
+            Action.use_live_relations(actions)
         prefetch_related_objects(
             actions,
             'schedule',

@@ -18,6 +18,7 @@ from wagtail.admin.menu import MenuItem
 from wagtail.admin.search import SearchArea
 from wagtail.admin.site_summary import SummaryItem
 from wagtail.admin.views.home import UserObjectsInWorkflowModerationPanel, WorkflowObjectsToModeratePanel
+from wagtail.log_actions import LogFormatter
 from wagtail.models import TaskState, WorkflowState
 
 from kausal_common.users import user_or_bust, user_or_none
@@ -231,6 +232,56 @@ def register_plan_log_actions(actions: LogActionRegistry):
     actions.register_action('plan.publish', _('Publish plan'), _('Plan published'))
     actions.register_action('plan.unpublish', _('Unpublish plan'), _('Plan unpublished'))
     actions.register_action(SKIP_LOG_ACTION, _('Skip moderation task'), _('Moderation task skipped'))
+    actions.register_action('action.contact_persons.change')(ContactPersonsChangeFormatter)
+
+
+def _role_label(role: str | None) -> str:
+    try:
+        return str(ActionContactPerson.Role(role or '').label)
+    except ValueError:
+        return str(role)
+
+
+def _with_details(entry: dict, details: list[str]) -> str:
+    return f'{entry["name"]} ({", ".join(details)})' if details else entry['name']
+
+
+def _added_contact(entry: dict, show_roles: bool) -> str:
+    details = [_role_label(entry['role'])] if show_roles else []
+    if entry.get('primary_contact'):
+        details.append(gettext('primary contact person'))
+    return _with_details(entry, details)
+
+
+def _removed_contact(entry: dict, show_roles: bool) -> str:
+    return _with_details(entry, [_role_label(entry['role'])] if show_roles else [])
+
+
+def _role_changed_contact(entry: dict) -> str:
+    if 'old_role' not in entry:
+        return _with_details(entry, [_role_label(entry['role'])])
+    return _with_details(entry, [f'{_role_label(entry["old_role"])} → {_role_label(entry["role"])}'])
+
+
+class ContactPersonsChangeFormatter(LogFormatter):
+    label = _('Change contact persons')  # type: ignore[assignment]
+
+    def format_message(self, log_entry) -> str:
+        data = log_entry.data or {}
+        plan = getattr(log_entry, 'plan', None)
+        show_roles = plan is not None and plan.features.has_action_contact_person_roles
+        primary = data.get('primary_contact_changed', [])
+        parts = [gettext('Contact persons changed.')]
+        for text, names in (
+            (gettext('Added: %(names)s'), [_added_contact(e, show_roles) for e in data.get('added', [])]),
+            (gettext('Removed: %(names)s'), [_removed_contact(e, show_roles) for e in data.get('removed', [])]),
+            (gettext('Role changed: %(names)s'), [_role_changed_contact(e) for e in data.get('role_changed', [])]),
+            (gettext('Made primary contact: %(names)s'), [e['name'] for e in primary if e.get('primary_contact')]),
+            (gettext('No longer primary contact: %(names)s'), [e['name'] for e in primary if not e.get('primary_contact')]),
+        ):
+            if names:
+                parts.append(text % {'names': ', '.join(names)} + '.')
+        return ' '.join(parts)
 
 
 class ActionsSearchArea(SearchArea):

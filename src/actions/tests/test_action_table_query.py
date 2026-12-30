@@ -14,7 +14,14 @@ import pytest
 from aplans.utils import InstancesVisibleForMixin
 
 from actions.drafts import UNCHANGED, ActionChanges, AttributeChange, ContactPersonChange, save_action_changes
-from actions.models import Action, ActionTask, ActionTaskContactPerson, ActionTaskResponsibleParty, AttributeType
+from actions.models import (
+    Action,
+    ActionContactPerson,
+    ActionTask,
+    ActionTaskContactPerson,
+    ActionTaskResponsibleParty,
+    AttributeType,
+)
 from actions.models.attributes import AttributeTypeChoiceOption
 from actions.tests import action_admin_helpers as h
 from actions.tests.factories import (
@@ -115,6 +122,20 @@ def test_drafts_view_shows_the_draft_and_published_view_the_live_values(plan, qu
     assert live['categories'] == []
     assert live['attributes'] == []
     assert live['hasUnsentChanges']
+
+
+def test_drafts_view_shows_the_live_contact_persons(plan, query):
+    action = ActionFactory.create(plan=plan)
+    person = PersonFactory.create(organization=plan.organization)
+    admin = h.make_plan_admin(plan)
+    save(admin, action, fields={'name': 'Draft'}, contact_persons=[ContactPersonChange(person.pk, 'moderator')])
+
+    # As the person edit form does
+    ActionContactPerson.objects.filter(action=action).delete()
+
+    draft = query(admin, plan)[str(action.pk)]
+    assert draft['name'] == 'Draft'
+    assert draft['contactPersons'] == []
 
 
 def test_internal_notes_only_for_plan_admins(plan, query):
