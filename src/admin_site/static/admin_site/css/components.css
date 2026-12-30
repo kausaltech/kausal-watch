@@ -196,6 +196,28 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   text-decoration-color: currentColor;
 }
 
+/*
+ * The buttons next to the names: grey text without a border, as they are repeated on every row. They are as tall as the
+ * button of the row's menu, and have the same background on hover.
+ */
+.listing .actions > li > .button.button-small.button-secondary {
+  min-height: 2rem;
+  padding-inline: 0.5rem;
+  border-color: transparent;
+  color: var(--w-color-text-meta);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.listing .actions > li > .button.button-small.button-secondary .icon {
+  margin-inline-end: 0.375rem;
+}
+
+.listing .actions > li > .button.button-small.button-secondary:is(:hover, :focus-visible) {
+  background-color: var(--kausal-color-list-menu-hover);
+  color: var(--kausal-color-heading);
+}
+
 /* Several links in one cell of a list, each on its own line */
 .listing .kw-cell-list {
   margin: 0;
