@@ -3,12 +3,16 @@
  * Colors come from the variables in theme.css.
  */
 
-.sidebar-custom-branding {
-  margin: 1rem auto;
+/* The button above and the text below the logo have some space around them already */
+.sidebar .sidebar-custom-branding {
+  margin: 0 auto;
+  padding: 0.25rem 0 0;
 }
 
-.sidebar--slim .sidebar-custom-branding {
-  padding: 10px 0;
+/* The collapsed sidebar shows only the logo */
+.sidebar--slim .sidebar-custom-branding.sidebar-custom-branding {
+  margin-bottom: 1rem;
+  padding-bottom: 10px;
 }
 
 /* Limit the height rather than the width, so that wide client logos stay legible */

@@ -342,3 +342,22 @@ with Wagtail's styles but so far these are required.
 #objects-in-workflow-section .listing--dashboard col:nth-child(3) {
   width: 0;
 }
+
+/*
+ * Line up the search of the sidebar with the menu items below it, which are 43.5px high. Wagtail's own sizes come from
+ * utility classes, some of them with !important.
+ */
+.sidebar__inner > form {
+  height: 43.5px;
+}
+
+.sidebar__inner > form button {
+  display: flex;
+  align-items: center;
+  padding-inline-start: 22px;
+}
+
+.sidebar__inner > form input {
+  height: 100%;
+  padding-inline-start: 52px !important;
+}
