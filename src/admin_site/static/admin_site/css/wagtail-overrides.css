@@ -62,6 +62,31 @@ h1.w-h1,
   color: inherit;
 }
 
+/*
+ * The heading above the drag handles is just an icon, as in our list of actions. It is a link that leaves the custom
+ * order. The font size hides its text ("Sort"), but not from screen readers.
+ */
+.listing th.ord a {
+  display: inline-block;
+  font-size: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.listing th.ord a:not(:hover) {
+  color: inherit;
+}
+
+.listing th.ord .icon {
+  display: block;
+  margin-inline-end: 0;
+}
+
+.listing td.ord {
+  text-align: center;
+  vertical-align: middle;
+}
+
 /* The headings of modals are on a dark background */
 .modal-body .w-header .w-header__title > .w-header__glyph {
   color: inherit;

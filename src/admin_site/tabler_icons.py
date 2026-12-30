@@ -105,7 +105,7 @@ TABLER_ICONS = {
     'mobile-alt': 'device-mobile',
     'no-view': 'eye-off',
     'openquote': 'quote-open',
-    'order': 'sort-ascending-numbers',
+    'order': 'arrows-up-down',
     'order-down': 'arrow-down',
     'order-up': 'arrow-up',
     'password': 'key',
