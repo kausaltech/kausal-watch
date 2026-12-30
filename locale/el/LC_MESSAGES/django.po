@@ -5735,6 +5735,16 @@ msgstr "Ανατροφοδότηση χρηστών"
 msgid "User feedback (includes unprocessed feedback)"
 msgstr "Ανατροφοδότηση χρηστών (περιλαμβάνει μη επεξεργασμένη ανατροφοδότηση)"
 
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Μη επεξεργασμένο"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Επεξεργασμένο"
+
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
 #| msgid "user feedback"

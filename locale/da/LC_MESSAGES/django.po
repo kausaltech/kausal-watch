@@ -5490,6 +5490,16 @@ msgstr "Brugerfeedback"
 msgid "User feedback (includes unprocessed feedback)"
 msgstr "Brugerfeedback (indeholder ubehandlet feedback)"
 
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Ubehandlet"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Behandlet"
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr "Modtag feedback"

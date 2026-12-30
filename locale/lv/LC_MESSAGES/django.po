@@ -5752,6 +5752,16 @@ msgstr "Lietotāju atsauksmes"
 msgid "User feedback (includes unprocessed feedback)"
 msgstr "Lietotāju atsauksmes (ir neapstrādātas atsauksmes)"
 
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Neapstrādāta"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Apstrādāta"
+
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
 #| msgid "user feedback"

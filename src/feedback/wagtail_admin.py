@@ -5,11 +5,11 @@ from typing import TYPE_CHECKING
 
 from django.contrib.admin.utils import quote
 from django.urls import path, reverse
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _, pgettext_lazy
 from wagtail.admin.forms import WagtailAdminModelForm
 from wagtail.admin.menu import MenuItem
-from wagtail.admin.ui.tables import BooleanColumn
-from wagtail.admin.widgets.button import ListingButton
+from wagtail.admin.ui.tables import Column
+from wagtail.admin.widgets.button import Button
 from wagtail.coreutils import multigetattr
 from wagtail.snippets.models import register_snippet
 from wagtail.snippets.views.snippets import (
@@ -55,6 +55,24 @@ class UserFeedbackMenuItem(MenuItem):
             component.classname = f'{component.classname} sidebar-menu-item__link--attention'.strip()
             component.attrs = {**component.attrs, 'aria-label': _('User feedback (includes unprocessed feedback)')}
         return component
+
+
+class ProcessedStatusColumn(Column):
+    """Show as a badge whether the feedback has been processed."""
+
+    cell_template_name = 'feedback/tables/processed_status_cell.html'
+
+    def get_value(self, instance: UserFeedback):
+        if instance.is_processed:
+            return pgettext_lazy('status of user feedback', 'Processed')
+        return pgettext_lazy('status of user feedback', 'Unprocessed')
+
+    def get_cell_context_data(self, instance: UserFeedback, parent_context):
+        context = super().get_cell_context_data(instance, parent_context)
+        # Mark the feedback that causes the red dot in the menu
+        user = user_or_bust(parent_context['request'].user)
+        context['needs_attention'] = not instance.is_processed and instance.user_can_change_is_processed(user)
+        return context
 
 
 class UserFeedbackDeleteView(DeleteView[UserFeedback]):
@@ -170,23 +188,26 @@ class UserFeedbackIndexView(IndexView[UserFeedback, QS[UserFeedback]]):
         return reverse(self.set_user_feedback_unprocessed_url_name, kwargs={'pk': quote(instance.pk)})
 
     def set_processed_button(self, instance: UserFeedback):
-        return ListingButton(
+        return Button(
             url=self.get_user_feedback_processed_url(instance),
             label=_('Mark as processed'),
             icon_name='check',
             attrs={'aria-label': _('Mark this user feedback as processed')},
+            priority=25,
         )
 
     def set_unprocessed_button(self, instance: UserFeedback):
-        return ListingButton(
+        return Button(
             url=self.get_user_feedback_unprocessed_url(instance),
             label=_('Mark as unprocessed'),
             icon_name='cross',
             attrs={'aria-label': _('Mark this user feedback as unprocessed')},
+            priority=25,
         )
 
     def get_list_more_buttons(self, instance: UserFeedback):
-        buttons = super().get_list_more_buttons(instance)
+        # Feedback can't be edited, so the item would open the same page as "Inspect" (see `get_edit_url()`)
+        buttons = [button for button in super().get_list_more_buttons(instance) if button.icon_name != 'edit']
 
         # Hide delete button if user has no delete permission
         if not self.permission_policy.user_has_permission_for_instance(user_or_bust(self.request.user), 'delete', instance):
@@ -214,7 +235,16 @@ class UserFeedbackViewSet(SnippetViewSet[UserFeedback, WagtailAdminModelForm[Use
     menu_label = _('User feedback')
     menu_order = 240
     menu_item_class = UserFeedbackMenuItem
-    list_display = ['created_at', 'type', 'action', 'category', 'pledge', 'name', 'comment', BooleanColumn('is_processed')]
+    list_display = [
+        'created_at',
+        'type',
+        'action',
+        'category',
+        'pledge',
+        'name',
+        'comment',
+        ProcessedStatusColumn('is_processed', label=_('Status')),
+    ]
     list_filter = {'created_at': ['gte'], 'type': ['exact'], 'is_processed': ['exact']}
     inspect_view_enabled = True
     index_view_class = UserFeedbackIndexView

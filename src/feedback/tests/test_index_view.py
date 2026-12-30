@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from django.urls import reverse
+
+import pytest
+
+from feedback.tests.factories import UserFeedbackFactory
+
+if TYPE_CHECKING:
+    from django.test import Client
+
+    from actions.models import Plan
+    from people.models import Person
+
+pytestmark = pytest.mark.django_db
+
+
+@pytest.mark.parametrize(
+    ('is_processed', 'badge', 'button'),
+    [
+        (False, '<span class="kw-attention"><span class="w-status">Unprocessed</span></span>', 'Mark as processed'),
+        (True, '<span class="w-status w-status--live">Processed</span>', 'Mark as unprocessed'),
+    ],
+)
+def test_status_of_feedback(
+    client: Client, plan: Plan, plan_admin_person: Person, is_processed: bool, badge: str, button: str
+) -> None:
+    assert plan_admin_person.user is not None
+    client.force_login(plan_admin_person.user)
+    UserFeedbackFactory.create(plan=plan, is_processed=is_processed)
+
+    response = client.get(reverse('wagtailsnippets_feedback_userfeedback:list'))
+
+    html = ' '.join(response.content.decode().split()).replace('> ', '>').replace(' <', '<')
+    assert badge in html
+    assert f'{button}</a>' in html
+    assert 'Inspect</a>' in html
+    # The button is in the menu of the row instead of standing next to the name
+    rows = html.split('<tbody>')[1].split('</tbody>')[0]
+    assert 'button-secondary' not in rows
+    # Feedback can't be edited
+    assert 'Edit</a>' not in rows
+
+
+def test_no_red_dot_for_users_who_cannot_process_feedback(client: Client, plan: Plan, action_contact_person: Person) -> None:
+    assert action_contact_person.user is not None
+    client.force_login(action_contact_person.user)
+    UserFeedbackFactory.create(plan=plan)
+
+    response = client.get(reverse('wagtailsnippets_feedback_userfeedback:list'))
+
+    html = response.content.decode()
+    assert 'Unprocessed' in html
+    assert 'kw-attention' not in html

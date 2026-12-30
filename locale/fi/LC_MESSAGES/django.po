@@ -5147,6 +5147,16 @@ msgstr "Käyttäjien palautteet"
 msgid "User feedback (includes unprocessed feedback)"
 msgstr "Käyttäjien palautteet (sisältää käsittelemättömiä palautteita)"
 
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "Käsittelemätön"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Käsitelty"
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr "Vastaanota palaute"

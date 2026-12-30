@@ -470,24 +470,38 @@ section[role="tabpanel"] .help-block:has(> .field-visibility-label) {
   padding-top: 1rem;
 }
 
-/* A red dot on the icon of a sidebar menu item, for something that waits for the user */
+/*
+ * A red dot for something that waits for the user: on the icon of a sidebar menu item, and after the badge of the things
+ * in a list that cause it (`kw-attention`)
+ */
 .sidebar-menu-item__link--attention {
   position: relative;
 }
 
-.sidebar-menu-item__link--attention::after {
+.sidebar-menu-item__link--attention::after,
+.kw-attention::after {
   content: "";
-  position: absolute;
-  top: 0.625rem;
-  inset-inline-start: 1.9375rem;
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background-color: var(--kausal-color-sidebar-attention);
+  background-color: var(--kausal-color-attention);
+}
+
+.sidebar-menu-item__link--attention::after {
+  position: absolute;
+  top: 0.625rem;
+  inset-inline-start: 1.9375rem;
+}
+
+.kw-attention {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 @media (forced-colors: active) {
-  .sidebar-menu-item__link--attention::after {
+  .sidebar-menu-item__link--attention::after,
+  .kw-attention::after {
     border: 0.25rem solid;
   }
 }

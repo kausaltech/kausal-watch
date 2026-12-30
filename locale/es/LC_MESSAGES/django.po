@@ -5687,6 +5687,16 @@ msgstr "Comentarios de los usuarios"
 msgid "User feedback (includes unprocessed feedback)"
 msgstr "Comentarios de los usuarios (hay comentarios sin procesar)"
 
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr "No procesado"
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr "Procesado"
+
 #: src/feedback/wagtail_hooks.py
 #, fuzzy
 #| msgid "user feedback"

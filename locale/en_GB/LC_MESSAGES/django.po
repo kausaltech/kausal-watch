@@ -5303,6 +5303,16 @@ msgstr ""
 msgid "User feedback (includes unprocessed feedback)"
 msgstr ""
 
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Unprocessed"
+msgstr ""
+
+#: src/feedback/wagtail_admin.py
+msgctxt "status of user feedback"
+msgid "Processed"
+msgstr ""
+
 #: src/feedback/wagtail_hooks.py
 msgid "Receive feedback"
 msgstr ""
