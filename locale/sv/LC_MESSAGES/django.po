@@ -340,6 +340,10 @@ msgstr "När du redigerade denna åtgärd bytte du till en annan plan. Åtgärde
 msgid "Unspecified"
 msgstr "Ospecificerad"
 
+#: src/actions/action_admin.py
+msgid "Changes to contact persons take effect immediately, without waiting for the draft to be published."
+msgstr ""
+
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
 #: src/actions/blocks/action_content_blocks.py
@@ -4359,6 +4363,47 @@ msgstr "Hoppa över modereringsuppgift"
 #: src/actions/wagtail_hooks.py
 msgid "Moderation task skipped"
 msgstr "Modereringsuppgift överhoppad"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "Has contact persons"
+msgid "Change contact persons"
+msgstr "Har kontaktpersoner"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "Contact persons"
+msgid "Contact persons changed."
+msgstr "Kontaktpersoner"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "Add %(schema_name)s"
+msgid "Added: %(names)s"
+msgstr "Lägg till %(schema_name)s"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "by %(name)s"
+msgid "Removed: %(names)s"
+msgstr "av %(name)s"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Role changed: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "primary contact person"
+msgid "Made primary contact: %(names)s"
+msgstr "primär kontaktperson"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "primary contact person"
+msgid "No longer primary contact: %(names)s"
+msgstr "primär kontaktperson"
 
 #: src/admin_site/api.py src/admin_site/login_method.py
 msgid "Invalid email address"

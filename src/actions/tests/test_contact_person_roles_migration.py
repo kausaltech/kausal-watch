@@ -59,11 +59,10 @@ def test_roles_are_switched_on_where_an_editor_exists_only_in_a_draft():
     plan = _plan(has_workflow=True, contact_role=ActionContactPerson.Role.MODERATOR)
     action = plan.actions.get()
     contact = action.contact_persons.all()[0]
-    contact.role = ActionContactPerson.Role.EDITOR
-    # Change the draft through the cluster relation, so the revision picks it up
-    action.contact_persons.set([contact])
-    action.save_revision()
-    # The live row stays a moderator; only the draft makes the person an editor
+    # A draft saved before contact person changes went live at once
+    revision = action.save_revision()
+    revision.content['contact_persons'][0]['role'] = ActionContactPerson.Role.EDITOR
+    revision.save(update_fields=['content'])
     assert ActionContactPerson.objects.get(pk=contact.pk).role == ActionContactPerson.Role.MODERATOR
     enable_roles_where_in_use(apps, None)
     plan.features.refresh_from_db()

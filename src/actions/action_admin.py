@@ -21,6 +21,7 @@ from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.formats import date_format
+from django.utils.html import format_html
 from django.utils.text import capfirst
 from django.utils.translation import gettext_lazy as _
 from modelcluster.forms import childformset_factory
@@ -1528,10 +1529,17 @@ class ActionViewSet(WatchViewSet[Action, ActionAdminForm]):
         all_tabs.append(ObjectList(progress_panels, heading=_('Progress')))
 
         contact_persons_panels = self.get_contact_persons_panels(request, instance)
+        contact_persons_help = render_field_label('', public=plan.features.public_contact_persons)
+        if plan.features.enable_moderation_workflow:
+            contact_persons_help = format_html(
+                '{} {}',
+                contact_persons_help,
+                _('Changes to contact persons take effect immediately, without waiting for the draft to be published.'),
+            )
         all_tabs.append(
             ObjectList(
                 contact_persons_panels,
-                help_text=render_field_label('', public=plan.features.public_contact_persons),
+                help_text=contact_persons_help,
                 heading=_('Contact persons'),
             )
         )

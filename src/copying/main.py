@@ -2178,7 +2178,7 @@ def _copy_instance_revision(
     try:
         if instance.latest_revision is None:
             return
-        rev_obj = instance.latest_revision.as_object()
+        rev_obj = instance.with_content_json(instance.latest_revision.content)
     except Exception as exc:
         # Some non-ClusterableModel models with i18n fields that reference FKs
         # (e.g., default_language_field='plan__primary_language_lowercase') cannot be
@@ -2190,8 +2190,6 @@ def _copy_instance_revision(
         )
         clear_impossible_draft_state()
         return
-    # as_object() sets pk from the revision's content_object (the original), so fix it to the copy's pk
-    rev_obj.pk = instance.pk
     if hasattr(rev_obj, 'uuid'):
         rev_obj.uuid = instance.uuid  # type: ignore[attr-defined]
     if hasattr(rev_obj, 'copy_of'):

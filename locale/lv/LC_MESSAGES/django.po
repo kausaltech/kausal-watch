@@ -370,6 +370,10 @@ msgstr ""
 msgid "Unspecified"
 msgstr "Nav norādīts"
 
+#: src/actions/action_admin.py
+msgid "Changes to contact persons take effect immediately, without waiting for the draft to be published."
+msgstr ""
+
 #. Translators: no word for "action" on purpose, as plans use their own word.
 #: src/actions/action_admin.py src/actions/api.py
 #: src/actions/blocks/action_content_blocks.py
@@ -4635,6 +4639,45 @@ msgstr "rīcības uzdevums"
 #| msgid "action tasks"
 msgid "Moderation task skipped"
 msgstr "rīcības uzdevumi"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "Has contact persons"
+msgid "Change contact persons"
+msgstr "Ir kontaktpersonas"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy
+#| msgid "Contact persons"
+msgid "Contact persons changed."
+msgstr "Kontaktpersonas"
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Added: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Removed: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, python-format
+msgid "Role changed: %(names)s"
+msgstr ""
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "primary contact person"
+msgid "Made primary contact: %(names)s"
+msgstr "galvenā kontaktpersona"
+
+#: src/actions/wagtail_hooks.py
+#, fuzzy, python-format
+#| msgid "primary contact person"
+msgid "No longer primary contact: %(names)s"
+msgstr "galvenā kontaktpersona"
 
 #: src/admin_site/api.py src/admin_site/login_method.py
 msgid "Invalid email address"

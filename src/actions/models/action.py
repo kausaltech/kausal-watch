@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import contextlib
+import copy
 import logging
+import re
 import typing
 import uuid
+from collections import defaultdict
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any, ClassVar, Literal, Self, TypedDict, cast
 
@@ -31,6 +34,7 @@ from modeltrans.translator import get_i18n_field
 from reversion.models import Version
 from wagtail.admin.panels.base import Panel
 from wagtail.fields import RichTextField
+from wagtail.log_actions import log
 from wagtail.models import (
     DraftStateMixin,
     LockableMixin,
@@ -74,11 +78,11 @@ from search.models import SearchableModel
 from users.models import User
 
 from ..action_status_summary import ActionStatusSummaryIdentifier, ActionTimelinessIdentifier
-from ..attributes import AttributeFieldPanel, AttributeType
+from ..attributes import AttributeFieldPanel, AttributeType, AttributeValue, CategoryChoiceAttributeValue, DraftAttributes
 from ..monitoring_quality import determine_monitoring_quality
 from ..validation import TASK_DUE_DATE_REQUIRED_MESSAGE
 from .action_deps import ActionDependencyRelationship
-from .attributes import AttributeType as AttributeTypeModel, ModelWithAttributes
+from .attributes import Attribute, AttributeCategoryChoice, AttributeType as AttributeTypeModel, ModelWithAttributes
 from .features import PlanFeatures
 
 if typing.TYPE_CHECKING:
@@ -105,7 +109,6 @@ if typing.TYPE_CHECKING:
         ConstantMetadata,
     )
 
-    from actions.attributes import DraftAttributes
     from actions.models.category import CategoryType
     from actions.models.pledge import Pledge
     from indicators.models import ActionIndicator, ActionIndicatorQuerySet, IndicatorQuerySet
@@ -340,6 +343,89 @@ ACTION_FIELDS_TO_ADD_TO_REVERSION = ModelWithAttributes.REVERSION_FOLLOW + [
     'related_indicators',
     'action_category_through',
 ]
+
+
+REVISION_METADATA_FIELDS = frozenset(
+    {f.name for mixin in (DraftStateMixin, LockableMixin, RevisionMixin) for f in mixin._meta.local_fields}
+    | {'updated_at', 'version', 'order'}
+)
+
+
+RICH_TEXT_BLOCK_KEY = re.compile(r' data-block-key="[^"]*"')
+
+
+def _comparable(key: str, value: Any) -> Any:
+    """Return the revision content value in a form that ignores differences the editors make without a change."""
+    if key == 'i18n' and isinstance(value, dict):
+        value = {k: RICH_TEXT_BLOCK_KEY.sub('', v) for k, v in value.items() if v}
+    elif isinstance(value, str):
+        value = RICH_TEXT_BLOCK_KEY.sub('', value)
+    if value in ('', [], {}):
+        return None
+    return value
+
+
+def _matches_attribute(value: AttributeValue, attribute: Attribute | None) -> bool:
+    """Tell whether committing `value` would leave the stored `attribute` as it is."""
+    if attribute is None or not value.should_exist_in_database():
+        return attribute is None and not value.should_exist_in_database()
+    if isinstance(value, CategoryChoiceAttributeValue):
+        assert isinstance(attribute, AttributeCategoryChoice)
+        stored = set(attribute.categories.values_list('pk', flat=True))
+        return stored == {category.pk for category in value.categories}
+    return all(
+        _comparable(key, getattr(attribute, key, None)) == _comparable(key, new)
+        for key, new in value.attribute_model_kwargs().items()
+    )
+
+
+def _renormalize_row_pks(live_rows: list[models.Model], new_rows: list[models.Model], target_field: str) -> None:
+    """Make each new row update the live row of the same target, so that swapping targets between roles saves."""
+
+    def set_pk(row: models.Model, pk: int | None) -> None:
+        row.pk = pk
+
+    _renormalize_pks_for_unique_constraint(
+        db_items=live_rows,
+        target_items=new_rows,
+        get_pk_db=lambda row: row.pk,
+        get_wrapped_id_db=lambda row: getattr(row, f'{target_field}_id'),
+        get_pk_target=lambda row: row.pk,
+        set_pk_target=set_pk,
+        get_wrapped_id_target=lambda row: getattr(row, f'{target_field}_id'),
+    )
+
+
+def _relation_state(rows: Iterable[models.Model]) -> list[dict[str, Any]]:
+    states = []
+    for row in rows:
+        state = {f.attname: getattr(row, f.attname) for f in row._meta.concrete_fields if not f.primary_key}
+        states.append(state)
+    return sorted(states, key=repr)
+
+
+def _relation_change_data(old_rows: Iterable[Any], new_rows: Iterable[Any], target_field: str) -> dict[str, list[dict[str, Any]]]:
+    def by_target(rows: Iterable[Any]) -> dict[int, Any]:
+        return {getattr(row, f'{target_field}_id'): row for row in rows}
+
+    def entry(row: Any, **extra: Any) -> dict[str, Any]:
+        data = {'id': getattr(row, f'{target_field}_id'), 'name': str(getattr(row, target_field)), 'role': row.role}
+        if hasattr(row, 'primary_contact'):
+            data['primary_contact'] = row.primary_contact
+        return data | extra
+
+    old, new = by_target(old_rows), by_target(new_rows)
+    kept = [(old[target_id], row) for target_id, row in new.items() if target_id in old]
+    return {
+        'added': [entry(row) for target_id, row in new.items() if target_id not in old],
+        'removed': [entry(row) for target_id, row in old.items() if target_id not in new],
+        'role_changed': [entry(row, old_role=before.role) for before, row in kept if before.role != row.role],
+        'primary_contact_changed': [
+            entry(row)
+            for before, row in kept
+            if getattr(before, 'primary_contact', None) != getattr(row, 'primary_contact', None)
+        ],
+    }
 
 
 def _renormalize_pks_for_unique_constraint(
@@ -712,6 +798,47 @@ class Action(
         for_concrete_model=False,
     )
 
+    LIVE_RELATIONS: ClassVar[dict[str, str]] = {'contact_persons': 'person'}
+
+    def _uses_live_relations(self) -> bool:
+        return self.pk is not None and self.plan.features.enable_moderation_workflow
+
+    def _write_live_relations(self, user: User | None) -> bool:
+        written = False
+        for relation_name, target_field in self.LIVE_RELATIONS.items():
+            manager = getattr(self, relation_name)
+            live_rows = list(manager.get_live_queryset())
+            new_rows = list(manager.all())
+            if _relation_state(live_rows) == _relation_state(new_rows):
+                continue
+            _renormalize_row_pks(live_rows, new_rows, target_field)
+            manager.commit()
+            written = True
+            data = _relation_change_data(live_rows, new_rows, target_field)
+            if any(data.values()):
+                log(self, f'action.{relation_name}.change', user=user, data=data)
+        return written
+
+    @classmethod
+    def use_live_relations(cls, actions: Sequence[Action]) -> None:
+        """Replace the rows of the live relations of actions built from revisions with the live rows."""
+        for relation_name, target_field in cls.LIVE_RELATIONS.items():
+            rows_by_action: dict[int, list[models.Model]] = defaultdict(list)
+            manager = getattr(cls, relation_name).rel.related_model.objects
+            for row in manager.filter(action__in=[action.pk for action in actions]).select_related(target_field):
+                rows_by_action[row.action_id].append(row)
+            for action in actions:
+                setattr(action, relation_name, rows_by_action[action.pk])
+
+    def with_content_json(self, content):
+        obj = super().with_content_json(content)
+        if self._uses_live_relations():
+            for relation_name in self.LIVE_RELATIONS:
+                live_rows = getattr(self, relation_name).get_live_queryset()
+                setattr(obj, relation_name, [copy.copy(row) for row in live_rows])
+        return obj
+
+    @transaction.atomic
     def save_revision(
         self,
         user=None,
@@ -734,6 +861,11 @@ class Action(
         # revision (which itself cannot be edited in a plan with workflows disabled currently).
         #
         # In the future we will probably want to explicitly enable drafting vs publishing for all plans.
+        live = None
+        if self._uses_live_relations():
+            live = self._live_if_no_draft()
+            if not self._write_live_relations(user):
+                live = None
         new_revision = super().save_revision(  # type: ignore[call-arg]
             user=user,
             approved_go_live_at=approved_go_live_at,
@@ -745,7 +877,32 @@ class Action(
         )
         if not self.plan.features.enable_moderation_workflow:
             new_revision.publish(user=user, skip_permission_checks=True, log_action=False)
+        elif live is not None and self._only_live_relations_differ(live, new_revision.content):
+            # The changes are already live, so the revision is the live one and leaves no draft
+            self.live_revision = new_revision
+            self.has_unpublished_changes = False
+            type(self).objects.filter(pk=self.pk).update(live_revision=new_revision, has_unpublished_changes=False)
         return new_revision
+
+    def _live_if_no_draft(self) -> Action | None:
+        live = type(self).objects.get(pk=self.pk)
+        if not live.live or live.has_unpublished_changes:
+            return None
+        return live
+
+    def _only_live_relations_differ(self, live: Action, new: dict[str, Any]) -> bool:
+        # Compare with the live action itself, as its live revision misses changes saved without a revision
+        old = live.serializable_data()
+        ignored = set(self.LIVE_RELATIONS) | REVISION_METADATA_FIELDS | {'attributes'}
+        keys = (old.keys() | new.keys()) - ignored
+        if any(_comparable(key, old.get(key)) != _comparable(key, new.get(key)) for key in keys):
+            return False
+        draft_attributes = DraftAttributes.from_revision_content(new.get('attributes') or {})
+        for attribute_type in self.get_attribute_types_for_plan(self.plan):
+            value = attribute_type.get_draft_value(draft_attributes)
+            if value is not None and not _matches_attribute(value, attribute_type.get_attributes(live).first()):
+                return False
+        return True
 
     def commit_attributes(self, attributes: dict[str, Any], user: UserOrAnon | None) -> None:
         """
